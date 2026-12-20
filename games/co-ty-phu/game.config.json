@@ -1,0 +1,16 @@
+{
+  "id": "co_ty_phu",
+  "slug": "co-ty-phu",
+  "name": "Cờ Tỷ Phú",
+  "category": "board",
+  "categoryVi": "Board game",
+  "tagline": "Mua đất, xây nhà, đấu giá",
+  "branch": "game/co-ty-phu",
+  "minPlayers": 2,
+  "maxPlayers": 6,
+  "accentColor": "#3a82d6",
+  "isPlayable": false,
+  "version": "0.1.0",
+  "expansionsCount": 0,
+  "features": ["board", "trading"]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "dao_chinh",
+  "slug": "dao-chinh",
+  "name": "Đảo Chính",
+  "category": "hidden_role",
+  "categoryVi": "Ẩn vai",
+  "tagline": "Đấu trí lừa kèo siêu nhanh",
+  "branch": "game/dao-chinh",
+  "minPlayers": 2,
+  "maxPlayers": 6,
+  "accentColor": "#8c52c7",
+  "isPlayable": false,
+  "version": "0.1.0",
+  "expansionsCount": 0,
+  "features": ["hidden_roles", "bluffing"]
+}

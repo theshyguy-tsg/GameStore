@@ -1,0 +1,151 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "ef4f2118abf6e0cc7a1b8ad19c91f7b6f600f20675a23e0c1e1a5390e79d984b",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "k": "#0d1017",
+      "w": "#f4f6fa",
+      "s": "#cfd6e3",
+      "d": "#8e99ad",
+      "n": "#495469",
+      "g": "#f4c95d",
+      "y": "#dfa232",
+      "b": "#996515",
+      "r": "#e8565d",
+      "c": "#b82d36",
+      "m": "#781920",
+      "e": "#52d198",
+      "t": "#2b8f64",
+      "f": "#18593d",
+      "a": "#5ee3ff",
+      "q": "#2799b8",
+      "u": "#175e78",
+      "o": "#b06a38",
+      "h": "#6e3b17",
+      "p": "#9b6be8",
+      "v": "#5e36a3"
+    },
+    "variants": {}
+  },
+  "outputs": [
+    {
+      "path": "base/frames/dc_howitzer.png",
+      "sha256": "dd27e16c78f4739f7ed8142d46f7660710278ea8f6e10698a6d9cc403ed2e1fc",
+      "bytes": 300
+    },
+    {
+      "path": "preview-x4.png",
+      "sha256": "991f578e3133c5b01c433db2f9a25799e8c583681ecd186c06ec6fbf5d1f9e61",
+      "bytes": 394
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "pass",
+        "value": 1,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../specs/cards/dc_howitzer.pixelspec.json",
+        "sha256": "ef4f2118abf6e0cc7a1b8ad19c91f7b6f600f20675a23e0c1e1a5390e79d984b",
+        "bytes": 993
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/dc_howitzer.png",
+        "sha256": "dd27e16c78f4739f7ed8142d46f7660710278ea8f6e10698a6d9cc403ed2e1fc",
+        "bytes": 300
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.7.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/dc_howitzer.png",
+        "variant": "base",
+        "frame": "dc_howitzer",
+        "visible": 87,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 11,
+        "orphans": 5,
+        "l_corners": 1,
+        "outline_gaps": 0,
+        "bbox": [
+          0,
+          3,
+          13,
+          12
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "dc_howitzer",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      16,
+      16
+    ],
+    "anchor_px": [
+      8,
+      15
+    ],
+    "outline": "solid",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/dc_howitzer.png"
+      }
+    ],
+    "preview": {
+      "file": "preview-x4.png",
+      "scale": 4,
+      "layout": "rows are variants, columns are distinct frames"
+    }
+  }
+}

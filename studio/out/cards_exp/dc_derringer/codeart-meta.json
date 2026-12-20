@@ -1,0 +1,151 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "b410baf9a9911461f72b47cf16b9b95f33f6e89f21cf6d911a43a6ab4f6d32d4",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "k": "#0d1017",
+      "w": "#f4f6fa",
+      "s": "#cfd6e3",
+      "d": "#8e99ad",
+      "n": "#495469",
+      "g": "#f4c95d",
+      "y": "#dfa232",
+      "b": "#996515",
+      "r": "#e8565d",
+      "c": "#b82d36",
+      "m": "#781920",
+      "e": "#52d198",
+      "t": "#2b8f64",
+      "f": "#18593d",
+      "a": "#5ee3ff",
+      "q": "#2799b8",
+      "u": "#175e78",
+      "o": "#b06a38",
+      "h": "#6e3b17",
+      "p": "#9b6be8",
+      "v": "#5e36a3"
+    },
+    "variants": {}
+  },
+  "outputs": [
+    {
+      "path": "base/frames/dc_derringer.png",
+      "sha256": "a6b56ff905522a293e37ce9140c63be98061210af0b308084c29ab312e1ae5a3",
+      "bytes": 204
+    },
+    {
+      "path": "preview-x4.png",
+      "sha256": "096e538ce8747ceea3e4ba86f75a587a743ec72d95781d8bcb25a31737fc1d00",
+      "bytes": 287
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "pass",
+        "value": 0,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../specs/cards/dc_derringer.pixelspec.json",
+        "sha256": "b410baf9a9911461f72b47cf16b9b95f33f6e89f21cf6d911a43a6ab4f6d32d4",
+        "bytes": 967
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/dc_derringer.png",
+        "sha256": "a6b56ff905522a293e37ce9140c63be98061210af0b308084c29ab312e1ae5a3",
+        "bytes": 204
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.7.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/dc_derringer.png",
+        "variant": "base",
+        "frame": "dc_derringer",
+        "visible": 41,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 10,
+        "orphans": 3,
+        "l_corners": 0,
+        "outline_gaps": 0,
+        "bbox": [
+          2,
+          4,
+          11,
+          11
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "dc_derringer",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      16,
+      16
+    ],
+    "anchor_px": [
+      8,
+      15
+    ],
+    "outline": "solid",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/dc_derringer.png"
+      }
+    ],
+    "preview": {
+      "file": "preview-x4.png",
+      "scale": 4,
+      "layout": "rows are variants, columns are distinct frames"
+    }
+  }
+}

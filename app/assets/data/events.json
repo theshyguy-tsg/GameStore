@@ -1,0 +1,46 @@
+{
+  "high_noon": [
+    { "id": "hn_blessings", "name": "Calm Blessing", "nameVi": "Biển Lặng Ban Phước", "descriptionVi": "Tất cả lá bài đều được coi là chất Cơ." },
+    { "id": "hn_curse", "name": "Black Tide", "nameVi": "Thủy Triều Đen", "descriptionVi": "Tất cả lá bài đều được coi là chất Bích." },
+    { "id": "hn_ghost_town", "name": "Ghost Fleet", "nameVi": "Hạm Đội Ma", "descriptionVi": "Tàu đã chìm được nổi tạm trong lượt của mình với 3 lá bài." },
+    { "id": "hn_gold_rush_ev", "name": "Reverse Current", "nameVi": "Dòng Chảy Ngược", "descriptionVi": "Lượt chơi diễn ra ngược chiều kim đồng hồ." },
+    { "id": "hn_hangover", "name": "Seasickness", "nameVi": "Say Sóng", "descriptionVi": "Tất cả thuyền trưởng tạm mất kỹ năng đặc biệt." },
+    { "id": "hn_high_noon_final", "name": "Eye of the Storm", "nameVi": "Tâm Bão (Cuối cùng)", "descriptionVi": "Đầu mỗi lượt, tàu mất 1 máu. Lá nằm dưới cùng chồng sự kiện." },
+    { "id": "hn_reverend", "name": "Dry Rations", "nameVi": "Cạn Rượu Rum", "descriptionVi": "Không ai được đánh lá Rượu Rum." },
+    { "id": "hn_sermon", "name": "Ceasefire Flag", "nameVi": "Cờ Đình Chiến", "descriptionVi": "Không ai được đánh lá Khai Hỏa! trong lượt." },
+    { "id": "hn_shootout", "name": "Heavy Broadside", "nameVi": "Bắn Rộng Mạn", "descriptionVi": "Mỗi lượt được đánh 2 lá Khai Hỏa!." },
+    { "id": "hn_sundown", "name": "Red Sunset", "nameVi": "Hoàng Hôn Đỏ", "descriptionVi": "Không có hiệu ứng đặc biệt (nghỉ giữa trận)." },
+    { "id": "hn_daltons", "name": "Boarding Party", "nameVi": "Đội Đổ Bộ", "descriptionVi": "Mọi tàu có lá viền xanh phải bỏ 1 lá." },
+    { "id": "hn_doctor", "name": "Ship Surgeon", "nameVi": "Quân Y Trên Biển", "descriptionVi": "Tàu ít máu nhất hồi 1 máu." },
+    { "id": "hn_train_arrival", "name": "Supply Convoy", "nameVi": "Tàu Tiếp Tế Tới", "descriptionVi": "Pha 1 mỗi tàu rút thêm 1 lá (tổng 3 lá)." }
+  ],
+  "a_fistful_of_cards": [
+    { "id": "afoc_ambush", "name": "Dense Fog", "nameVi": "Sương Mù Áp Sát", "descriptionVi": "Khoảng cách giữa mọi tàu luôn là 1 hải lý." },
+    { "id": "afoc_blood_brothers", "name": "Oath of the Sea", "nameVi": "Lời Thề Đại Dương", "descriptionVi": "Đầu lượt có thể mất 1 máu để tặng 1 máu cho tàu khác." },
+    { "id": "afoc_dead_man", "name": "Raised Wreck", "nameVi": "Trục Vớt Xác Tàu", "descriptionVi": "Tàu đầu tiên chìm nổi lại với 2 máu và 2 lá." },
+    { "id": "afoc_final", "name": "Doomed Voyage", "nameVi": "Hải Trình Định Mệnh (Cuối cùng)", "descriptionVi": "Đầu lượt bị hiệu ứng bỏ 1 lá hoặc mất máu. Lá nằm dưới cùng." },
+    { "id": "afoc_hard_liquor", "name": "Aged Rum", "nameVi": "Rum Ủ Lâu Năm", "descriptionVi": "Có thể bỏ qua pha rút bài để hồi 1 máu." },
+    { "id": "afoc_lasso", "name": "Grapple Chains", "nameVi": "Xích Khóa Tàu", "descriptionVi": "Các lá trước mặt tạm vô hiệu hóa." },
+    { "id": "afoc_law_west", "name": "Code of Conduct", "nameVi": "Luật Hải Tặc", "descriptionVi": "Pha 1 lật lá thứ 2; nếu chơi được thì bắt buộc phải chơi." },
+    { "id": "afoc_peote", "name": "Compass Gamble", "nameVi": "Đoán Kim La Bàn", "descriptionVi": "Pha 1 đoán đỏ hoặc đen: đúng thì rút thêm 1 lá." },
+    { "id": "afoc_ranch", "name": "Dockyard Swap", "nameVi": "Đổi Hàng Ở Bến", "descriptionVi": "Cuối pha 1 được bỏ bất kỳ số lá để rút lại tương ứng." },
+    { "id": "afoc_ricochet", "name": "Stray Cannonball", "nameVi": "Đạn Lạc", "descriptionVi": "Bỏ Khai Hỏa! nhắm vào trang bị trước mặt tàu khác." },
+    { "id": "afoc_russian_roulette", "name": "Reef Run", "nameVi": "Vượt Đá Ngầm", "descriptionVi": "Lần lượt bỏ Bẻ Lái!, ai không bỏ được mất 2 máu." },
+    { "id": "afoc_sniper", "name": "Long Aim", "nameVi": "Bắn Tỉa Xa", "descriptionVi": "Bỏ 2 lá Khai Hỏa! bắn 1 phát cần 2 Bẻ Lái!." },
+    { "id": "afoc_vendetta", "name": "Revenge Tide", "nameVi": "Thủy Triều Báo Oán", "descriptionVi": "Cuối lượt lật kiểm tra: ra Cơ được thêm 1 lượt." },
+    { "id": "afoc_abandoned_mine", "name": "Wreckage Salvage", "nameVi": "Trục Vớt Xác Cũ", "descriptionVi": "Rút bài từ chồng bài bỏ thay vì chồng bài chính." },
+    { "id": "afoc_judge", "name": "Naval Blockade", "nameVi": "Phong Tỏa Hải Phận", "descriptionVi": "Không được đặt trang bị trước mặt bản thân hoặc tàu khác." }
+  ],
+  "wild_west_show": [
+    { "id": "wws_bone_orchard", "name": "Davy's Locker", "nameVi": "Đáy Biển Sâu", "descriptionVi": "Tàu chìm nổi lại ở đầu lượt với 1 máu." },
+    { "id": "wws_darling_val", "name": "Tide Shift", "nameVi": "Đổi Gió Mùa", "descriptionVi": "Bỏ toàn bộ bài trên tay rồi rút lại số lá tương ứng." },
+    { "id": "wws_dorothy_rage", "name": "Siren's Call", "nameVi": "Tiếng Hát Mỹ Nhân Ngư", "descriptionVi": "Buộc 1 tàu khác đánh 1 lá bài bạn gọi tên." },
+    { "id": "wws_gag", "name": "Silent Seas", "nameVi": "Biển Câm Lặng", "descriptionVi": "Không được nói chuyện; ai lỡ lời mất 1 máu." },
+    { "id": "wws_helena_z", "name": "Flag Swap", "nameVi": "Tráo Cờ Hiệu", "descriptionVi": "Xáo lại toàn bộ vai trò (trừ Đô Đốc)." },
+    { "id": "wws_lady_rosa", "name": "Swap Berth", "nameVi": "Đổi Vị Trí Neo", "descriptionVi": "Mỗi lượt được đổi chỗ ngồi với tàu bên phải." },
+    { "id": "wws_miss_susanna", "name": "Mutiny Pressure", "nameVi": "Áp Lực Binh Biến", "descriptionVi": "Phải chơi ít nhất 3 lá trong lượt hoặc mất 1 máu." },
+    { "id": "wws_showdown", "name": "Maelstrom Chaos", "nameVi": "Đại Loạn Biển", "descriptionVi": "Mọi lá bài đều là Khai Hỏa!, mọi Khai Hỏa! đều là Bẻ Lái!." },
+    { "id": "wws_sacagaway", "name": "Open Manifest", "nameVi": "Lật Sổ Hàng", "descriptionVi": "Tất cả người chơi phải chơi với bài trên tay lật ngửa." },
+    { "id": "wws_river_queen", "name": "Sea Empress", "nameVi": "Nữ Hoàng Biển", "descriptionVi": "Mỗi tàu chỉ bị nhắm bởi tối đa 1 hiệu ứng mỗi vòng." }
+  ]
+}

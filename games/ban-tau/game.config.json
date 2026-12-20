@@ -1,0 +1,16 @@
+{
+  "id": "ban_tau",
+  "slug": "ban-tau",
+  "name": "Bắn Tàu",
+  "category": "classic",
+  "categoryVi": "Cổ điển",
+  "tagline": "Đặt hạm đội, đoán tọa độ 1v1",
+  "branch": "game/ban-tau",
+  "minPlayers": 2,
+  "maxPlayers": 2,
+  "accentColor": "#4ea8de",
+  "isPlayable": false,
+  "version": "0.1.0",
+  "expansionsCount": 0,
+  "features": ["strategy", "1v1"]
+}

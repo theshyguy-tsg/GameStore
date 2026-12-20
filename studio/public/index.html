@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Loạn Biển — Sprite & VFX Studio (localhost:8081)</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <strong>Loạn Biển Studio</strong>
+      <span class="tag">Nhân vật & Hiệu ứng • :8081</span>
+    </div>
+    <div class="top-actions" style="display:flex;gap:8px;align-items:center">
+      <button class="btn btn-gold" id="btn-mode-table">Bàn đấu 2D</button>
+      <a class="btn btn-ghost" href="http://localhost:8080/" target="_blank">Mở Sảnh Game (:8080)</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel left">
+      <div class="tabs">
+        <button class="tab active" data-tab="assets">Assets</button>
+        <button class="tab" data-tab="chars">Nhân vật (76)</button>
+        <button class="tab" data-tab="cards">Chồng bài (63)</button>
+      </div>
+      <div id="left-search-wrap" class="search-wrap">
+        <input id="search-input" placeholder="Tìm thuyền trưởng / vai trò..." />
+      </div>
+      <div id="left-list" class="scroll-list"></div>
+    </aside>
+
+    <section class="stage-col">
+      <div class="stage-toolbar">
+        <div class="group">
+          <span class="lbl">Nền:</span>
+          <button class="chip active" data-bg="ocean">Biển</button>
+          <button class="chip" data-bg="checker">Trong suốt</button>
+          <button class="chip" data-bg="green">Phông xanh</button>
+        </div>
+        <div class="group">
+          <span class="lbl">Zoom:</span>
+          <button class="chip" data-zoom="1">1x</button>
+          <button class="chip" data-zoom="2">2x</button>
+          <button class="chip active" data-zoom="3">3x</button>
+          <button class="chip" data-zoom="4">4x</button>
+          <button class="chip" data-grid="toggle" id="btn-grid">Lưới</button>
+          <button class="chip active" id="btn-show-panel">Bảng 3 phe</button>
+          <button class="chip" id="btn-toggle-table">Bàn đấu 2D</button>
+        </div>
+      </div>
+
+      <div class="stage bg-ocean" id="stage">
+        <div class="stage-grid" id="stage-grid"></div>
+        <div class="sprite-wrap" id="sprite-wrap">
+          <div class="empty-sprite" id="empty-sprite">
+            Chưa gắn sprite PNG/GIF<br/>
+            <small>Tải ảnh từ <code>agent-sprite-forge</code> ở cột phải</small>
+          </div>
+          <img id="stage-img" class="pixel-img" style="display:none" alt="sprite preview" />
+          <div class="vfx-layer" id="vfx-layer"></div>
+        </div>
+        <div id="tabletop-2d" class="tabletop-2d" style="display:none"></div>
+        <div class="ruler" id="ruler-label">64×64 • 3x</div>
+      </div>
+
+      <div class="vfx-bar">
+        <span class="lbl">Test hiệu ứng:</span>
+        <button class="btn btn-sm" data-fx="idle">Idle thở</button>
+        <button class="btn btn-sm btn-danger" data-fx="fire">Khai Hỏa!</button>
+        <button class="btn btn-sm btn-teal" data-fx="evade">Bẻ Lái!</button>
+        <button class="btn btn-sm btn-danger" data-fx="hit">Trúng đạn</button>
+        <button class="btn btn-sm btn-gold" data-fx="heal">Rượu Rum</button>
+        <button class="btn btn-sm btn-danger" data-fx="explode">Mìn Biển</button>
+        <label class="speed">
+          Tốc độ <span id="speed-val">1.0x</span>
+          <input type="range" id="speed-range" min="0.25" max="2" step="0.25" value="1" />
+        </label>
+      </div>
+    </section>
+
+    <aside class="panel right">
+      <h3>Thông tin nhân vật</h3>
+      <div id="char-meta" class="meta-box">
+        <p class="muted">Chọn 1 vai trò hoặc thuyền trưởng ở cột trái để xem kỹ năng và gắn sprite.</p>
+      </div>
+
+      <h3>Tải Sprite / VFX lên Studio</h3>
+      <div class="upload-box">
+        <select id="upload-kind">
+          <option value="characters">characters (nhân vật)</option>
+          <option value="effects">effects (hiệu ứng VFX)</option>
+        </select>
+        <input type="file" id="upload-file" accept=".png,.gif,.webp,.svg,.jpg,.jpeg" />
+        <button class="btn btn-gold btn-full" id="btn-upload">Lưu vào studio/assets/</button>
+      </div>
+
+      <h3>Duyệt đưa vào Game</h3>
+      <div class="export-box">
+        <div id="selected-asset-name" class="muted">Chưa chọn file asset nào.</div>
+        <button class="btn btn-teal btn-full" id="btn-export" disabled>Xuất sang web-preview/assets/</button>
+      </div>
+
+      <div id="toast" class="toast" style="display:none"></div>
+    </aside>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

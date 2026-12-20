@@ -1,0 +1,55 @@
+{
+  "schema": "codeart2d.pixelspec.v1",
+  "name": "vos_shotgun",
+  "canvas": [
+    16,
+    16
+  ],
+  "anchor_px": [
+    8,
+    15
+  ],
+  "palette": {
+    "k": "#0d1017",
+    "w": "#f4f6fa",
+    "s": "#cfd6e3",
+    "d": "#8e99ad",
+    "n": "#495469",
+    "g": "#f4c95d",
+    "y": "#dfa232",
+    "b": "#996515",
+    "r": "#e8565d",
+    "c": "#b82d36",
+    "m": "#781920",
+    "e": "#52d198",
+    "t": "#2b8f64",
+    "f": "#18593d",
+    "a": "#5ee3ff",
+    "q": "#2799b8",
+    "u": "#175e78",
+    "o": "#b06a38",
+    "h": "#6e3b17",
+    "p": "#9b6be8",
+    "v": "#5e36a3"
+  },
+  "outline": {
+    "mode": "solid",
+    "color": "k"
+  },
+  "layers": [
+    {
+      "name": "art",
+      "origin": [
+        1,
+        5
+      ],
+      "rows": [
+        "........rgg...",
+        "ssssssww.wy...",
+        "ddddnnn..rg...",
+        ".oohhhhh......",
+        ".hh..hh......."
+      ]
+    }
+  ]
+}

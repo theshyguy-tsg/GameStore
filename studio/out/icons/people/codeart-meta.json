@@ -1,0 +1,149 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "ae71e5b1716dd6a0f07957ccac5c5fb8bb459fa539532ad719064dd4ee298766",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "k": "#0d1017",
+      "w": "#f4f6fa",
+      "s": "#cfd6e3",
+      "d": "#8e99ad",
+      "n": "#495469",
+      "g": "#f4c95d",
+      "y": "#dfa232",
+      "b": "#996515",
+      "r": "#e35259",
+      "c": "#b82d36",
+      "m": "#781920",
+      "e": "#52d198",
+      "t": "#2b8f64",
+      "f": "#18593d",
+      "a": "#5ee3ff",
+      "q": "#2799b8",
+      "u": "#175e78",
+      "o": "#9e5c2c",
+      "p": "#693714"
+    },
+    "variants": {}
+  },
+  "outputs": [
+    {
+      "path": "base/frames/people.png",
+      "sha256": "1f3f27c16c7b485c02679f41db03373e224c769ace5d1d23c7f84b1c288700a9",
+      "bytes": 240
+    },
+    {
+      "path": "preview-x4.png",
+      "sha256": "cf2f0471c92e0fe096aacc73b1eb620d76d09d02952c9869564cd739e576c3b4",
+      "bytes": 318
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "pass",
+        "value": 3,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../specs/icons/people.pixelspec.json",
+        "sha256": "ae71e5b1716dd6a0f07957ccac5c5fb8bb459fa539532ad719064dd4ee298766",
+        "bytes": 1082
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/people.png",
+        "sha256": "1f3f27c16c7b485c02679f41db03373e224c769ace5d1d23c7f84b1c288700a9",
+        "bytes": 240
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.7.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/people.png",
+        "variant": "base",
+        "frame": "people",
+        "visible": 135,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 3,
+        "orphans": 6,
+        "l_corners": 3,
+        "outline_gaps": 0,
+        "bbox": [
+          0,
+          1,
+          16,
+          13
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "people",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      16,
+      16
+    ],
+    "anchor_px": [
+      8,
+      15
+    ],
+    "outline": "solid",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/people.png"
+      }
+    ],
+    "preview": {
+      "file": "preview-x4.png",
+      "scale": 4,
+      "layout": "rows are variants, columns are distinct frames"
+    }
+  }
+}

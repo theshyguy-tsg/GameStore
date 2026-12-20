@@ -1,0 +1,151 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "3c390fd14a4b49e38a8496234af64de3765c96e67772f6482b94dc27ec15beee",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "k": "#0d1017",
+      "w": "#f4f6fa",
+      "s": "#cfd6e3",
+      "d": "#8e99ad",
+      "n": "#495469",
+      "g": "#f4c95d",
+      "y": "#dfa232",
+      "b": "#996515",
+      "r": "#e8565d",
+      "c": "#b82d36",
+      "m": "#781920",
+      "e": "#52d198",
+      "t": "#2b8f64",
+      "f": "#18593d",
+      "a": "#5ee3ff",
+      "q": "#2799b8",
+      "u": "#175e78",
+      "o": "#b06a38",
+      "h": "#6e3b17",
+      "p": "#9b6be8",
+      "v": "#5e36a3"
+    },
+    "variants": {}
+  },
+  "outputs": [
+    {
+      "path": "base/frames/dc_springfield.png",
+      "sha256": "8d6e108b036064566ca80c9ba22e9560fb3b24172b278eeb4cbaf33cdbe8a134",
+      "bytes": 272
+    },
+    {
+      "path": "preview-x4.png",
+      "sha256": "51c020ace06c91f4ade63b4a081e93cca6eb3d6f62522d43645c2d03fe8eab8a",
+      "bytes": 362
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "pass",
+        "value": 1,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../specs/cards/dc_springfield.pixelspec.json",
+        "sha256": "3c390fd14a4b49e38a8496234af64de3765c96e67772f6482b94dc27ec15beee",
+        "bytes": 996
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/dc_springfield.png",
+        "sha256": "8d6e108b036064566ca80c9ba22e9560fb3b24172b278eeb4cbaf33cdbe8a134",
+        "bytes": 272
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.7.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/dc_springfield.png",
+        "variant": "base",
+        "frame": "dc_springfield",
+        "visible": 93,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 12,
+        "orphans": 4,
+        "l_corners": 1,
+        "outline_gaps": 0,
+        "bbox": [
+          0,
+          3,
+          14,
+          12
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "dc_springfield",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      16,
+      16
+    ],
+    "anchor_px": [
+      8,
+      15
+    ],
+    "outline": "solid",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/dc_springfield.png"
+      }
+    ],
+    "preview": {
+      "file": "preview-x4.png",
+      "scale": 4,
+      "layout": "rows are variants, columns are distinct frames"
+    }
+  }
+}

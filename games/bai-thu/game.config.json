@@ -1,0 +1,16 @@
+{
+  "id": "bai_thu",
+  "slug": "bai-thu",
+  "name": "Bài Thú",
+  "category": "card",
+  "categoryVi": "Game bài",
+  "tagline": "Chiến thuật thẻ thú đối kháng",
+  "branch": "game/bai-thu",
+  "minPlayers": 2,
+  "maxPlayers": 6,
+  "accentColor": "#2e9b64",
+  "isPlayable": false,
+  "version": "0.1.0",
+  "expansionsCount": 0,
+  "features": ["turn_based", "spectators", "voice_chat"]
+}

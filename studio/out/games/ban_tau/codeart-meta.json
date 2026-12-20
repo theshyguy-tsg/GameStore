@@ -1,0 +1,151 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "a730e53db1dd9be2ee86185bdf125d2cc317f3f14c69ccaeeea10cf61811c793",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "k": "#0d1017",
+      "w": "#f4f6fa",
+      "s": "#cfd6e3",
+      "d": "#8e99ad",
+      "n": "#495469",
+      "g": "#f4c95d",
+      "y": "#dfa232",
+      "b": "#996515",
+      "r": "#e35259",
+      "c": "#b82d36",
+      "m": "#781920",
+      "e": "#52d198",
+      "t": "#2b8f64",
+      "f": "#18593d",
+      "a": "#5ee3ff",
+      "q": "#2799b8",
+      "u": "#175e78",
+      "p": "#9b6be8",
+      "v": "#5e36a3",
+      "o": "#b06a38",
+      "h": "#703e1c"
+    },
+    "variants": {}
+  },
+  "outputs": [
+    {
+      "path": "base/frames/ban_tau.png",
+      "sha256": "8ee48f548f38ca18518911e401e9d2810e5c18d44cb91f65a96a8f72b32dcc88",
+      "bytes": 260
+    },
+    {
+      "path": "preview-x4.png",
+      "sha256": "c920ca497994a29e39edfebc4a0f004ba00ab9038abc44691e0ec6e74f523888",
+      "bytes": 342
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "pass",
+        "value": 2,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../specs/games/ban_tau.pixelspec.json",
+        "sha256": "a730e53db1dd9be2ee86185bdf125d2cc317f3f14c69ccaeeea10cf61811c793",
+        "bytes": 1071
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/ban_tau.png",
+        "sha256": "8ee48f548f38ca18518911e401e9d2810e5c18d44cb91f65a96a8f72b32dcc88",
+        "bytes": 260
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.7.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/ban_tau.png",
+        "variant": "base",
+        "frame": "ban_tau",
+        "visible": 118,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 8,
+        "orphans": 8,
+        "l_corners": 2,
+        "outline_gaps": 0,
+        "bbox": [
+          0,
+          2,
+          16,
+          13
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "ban_tau",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      16,
+      16
+    ],
+    "anchor_px": [
+      8,
+      15
+    ],
+    "outline": "solid",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/ban_tau.png"
+      }
+    ],
+    "preview": {
+      "file": "preview-x4.png",
+      "scale": 4,
+      "layout": "rows are variants, columns are distinct frames"
+    }
+  }
+}

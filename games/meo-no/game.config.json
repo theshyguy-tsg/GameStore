@@ -1,0 +1,16 @@
+{
+  "id": "meo_no",
+  "slug": "meo-no",
+  "name": "Mèo Nổ",
+  "category": "card",
+  "categoryVi": "Game bài",
+  "tagline": "Rút bài né bom kịch tính",
+  "branch": "game/meo-no",
+  "minPlayers": 2,
+  "maxPlayers": 5,
+  "accentColor": "#d83a44",
+  "isPlayable": false,
+  "version": "0.1.0",
+  "expansionsCount": 0,
+  "features": ["fast_card", "spectators", "voice_chat"]
+}

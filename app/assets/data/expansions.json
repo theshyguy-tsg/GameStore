@@ -1,0 +1,123 @@
+[
+  {
+    "id": "base",
+    "name": "Loạn Biển (Base)",
+    "nameVi": "Loạn Biển (Bộ gốc)",
+    "year": 2002,
+    "required": true,
+    "minPlayers": 4,
+    "maxPlayers": 7,
+    "features": ["roles", "characters", "playing_cards", "distance", "draw_check"],
+    "descriptionVi": "Bộ bài gốc hải chiến: 4 vai trò ẩn (Đô Đốc, Sĩ Quan, Hải Tặc, Lính Đánh Thuê), 16 thuyền trưởng và 80 lá bài hành động/trang bị."
+  },
+  {
+    "id": "high_noon",
+    "name": "Đứng Bóng Đại Dương",
+    "nameVi": "Thời Tiết Biển (Sự kiện)",
+    "year": 2003,
+    "required": false,
+    "minPlayers": 4,
+    "maxPlayers": 8,
+    "features": ["event_deck"],
+    "descriptionVi": "13 lá thời tiết & sự kiện biển thay đổi luật toàn bàn mỗi đầu vòng."
+  },
+  {
+    "id": "dodge_city",
+    "name": "Cảng Bạc",
+    "nameVi": "Cảng Bạc (Mở rộng 8 người)",
+    "year": 2004,
+    "required": false,
+    "minPlayers": 3,
+    "maxPlayers": 8,
+    "features": ["green_cards", "characters", "8_players"],
+    "descriptionVi": "Mở rộng lên 8 người chơi, thêm 15 thuyền trưởng và 40 lá bài mới (gồm bài viền xanh lá kích hoạt lượt sau)."
+  },
+  {
+    "id": "a_fistful_of_cards",
+    "name": "Sương Mù Định Mệnh",
+    "nameVi": "Sương Mù Định Mệnh",
+    "year": 2005,
+    "required": false,
+    "minPlayers": 4,
+    "maxPlayers": 8,
+    "features": ["event_deck"],
+    "descriptionVi": "15 lá sự kiện biển mở rộng kết hợp cùng hoặc thay thế bộ Thời Tiết Biển."
+  },
+  {
+    "id": "wild_west_show",
+    "name": "Hội Chợ Cảng Đen",
+    "nameVi": "Hội Chợ Cảng Đen",
+    "year": 2010,
+    "required": false,
+    "minPlayers": 4,
+    "maxPlayers": 8,
+    "features": ["event_deck", "characters"],
+    "descriptionVi": "10 sự kiện đại dương hỗn loạn và 8 thuyền trưởng mới."
+  },
+  {
+    "id": "gold_rush",
+    "name": "Đảo Kho Báu",
+    "nameVi": "Đảo Kho Báu (Vàng)",
+    "year": 2011,
+    "required": false,
+    "minPlayers": 4,
+    "maxPlayers": 8,
+    "features": ["gold_nuggets", "equipment_shop", "shadow_role", "characters"],
+    "descriptionVi": "Tiền tệ đồng vàng biển, kho mua 24 trang bị tàu và luật Bóng Ma cho người đã chìm tàu."
+  },
+  {
+    "id": "valley_of_shadows",
+    "name": "Vực Sâu Đen",
+    "nameVi": "Vực Sâu Đen (Phục kích)",
+    "year": 2014,
+    "required": false,
+    "minPlayers": 4,
+    "maxPlayers": 8,
+    "features": ["ambush_cards", "characters"],
+    "descriptionVi": "16 lá bài phục kích/sinh tồn trên biển và 8 thuyền trưởng chuyên đấu trí."
+  },
+  {
+    "id": "armed_and_dangerous",
+    "name": "Nạp Pháo Sẵn Sàng",
+    "nameVi": "Nạp Pháo Sẵn Sàng",
+    "year": 2017,
+    "required": false,
+    "minPlayers": 4,
+    "maxPlayers": 8,
+    "features": ["load_tokens", "orange_cards", "characters"],
+    "descriptionVi": "32 token thuốc súng (Load), 13 lá Nguy Hiểm viền cam, các lá chiến thuật mới và 8 thuyền trưởng."
+  },
+  {
+    "id": "great_train_robbery",
+    "name": "Cướp Đoàn Thuyền Bạc",
+    "nameVi": "Cướp Đoàn Thuyền Bạc",
+    "year": 2021,
+    "required": false,
+    "minPlayers": 4,
+    "maxPlayers": 8,
+    "features": ["train_board", "railcars", "stations", "characters"],
+    "descriptionVi": "Đoàn thuyền vận tải chạy qua 13 quân cảng với 16 tàu hàng đầy chiến lợi phẩm, 16 lá bài và 8 thuyền trưởng."
+  },
+  {
+    "id": "legends",
+    "name": "Huyền Thoại Đại Dương",
+    "nameVi": "Huyền Thoại Đại Dương",
+    "year": 2024,
+    "required": false,
+    "minPlayers": 4,
+    "maxPlayers": 8,
+    "features": ["legendary_characters", "feats", "fame_tokens"],
+    "descriptionVi": "16 phiên bản huyền thoại cho thuyền trưởng gốc, 16 Chiến Công (Feat) và 35 token Danh Vọng."
+  },
+  {
+    "id": "promo",
+    "name": "Thuyền Trưởng Truy Nã",
+    "nameVi": "Thuyền Trưởng Đặc Biệt (Promo)",
+    "year": 2007,
+    "required": false,
+    "minPlayers": 4,
+    "maxPlayers": 8,
+    "features": ["characters"],
+    "descriptionVi": "5 thuyền trưởng đặc biệt từ các bản sưu tập."
+  }
+]

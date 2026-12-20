@@ -1,0 +1,16 @@
+{
+  "id": "ma_soi",
+  "slug": "ma-soi",
+  "name": "Ma Sói",
+  "category": "hidden_role",
+  "categoryVi": "Ẩn vai",
+  "tagline": "Suy luận đêm ngày có Voice Chat",
+  "branch": "game/ma-soi",
+  "minPlayers": 5,
+  "maxPlayers": 14,
+  "accentColor": "#b85d43",
+  "isPlayable": false,
+  "version": "0.1.0",
+  "expansionsCount": 0,
+  "features": ["hidden_roles", "voice_chat", "auto_narrator"]
+}

@@ -1,0 +1,154 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "2d7d6e6874a7a2914f3f4890b5b9e1a72b0f64086a9734838c60eae529a22bed",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "k": "#0d1017",
+      "w": "#f4f6fa",
+      "s": "#bac8da",
+      "d": "#76849a",
+      "n": "#3e485c",
+      "g": "#ffe072",
+      "y": "#e4ac32",
+      "b": "#986414",
+      "r": "#ec4e52",
+      "c": "#b62a32",
+      "m": "#74161e",
+      "f": "#ffc646",
+      "x": "#f27a2a",
+      "e": "#56d898",
+      "t": "#2a9264",
+      "a": "#8ce8ff",
+      "q": "#30a6d4",
+      "u": "#18608a",
+      "o": "#c07a3e",
+      "h": "#8c4e22",
+      "j": "#582e12",
+      "p": "#a870ee",
+      "v": "#6a38b0",
+      "l": "#f4e8ca"
+    },
+    "variants": {}
+  },
+  "outputs": [
+    {
+      "path": "base/frames/whiskey.png",
+      "sha256": "bc5bf07b880400368813b4c975012d5a47ebd35e8c50ab2c18853375ad14b495",
+      "bytes": 380
+    },
+    {
+      "path": "preview-x2.png",
+      "sha256": "96f1c279f2797b4b31f07cbf945fbd8de8331ab830a2a67947ec84ba01d470d4",
+      "bytes": 484
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "pass",
+        "value": 0,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../specs/cards_hq/whiskey.pixelspec.json",
+        "sha256": "2d7d6e6874a7a2914f3f4890b5b9e1a72b0f64086a9734838c60eae529a22bed",
+        "bytes": 1586
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/whiskey.png",
+        "sha256": "bc5bf07b880400368813b4c975012d5a47ebd35e8c50ab2c18853375ad14b495",
+        "bytes": 380
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.7.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/whiskey.png",
+        "variant": "base",
+        "frame": "whiskey",
+        "visible": 363,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 9,
+        "orphans": 14,
+        "l_corners": 0,
+        "outline_gaps": 0,
+        "bbox": [
+          8,
+          2,
+          25,
+          30
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "whiskey",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      32,
+      32
+    ],
+    "anchor_px": [
+      16,
+      31
+    ],
+    "outline": "solid",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/whiskey.png"
+      }
+    ],
+    "preview": {
+      "file": "preview-x2.png",
+      "scale": 2,
+      "layout": "rows are variants, columns are distinct frames"
+    }
+  }
+}

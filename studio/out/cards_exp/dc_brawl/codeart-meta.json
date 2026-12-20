@@ -1,0 +1,151 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "ec20b9de205635410d03be17ac46186536c22ba3719a0d52fa2bcb0febd68997",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "k": "#0d1017",
+      "w": "#f4f6fa",
+      "s": "#cfd6e3",
+      "d": "#8e99ad",
+      "n": "#495469",
+      "g": "#f4c95d",
+      "y": "#dfa232",
+      "b": "#996515",
+      "r": "#e8565d",
+      "c": "#b82d36",
+      "m": "#781920",
+      "e": "#52d198",
+      "t": "#2b8f64",
+      "f": "#18593d",
+      "a": "#5ee3ff",
+      "q": "#2799b8",
+      "u": "#175e78",
+      "o": "#b06a38",
+      "h": "#6e3b17",
+      "p": "#9b6be8",
+      "v": "#5e36a3"
+    },
+    "variants": {}
+  },
+  "outputs": [
+    {
+      "path": "base/frames/dc_brawl.png",
+      "sha256": "40c129d7c2c37e7e91f099ad3e52538c2eec2e74ed3d4181a9f7544e9a1e64d5",
+      "bytes": 255
+    },
+    {
+      "path": "preview-x4.png",
+      "sha256": "f58d7500b800e37d917239cd6c7291d864bca22ac9fc0189487d188b17da0de9",
+      "bytes": 332
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "pass",
+        "value": 2,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../specs/cards/dc_brawl.pixelspec.json",
+        "sha256": "ec20b9de205635410d03be17ac46186536c22ba3719a0d52fa2bcb0febd68997",
+        "bytes": 963
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/dc_brawl.png",
+        "sha256": "40c129d7c2c37e7e91f099ad3e52538c2eec2e74ed3d4181a9f7544e9a1e64d5",
+        "bytes": 255
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.7.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/dc_brawl.png",
+        "variant": "base",
+        "frame": "dc_brawl",
+        "visible": 76,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 8,
+        "orphans": 13,
+        "l_corners": 2,
+        "outline_gaps": 0,
+        "bbox": [
+          1,
+          4,
+          15,
+          12
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "dc_brawl",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      16,
+      16
+    ],
+    "anchor_px": [
+      8,
+      15
+    ],
+    "outline": "solid",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/dc_brawl.png"
+      }
+    ],
+    "preview": {
+      "file": "preview-x4.png",
+      "scale": 4,
+      "layout": "rows are variants, columns are distinct frames"
+    }
+  }
+}

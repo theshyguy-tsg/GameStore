@@ -1,0 +1,48 @@
+{
+  "roles": [
+    {
+      "id": "marshal",
+      "name": "Admiral",
+      "nameVi": "Đô Đốc Hải Quân",
+      "revealedAtStart": true,
+      "bonusHp": 1,
+      "colorHex": "#D9A441",
+      "winConditionVi": "Đánh chìm toàn bộ Hải Tặc (Pirate) và Lính Đánh Thuê (Corsair)."
+    },
+    {
+      "id": "deputy",
+      "name": "Officer",
+      "nameVi": "Sĩ Quan Hải Quân",
+      "revealedAtStart": false,
+      "bonusHp": 0,
+      "colorHex": "#2E6F9E",
+      "winConditionVi": "Bảo vệ Đô Đốc và chiến thắng cùng phe Hải Quân."
+    },
+    {
+      "id": "bandit",
+      "name": "Pirate",
+      "nameVi": "Hải Tặc",
+      "revealedAtStart": false,
+      "bonusHp": 0,
+      "colorHex": "#D14949",
+      "winConditionVi": "Đánh chìm chiến hạm của Đô Đốc (thắng kể cả khi đã chìm trước đó)."
+    },
+    {
+      "id": "drifter",
+      "name": "Corsair",
+      "nameVi": "Lính Đánh Thuê",
+      "revealedAtStart": false,
+      "bonusHp": 0,
+      "colorHex": "#7A5C99",
+      "winConditionVi": "Là chiến hạm sống sót cuối cùng trên biển (đơn đấu cuối với Đô Đốc)."
+    }
+  ],
+  "distributionByPlayerCount": {
+    "3": ["marshal", "bandit", "drifter"],
+    "4": ["marshal", "bandit", "bandit", "drifter"],
+    "5": ["marshal", "deputy", "bandit", "bandit", "drifter"],
+    "6": ["marshal", "deputy", "bandit", "bandit", "bandit", "drifter"],
+    "7": ["marshal", "deputy", "deputy", "bandit", "bandit", "bandit", "drifter"],
+    "8": ["marshal", "deputy", "deputy", "bandit", "bandit", "bandit", "drifter", "drifter"]
+  }
+}

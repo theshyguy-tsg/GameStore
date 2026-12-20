@@ -1,0 +1,151 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "277828b9a9f8ee8dd752a22c91aab251bce6fecceebd542c0410233f29474fa0",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "k": "#0d1017",
+      "w": "#f4f6fa",
+      "s": "#cfd6e3",
+      "d": "#8e99ad",
+      "n": "#495469",
+      "g": "#f4c95d",
+      "y": "#dfa232",
+      "b": "#996515",
+      "r": "#e8565d",
+      "c": "#b82d36",
+      "m": "#781920",
+      "e": "#52d198",
+      "t": "#2b8f64",
+      "f": "#18593d",
+      "a": "#5ee3ff",
+      "q": "#2799b8",
+      "u": "#175e78",
+      "o": "#b06a38",
+      "h": "#6e3b17",
+      "p": "#9b6be8",
+      "v": "#5e36a3"
+    },
+    "variants": {}
+  },
+  "outputs": [
+    {
+      "path": "base/frames/dodge.png",
+      "sha256": "34c59cb1d9f1d53eea08263f7967d7934956e829dd611a0f27879bd08083c42b",
+      "bytes": 318
+    },
+    {
+      "path": "preview-x4.png",
+      "sha256": "c095612ed62ac024cf6f10cfda044488e87020b4fb07fffd28b14d69f5557800",
+      "bytes": 403
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "pass",
+        "value": 1,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../specs/cards/dodge.pixelspec.json",
+        "sha256": "277828b9a9f8ee8dd752a22c91aab251bce6fecceebd542c0410233f29474fa0",
+        "bytes": 1068
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/dodge.png",
+        "sha256": "34c59cb1d9f1d53eea08263f7967d7934956e829dd611a0f27879bd08083c42b",
+        "bytes": 318
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.7.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/dodge.png",
+        "variant": "base",
+        "frame": "dodge",
+        "visible": 116,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 8,
+        "orphans": 14,
+        "l_corners": 1,
+        "outline_gaps": 0,
+        "bbox": [
+          0,
+          2,
+          15,
+          13
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "dodge",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      16,
+      16
+    ],
+    "anchor_px": [
+      8,
+      15
+    ],
+    "outline": "solid",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/dodge.png"
+      }
+    ],
+    "preview": {
+      "file": "preview-x4.png",
+      "scale": 4,
+      "layout": "rows are variants, columns are distinct frames"
+    }
+  }
+}

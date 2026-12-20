@@ -1,0 +1,145 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "048df7c4c71271f5589bb72c88dce0bdf3443795a87cf42834223d7e9fedc872",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "k": "#0d1017",
+      "w": "#f4f6fa",
+      "s": "#cfd6e3",
+      "d": "#8e99ad",
+      "g": "#f4c95d",
+      "y": "#dfa232",
+      "b": "#996515",
+      "r": "#e8565d",
+      "c": "#b82d36",
+      "n": "#142a40",
+      "q": "#1e4b6e",
+      "a": "#3988ad",
+      "u": "#0d1c2b",
+      "p": "#e6d3a7",
+      "t": "#b59d6b"
+    },
+    "variants": {}
+  },
+  "outputs": [
+    {
+      "path": "base/frames/suit_diamonds.png",
+      "sha256": "35bd060b00cad7e66dde0a0399778da3d35ed4cc581da7e5097c387ed58708f4",
+      "bytes": 167
+    },
+    {
+      "path": "preview-x4.png",
+      "sha256": "0463fe9de95dc2ef2c2808457e2fa4a5c051f255e0657a706001216358065d8d",
+      "bytes": 212
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "pass",
+        "value": 0,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../specs/cards/suit_diamonds.pixelspec.json",
+        "sha256": "048df7c4c71271f5589bb72c88dce0bdf3443795a87cf42834223d7e9fedc872",
+        "bytes": 817
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/suit_diamonds.png",
+        "sha256": "35bd060b00cad7e66dde0a0399778da3d35ed4cc581da7e5097c387ed58708f4",
+        "bytes": 167
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.7.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/suit_diamonds.png",
+        "variant": "base",
+        "frame": "suit_diamonds",
+        "visible": 41,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 4,
+        "orphans": 18,
+        "l_corners": 0,
+        "outline_gaps": 0,
+        "bbox": [
+          0,
+          0,
+          9,
+          9
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "suit_diamonds",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      9,
+      9
+    ],
+    "anchor_px": [
+      4,
+      8
+    ],
+    "outline": "solid",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/suit_diamonds.png"
+      }
+    ],
+    "preview": {
+      "file": "preview-x4.png",
+      "scale": 4,
+      "layout": "rows are variants, columns are distinct frames"
+    }
+  }
+}

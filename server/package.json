@@ -1,0 +1,14 @@
+{
+  "name": "dust-and-lead-server",
+  "version": "1.0.0",
+  "description": "Real-time WebSocket & Bot AI game server for Dust & Lead (Wild West card game with all expansions)",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node src/selfTest.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

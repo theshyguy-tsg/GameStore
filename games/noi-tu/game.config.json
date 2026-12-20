@@ -1,0 +1,16 @@
+{
+  "id": "noi_tu",
+  "slug": "noi-tu",
+  "name": "Nối Từ",
+  "category": "party",
+  "categoryVi": "Tiệc vui",
+  "tagline": "Phản xạ từ vựng tiếng Việt",
+  "branch": "game/noi-tu",
+  "minPlayers": 2,
+  "maxPlayers": 12,
+  "accentColor": "#2ea89a",
+  "isPlayable": false,
+  "version": "0.1.0",
+  "expansionsCount": 0,
+  "features": ["word_game", "party"]
+}

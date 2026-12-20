@@ -1,0 +1,16 @@
+{
+  "id": "loan_bien",
+  "slug": "loan-bien",
+  "name": "Loạn Biển",
+  "category": "hidden_role",
+  "categoryVi": "Ẩn vai",
+  "tagline": "Hải quân vs Hải tặc • Bộ gốc + 9 mở rộng",
+  "branch": "game/loan-bien",
+  "minPlayers": 3,
+  "maxPlayers": 8,
+  "accentColor": "#f0c45c",
+  "isPlayable": true,
+  "version": "1.0.0",
+  "expansionsCount": 11,
+  "features": ["hidden_roles", "expansions", "spectators", "voice_chat", "match_logs"]
+}

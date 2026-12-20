@@ -1,0 +1,145 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "de80bc88b8ed4b5cd87a16350fd7baee89b119fc640b1a8f04ae5552a989fae8",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "k": "#0d1017",
+      "w": "#f4f6fa",
+      "s": "#cfd6e3",
+      "d": "#8e99ad",
+      "g": "#f4c95d",
+      "y": "#dfa232",
+      "b": "#996515",
+      "r": "#e8565d",
+      "c": "#b82d36",
+      "n": "#142a40",
+      "q": "#1e4b6e",
+      "a": "#3988ad",
+      "u": "#0d1c2b",
+      "p": "#e6d3a7",
+      "t": "#b59d6b"
+    },
+    "variants": {}
+  },
+  "outputs": [
+    {
+      "path": "base/frames/suit_spades.png",
+      "sha256": "7042cb47ec4cda9d842b0ef29281cc449e9dd28022f452bd6ff70346a4f63e90",
+      "bytes": 168
+    },
+    {
+      "path": "preview-x4.png",
+      "sha256": "c54463f9e9bf867e23f59cefc485115bf48ac618a0304137888e8fa85d3b3352",
+      "bytes": 206
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "pass",
+        "value": 2,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../specs/cards/suit_spades.pixelspec.json",
+        "sha256": "de80bc88b8ed4b5cd87a16350fd7baee89b119fc640b1a8f04ae5552a989fae8",
+        "bytes": 815
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/suit_spades.png",
+        "sha256": "7042cb47ec4cda9d842b0ef29281cc449e9dd28022f452bd6ff70346a4f63e90",
+        "bytes": 168
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.7.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/suit_spades.png",
+        "variant": "base",
+        "frame": "suit_spades",
+        "visible": 53,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 3,
+        "orphans": 7,
+        "l_corners": 2,
+        "outline_gaps": 0,
+        "bbox": [
+          0,
+          0,
+          9,
+          9
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "suit_spades",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      9,
+      9
+    ],
+    "anchor_px": [
+      4,
+      8
+    ],
+    "outline": "solid",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/suit_spades.png"
+      }
+    ],
+    "preview": {
+      "file": "preview-x4.png",
+      "scale": 4,
+      "layout": "rows are variants, columns are distinct frames"
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "9809d3f238962ba36ebe1e69571267d2d3405b4dfd09bd9d628267717923b6a5",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "k": "#0d1017",
+      "w": "#f4f6fa",
+      "s": "#cfd6e3",
+      "d": "#8e99ad",
+      "g": "#f4c95d",
+      "y": "#dfa232",
+      "b": "#996515",
+      "r": "#e8565d",
+      "c": "#b82d36",
+      "n": "#142a40",
+      "q": "#1e4b6e",
+      "a": "#3988ad",
+      "u": "#0d1c2b",
+      "p": "#e6d3a7",
+      "t": "#b59d6b"
+    },
+    "variants": {}
+  },
+  "outputs": [
+    {
+      "path": "base/frames/deck_back.png",
+      "sha256": "d1eaa566e0d37bae2c8091953d2eea3e50c84ca679ab51a4a40a7206eb4a7606",
+      "bytes": 691
+    },
+    {
+      "path": "preview-x4.png",
+      "sha256": "74d538bbed2ddb4aad3d3fa560b5d4ff9eb9618ebd368f1b004441673d46dfa4",
+      "bytes": 1044
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec.",
+      "Outline continuity and L-corners: the spec has no outline, so they were not measured."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "skipped",
+        "value": null,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "skipped",
+        "value": null,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../specs/cards/deck_back.pixelspec.json",
+        "sha256": "9809d3f238962ba36ebe1e69571267d2d3405b4dfd09bd9d628267717923b6a5",
+        "bytes": 2482
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/deck_back.png",
+        "sha256": "d1eaa566e0d37bae2c8091953d2eea3e50c84ca679ab51a4a40a7206eb4a7606",
+        "bytes": 691
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.7.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/deck_back.png",
+        "variant": "base",
+        "frame": "deck_back",
+        "visible": 1209,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 11,
+        "orphans": 53,
+        "l_corners": null,
+        "outline_gaps": null,
+        "bbox": [
+          0,
+          0,
+          29,
+          42
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "deck_back",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      30,
+      42
+    ],
+    "anchor_px": [
+      15,
+      41
+    ],
+    "outline": "none",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/deck_back.png"
+      }
+    ],
+    "preview": {
+      "file": "preview-x4.png",
+      "scale": 4,
+      "layout": "rows are variants, columns are distinct frames"
+    }
+  }
+}

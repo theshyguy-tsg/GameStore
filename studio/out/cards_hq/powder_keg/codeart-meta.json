@@ -1,0 +1,154 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "78f0c230b3bb20a8b4716a16bf6d6d898d7fa9221b2bf8aed445ad4aa0c96658",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "k": "#0d1017",
+      "w": "#f4f6fa",
+      "s": "#bac8da",
+      "d": "#76849a",
+      "n": "#3e485c",
+      "g": "#ffe072",
+      "y": "#e4ac32",
+      "b": "#986414",
+      "r": "#ec4e52",
+      "c": "#b62a32",
+      "m": "#74161e",
+      "f": "#ffc646",
+      "x": "#f27a2a",
+      "e": "#56d898",
+      "t": "#2a9264",
+      "a": "#8ce8ff",
+      "q": "#30a6d4",
+      "u": "#18608a",
+      "o": "#c07a3e",
+      "h": "#8c4e22",
+      "j": "#582e12",
+      "p": "#a870ee",
+      "v": "#6a38b0",
+      "l": "#f4e8ca"
+    },
+    "variants": {}
+  },
+  "outputs": [
+    {
+      "path": "base/frames/powder_keg.png",
+      "sha256": "44d4e7b91b8d9e86062888f929a8e9008bbcc091b438410f22146577c99f09ec",
+      "bytes": 655
+    },
+    {
+      "path": "preview-x2.png",
+      "sha256": "fe9e485b8484016f4f36cf0894873f1a56b8268b219194c9a4a90209daed5cd7",
+      "bytes": 754
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "pass",
+        "value": 8,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../specs/cards_hq/powder_keg.pixelspec.json",
+        "sha256": "78f0c230b3bb20a8b4716a16bf6d6d898d7fa9221b2bf8aed445ad4aa0c96658",
+        "bytes": 1691
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/powder_keg.png",
+        "sha256": "44d4e7b91b8d9e86062888f929a8e9008bbcc091b438410f22146577c99f09ec",
+        "bytes": 655
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.7.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/powder_keg.png",
+        "variant": "base",
+        "frame": "powder_keg",
+        "visible": 462,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 10,
+        "orphans": 49,
+        "l_corners": 8,
+        "outline_gaps": 0,
+        "bbox": [
+          2,
+          2,
+          31,
+          31
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "powder_keg",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      32,
+      32
+    ],
+    "anchor_px": [
+      16,
+      31
+    ],
+    "outline": "solid",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/powder_keg.png"
+      }
+    ],
+    "preview": {
+      "file": "preview-x2.png",
+      "scale": 2,
+      "layout": "rows are variants, columns are distinct frames"
+    }
+  }
+}

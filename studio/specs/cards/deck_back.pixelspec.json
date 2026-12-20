@@ -1,0 +1,86 @@
+{
+  "schema": "codeart2d.pixelspec.v1",
+  "name": "deck_back",
+  "canvas": [
+    30,
+    42
+  ],
+  "anchor_px": [
+    15,
+    41
+  ],
+  "palette": {
+    "k": "#0d1017",
+    "w": "#f4f6fa",
+    "s": "#cfd6e3",
+    "d": "#8e99ad",
+    "g": "#f4c95d",
+    "y": "#dfa232",
+    "b": "#996515",
+    "r": "#e8565d",
+    "c": "#b82d36",
+    "n": "#142a40",
+    "q": "#1e4b6e",
+    "a": "#3988ad",
+    "u": "#0d1c2b",
+    "p": "#e6d3a7",
+    "t": "#b59d6b"
+  },
+  "outline": {
+    "mode": "none",
+    "color": "k"
+  },
+  "layers": [
+    {
+      "name": "art",
+      "origin": [
+        0,
+        0
+      ],
+      "rows": [
+        ".kkkkkkkkkkkkkkkkkkkkkkkkkk...",
+        "kgggggggggggggggggggggggggk...",
+        "kgyyyyyyyyyyyyyyyyyyyyyyybktk.",
+        "kgyagaaaaaaaaaaqqqqqqqgnybkbk.",
+        "kgyaayyyyyyyyyyyyyyyybnnybktk.",
+        "kgyaayaaaaaaaqqqqqqqqbnnybkbk.",
+        "kgyaayaaaaaaqqqqqqqqnbnnybktk.",
+        "kgyaayaaaaaqqqqqqqqnnbnnybkbk.",
+        "kgyaayaaaaqqqqqqqqnnnbnnybktk.",
+        "kgyaayaaaqqqqqqqqnnnnbnnybkbk.",
+        "kgyaayaaqqqqgggqnnnnnbnnybktk.",
+        "kgyaayaqqqgggwgggnnnnbnnybkbk.",
+        "kgyaayqqqgguuguugbnnnbnnybktk.",
+        "kgyaayqqggunngnnubbnnbnnybkbk.",
+        "kgyaqyqqgunnngnnnubnnbnnybktk.",
+        "kgyqqyqggunngggnnubbnbnuybkbk.",
+        "kgyqqyqggggggwyybbbbnbuuybktk.",
+        "kgyqqyqggunnyybnnubbnbuuybkbk.",
+        "kgyqqyqqgunnnynnnubnubuuybktk.",
+        "kgyqqyqnggunnbnnubbuubuuybkbk.",
+        "kgyqqynnnyyuubuubbuuubuuybktk.",
+        "kgyqqynnnnyyybbbbuuuubuuybkbk.",
+        "kgyqnynnnnnnyybnuuuuubuuybktk.",
+        "kgynnynnnnnnnnnuuuuuubuuybkbk.",
+        "kgynnynnnnnnnnuuuuuuubuuybktk.",
+        "kgynnynnnnnnnuuuuuuuubuuybkbk.",
+        "kgynnynnnnnnuuuuuuuuubuuybktk.",
+        "kgynnynnnnnuuuuuuuuuubuuybkbk.",
+        "kgynnynnnnuuuuuuuuuuubuuybktk.",
+        "kgynnynnnuuuuuuuuuuuubuuybkbk.",
+        "kgynnynnuuuuuuuuuuuuubuuybktk.",
+        "kgynnybbbbbbbbbbbbbbbbuuybkbk.",
+        "kgyngnuuuuuuuuuuuuuuuuguybktk.",
+        "kgyyyyyyyyyyyyyyyyyyyyyyybkbk.",
+        "kbbbbbbbbbbbbbbbbbbbbbbbbbktk.",
+        ".kkkkkkkkkkkkkkkkkkkkkkkkkkbk.",
+        "kpppppppppppppppppppppppppptk.",
+        "kttttttttttttttttttttttttttbk.",
+        "kpppppppppppppppppppppppppptk.",
+        "kttttttttttttttttttttttttttbk.",
+        "kpppppppppppppppppppppppppptk.",
+        ".kkkkkkkkkkkkkkkkkkkkkkkkkk..."
+      ]
+    }
+  ]
+}

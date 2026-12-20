@@ -1,0 +1,16 @@
+{
+  "id": "hoa_thanh",
+  "slug": "hoa-thanh",
+  "name": "Họa Thánh",
+  "category": "party",
+  "categoryVi": "Tiệc vui",
+  "tagline": "Vẽ nhanh đoán chữ cùng bạn bè",
+  "branch": "game/hoa-thanh",
+  "minPlayers": 2,
+  "maxPlayers": 12,
+  "accentColor": "#e07a5f",
+  "isPlayable": false,
+  "version": "0.1.0",
+  "expansionsCount": 0,
+  "features": ["drawing", "party"]
+}

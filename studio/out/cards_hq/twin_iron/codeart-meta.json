@@ -1,0 +1,157 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "652cd4362f2264602d79e77b0aecf2f094024088f73aee88b02d17a92e0f36f0",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "k": "#0d1017",
+      "w": "#f4f6fa",
+      "s": "#bac8da",
+      "d": "#76849a",
+      "n": "#3e485c",
+      "g": "#ffe072",
+      "y": "#e4ac32",
+      "b": "#986414",
+      "r": "#ec4e52",
+      "c": "#b62a32",
+      "m": "#74161e",
+      "f": "#ffc646",
+      "x": "#f27a2a",
+      "e": "#56d898",
+      "t": "#2a9264",
+      "a": "#8ce8ff",
+      "q": "#30a6d4",
+      "u": "#18608a",
+      "o": "#c07a3e",
+      "h": "#8c4e22",
+      "j": "#582e12",
+      "p": "#a870ee",
+      "v": "#6a38b0",
+      "l": "#f4e8ca"
+    },
+    "variants": {}
+  },
+  "outputs": [
+    {
+      "path": "base/frames/twin_iron.png",
+      "sha256": "32ddc11805539039decd96fac81c0551a36aed80170138167e72c63444e25136",
+      "bytes": 352
+    },
+    {
+      "path": "preview-x2.png",
+      "sha256": "9e623b0098c650db3f8d89dded21252fbebe432fef628eff46249ea5d6b47c18",
+      "bytes": 432
+    }
+  ],
+  "qa": {
+    "status": "fail",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "fail",
+        "value": 18,
+        "threshold": 10,
+        "failing": [
+          "base/frames/twin_iron.png"
+        ]
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../specs/cards_hq/twin_iron.pixelspec.json",
+        "sha256": "652cd4362f2264602d79e77b0aecf2f094024088f73aee88b02d17a92e0f36f0",
+        "bytes": 1582
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/twin_iron.png",
+        "sha256": "32ddc11805539039decd96fac81c0551a36aed80170138167e72c63444e25136",
+        "bytes": 352
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.7.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/twin_iron.png",
+        "variant": "base",
+        "frame": "twin_iron",
+        "visible": 430,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 8,
+        "orphans": 3,
+        "l_corners": 18,
+        "outline_gaps": 0,
+        "bbox": [
+          3,
+          8,
+          31,
+          30
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "twin_iron",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      32,
+      32
+    ],
+    "anchor_px": [
+      16,
+      31
+    ],
+    "outline": "solid",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/twin_iron.png"
+      }
+    ],
+    "preview": {
+      "file": "preview-x2.png",
+      "scale": 2,
+      "layout": "rows are variants, columns are distinct frames"
+    }
+  }
+}
