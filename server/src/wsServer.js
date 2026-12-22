@@ -2,12 +2,16 @@ import crypto from 'node:crypto';
 import { EventEmitter } from 'node:events';
 
 const WS_MAGIC = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11';
+const MAX_FRAME_BYTES = 64 * 1024;   // 64 KB per WS frame
+const MAX_BUFFER_BYTES = 256 * 1024; // 256 KB max buffered/reassembled payload
 
 class WsClient extends EventEmitter {
   constructor(socket) {
     super();
     this.socket = socket;
     this.buffer = Buffer.alloc(0);
+    this.fragments = [];
+    this.fragmentBytes = 0;
     this.closed = false;
 
     socket.on('data', (chunk) => this._onData(chunk));
@@ -18,14 +22,37 @@ class WsClient extends EventEmitter {
   _handleClose() {
     if (this.closed) return;
     this.closed = true;
+    this.buffer = Buffer.alloc(0);
+    this.fragments = [];
+    this.fragmentBytes = 0;
     this.emit('close');
   }
 
+  _abortTooLarge() {
+    try {
+      // Close code 1009: Message Too Big
+      const closePayload = Buffer.alloc(2);
+      closePayload.writeUInt16BE(1009, 0);
+      this._sendFrame(0x8, closePayload);
+    } catch {
+      // ignore
+    }
+    this.socket.destroy();
+    this._handleClose();
+  }
+
   _onData(chunk) {
+    if (this.closed) return;
+    if (this.buffer.length + chunk.length > MAX_BUFFER_BYTES) {
+      this._abortTooLarge();
+      return;
+    }
     this.buffer = Buffer.concat([this.buffer, chunk]);
+
     while (this.buffer.length >= 2) {
       const b0 = this.buffer[0];
       const b1 = this.buffer[1];
+      const fin = (b0 & 0x80) !== 0;
       const opcode = b0 & 0x0f;
       const masked = (b1 & 0x80) !== 0;
       let payloadLen = b1 & 0x7f;
@@ -37,8 +64,18 @@ class WsClient extends EventEmitter {
         offset = 4;
       } else if (payloadLen === 127) {
         if (this.buffer.length < 10) return;
-        payloadLen = Number(this.buffer.readBigUInt64BE(2));
+        const bigLen = this.buffer.readBigUInt64BE(2);
+        if (bigLen > BigInt(MAX_FRAME_BYTES)) {
+          this._abortTooLarge();
+          return;
+        }
+        payloadLen = Number(bigLen);
         offset = 10;
+      }
+
+      if (payloadLen > MAX_FRAME_BYTES) {
+        this._abortTooLarge();
+        return;
       }
 
       const maskLen = masked ? 4 : 0;
@@ -63,8 +100,28 @@ class WsClient extends EventEmitter {
         this._sendFrame(0x0a, payload);
         continue;
       }
-      if (opcode === 0x1) {
-        this.emit('message', payload.toString('utf8'));
+      if (opcode === 0x0a) {
+        continue; // pong
+      }
+
+      if (opcode === 0x1 || opcode === 0x0) {
+        if (!fin) {
+          this.fragmentBytes += payload.length;
+          if (this.fragmentBytes > MAX_BUFFER_BYTES) {
+            this._abortTooLarge();
+            return;
+          }
+          this.fragments.push(payload);
+          continue;
+        }
+        let fullPayload = payload;
+        if (this.fragments.length > 0) {
+          this.fragments.push(payload);
+          fullPayload = Buffer.concat(this.fragments);
+          this.fragments = [];
+          this.fragmentBytes = 0;
+        }
+        this.emit('message', fullPayload.toString('utf8'));
       }
     }
   }

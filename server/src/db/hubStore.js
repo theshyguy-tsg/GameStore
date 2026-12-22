@@ -395,7 +395,14 @@ class HubStore {
       profile.displayName = patch.displayName.trim().slice(0, 40);
     }
     if (typeof patch.bio === 'string') profile.bio = patch.bio.trim().slice(0, 200);
-    if (typeof patch.avatarId === 'string') profile.avatarId = patch.avatarId;
+    if (typeof patch.avatarId === 'string') {
+      const av = patch.avatarId.trim();
+      const validStatic = this.db.avatarItems.some((i) => i.category === 'base_avatar' && i.id === av);
+      const validCustom = av.startsWith('custom:/assets/uploads/avatars/') || /^custom:https:\/\/.+\.(png|jpg|jpeg|gif|webp)(\?.*)?$/i.test(av);
+      if (validStatic || validCustom) {
+        profile.avatarId = av;
+      }
+    }
     if (patch.customAvatarUrl === null || (typeof patch.customAvatarUrl === 'string' && (patch.customAvatarUrl.startsWith('/assets/uploads/avatars/') || /^https:\/\/.+\.(png|jpg|jpeg|gif|webp)(\?.*)?$/i.test(patch.customAvatarUrl)))) {
       profile.customAvatarUrl = patch.customAvatarUrl;
     }

@@ -2,8 +2,8 @@
 
 ## Kiến trúc tổng thể
 - **Frontend (Web Hub):** **Vercel** serve thư mục `web-preview/` (cấu hình sẵn ở [vercel.json](vercel.json)).
-- **Backend Realtime (HTTP API + WebSocket phòng chơi):** Chạy `server/` trên Render / Railway / Fly.io / VPS (vì Vercel Serverless không giữ WebSocket dài hạn).
-- **Database:** **Neon PostgreSQL (1 GB Free)** — schema sẵn ở [server/src/db/schema.sql](server/src/db/schema.sql).
+- **Backend Realtime (HTTP API + WebSocket phòng chơi):** Chạy bằng `Dockerfile` (hỗ trợ cả `rust-runtime` và `node-runtime`) trên Render / Railway / Fly.io / VPS (vì Vercel Serverless không giữ WebSocket dài hạn).
+- **Database:** **Neon PostgreSQL (1 GB Free)** — quản lý bằng migration theo domain tại `database/migrations/` + `database/seeds/` + `games/*/db/seed.sql` (chạy qua `node database/migrate.js --apply --seed`).
 - **Ảnh avatar tải riêng:** **Cloudflare R2 (10 GB Free)** — tự kích hoạt qua [server/src/storage/r2Storage.js](server/src/storage/r2Storage.js).
 - **Auth & Email:** **Google OAuth 2.0 + Resend hoặc Gmail API** — sẵn ở [server/src/mail/gmailService.js](server/src/mail/gmailService.js).
 
@@ -13,11 +13,14 @@
 1. Vào **Vercel Dashboard → Storage → Create Database → Neon** (hoặc https://neon.tech).
 2. Chọn region gần Việt Nam nhất (**Singapore — `ap-southeast-1`**).
 3. Copy `DATABASE_URL` vào biến môi trường `.env` của backend.
-4. Mở **SQL Editor** trên Neon, dán toàn bộ nội dung [server/src/db/schema.sql](server/src/db/schema.sql) và bấm **Run**.
-5. Cài driver `pg` trong thư mục `server/`:
+4. Chạy migration & seed tự động lên Neon (tự quét `database/migrations/`, `database/seeds/`, và `games/*/db/seed.sql`):
    ```bash
-   cd server
-   npm install pg
+   cd server && npm install pg && cd ..
+   node database/migrate.js --apply --seed
+   ```
+5. Hoặc chạy cục bộ bằng Docker Compose kèm PostgreSQL 16 thật:
+   ```bash
+   docker compose up --build
    ```
 
 ## Bước 2 — Tạo bucket Cloudflare R2 (10 GB Free)

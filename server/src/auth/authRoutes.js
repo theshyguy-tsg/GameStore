@@ -107,14 +107,14 @@ export async function handleAuthRoutes(req, res, pathname) {
       name = verified.name;
       sub = verified.sub;
       mode = 'oauth_verified';
-    } else if (!process.env.GOOGLE_CLIENT_ID) {
+    } else if (!process.env.GOOGLE_CLIENT_ID && process.env.NODE_ENV !== 'production') {
       email = String(body.email || '').trim().toLowerCase();
       name = body.name || email.split('@')[0];
       sub = body.sub;
       mode = 'local_dev_gmail';
     } else {
-      res.statusCode = 400;
-      res.end(JSON.stringify({ ok: false, error: 'Vui lòng dùng nút Đăng nhập bằng Google để xác thực tài khoản thật.' }));
+      res.statusCode = 403;
+      res.end(JSON.stringify({ ok: false, error: 'Môi trường production yêu cầu xác thực Google OAuth (idToken) hợp lệ.' }));
       return true;
     }
 

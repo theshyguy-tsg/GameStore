@@ -1,9 +1,9 @@
 [workspace]
 resolver = "2"
 members = [
-    "crates/hub-core",
-    "crates/loan-bien",
-    "crates/hub-server",
+    "backend-rust/crates/hub-core",
+    "backend-rust/crates/hub-server",
+    "games/loan-bien/engine",
 ]
 
 [workspace.package]

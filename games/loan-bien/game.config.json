@@ -11,6 +11,7 @@
   "accentColor": "#f0c45c",
   "isPlayable": true,
   "version": "1.0.0",
-  "expansionsCount": 11,
+  "expansionsCount": 9,
+  "contentPacksCount": 11,
   "features": ["hidden_roles", "expansions", "spectators", "voice_chat", "match_logs"]
 }

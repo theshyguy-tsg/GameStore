@@ -6,10 +6,11 @@ import { loadCatalog } from './dataLoader.js';
 import { loadGameModules } from './gameRegistry.js';
 import { attachWebSocket } from './wsServer.js';
 import { RoomManager } from './roomManager.js';
-import { handleAuthRoutes } from './auth/authRoutes.js';
+import { handleAuthRoutes, extractToken } from './auth/authRoutes.js';
 import { handleProfileRoutes } from './profile/profileRoutes.js';
 import { handleOpsRoutes, AVATAR_UPLOAD_DIR } from './ops/opsRoutes.js';
 import { createHubRoutes } from './hubRoutes.js';
+import { checkRateLimit, getClientIp, isAdminAccount } from './security/rateLimit.js';
 import { hubStore } from './db/hubStore.js';
 import { runSimulation } from './simulator.js';
 import { logger } from './logger.js';
@@ -60,12 +61,28 @@ function serveStatic(req, res, pathname) {
   } else {
     res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
   }
-  res.end(fs.readFileSync(fullPath));
+  const stream = fs.createReadStream(fullPath);
+  stream.on('error', () => {
+    if (!res.headersSent) res.statusCode = 500;
+    res.end('Internal server error');
+  });
+  stream.pipe(res);
   return true;
 }
 
+const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || '')
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean);
+
 const server = http.createServer(async (req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  const origin = req.headers.origin;
+  if (ALLOWED_ORIGINS.length === 0) {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+  } else if (origin && ALLOWED_ORIGINS.includes(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+  }
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, OPTIONS');
 
@@ -94,10 +111,28 @@ const server = http.createServer(async (req, res) => {
         return;
       }
       if (pathname === '/api/logs') {
+        const account = hubStore.getUserByToken(extractToken(req));
+        if (!isAdminAccount(account)) {
+          res.statusCode = 403;
+          res.end(JSON.stringify({ ok: false, error: 'Chỉ quản trị viên mới có quyền xem logs hệ thống.' }));
+          return;
+        }
         res.end(JSON.stringify({ logs: logger.getRecent(100) }));
         return;
       }
       if (pathname === '/api/simulate') {
+        const account = hubStore.getUserByToken(extractToken(req));
+        if (!isAdminAccount(account)) {
+          res.statusCode = 403;
+          res.end(JSON.stringify({ ok: false, error: 'Chỉ quản trị viên mới có quyền chạy mô phỏng.' }));
+          return;
+        }
+        const rl = checkRateLimit(`simulate:${getClientIp(req)}`, 2, 60_000);
+        if (!rl.allowed) {
+          res.statusCode = 429;
+          res.end(JSON.stringify({ ok: false, error: `Chờ ${rl.retryAfterSec}s trước khi chạy lại.` }));
+          return;
+        }
         const matches = Number(url.searchParams.get('matches') || 20);
         const players = Number(url.searchParams.get('players') || 6);
         const report = runSimulation(catalog, { matches, playerCount: players });
@@ -131,20 +166,36 @@ const server = http.createServer(async (req, res) => {
   res.end('Not found');
 });
 
-attachWebSocket(server, (client) => {
+attachWebSocket(server, (client, req) => {
+  // Resolve authenticated user from WS handshake query (?token=...) if provided
+  try {
+    const wsUrl = new URL(req?.url || '/ws', `http://localhost:${PORT}`);
+    const handshakeToken = wsUrl.searchParams.get('token');
+    if (handshakeToken) {
+      const acc = hubStore.getUserByToken(handshakeToken);
+      if (acc?.user?.id) client.userId = acc.user.id;
+    }
+  } catch {
+    // ignore malformed URL
+  }
   rooms.registerClient(client);
   client.on('message', (raw) => {
     try {
       const msg = JSON.parse(raw);
-      if (msg.userId) {
-        client.userId = msg.userId;
-        rooms.broadcastPresence();
+      // Only trust session token, never raw msg.userId (prevents WS identity spoofing)
+      if (typeof msg.token === 'string' && msg.token.trim()) {
+        const acc = hubStore.getUserByToken(msg.token.trim());
+        if (acc?.user?.id && client.userId !== acc.user.id) {
+          client.userId = acc.user.id;
+          rooms.broadcastPresence();
+        }
       }
+      const safeMsg = { ...msg, userId: client.userId || undefined };
       if (msg.type === 'create_room') {
-        const res = rooms.createRoom(client, msg);
+        const res = rooms.createRoom(client, safeMsg);
         client.sendJson({ type: 'joined', ...res });
       } else if (msg.type === 'join_room') {
-        const res = rooms.joinRoom(client, msg.code, msg);
+        const res = rooms.joinRoom(client, msg.code, safeMsg);
         if (res.error) client.sendJson({ type: 'error', message: res.error });
         else client.sendJson({ type: 'joined', ...res });
       } else if (msg.type === 'toggle_expansion') {

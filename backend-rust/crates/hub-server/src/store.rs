@@ -193,10 +193,36 @@ impl HubStore {
         Self { path, data }
     }
 
+    /// Ghi file atomic (.tmp -> rename) để tránh hỏng trắng hub_db.json khi crash đột ngột.
     pub fn save(&self) {
         if let Ok(json) = serde_json::to_string_pretty(&self.data) {
-            let _ = fs::write(&self.path, json);
+            let tmp_path = self.path.with_extension(format!("{}.tmp", std::process::id()));
+            if fs::write(&tmp_path, json).is_ok() {
+                if fs::rename(&tmp_path, &self.path).is_err() {
+                    let _ = fs::remove_file(&tmp_path);
+                }
+            }
         }
+    }
+
+    pub fn is_admin_user(&self, user_id: &str) -> bool {
+        let Some(user) = self.data.users.iter().find(|u| u.id == user_id) else {
+            return false;
+        };
+        if user.role == "admin" {
+            return true;
+        }
+        if user.auth_provider != "google" {
+            return false;
+        }
+        let Some(email) = &user.email else {
+            return false;
+        };
+        let raw = std::env::var("ADMIN_EMAILS").unwrap_or_default();
+        raw.split(',')
+            .map(|s| s.trim().to_lowercase())
+            .filter(|s| !s.is_empty())
+            .any(|allowed| allowed == email.to_lowercase())
     }
 
     pub fn account_bundle(&self, user_id: &str) -> Option<serde_json::Value> {
@@ -213,8 +239,17 @@ impl HubStore {
     }
 
     pub fn user_by_token(&self, token: &str) -> Option<serde_json::Value> {
-        let sess = self.data.sessions.iter().find(|s| s.token == token)?;
-        self.account_bundle(&sess.user_id)
+        let user_id = self.user_id_by_token(token)?;
+        self.account_bundle(&user_id)
+    }
+
+    pub fn user_id_by_token(&self, token: &str) -> Option<String> {
+        let session = self.data.sessions.iter().find(|s| s.token == token)?;
+        let expires_at = chrono::DateTime::parse_from_rfc3339(&session.expires_at).ok()?;
+        if expires_at.with_timezone(&chrono::Utc) <= chrono::Utc::now() {
+            return None;
+        }
+        Some(session.user_id.clone())
     }
 
     pub fn create_session(&mut self, user_id: &str) -> (String, serde_json::Value) {
@@ -389,5 +424,38 @@ impl HubStore {
                 })
             })
             .collect()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{DbData, HubStore, Session};
+    use std::path::PathBuf;
+
+    fn store_with_session(expires_at: &str) -> HubStore {
+        HubStore {
+            path: PathBuf::from("test-hub-store.json"),
+            data: DbData {
+                sessions: vec![Session {
+                    token: "test-token".into(),
+                    user_id: "user-1".into(),
+                    created_at: "2026-01-01T00:00:00Z".into(),
+                    expires_at: expires_at.into(),
+                }],
+                ..DbData::default()
+            },
+        }
+    }
+
+    #[test]
+    fn rejects_expired_sessions() {
+        let store = store_with_session("2020-01-01T00:00:00Z");
+        assert_eq!(store.user_id_by_token("test-token"), None);
+    }
+
+    #[test]
+    fn accepts_unexpired_sessions() {
+        let store = store_with_session("2099-01-01T00:00:00Z");
+        assert_eq!(store.user_id_by_token("test-token"), Some("user-1".into()));
     }
 }

@@ -1,5 +1,6 @@
 import { hubStore } from './db/hubStore.js';
 import { extractToken, readJsonBody } from './auth/authRoutes.js';
+import { checkRateLimit } from './security/rateLimit.js';
 
 export function createHubRoutes(rooms) {
   return async function handleHubRoutes(req, res, pathname, url) {
@@ -23,6 +24,12 @@ export function createHubRoutes(rooms) {
     if (pathname === '/api/chat/world' && req.method === 'POST') {
       const account = hubStore.getUserByToken(extractToken(req));
       if (!account) { res.statusCode = 401; res.end(JSON.stringify({ ok: false, error: 'Cần đăng nhập.' })); return true; }
+      const rl = checkRateLimit(`worldchat:${account.user.id}`, 8, 15_000);
+      if (!rl.allowed) {
+        res.statusCode = 429;
+        res.end(JSON.stringify({ ok: false, error: `Bạn nhắn quá nhanh. Thử lại sau ${rl.retryAfterSec}s.` }));
+        return true;
+      }
       const body = await readJsonBody(req);
       const msg = hubStore.addChatMessage({
         scope: 'world',

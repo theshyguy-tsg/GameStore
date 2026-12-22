@@ -1,0 +1,44 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: gamestore
+      POSTGRES_USER: gamestore
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gamestore_dev_password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gamestore -d gamestore"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  hub:
+    build:
+      context: .
+      target: ${HUB_RUNTIME:-rust-runtime}
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      PORT: 8080
+      APP_ENV: ${APP_ENV:-development}
+      NODE_ENV: ${NODE_ENV:-development}
+      DATABASE_URL: postgres://gamestore:${POSTGRES_PASSWORD:-gamestore_dev_password}@postgres:5432/gamestore
+      PGSSLMODE: disable
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:8080}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+    volumes:
+      - hub_data:/app/server/data
+
+volumes:
+  pg_data:
+  hub_data:

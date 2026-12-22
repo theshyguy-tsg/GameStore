@@ -67,8 +67,9 @@ export function isAdminAccount(account) {
   if (!account?.user) return false;
   if (account.user.role === 'admin') return true;
   if (account.user.authProvider !== 'google' || !account.user.email) return false;
+  const raw = process.env.ADMIN_EMAILS || '';
+  if (!raw.trim()) return false;
   const email = String(account.user.email).toLowerCase();
-  const raw = process.env.ADMIN_EMAILS || 'congkhiem3009@gmail.com';
   const list = raw.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
   return list.includes(email);
 }

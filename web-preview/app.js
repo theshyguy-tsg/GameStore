@@ -202,7 +202,7 @@ function showInviteTipOnce(roomCode) {
   inviteTipTimer = setTimeout(() => {
     state.inviteTipVisible = false;
     render();
-  }, 10000);
+  }, 5000);
 }
 
 function notify(msg) {
@@ -222,7 +222,8 @@ async function api(path, options = {}) {
 function connectWs() {
   if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) return;
   const proto = location.protocol === 'https:' ? 'wss' : 'ws';
-  ws = new WebSocket(`${proto}://${location.host}/ws`);
+  const tokenQuery = state.token ? `?token=${encodeURIComponent(state.token)}` : '';
+  ws = new WebSocket(`${proto}://${location.host}/ws${tokenQuery}`);
   ws.onopen = () => { state.wsConnected = true; render(); };
   ws.onclose = () => { state.wsConnected = false; render(); setTimeout(connectWs, 2500); };
   ws.onmessage = (ev) => {
@@ -313,7 +314,8 @@ function wsSend(payload) {
     connectWs();
     return notify('Đang kết nối lại WebSocket...');
   }
-  ws.send(JSON.stringify(payload));
+  const body = state.token ? { ...payload, token: state.token } : payload;
+  ws.send(JSON.stringify(body));
 }
 
 async function refreshHubData() {
@@ -614,7 +616,7 @@ function renderRail() {
         <button type="button" class="rail-icon-btn ${state.dockPanel === 'menu' ? 'active' : ''}" data-dock="menu" title="Cài đặt & tài khoản">
           ${ICONS.gear}
         </button>
-        <div class="rail-avatar" data-nav="profile" title="${profile.displayName}">
+        <div class="rail-avatar" data-nav="profile" title="${esc(profile.displayName)}">
           <img class="pixel-sprite" src="${avSrc}" width="34" height="34" alt="avatar" />
         </div>
       </div>
@@ -650,8 +652,8 @@ function renderDockPopovers() {
                     <img class="${isCustomAvatar(f.avatarId) ? 'is-custom-av' : 'pixel-sprite'}" src="${resolveAvatarSrc(f.avatarId, '/assets/characters/anim_officer.gif')}" width="34" height="34" alt="" />
                   </div>
                   <div class="pop-row-meta">
-                    <div class="pop-row-name">${f.displayName || f.username}</div>
-                    <div class="pop-row-sub">@${f.username}</div>
+                    <div class="pop-row-name">${esc(f.displayName || f.username)}</div>
+                    <div class="pop-row-sub">@${esc(f.username)}</div>
                   </div>
                   <button type="button" class="btn btn-gold btn-sm" data-toast="Tính năng mời nhanh vào phòng đang hoàn thiện">Mời</button>
                 </div>
@@ -667,7 +669,7 @@ function renderDockPopovers() {
                     <img class="pixel-sprite" src="/assets/characters/anim_corsair.gif" width="34" height="34" alt="" />
                   </div>
                   <div class="pop-row-meta">
-                    <div class="pop-row-name">${inv.fromName || inv.username || 'Người chơi'}</div>
+                    <div class="pop-row-name">${esc(inv.fromName || inv.username || 'Người chơi')}</div>
                     <div class="pop-row-sub">Lời mời kết bạn</div>
                   </div>
                   <button type="button" class="btn btn-teal btn-sm" data-nav="friends">Xem</button>
@@ -788,8 +790,8 @@ function renderLobbyDrawer() {
               <img class="pixel-sprite" src="${avSrc}" width="34" height="34" alt="" />
             </div>
             <div class="drawer-user-meta">
-              <div class="drawer-user-name">${profile.displayName}</div>
-              <div class="drawer-user-handle">@${user.username}</div>
+              <div class="drawer-user-name">${esc(profile.displayName)}</div>
+              <div class="drawer-user-handle">@${esc(user.username)}</div>
             </div>
           </button>
         </div>
@@ -1046,7 +1048,7 @@ function renderPlayHome() {
             <img class="pixel-sprite" src="/assets/games/loan_bien_logo.png" width="38" height="38" alt="Loạn Biển" />
             <div class="meta">
               <div class="t">Loạn Biển <span class="pill">${r.code}</span></div>
-              <div class="s">${r.hostName}</div>
+              <div class="s">${esc(r.hostName)}</div>
             </div>
             <span style="font-size:12px;color:var(--muted);font-weight:700">${r.playerCount}/${r.maxPlayers}</span>
             <button class="btn ${r.status === 'playing' ? 'btn-ghost' : 'btn-indigo'} btn-sm" data-join="${r.code}">${r.status === 'playing' ? 'Xem' : 'Vào'}</button>
@@ -1059,7 +1061,7 @@ function renderPlayHome() {
 
     <div class="status-footer">
       <span class="ws-dot ${state.wsConnected ? 'on' : ''}"></span>
-      <span>${state.wsConnected ? 'Kết nối real-time ổn định' : 'Đang kết nối lại...'} · ${state.games.length} game đã đăng ký · @${state.account.user.username}</span>
+      <span>${state.wsConnected ? 'Kết nối real-time ổn định' : 'Đang kết nối lại...'} · ${state.games.length} game đã đăng ký · @${esc(state.account.user.username)}</span>
     </div>
   `;
 }
@@ -1157,10 +1159,10 @@ function renderWaitingRoom() {
                 <div class="pirate-seat-left">
                   <div class="pirate-seat-av">
                     <img class="pixel-sprite" src="${avSrc}" width="30" height="30" alt="" />
-                    ${bubble ? `<div class="avatar-chat-bubble">${bubble.text}</div>` : ''}
+                    ${bubble ? `<div class="avatar-chat-bubble">${esc(bubble.text)}</div>` : ''}
                   </div>
                   <div class="pirate-seat-info">
-                    <div class="pirate-seat-name">${p.name} ${p.isBot ? '<span class="pill muted">Bot</span>' : ''}</div>
+                    <div class="pirate-seat-name">${esc(p.name)} ${p.isBot ? '<span class="pill muted">Bot</span>' : ''}</div>
                     <div class="pirate-seat-sub">${p.id === r.hostId ? 'Thuyền trưởng chủ phòng' : (p.ready ? 'Sẵn sàng ra khơi' : 'Đang chờ')}</div>
                   </div>
                 </div>
@@ -1238,8 +1240,8 @@ function renderWaitingRoom() {
               : activeMsgs.map((m) => {
                   const isSys = (m.displayName || m.name) === 'Hệ thống';
                   return isSys
-                    ? `<div class="lobby-chat-sys">${ICONS.anchor} ${m.text}</div>`
-                    : `<div class="lobby-chat-msg"><b>${m.displayName || m.name || 'Thuyền trưởng'}</b><span>${m.text}</span></div>`;
+                    ? `<div class="lobby-chat-sys">${ICONS.anchor} ${esc(m.text)}</div>`
+                    : `<div class="lobby-chat-msg"><b>${esc(m.displayName || m.name || 'Thuyền trưởng')}</b><span>${esc(m.text)}</span></div>`;
                 }).join('')}
           </div>
           ${state.lobbyEmojiOpen ? `
@@ -1312,13 +1314,13 @@ function renderLobbyBottomPop() {
                 <img class="${isCustomAvatar(p.avatarId) ? 'is-custom-av' : 'pixel-sprite'}" src="${resolveAvatarSrc(p.avatarId, p.isBot ? '/assets/characters/anim_pirate.gif' : '/assets/characters/anim_admiral.gif')}" width="32" height="32" alt="" />
               </div>
               <div class="pop-row-meta">
-                <div class="pop-row-name" style="display:flex;align-items:center;gap:5px">${p.name} ${p.id === r.hostId ? ICONS.crown : ''}</div>
+                <div class="pop-row-name" style="display:flex;align-items:center;gap:5px">${esc(p.name)} ${p.id === r.hostId ? ICONS.crown : ''}</div>
                 <div class="pop-row-sub">${p.isBot ? 'Bot AI' : 'Người chơi'}</div>
               </div>
               <span class="pill teal">${p.ready ? 'Sẵn sàng' : 'Chờ'}</span>
             </div>
           `).join('')}
-          ${(r.spectators || []).length ? `<div class="mail-group-lbl">Người xem</div>` + r.spectators.map((s) => `<div class="pop-row"><div class="pop-row-meta"><div class="pop-row-name">${s.name || 'Khán giả'}</div></div></div>`).join('') : ''}
+          ${(r.spectators || []).length ? `<div class="mail-group-lbl">Người xem</div>` + r.spectators.map((s) => `<div class="pop-row"><div class="pop-row-meta"><div class="pop-row-name">${esc(s.name || 'Khán giả')}</div></div></div>`).join('') : ''}
         </div>
       </div>
     `;
@@ -1515,7 +1517,7 @@ function renderTabletop() {
       : '';
     return `
       <div class="oval-seat ${sideCls} ${g.turnPlayerId === p.id ? 'turn' : ''} ${targetable ? 'targetable' : ''} ${p.alive ? '' : 'dead'}" style="left:${x}%;top:${y}%" data-seat="${p.id}">
-        ${bubble ? `<div class="avatar-chat-bubble seat-bubble">${bubble.text}</div>` : ''}
+        ${bubble ? `<div class="avatar-chat-bubble seat-bubble">${esc(bubble.text)}</div>` : ''}
         <div class="stats">▯${p.handCount} · ⌖${rng}</div>
         <div class="seat-avatar-wrap">
           <div class="portrait">
@@ -1587,7 +1589,7 @@ function renderTabletop() {
         <div class="modal-bg" id="pick-target-bg">
           <div class="sim-modal-card">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-              <h3 style="margin:0;color:#ffd866">Chọn lá của ${tp.name}</h3>
+              <h3 style="margin:0;color:#ffd866">Chọn lá của ${esc(tp.name)}</h3>
               <button class="btn btn-ghost btn-sm" id="btn-pick-cancel">Hủy</button>
             </div>
             <div style="display:flex;flex-direction:column;gap:6px">
@@ -1748,7 +1750,7 @@ function renderWorldDock() {
       ${state.worldOpen ? `
         <div class="world-dock-body">
           <div class="chat-box">
-            ${state.worldChat.length === 0 ? `<div style="color:var(--muted);text-align:center;padding:8px">Chưa có tin nhắn.</div>` : state.worldChat.map((m) => `<div class="chat-msg"><b>${m.displayName}:</b> ${m.text}</div>`).join('')}
+            ${state.worldChat.length === 0 ? `<div style="color:var(--muted);text-align:center;padding:8px">Chưa có tin nhắn.</div>` : state.worldChat.map((m) => `<div class="chat-msg"><b>${esc(m.displayName)}:</b> ${esc(m.text)}</div>`).join('')}
           </div>
           <form id="world-chat-form" class="input-row">
             <input id="world-chat-input" placeholder="Nhắn thế giới..." maxlength="240" />
@@ -2453,7 +2455,7 @@ function renderSecondary() {
                   <div class="prof-card-head"><b>Bạn bè</b><span>${friendList.length}</span></div>
                   ${friendList.length === 0
                     ? `<div style="font-size:11.5px;color:#8c98a8">Chưa có bạn bè nào.</div>`
-                    : friendList.slice(0, 4).map((f) => `<div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.06)"><span>${f.displayName}</span><span style="color:#8c98a8">Lv.${f.level}</span></div>`).join('')}
+                    : friendList.slice(0, 4).map((f) => `<div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.06)"><span>${esc(f.displayName)}</span><span style="color:#8c98a8">Lv.${f.level}</span></div>`).join('')}
                 </div>
               </div>
             </div>
@@ -2691,7 +2693,7 @@ function renderSecondary() {
             <div class="prof-card-head"><b>Danh sách bạn bè</b><span>${friendList.length}</span></div>
             ${friendList.length === 0
               ? `<div style="font-size:12px;color:#8c98a8">Chưa có bạn bè nào. Hãy vào mục Kết bạn để thêm @username.</div>`
-              : friendList.map((f) => `<div style="display:flex;justify-content:space-between;padding:7px 8px;border-radius:7px;background:rgba(255,255,255,0.04);margin-bottom:6px;font-size:12.5px"><span><b>${f.displayName}</b> <small style="color:#8c98a8">@${f.username}</small></span><span style="color:#ffd866">Lv.${f.level}</span></div>`).join('')}
+              : friendList.map((f) => `<div style="display:flex;justify-content:space-between;padding:7px 8px;border-radius:7px;background:rgba(255,255,255,0.04);margin-bottom:6px;font-size:12.5px"><span><b>${esc(f.displayName)}</b> <small style="color:#8c98a8">@${esc(f.username)}</small></span><span style="color:#ffd866">Lv.${f.level}</span></div>`).join('')}
           </div>
         `}
       </div>

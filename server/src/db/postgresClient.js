@@ -1,9 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { discoverDatabaseFiles } from '../../../database/migrate.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const SCHEMA_FILE = path.join(__dirname, 'schema.sql');
+void __dirname;
 
 let pool = null;
 let initialized = false;
@@ -38,8 +39,15 @@ export async function query(text, params = []) {
 
 export async function initSchema() {
   if (!isPostgresEnabled() || initialized) return false;
-  const sql = fs.readFileSync(SCHEMA_FILE, 'utf8');
-  await query(sql);
+  const { migrations, seeds } = discoverDatabaseFiles();
+  for (const m of migrations) {
+    const sql = fs.readFileSync(m.file, 'utf8');
+    await query(sql);
+  }
+  for (const s of seeds) {
+    const sql = fs.readFileSync(s.file, 'utf8');
+    await query(sql);
+  }
   initialized = true;
   return true;
 }

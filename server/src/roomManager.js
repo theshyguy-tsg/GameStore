@@ -28,7 +28,7 @@ export class RoomManager {
       const roomInfo = this.clientRoom.get(c);
       if (roomInfo) {
         const room = this.rooms.get(roomInfo.code);
-        map[c.userId] = room?.game ? 'in_game' : 'in_lobby';
+        map[c.userId] = room?.engine && room.engine.phase !== 'finished' ? 'in_game' : 'in_lobby';
       } else if (!map[c.userId]) {
         map[c.userId] = 'online';
       }
@@ -59,7 +59,7 @@ export class RoomManager {
     const presence = this.getPresenceMap();
     let activeGames = 0;
     for (const r of this.rooms.values()) {
-      if (r.game && !r.game.winner) activeGames += 1;
+      if (r.engine && r.engine.phase !== 'finished') activeGames += 1;
     }
     return {
       onlineConnections: this.clients.size,
@@ -162,9 +162,23 @@ export class RoomManager {
     const existing = room.players.find((p) => p.id === playerId);
     if (existing) {
       existing.client = client;
+      existing.isBot = false;
+      if (room.engine) {
+        const ep = room.engine.players.find((p) => p.id === playerId);
+        if (ep) ep.isBot = false;
+      }
       this.clientRoom.set(client, { code: room.code, playerId, isSpectator: false });
       this.broadcast(room);
       return { code: room.code, playerId };
+    }
+
+    if (room.settings.blockStrangers && userId !== room.hostId) {
+      const host = room.players.find((p) => p.id === room.hostId);
+      const friendsData = host?.userId ? hubStore.getFriendsData(host.userId) : null;
+      const isFriend = Boolean(userId && friendsData?.friends?.some((f) => f.id === userId));
+      if (!isFriend) {
+        return { error: 'Phòng này đang bật chế độ chỉ cho phép bạn bè của chủ phòng.' };
+      }
     }
 
     const maxP = room.enabledExpansions.includes('dodge_city') ? 8 : 7;
@@ -342,6 +356,7 @@ export class RoomManager {
     room.engine = new GameEngine(this.catalog, room.players, room.enabledExpansions);
     logger.matchEvent(room.code, 'match_started', { players: room.players.length, expansions: room.enabledExpansions });
     this._driveBots(room);
+    this._syncResponseTimer(room);
     this._persistIfFinished(room);
     this.broadcast(room);
     return { ok: true };
@@ -375,6 +390,13 @@ export class RoomManager {
     if (!room) return;
 
     if (msg.type === 'chat_message') {
+      const now = Date.now();
+      client._chatHits = (client._chatHits || []).filter((t) => now - t < 10_000);
+      if (client._chatHits.length >= 6) {
+        client.sendJson({ type: 'error', message: 'Bạn gửi tin nhắn quá nhanh, vui lòng chờ vài giây.' });
+        return;
+      }
+      client._chatHits.push(now);
       const scope = msg.scope === 'world' ? 'world' : 'room';
       const sender = room.players.find((p) => p.id === info.playerId) || room.spectators.find((s) => s.id === info.playerId);
       const saved = hubStore.addChatMessage({
@@ -487,8 +509,11 @@ export class RoomManager {
       const p = room.players.find((pl) => pl.id === info.playerId);
       if (p) {
         p.client = null;
-        if (room.engine) p.isBot = true;
-        else if (explicitLeave) {
+        if (room.engine) {
+          p.isBot = true;
+          const ep = room.engine.players.find((pl) => pl.id === p.id);
+          if (ep) ep.isBot = true;
+        } else if (explicitLeave) {
           room.players = room.players.filter((pl) => pl.id !== info.playerId);
         } else {
           // 25s reconnect grace period for abrupt mobile disconnects
@@ -513,8 +538,17 @@ export class RoomManager {
     }
 
     if (!room.players.some((pl) => pl.client) && room.spectators.length === 0) {
+      if (room.responseTimer) {
+        clearTimeout(room.responseTimer);
+        room.responseTimer = null;
+      }
       this.rooms.delete(room.code);
     } else {
+      if (room.engine && room.engine.phase !== 'finished') {
+        this._driveBots(room);
+        this._syncResponseTimer(room);
+        this._persistIfFinished(room);
+      }
       this.broadcast(room);
     }
   }
