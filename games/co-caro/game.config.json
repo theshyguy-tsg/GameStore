@@ -1,0 +1,10 @@
+{
+  "id": "co_caro",
+  "slug": "co-caro",
+  "name": "Cờ Caro / XO",
+  "category": "classic",
+  "minPlayers": 2,
+  "maxPlayers": 2,
+  "isPlayable": false,
+  "tagline": "Đấu trí 5 ô liên tiếp cổ điển trên bàn gỗ Tụ Bàn — nhanh gọn, kịch tính từng nước cờ."
+}
