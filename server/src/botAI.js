@@ -1,27 +1,31 @@
 function chooseTarget(engine, player, targets) {
-  // Smart role-aware target priority matching authentic BANG! play
+  // Fair public-behavior deduction (ZERO X-ray peeking at hidden roles!)
+  // Bots only know: (1) Đô Đốc is public, (2) public hostilityToMarshal scores from attacks.
+  const hostility = engine.hostilityToMarshal || {};
   const scored = targets.map((t) => {
     let score = 0;
+    const h = hostility[t.id] || 0;
+    const isMarshal = t.role === 'marshal';
     if (player.role === 'bandit') {
-      if (t.role === 'marshal') score += 100;
-      else if (t.role === 'deputy') score += 45;
-      else if (t.role === 'drifter') score += 20;
-      else score -= 40; // avoid shooting fellow pirates
+      if (isMarshal) score += 100;
+      else if (h < 0) score += 45; // defended Đô Đốc -> likely Sĩ Quan
+      else if (h >= 2) score -= 35; // attacked Đô Đốc -> likely fellow Pirate
+      else score += 12;
     } else if (player.role === 'deputy') {
-      if (t.role === 'marshal') score -= 200; // NEVER shoot Đô Đốc!
-      else if (t.role === 'bandit') score += 80;
-      else if (t.role === 'drifter') score += 60;
-      else score -= 120;
+      if (isMarshal) score -= 240; // NEVER shoot Đô Đốc!
+      else if (h >= 2) score += 90 + h * 6; // confirmed hostile to Đô Đốc
+      else if (h < 0) score -= 45; // likely fellow Sĩ Quan
+      else score += 20;
     } else if (player.role === 'marshal') {
-      if (t.role === 'bandit') score += 75;
-      else if (t.role === 'drifter') score += 50;
-      else score -= 35;
+      if (h >= 2) score += 95 + h * 6;
+      else if (h < 0) score -= 50;
+      else score += 20;
     } else if (player.role === 'drifter') {
-      // Corsair tries to eliminate bandits/deputies first and leave Đô Đốc for final duel
+      // Lính Đánh Thuê eliminates others first and saves Đô Đốc for final 1v1 duel
       const aliveNonMarshal = engine.livingPlayers().filter((p) => p.role !== 'marshal' && p.id !== player.id);
-      if (aliveNonMarshal.length > 0 && t.role === 'marshal') score -= 50;
-      else if (t.role === 'bandit' || t.role === 'deputy') score += 60;
-      else score += 90;
+      if (aliveNonMarshal.length > 0 && isMarshal) score -= 65;
+      else if (h >= 2) score += 65;
+      else score += 45;
     }
     // Slight preference for lower-HP targets to secure kills/bounties
     score += Math.max(0, 6 - t.hp) * 4;
@@ -37,28 +41,79 @@ export function runBotStep(engine) {
   if (engine.phase === 'awaiting_response' && engine.pending) {
     const target = engine.players.find((p) => p.id === engine.pending.targetId);
     if (!target || !target.isBot) return false;
+    const pType = engine.pending.type;
+
+    if (pType === 'draw_carl') {
+      engine.resolveDrawChoice(target.id, { returnIndex: 2 });
+      return true;
+    }
+    if (pType === 'draw_pedro') {
+      engine.resolveDrawChoice(target.id, { fromDiscard: true });
+      return true;
+    }
+    if (pType === 'draw_jesse') {
+      const cands = engine.livingPlayers().filter((p) => p.id !== target.id && p.hand.length > 0);
+      const pick = cands.length ? chooseTarget(engine, target, cands) : null;
+      engine.resolveDrawChoice(target.id, pick ? { targetId: pick.id } : { fromDeck: true });
+      return true;
+    }
+    if (pType === 'save_death') {
+      if (engine.livingPlayers().length > 2) {
+        const rum = target.hand.find((c) => c.id === 'whiskey');
+        if (rum) {
+          engine.respondSaveDeath(target.id, 'use_rum', { cardUid: rum.uid });
+          return true;
+        }
+      }
+      if (target.character.id === 'base_doc_sid' && target.hand.length >= 2) {
+        engine.respondSaveDeath(target.id, 'use_sid', { uid1: target.hand[0].uid, uid2: target.hand[1].uid });
+        return true;
+      }
+      engine.respondSaveDeath(target.id, 'accept_death');
+      return true;
+    }
+
+    if (pType === 'trading_post') {
+      const pool = engine.pending.pool || [];
+      const best = pool.find((c) => c.id === 'whiskey' && target.hp < target.maxHp)
+        || pool.find((c) => c.category === 'defense' || c.id === 'quickdraw')
+        || pool[0];
+      engine.respondAttack(target.id, best ? best.uid : null);
+      return true;
+    }
+
+    if (pType === 'duel' || pType === 'aoe_quickdraw') {
+      const bang = target.hand.find((c) => engine._isQuickdrawCardFor(target, c));
+      engine.respondAttack(target.id, bang ? bang.uid : null, true);
+      return true;
+    }
+
     // Try Barrel / Ironclad Jules first before spending a Missed! card (original BANG! order)
     if ((engine.pending.barrelsLeft ?? 0) > 0) {
       const bRes = engine.useBarrelCheck(target.id);
       if (bRes.ok) return true;
     }
     const dodge = target.hand.find(
-      (c) =>
-        c.category === 'defense' ||
-        (target.character.id === 'base_twin_janet' && c.category === 'attack') ||
-        target.character.id === 'dc_mirage_elena'
+      (c) => engine._isDefenseCardFor(target, c) || target.character.id === 'dc_mirage_elena'
     );
-    engine.respondAttack(target.id, dodge ? dodge.uid : null);
+    engine.respondAttack(target.id, dodge ? dodge.uid : null, true);
     return true;
   }
 
   const player = engine.currentPlayer;
   if (!player || !player.isBot || engine.phase !== 'play') return false;
 
-  // 1. Equip weapons/equipment (never try duplicate non-weapon blue cards!)
+  // 1. Equip weapons/equipment (never duplicate blue gear, never downgrade weapon range!)
+  const curWeapon = player.inPlay.find((eq) => eq.category === 'weapon');
+  const curRange = curWeapon?.range || 1;
+  const bangCount = player.hand.filter((c) => engine._isQuickdrawCardFor(player, c)).length;
   const equip = player.hand.find((c) => {
     if (c.border !== 'blue' || c.id === 'stockade' || c.id === 'powder_keg') return false;
-    if (c.category !== 'weapon' && player.inPlay.some((eq) => eq.id === c.id)) return false;
+    if (c.category === 'weapon') {
+      if (c.id === 'rapid_cannon') return curWeapon?.id !== 'rapid_cannon' && bangCount >= 2;
+      return (c.range || 1) > curRange;
+    }
+    if (player.inPlay.some((eq) => eq.id === c.id)) return false;
     return true;
   });
   if (equip && engine.playCard(player.id, equip.uid).ok) return true;

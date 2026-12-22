@@ -28,7 +28,7 @@ export class RoomManager {
       const roomInfo = this.clientRoom.get(c);
       if (roomInfo) {
         const room = this.rooms.get(roomInfo.code);
-        map[c.userId] = room?.engine && room.engine.phase !== 'finished' ? 'in_game' : 'in_lobby';
+        map[c.userId] = room?.game ? 'in_game' : 'in_lobby';
       } else if (!map[c.userId]) {
         map[c.userId] = 'online';
       }
@@ -59,7 +59,7 @@ export class RoomManager {
     const presence = this.getPresenceMap();
     let activeGames = 0;
     for (const r of this.rooms.values()) {
-      if (r.engine && r.engine.phase !== 'finished') activeGames += 1;
+      if (r.game && !r.game.winner) activeGames += 1;
     }
     return {
       onlineConnections: this.clients.size,
@@ -116,18 +116,23 @@ export class RoomManager {
   createRoom(client, payload = {}) {
     const code = this._genCode();
     const playerId = payload.userId || `p_${Date.now()}_${Math.floor(Math.random() * 999)}`;
+    const validExpIds = new Set((this.catalog?.expansions || []).map((e) => e.id));
+    const reqExps = Array.isArray(payload.enabledExpansions)
+      ? payload.enabledExpansions.filter((id) => validExpIds.has(id) && id !== 'base')
+      : [];
+    const enabledExpansions = ['base', ...new Set(reqExps)];
     const room = {
       code,
       gameId: payload.gameId || 'loan_bien',
       hostId: playerId,
-      enabledExpansions: ['base'],
+      enabledExpansions,
       settings: {
         isPrivate: Boolean(payload.isPrivate),
         blockStrangers: false,
         allowSpectators: true,
         spectatorsHearVoice: true,
         ruleMode: 'full',
-        turnTimeoutSec: 45,
+        turnTimeoutSec: 30,
       },
       players: [{
         id: playerId,
@@ -158,27 +163,25 @@ export class RoomManager {
     const userId = payload.userId || null;
     const playerId = userId || `p_${Date.now()}_${Math.floor(Math.random() * 999)}`;
 
-    // Reconnect if already in room
+    // Reconnect if already in room (restore human control if Bot temporarily took over!)
     const existing = room.players.find((p) => p.id === playerId);
     if (existing) {
       existing.client = client;
+      const wasBot = Boolean(existing.isBot);
       existing.isBot = false;
       if (room.engine) {
-        const ep = room.engine.players.find((p) => p.id === playerId);
-        if (ep) ep.isBot = false;
+        const ep = room.engine.players.find((x) => x.id === existing.id);
+        if (ep) {
+          ep.isBot = false;
+          if (wasBot) {
+            room.engine._log(`🔄 ${existing.name} đã kết nối lại và tiếp quản chiến hạm!`);
+          }
+        }
+        this._syncResponseTimer(room);
       }
       this.clientRoom.set(client, { code: room.code, playerId, isSpectator: false });
       this.broadcast(room);
       return { code: room.code, playerId };
-    }
-
-    if (room.settings.blockStrangers && userId !== room.hostId) {
-      const host = room.players.find((p) => p.id === room.hostId);
-      const friendsData = host?.userId ? hubStore.getFriendsData(host.userId) : null;
-      const isFriend = Boolean(userId && friendsData?.friends?.some((f) => f.id === userId));
-      if (!isFriend) {
-        return { error: 'Phòng này đang bật chế độ chỉ cho phép bạn bè của chủ phòng.' };
-      }
     }
 
     const maxP = room.enabledExpansions.includes('dodge_city') ? 8 : 7;
@@ -225,7 +228,13 @@ export class RoomManager {
     const room = this.rooms.get(info.code);
     if (!room || room.hostId !== info.playerId || room.engine || expansionId === 'base') return;
     const set = new Set(room.enabledExpansions);
-    if (set.has(expansionId)) set.delete(expansionId);
+    if (set.has(expansionId)) {
+      if (expansionId === 'dodge_city' && room.players.length > 7) {
+        client.sendJson({ type: 'error', message: 'Phòng đang có 8 người — hãy giảm xuống 7 người trước khi tắt Cảng Bạc.' });
+        return;
+      }
+      set.delete(expansionId);
+    }
     else set.add(expansionId);
     room.enabledExpansions = [...set];
     this.broadcast(room);
@@ -240,7 +249,7 @@ export class RoomManager {
       if (typeof patch[k] === 'boolean') room.settings[k] = patch[k];
     }
     if (['full', 'basic'].includes(patch.ruleMode)) room.settings.ruleMode = patch.ruleMode;
-    if ([30, 45, 60].includes(Number(patch.turnTimeoutSec))) room.settings.turnTimeoutSec = Number(patch.turnTimeoutSec);
+    if ([20, 25, 30, 45, 60].includes(Number(patch.turnTimeoutSec))) room.settings.turnTimeoutSec = Number(patch.turnTimeoutSec);
     this.broadcast(room);
   }
 
@@ -340,17 +349,15 @@ export class RoomManager {
     if (!info || info.isSpectator) return { error: 'Bạn chưa ở trong phòng.' };
     const room = this.rooms.get(info.code);
     if (!room || room.hostId !== info.playerId) return { error: 'Chỉ chủ phòng mới được bắt đầu.' };
-    while (room.players.length < 4) {
-      const botIdx = room.players.filter((p) => p.isBot).length + 1;
-      room.players.push({
-        id: `bot_${Date.now()}_${botIdx}`,
-        userId: null,
-        username: `bot_${botIdx}`,
-        name: `Máy ${botIdx}`,
-        isBot: true,
-        ready: true,
-        client: null,
-      });
+    const minP = room.enabledExpansions.includes('dodge_city') ? 3 : 4;
+    if (room.players.length < minP) {
+      return {
+        error: `Cần tối thiểu ${minP} người trong phòng để bắt đầu (hiện có ${room.players.length}/${minP}). Hãy mời bạn bè hoặc bấm "+ Bot AI" nếu muốn tập luyện.`,
+      };
+    }
+    const notReady = room.players.filter((p) => !p.isBot && p.id !== room.hostId && !p.ready);
+    if (notReady.length > 0) {
+      return { error: `Còn ${notReady.length} người chơi chưa bấm Sẵn sàng.` };
     }
     room.matchSaved = false;
     room.engine = new GameEngine(this.catalog, room.players, room.enabledExpansions);
@@ -364,16 +371,59 @@ export class RoomManager {
 
   syncPlayerProfile(userId, account) {
     if (!userId || !account) return;
+    const nextName = account.profile.displayName || '';
+    const nextAvatarId = account.profile.avatarId || '';
+    const nextFrameId = account.profile.frameId || 'frame_default';
+    const nextNameplateId = account.profile.nameplateId || 'np_default';
     for (const room of this.rooms.values()) {
       let changed = false;
+      const updatedPlayers = [];
       for (const p of room.players) {
         if (p.userId === userId) {
-          p.name = account.profile.displayName || p.name;
-          p.avatarId = account.profile.avatarId || p.avatarId;
+          p.name = nextName || p.name;
+          p.avatarId = nextAvatarId || p.avatarId;
+          p.frameId = nextFrameId;
+          p.nameplateId = nextNameplateId;
+          changed = true;
+          updatedPlayers.push(p);
+        }
+      }
+      if (room.engine && updatedPlayers.length) {
+        for (const ep of room.engine.players) {
+          const match = updatedPlayers.find((up) => up.id === ep.id);
+          if (match) ep.name = match.name;
+        }
+      }
+      for (const sp of room.spectators) {
+        if (sp.userId === userId) {
+          sp.name = nextName || sp.name;
+          sp.avatarId = nextAvatarId || sp.avatarId;
+          sp.frameId = nextFrameId;
           changed = true;
         }
       }
-      if (changed) this.broadcast(room);
+      if (changed) {
+        // Emit lightweight real-time avatar patch event first so active tables update smoothly without full DOM reset
+        for (const up of updatedPlayers) {
+          const evPayload = {
+            type: 'player_avatar_updated',
+            roomCode: room.code,
+            playerId: up.id,
+            userId,
+            name: up.name,
+            avatarId: up.avatarId,
+            frameId: up.frameId || 'frame_default',
+            nameplateId: up.nameplateId || 'np_default',
+            ts: Date.now(),
+          };
+          for (const rec of [...room.players, ...room.spectators]) {
+            if (rec.client) {
+              try { rec.client.sendJson(evPayload); } catch {}
+            }
+          }
+        }
+        this.broadcast(room);
+      }
     }
     this.pushToUser(userId, { type: 'account_sync', account });
     for (const [client, info] of this.clientRoom.entries()) {
@@ -390,13 +440,6 @@ export class RoomManager {
     if (!room) return;
 
     if (msg.type === 'chat_message') {
-      const now = Date.now();
-      client._chatHits = (client._chatHits || []).filter((t) => now - t < 10_000);
-      if (client._chatHits.length >= 6) {
-        client.sendJson({ type: 'error', message: 'Bạn gửi tin nhắn quá nhanh, vui lòng chờ vài giây.' });
-        return;
-      }
-      client._chatHits.push(now);
       const scope = msg.scope === 'world' ? 'world' : 'room';
       const sender = room.players.find((p) => p.id === info.playerId) || room.spectators.find((s) => s.id === info.playerId);
       const saved = hubStore.addChatMessage({
@@ -418,6 +461,44 @@ export class RoomManager {
       return;
     }
 
+    if (msg.type === 'room_interact') {
+      const POKE_ACTIONS = {
+        tomato: { emoji: '🍅', labelVi: 'ném cà chua vào' },
+        rose:   { emoji: '🌹', labelVi: 'tặng hoa hồng cho' },
+        rum:    { emoji: '🍺', labelVi: 'cụng ly Rum với' },
+        cannon: { emoji: '💣', labelVi: 'bắn pháo trêu' },
+        egg:    { emoji: '🥚', labelVi: 'ném trứng vào' },
+        cheer:  { emoji: '👏', labelVi: 'cổ vũ cho' },
+      };
+      const act = POKE_ACTIONS[msg.actionId];
+      if (!act) return;
+      const now = Date.now();
+      room.interactCooldowns = room.interactCooldowns || {};
+      if (now - (room.interactCooldowns[info.playerId] || 0) < 1200) return;
+      const sender = room.players.find((p) => p.id === info.playerId) || room.spectators.find((s) => s.id === info.playerId);
+      const target = room.players.find((p) => p.id === msg.targetId);
+      if (!sender || !target) return;
+      room.interactCooldowns[info.playerId] = now;
+      const evPayload = {
+        type: 'room_interaction',
+        roomCode: room.code,
+        fromId: sender.id,
+        fromName: sender.name,
+        targetId: target.id,
+        targetName: target.name,
+        actionId: msg.actionId,
+        emoji: act.emoji,
+        labelVi: act.labelVi,
+        at: now,
+      };
+      for (const rec of [...room.players, ...room.spectators]) {
+        if (rec.client) {
+          try { rec.client.sendJson(evPayload); } catch {}
+        }
+      }
+      return;
+    }
+
     if (msg.type === 'leave_room') {
       this.removeClient(client, true);
       client.sendJson({ type: 'left_room' });
@@ -426,15 +507,28 @@ export class RoomManager {
 
     if (!room.engine || info.isSpectator) return;
 
+    // Action idempotency guard: silently drop duplicate double-tap actionIds on flaky mobile networks
+    if (msg.actionId && typeof msg.actionId === 'string') {
+      room._seenActionIds = room._seenActionIds || [];
+      if (room._seenActionIds.includes(msg.actionId)) return;
+      room._seenActionIds.push(msg.actionId);
+      if (room._seenActionIds.length > 50) room._seenActionIds.shift();
+    }
+
     let res = { ok: false };
     if (msg.type === 'play_card') {
       res = room.engine.playCard(info.playerId, msg.cardUid, msg.targetId, msg.choice || null);
     } else if (msg.type === 'respond_attack') {
-      res = room.engine.respondAttack(info.playerId, msg.dodgeCardUid || null);
+      const cardUid = msg.dodgeCardUid || msg.cardUid || null;
+      res = room.engine.respondAttack(info.playerId, cardUid, !cardUid);
     } else if (msg.type === 'barrel_check') {
       res = room.engine.useBarrelCheck(info.playerId);
     } else if (msg.type === 'use_sid_heal') {
       res = room.engine.useSidHeal(info.playerId, msg.uid1, msg.uid2);
+    } else if (msg.type === 'choose_draw') {
+      res = room.engine.resolveDrawChoice(info.playerId, msg.choice || msg);
+    } else if (msg.type === 'save_death') {
+      res = room.engine.respondSaveDeath(info.playerId, msg.action || 'accept_death', msg);
     } else if (msg.type === 'end_turn') {
       res = room.engine.endTurn(info.playerId, msg.discardUids || []);
     }
@@ -448,24 +542,95 @@ export class RoomManager {
     this.broadcast(room);
   }
 
+  _clearTimers(room) {
+    if (room.responseTimer) {
+      clearTimeout(room.responseTimer);
+      room.responseTimer = null;
+    }
+    if (room.turnTimer) {
+      clearTimeout(room.turnTimer);
+      room.turnTimer = null;
+    }
+    if (room.botTimer) {
+      clearTimeout(room.botTimer);
+      room.botTimer = null;
+    }
+    room.responseDeadlineAt = null;
+    room.turnDeadlineAt = null;
+    room._turnTimerKey = null;
+  }
+
   _syncResponseTimer(room) {
+    // 1. Always clear response timer first; re-arm if awaiting_response
     if (room.responseTimer) {
       clearTimeout(room.responseTimer);
       room.responseTimer = null;
     }
     room.responseDeadlineAt = null;
-    if (!room.engine || room.engine.phase !== 'awaiting_response' || !room.engine.pending?.targetId) return;
-    const targetId = room.engine.pending.targetId;
-    room.responseDeadlineAt = Date.now() + 12000;
-    room.responseTimer = setTimeout(() => {
-      room.responseTimer = null;
-      if (!room.engine || room.engine.phase !== 'awaiting_response' || room.engine.pending?.targetId !== targetId) return;
-      room.engine.respondAttack(targetId, null);
-      this._driveBots(room);
-      this._syncResponseTimer(room);
-      this._persistIfFinished(room);
-      this.broadcast(room);
-    }, 12000);
+
+    if (!room.engine || room.engine.phase === 'finished') {
+      this._clearTimers(room);
+      return;
+    }
+
+    if (room.engine.phase === 'awaiting_response' && room.engine.pending?.targetId) {
+      // Pause turn timer during reaction window so defender has 12s without draining attacker's clock
+      if (room.turnTimer) {
+        clearTimeout(room.turnTimer);
+        room.turnTimer = null;
+      }
+      room.turnDeadlineAt = null;
+      room._turnTimerKey = null;
+
+      const targetId = room.engine.pending.targetId;
+      room.responseDeadlineAt = Date.now() + 12000;
+      room.responseTimer = setTimeout(() => {
+        room.responseTimer = null;
+        if (!room.engine || room.engine.phase !== 'awaiting_response' || room.engine.pending?.targetId !== targetId) return;
+        room.engine.forceResolvePendingTimeout();
+        this._driveBots(room);
+        this._syncResponseTimer(room);
+        this._persistIfFinished(room);
+        this.broadcast(room);
+      }, 12000);
+      return;
+    }
+
+    // 2. Server-authoritative Turn Timer during 'play' phase for human players (prevents AFK deadlock)
+    const cur = room.engine.currentPlayer;
+    if (room.engine.phase === 'play' && cur && cur.alive && !cur.isBot) {
+      const turnKey = `${room.engine.roundNumber}:${cur.id}`;
+      // Preserve existing countdown if the same player is still taking actions in the same turn
+      if (room._turnTimerKey === turnKey && room.turnTimer && room.turnDeadlineAt && room.turnDeadlineAt > Date.now() + 500) {
+        return;
+      }
+      if (room.turnTimer) {
+        clearTimeout(room.turnTimer);
+        room.turnTimer = null;
+      }
+      const timeoutSec = Math.max(15, Number(room.settings?.turnTimeoutSec || 30));
+      const timeoutMs = timeoutSec * 1000;
+      room._turnTimerKey = turnKey;
+      room.turnDeadlineAt = Date.now() + timeoutMs;
+      room.turnTimer = setTimeout(() => {
+        room.turnTimer = null;
+        room.turnDeadlineAt = null;
+        room._turnTimerKey = null;
+        if (!room.engine || room.engine.phase !== 'play' || room.engine.currentPlayer?.id !== cur.id) return;
+        room.engine.forceEndTurnTimeout();
+        this._driveBots(room);
+        this._syncResponseTimer(room);
+        this._persistIfFinished(room);
+        this.broadcast(room);
+      }, timeoutMs);
+    } else {
+      if (room.turnTimer) {
+        clearTimeout(room.turnTimer);
+        room.turnTimer = null;
+      }
+      room.turnDeadlineAt = null;
+      room._turnTimerKey = null;
+    }
   }
 
   _persistIfFinished(room) {
@@ -488,12 +653,40 @@ export class RoomManager {
     logger.matchEvent(room.code, 'match_finished', { matchId: match.id, winnerTeam: match.winnerTeam, rounds: match.rounds });
   }
 
-  _driveBots(room) {
-    let guard = 0;
-    while (room.engine && room.engine.phase !== 'finished' && guard < 40) {
-      if (!runBotStep(room.engine)) break;
-      guard++;
+  _needsBotAction(room) {
+    const eng = room?.engine;
+    if (!eng || eng.phase === 'finished') return false;
+    if (eng.phase === 'awaiting_response' && eng.pending?.targetId) {
+      const target = eng.players.find((p) => p.id === eng.pending.targetId);
+      return Boolean(target && target.isBot);
     }
+    if (eng.phase === 'play') {
+      const cur = eng.currentPlayer;
+      return Boolean(cur && cur.alive && cur.isBot);
+    }
+    return false;
+  }
+
+  _driveBots(room) {
+    if (room.botTimer) {
+      clearTimeout(room.botTimer);
+      room.botTimer = null;
+    }
+    if (!this._needsBotAction(room)) return;
+    // Calm, readable pacing per single bot action so weak phones & players never miss an animation!
+    const delayMs = room.engine?.phase === 'awaiting_response' ? 1350 : 1550;
+    room.botTimer = setTimeout(() => {
+      room.botTimer = null;
+      if (!this.rooms.has(room.code) || !room.engine || room.engine.phase === 'finished') return;
+      const acted = runBotStep(room.engine);
+      if (!acted) return;
+      this._syncResponseTimer(room);
+      this._persistIfFinished(room);
+      this.broadcast(room);
+      if (this._needsBotAction(room)) {
+        this._driveBots(room);
+      }
+    }, delayMs);
   }
 
   removeClient(client, explicitLeave = false) {
@@ -511,9 +704,13 @@ export class RoomManager {
         p.client = null;
         if (room.engine) {
           p.isBot = true;
-          const ep = room.engine.players.find((pl) => pl.id === p.id);
+          const ep = room.engine.players.find((x) => x.id === p.id);
           if (ep) ep.isBot = true;
-        } else if (explicitLeave) {
+          this._driveBots(room);
+          this._syncResponseTimer(room);
+          this._persistIfFinished(room);
+        }
+        else if (explicitLeave) {
           room.players = room.players.filter((pl) => pl.id !== info.playerId);
         } else {
           // 25s reconnect grace period for abrupt mobile disconnects
@@ -538,17 +735,9 @@ export class RoomManager {
     }
 
     if (!room.players.some((pl) => pl.client) && room.spectators.length === 0) {
-      if (room.responseTimer) {
-        clearTimeout(room.responseTimer);
-        room.responseTimer = null;
-      }
+      this._clearTimers(room);
       this.rooms.delete(room.code);
     } else {
-      if (room.engine && room.engine.phase !== 'finished') {
-        this._driveBots(room);
-        this._syncResponseTimer(room);
-        this._persistIfFinished(room);
-      }
       this.broadcast(room);
     }
   }
@@ -568,14 +757,22 @@ export class RoomManager {
       hostId: room.hostId,
       enabledExpansions: room.enabledExpansions,
       roomSettings: room.settings,
-      players: room.players.map((pl) => ({
-        id: pl.id,
-        name: pl.name,
-        username: pl.username,
-        avatarId: pl.avatarId || hubStore.getAccount(pl.userId)?.profile?.avatarId || (pl.isBot ? 'av_pirate_01' : 'av_admiral_01'),
-        isBot: pl.isBot,
-        ready: pl.ready,
-      })),
+      players: room.players.map((pl) => {
+        const acc = pl.userId ? hubStore.getAccount(pl.userId) : null;
+        return {
+          id: pl.id,
+          userId: pl.userId || null,
+          name: pl.name,
+          username: pl.username,
+          avatarId: pl.avatarId || acc?.profile?.avatarId || (pl.isBot ? 'av_pirate_01' : 'av_admiral_01'),
+          frameId: pl.frameId || acc?.profile?.frameId || 'frame_default',
+          nameplateId: pl.nameplateId || acc?.profile?.nameplateId || (pl.id === room.hostId ? 'np_captain_wood' : 'np_default'),
+          bio: acc?.profile?.bio || (pl.isBot ? 'Thuyền viên Bot AI tinh nhuệ của Tụ Bàn.' : ''),
+          stats: acc?.stats ? { wins: acc.stats.wins || 0, matches: acc.stats.matchesPlayed || acc.stats.matches || 0 } : null,
+          isBot: pl.isBot,
+          ready: pl.ready,
+        };
+      }),
       spectators: room.spectators.map((sp) => ({
         id: sp.id,
         name: sp.name,
@@ -584,6 +781,7 @@ export class RoomManager {
       chatMessages,
       chatBubbles: activeBubbles,
       responseDeadlineAt: room.responseDeadlineAt || null,
+      turnDeadlineAt: room.turnDeadlineAt || null,
     };
     for (const p of room.players) {
       if (!p.client) continue;

@@ -1,0 +1,25 @@
+/* ==========================================================================
+ * Tụ Bàn — New Game Theme Blueprint
+ * Copy thư mục này thành: web-preview/themes/games/<game-slug>/
+ * Rồi đăng ký <game-slug> vào web-preview/themes/theme-manager.js
+ * ========================================================================== */
+
+[data-game-theme="REPLACE_GAME_SLUG"] {
+  /* 60% Nền bàn / không gian chính (value tối, ít chi tiết) */
+  --game-bg: #12151f;
+
+  /* 30% Khung ghế, thẻ bài, dock điều khiển */
+  --game-surface: #1d2334;
+  --game-border: #8d7648;
+
+  /* 10% Điểm nhấn nút hành động, trạng thái quan trọng */
+  --game-accent: #f0c96e;
+  --game-danger: #c93b42;
+
+  /* Chữ & tương phản */
+  --game-text: #f4f6fb;
+  --game-text-muted: #9aa6be;
+
+  /* Asset Tokens riêng của game (đặt ảnh trong web-preview/assets/games/<game-slug>/) */
+  /* --img-<slug>-arena: url('/assets/games/REPLACE_GAME_SLUG/table/arena_master.webp?v=1'); */
+}

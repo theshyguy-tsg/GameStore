@@ -1,0 +1,49 @@
+/* ==========================================================================
+ * Loạn Biển — Dedicated Game Theme (Oiled Walnut · Matte Moss Felt · Antique Brass)
+ * Scoped to [data-game-theme="loan-bien"] (with :root fallback for Guide/Preview)
+ * ========================================================================== */
+
+:root,
+[data-game-theme="loan-bien"] {
+  /* Semantic Game Contract Override */
+  --game-bg: #18110b;
+  --game-surface: #231710;
+  --game-border: #a88346;
+  --game-accent: #f3c86b;
+  --game-danger: #c94444;
+  --game-text: #f6e7c1;
+  --game-text-muted: #cbb68e;
+
+  /* Loạn Biển Palette (60-30-10 Value-Separated) */
+  --lb-walnut-hi: #4f311d;
+  --lb-walnut: #331f12;
+  --lb-walnut-dk: #1b0f08;
+  --lb-felt-hi: #2b5a45;
+  --lb-felt: #1e4232;
+  --lb-felt-dk: #10261d;
+  --lb-brass-hi: #f5d88b;
+  --lb-brass: #b88c3e;
+  --lb-brass-dk: #6b4b1a;
+  --lb-parchment: #e7d4ab;
+  --lb-ink: #241409;
+
+  /* Loạn Biển Asset Tokens */
+  --img-lb-table-arena: url('/assets/games/loan-bien/table/table_arena_master.webp?v=20261222d');
+  --img-lb-mascot: url('/assets/games/loan-bien/table/inlaid_mascot_emblem.png?v=20261222d');
+  --img-lb-felt: url('/assets/games/loan-bien/table/moss_felt_tile.webp?v=20261222d');
+  --img-lb-walnut: url('/assets/games/loan-bien/table/walnut_frame_tex.webp?v=20261222d');
+  --img-lb-rail-vert: url('/assets/games/loan-bien/table/walnut_rail_vert.webp?v=20261222d');
+  --img-lb-parchment: url('/assets/games/loan-bien/cards/frames/parchment_card_tex.webp?v=20261222d');
+  --img-lb-card-lenh: url('/assets/games/loan-bien/cards/frames/card_frame_lenh.webp?v=20261223k');
+  --img-lb-card-phao: url('/assets/games/loan-bien/cards/frames/card_frame_phao.webp?v=20261223k');
+  --img-lb-card-trangbi: url('/assets/games/loan-bien/cards/frames/card_frame_trangbi.webp?v=20261223k');
+  --img-lb-card-muu: url('/assets/games/loan-bien/cards/frames/card_frame_muu.webp?v=20261223k');
+  --img-lb-game-hero-bg: url('/assets/games/loan-bien/hud/bg_game_hero_plate.webp?v=20261222w');
+  --img-lb-game-panel-bg: url('/assets/games/loan-bien/hud/bg_game_panel_plate.webp?v=20261222w');
+  --img-lb-discard-tray: url('/assets/games/loan-bien/table/discard_tray_base.webp?v=20261222z');
+  --img-lb-deck-medallion: url('/assets/games/loan-bien/table/deck_counter_medallion.webp?v=20261222z');
+  --img-lb-hand-footer: url('/assets/games/loan-bien/hud/lb_hand_footer_wood.webp?v=20261223z');
+  --img-lb-btn-gold: url('/assets/games/loan-bien/hud/lb_btn_combat_gold.webp?v=20261223z');
+  --img-lb-btn-crimson: url('/assets/games/loan-bien/hud/lb_btn_combat_crimson.webp?v=20261223z');
+  --img-lb-btn-steel: url('/assets/games/loan-bien/hud/lb_btn_combat_steel.webp?v=20261223z');
+}

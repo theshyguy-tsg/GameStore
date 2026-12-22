@@ -12,6 +12,8 @@ const ASSET_LABELS = {
   'logo_concept_b_shield.png': 'Logo Mẫu B — Khiên',
   'logo_concept_c_pixel.png': 'Logo Mẫu C — Pixel',
   'mascot_ace_skull_64.png': 'Linh Vật Đầu Lâu Át 64px',
+  'bai_thu_thin_card.png': 'Bài Thú: Thìn — Lá bài (#12)',
+  'bai_thu_thin_portrait.png': 'Bài Thú: Thìn — Chân dung tròn',
 };
 
 function getAssetLabel(name) {
@@ -31,6 +33,8 @@ const REVIEWING_FILES = new Set([
   'dc_mirage_elena.gif',
   'dc_gravedigger_greg.gif',
   'dc_tracker_herb.gif',
+  'bai_thu_thin_card.png',
+  'bai_thu_thin_portrait.png',
 ]);
 
 const APPROVED_FILES = new Set([
@@ -64,6 +68,8 @@ const state = {
   characters: [],
   cards: [],
   assets: { characters: [], effects: [] },
+  reviews: {}, // { [filename]: { status: 'approved'|'rejected'|'review', note, updatedAt } }
+  reviewBoxOpen: false,
   search: '',
   zoom: 3,
   grid: false,
@@ -87,7 +93,7 @@ const state = {
   myRoll: null,    // { role, char }
   soundOn: true,
   voiceDemo: false,
-  lastEvent: { icon: '/assets/icons/anchor.png', text: 'Chọn bài rồi bấm mục tiêu để thử bắn đạn & âm thanh!' },
+  lastEvent: { icon: '/assets/platform/icons/anchor.png', text: 'Chọn bài rồi bấm mục tiêu để thử bắn đạn & âm thanh!' },
 };
 
 // #10 Synthesized Web Audio Foley + Mobile Haptics
@@ -144,16 +150,94 @@ function toast(msg) {
   window._t = setTimeout(() => { el.style.display = 'none'; }, 2600);
 }
 
+function getReviewStatus(name) {
+  const entry = state.reviews[name];
+  if (entry && entry.status) return entry.status;
+  if (REVIEWING_FILES.has(name)) return 'review';
+  if (APPROVED_FILES.has(name)) return 'approved';
+  return 'none';
+}
+
+function getSortedAssets() {
+  const rankOf = (a) => {
+    const st = getReviewStatus(a.name);
+    if (st === 'rejected') return 0; // Cần sửa lên đầu
+    if (st === 'review') return 1;   // Đang duyệt
+    if (st === 'approved') return 2; // Đã chốt
+    if ((a.name.startsWith('base_') || a.name.startsWith('dc_')) && a.name.endsWith('.gif')) return 3;
+    if (a.kind === 'characters' && a.name.endsWith('.png')) return 5;
+    return 4;
+  };
+  return [
+    ...state.assets.effects.map((a) => ({ ...a, kind: 'effects' })),
+    ...state.assets.characters.map((a) => ({ ...a, kind: 'characters' })),
+  ].sort((a, b) => rankOf(a) - rankOf(b) || a.name.localeCompare(b.name));
+}
+
+function buildReviewReportText() {
+  const approved = [];
+  const rejected = [];
+  const pending = [];
+  for (const a of getSortedAssets()) {
+    const st = getReviewStatus(a.name);
+    const note = state.reviews[a.name]?.note || '';
+    if (st === 'approved' && state.reviews[a.name]) approved.push(a.name);
+    else if (st === 'rejected') rejected.push(note ? `  • ${a.name}: ${note}` : `  • ${a.name}`);
+    else if (st === 'review') pending.push(a.name);
+  }
+  const lines = ['Kết quả duyệt asset (Studio :8081):'];
+  if (rejected.length) lines.push(`- ✕ CẦN SỬA (${rejected.length}):`, ...rejected);
+  if (approved.length) lines.push(`- ✓ CHỐT MỚI (${approved.length}): ${approved.join(', ')}`);
+  if (pending.length) lines.push(`- ⏳ CHƯA DUYỆT (${pending.length}): ${pending.join(', ')}`);
+  if (lines.length === 1) lines.push('Chưa có thay đổi duyệt nào.');
+  return lines.join('\n');
+}
+
+async function submitReview(filename, status, note = '', autoNext = true) {
+  const res = await fetch('/api/review', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ filename, status, note }),
+  }).then((r) => r.json());
+  if (!res.ok) return toast(res.error || 'Lỗi lưu duyệt');
+  state.reviews = res.reviews || {};
+  state.reviewBoxOpen = false;
+  const label = status === 'approved' ? '✓ Đã CHỐT' : status === 'rejected' ? '✕ Đã đánh dấu CẦN SỬA' : '↺ Đã đặt lại';
+  toast(`${label}: ${filename}`);
+  if (autoNext && (status === 'approved' || status === 'rejected')) {
+    const next = getSortedAssets().find((a) => a.name !== filename && getReviewStatus(a.name) === 'review');
+    if (next) {
+      selectAsset(next);
+      return;
+    }
+  }
+  renderMeta();
+  renderLeft();
+}
+
+async function copyReviewReport() {
+  const txt = buildReviewReportText();
+  try {
+    await navigator.clipboard.writeText(txt);
+    toast('📋 Đã copy báo cáo duyệt — Ctrl+V vào Chat!');
+  } catch {
+    toast('Không copy tự động được — xem console.');
+    console.log(txt);
+  }
+}
+
 async function loadAll() {
-  const [cRes, aRes, cardRes] = await Promise.all([
+  const [cRes, aRes, cardRes, revRes] = await Promise.all([
     fetch('/api/characters').then((r) => r.json()),
     fetch('/api/assets').then((r) => r.json()),
     fetch('/api/cards').then((r) => r.json()),
+    fetch('/api/reviews').then((r) => r.json()).catch(() => ({ reviews: {} })),
   ]);
   state.roles = cRes.roles || [];
   state.characters = cRes.characters || [];
   state.cards = cardRes.cards || [];
   state.assets = { characters: aRes.characters || [], effects: aRes.effects || [] };
+  state.reviews = revRes.reviews || {};
   renderLeft();
   // Auto-load the approved 3-faction animated panel on first load
   if (!state.selectedAsset) {
@@ -251,7 +335,7 @@ function renderLeft() {
       .filter((c) => !q || c.name.toLowerCase().includes(q) || c.expansion.toLowerCase().includes(q))
       .map((c) => {
         const isBase = c.expansion === 'base';
-        const thumb = isBase ? `<img src="/assets/characters/${c.id}.gif" width="36" height="36" style="image-rendering:pixelated;flex-shrink:0" alt="${c.name}" />` : '';
+        const thumb = isBase ? `<img src="/assets/games/loan-bien/characters/${c.id}.webp" width="36" height="36" style="image-rendering:pixelated;flex-shrink:0" alt="${c.name}" />` : '';
         return `
         <div class="item-row ${state.selectedChar?.id === c.id ? 'active' : ''}" data-char="${c.id}" style="display:flex;align-items:center;gap:8px">
           ${thumb}
@@ -265,7 +349,7 @@ function renderLeft() {
     list.querySelectorAll('[data-char]').forEach((el) => el.addEventListener('click', () => {
       state.selectedChar = state.characters.find((c) => c.id === el.dataset.char);
       if (state.selectedChar && state.selectedChar.expansion === 'base') {
-        const url = `/assets/characters/${state.selectedChar.id}.gif`;
+        const url = `/assets/games/loan-bien/characters/${state.selectedChar.id}.webp`;
         if (state.tableMode) setTableMode(false);
         selectAsset({ kind: 'characters', name: `${state.selectedChar.id}.gif`, url });
       }
@@ -277,35 +361,32 @@ function renderLeft() {
       document.getElementById('char-meta').innerHTML = `<b>${r.nameVi}</b><div class="muted">${r.winConditionVi}</div>`;
     }));
   } else {
-    const rankOf = (a) => {
-      if (REVIEWING_FILES.has(a.name)) return 0; // Đang duyệt (Phiên hiện tại) lên đầu
-      if (APPROVED_FILES.has(a.name)) return 1;  // Đã chốt ngay bên dưới
-      if ((a.name.startsWith('base_') || a.name.startsWith('dc_')) && a.name.endsWith('.gif')) return 2; // Thuyền trưởng GIF
-      if (a.kind === 'characters' && a.name.endsWith('.png')) return 4;    // PNG cũ xuống cuối
-      return 3; // Hiệu ứng / logo
-    };
-    const all = [
-      ...state.assets.effects.map((a) => ({ ...a, kind: 'effects' })),
-      ...state.assets.characters.map((a) => ({ ...a, kind: 'characters' })),
-    ].sort((a, b) => rankOf(a) - rankOf(b) || a.name.localeCompare(b.name));
+    const all = getSortedAssets();
+    const cntReview = all.filter((a) => getReviewStatus(a.name) === 'review').length;
+    const cntRejected = all.filter((a) => getReviewStatus(a.name) === 'rejected').length;
+    const cntApproved = all.filter((a) => getReviewStatus(a.name) === 'approved').length;
 
     const matchFilter = (a) => {
-      if (state.assetFilter === 'review') return REVIEWING_FILES.has(a.name);
-      if (state.assetFilter === 'approved') return APPROVED_FILES.has(a.name);
+      const st = getReviewStatus(a.name);
+      if (state.assetFilter === 'review') return st === 'review';
+      if (state.assetFilter === 'rejected') return st === 'rejected';
+      if (state.assetFilter === 'approved') return st === 'approved';
       if (state.assetFilter === 'chars') return a.kind === 'characters' && a.name.endsWith('.gif');
       if (state.assetFilter === 'effects') return a.kind === 'effects';
       return true;
     };
 
     const filterBar = `
-      <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px">
+      <div class="rv-filter-bar">
         ${[
           ['all', 'Tất cả'],
-          ['review', `Đang duyệt (${REVIEWING_FILES.size})`],
-          ['approved', 'Chốt'],
+          ['review', `Đang duyệt (${cntReview})`],
+          ['rejected', `Cần sửa (${cntRejected})`],
+          ['approved', `Chốt (${cntApproved})`],
           ['chars', 'GIF NV'],
           ['effects', 'Logo/FX'],
         ].map(([k, lbl]) => `<button type="button" class="pill ${state.assetFilter === k ? 'active' : ''}" data-af="${k}" style="cursor:pointer;font-size:10px;padding:3px 7px;border-radius:999px;border:1px solid ${state.assetFilter === k ? '#f0c970' : 'rgba(255,255,255,0.16)'};background:${state.assetFilter === k ? 'rgba(228,180,75,0.2)' : 'rgba(255,255,255,0.04)'};color:${state.assetFilter === k ? '#ffe6a3' : '#b8c4d4'}">${lbl}</button>`).join('')}
+        <button type="button" class="rv-copy-btn" id="btn-copy-report" title="Copy tóm tắt kết quả duyệt để dán vào Chat">📋 Copy gửi Chat</button>
       </div>
     `;
 
@@ -316,11 +397,18 @@ function renderLeft() {
           .filter((a) => !q || a.name.toLowerCase().includes(q) || getAssetLabel(a.name).toLowerCase().includes(q))
           .map((a) => {
             const label = getAssetLabel(a.name);
-            const badge = REVIEWING_FILES.has(a.name)
-              ? '<span class="approved-badge" style="flex-shrink:0;background:#3b82d6;color:#fff">DUYỆT</span>'
-              : APPROVED_FILES.has(a.name)
-                ? '<span class="approved-badge" style="flex-shrink:0">CHỐT</span>'
-                : `<span style="color:var(--muted);flex-shrink:0">${a.kind}</span>`;
+            const st = getReviewStatus(a.name);
+            const note = state.reviews[a.name]?.note || '';
+            const badge = st === 'rejected'
+              ? '<span class="approved-badge rv-badge-rej" style="flex-shrink:0">SỬA</span>'
+              : st === 'review'
+                ? '<span class="approved-badge" style="flex-shrink:0;background:#3b82d6;color:#fff">DUYỆT</span>'
+                : st === 'approved'
+                  ? '<span class="approved-badge" style="flex-shrink:0">CHỐT</span>'
+                  : `<span style="color:var(--muted);flex-shrink:0">${a.kind}</span>`;
+            const subLine = st === 'rejected' && note
+              ? `<span style="color:#ff9a9a">✕ ${note.replace(/</g, '&lt;')}</span>`
+              : `${a.name} · ${Math.round(a.sizeBytes / 1024)} KB`;
             return `
           <div class="item-row ${state.selectedAsset?.name === a.name ? 'active' : ''}" data-asset="${a.kind}|${a.name}|${a.url}" style="display:flex;align-items:center;gap:8px">
             <img src="${a.url}" width="30" height="30" style="image-rendering:pixelated;border-radius:5px;flex-shrink:0;background:rgba(0,0,0,0.28)" alt="" />
@@ -329,12 +417,13 @@ function renderLeft() {
                 <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${label}">${label}</span>
                 ${badge}
               </div>
-              <div class="s" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${a.name} · ${Math.round(a.sizeBytes / 1024)} KB</div>
+              <div class="s" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${subLine}</div>
             </div>
           </div>`;
           }).join('') || '<div class="muted" style="padding:12px">Không có mục khớp bộ lọc.</div>';
 
     list.innerHTML = filterBar + rowsHtml;
+    document.getElementById('btn-copy-report')?.addEventListener('click', copyReviewReport);
     list.querySelectorAll('[data-af]').forEach((b) => b.addEventListener('click', () => {
       state.assetFilter = b.dataset.af;
       renderLeft();
@@ -346,6 +435,61 @@ function renderLeft() {
   }
 }
 
+function renderReviewControls(targetFile) {
+  if (!targetFile) return '';
+  const st = getReviewStatus(targetFile);
+  const savedNote = (state.reviews[targetFile]?.note || '').replace(/"/g, '&quot;');
+  const reasons = ['Nét hơn', 'Đổi màu', 'Chỉnh bố cục', 'Ngầu hơn', 'Tách nền', 'Bỏ'];
+  return `
+    <div class="rv-panel">
+      <div class="rv-actions">
+        <button type="button" class="rv-btn ok ${st === 'approved' ? 'active' : ''}" id="rv-approve" title="Phím tắt: A">✓ Duyệt <span>[A]</span></button>
+        <button type="button" class="rv-btn rej ${st === 'rejected' ? 'active' : ''}" id="rv-reject" title="Phím tắt: R">✕ Cần sửa <span>[R]</span></button>
+      </div>
+      ${state.reviews[targetFile] ? `<button type="button" class="rv-reset" id="rv-reset">↺ Đặt lại trạng thái mặc định</button>` : ''}
+      <div class="rv-note-wrap ${state.reviewBoxOpen || st === 'rejected' ? 'open' : ''}" id="rv-note-wrap">
+        <div class="rv-chips">
+          ${reasons.map((r) => `<button type="button" class="rv-chip" data-rv-chip="${r}">${r}</button>`).join('')}
+        </div>
+        <div class="rv-input-row">
+          <input type="text" id="rv-note-input" placeholder="Ghi chú sửa (Enter để lưu & tiếp)..." value="${savedNote}" />
+          <button type="button" class="rv-save-btn" id="rv-save-rej">Lưu</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function bindReviewControls(targetFile) {
+  if (!targetFile) return;
+  document.getElementById('rv-approve')?.addEventListener('click', () => submitReview(targetFile, 'approved', '', true));
+  document.getElementById('rv-reject')?.addEventListener('click', () => {
+    state.reviewBoxOpen = true;
+    const wrap = document.getElementById('rv-note-wrap');
+    wrap?.classList.add('open');
+    document.getElementById('rv-note-input')?.focus();
+  });
+  document.getElementById('rv-reset')?.addEventListener('click', () => submitReview(targetFile, 'reset', '', false));
+  document.querySelectorAll('[data-rv-chip]').forEach((chip) => chip.addEventListener('click', () => {
+    const inp = document.getElementById('rv-note-input');
+    if (!inp) return;
+    const val = chip.dataset.rvChip;
+    inp.value = inp.value.trim() ? `${inp.value.trim()}, ${val}` : val;
+    inp.focus();
+  }));
+  const saveRej = () => {
+    const inp = document.getElementById('rv-note-input');
+    submitReview(targetFile, 'rejected', inp?.value || '', true);
+  };
+  document.getElementById('rv-save-rej')?.addEventListener('click', saveRej);
+  document.getElementById('rv-note-input')?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      saveRej();
+    }
+  });
+}
+
 function renderMeta(assetOverride = null) {
   const host = document.getElementById('char-meta');
   if (!host) return;
@@ -354,15 +498,16 @@ function renderMeta(assetOverride = null) {
   const c = state.selectedChar || state.characters.find((x) => x.id === stem) || null;
 
   if (c) {
-    const fileName = `${c.id}.gif`;
-    const isApproved = APPROVED_FILES.has(fileName) || (asset && APPROVED_FILES.has(asset.name));
-    const isReview = REVIEWING_FILES.has(fileName) || (asset && REVIEWING_FILES.has(asset.name));
-    const statusPill = isApproved
+    const fileName = asset?.name || `${c.id}.gif`;
+    const st = getReviewStatus(fileName);
+    const statusPill = st === 'approved'
       ? '<span class="insp-pill approved">CHỐT</span>'
-      : isReview
-        ? '<span class="insp-pill review">ĐANG DUYỆT</span>'
-        : '<span class="insp-pill">BẢN MẪU</span>';
-    const thumbSrc = asset?.url || `/assets/characters/${c.id}.gif`;
+      : st === 'rejected'
+        ? '<span class="insp-pill rejected">CẦN SỬA</span>'
+        : st === 'review'
+          ? '<span class="insp-pill review">ĐANG DUYỆT</span>'
+          : '<span class="insp-pill">BẢN MẪU</span>';
+    const thumbSrc = asset?.url || `/assets/games/loan-bien/characters/${c.id}.webp`;
     const hp = c.maxHp || 4;
     const tags = Array.isArray(c.tags) && c.tags.length
       ? `<div class="insp-tags">${c.tags.map((t) => `<span class="insp-tag">#${t}</span>`).join('')}</div>`
@@ -379,6 +524,7 @@ function renderMeta(assetOverride = null) {
             </div>
           </div>
         </div>
+        ${renderReviewControls(fileName)}
         <div class="insp-hp-row">
           ${Array.from({ length: hp }).map(() => '<span class="insp-pip"></span>').join('')}
           <span class="insp-hp-lbl">${hp} máu tối đa</span>
@@ -394,8 +540,9 @@ function renderMeta(assetOverride = null) {
         <button type="button" class="insp-copy-btn" id="insp-copy-path">📋 Sao chép đường dẫn file</button>
       </div>
     `;
+    bindReviewControls(fileName);
     document.getElementById('insp-copy-path')?.addEventListener('click', () => {
-      const p = asset ? `${asset.kind}/${asset.name}` : `characters/${c.id}.gif`;
+      const p = asset ? `${asset.kind}/${asset.name}` : `characters/${c.id}.webp`;
       navigator.clipboard?.writeText(p).catch(() => {});
       toast(`Đã chép: ${p}`);
     });
@@ -404,9 +551,14 @@ function renderMeta(assetOverride = null) {
 
   if (asset) {
     const label = getAssetLabel(asset.name);
-    const statusPill = APPROVED_FILES.has(asset.name)
+    const st = getReviewStatus(asset.name);
+    const statusPill = st === 'approved'
       ? '<span class="insp-pill approved">CHỐT</span>'
-      : '<span class="insp-pill">ASSET</span>';
+      : st === 'rejected'
+        ? '<span class="insp-pill rejected">CẦN SỬA</span>'
+        : st === 'review'
+          ? '<span class="insp-pill review">ĐANG DUYỆT</span>'
+          : '<span class="insp-pill">ASSET</span>';
     host.innerHTML = `
       <div class="insp-card">
         <div class="insp-head">
@@ -416,9 +568,11 @@ function renderMeta(assetOverride = null) {
             <div class="insp-sub-row">${statusPill}<span class="insp-pill exp">${asset.kind}</span></div>
           </div>
         </div>
+        ${renderReviewControls(asset.name)}
         <div class="insp-ability">Tệp: <code>${asset.kind}/${asset.name}</code></div>
       </div>
     `;
+    bindReviewControls(asset.name);
   }
 }
 
@@ -602,7 +756,7 @@ function playCardVFX(cardId, fromIdx = 0, toIdx = 1) {
     const pMid = { x: arena.clientWidth / 2, y: arena.clientHeight / 2 };
     const found = state.cards.find((c) => c.id === cardId);
     const nameVi = found?.nameVi || cardId;
-    const art = `/assets/cards/${cardId}.png`;
+    const art = `/assets/games/loan-bien/cards/art/${cardId}.webp`;
     const banner = host.querySelector('.t2d-event-banner');
     if (banner) {
       banner.innerHTML = `<img src="${art}" alt="" /><span>${nameVi}</span>`;
@@ -678,7 +832,7 @@ function playCardVFX(cardId, fromIdx = 0, toIdx = 1) {
         playFoley('chime');
         const qty = cardId === 'express_line' ? 3 : 2;
         for (let i = 0; i < qty; i++) {
-          setTimeout(() => spawnFlyIcon(arena, '/assets/cards/deck_back.png', pMid, pFrom, 380), i * 110);
+          setTimeout(() => spawnFlyIcon(arena, '/assets/games/loan-bien/cards/art/deck_back.webp', pMid, pFrom, 380), i * 110);
         }
         spawnFloatNum(arena, pFrom.x, pFrom.y - 26, `+${qty} lá`, 'heal');
         break;
@@ -743,10 +897,10 @@ function playCardVFX(cardId, fromIdx = 0, toIdx = 1) {
 }
 
 const ROLE_POOL = [
-  { id: 'marshal', label: 'Đô Đốc', sprite: '/assets/characters/anim_admiral.gif', goal: 'Hạ toàn bộ Hải Tặc & Đánh Thuê (+1 máu)', cls: 'role-marshal', isMarshal: true },
-  { id: 'officer', label: 'Sĩ Quan', sprite: '/assets/characters/anim_officer.gif', goal: 'Bảo vệ Đô Đốc giành chiến thắng', cls: 'role-officer', isMarshal: false },
-  { id: 'pirate', label: 'Hải Tặc', sprite: '/assets/characters/anim_pirate.gif', goal: 'Đánh chìm Đô Đốc để thắng', cls: 'role-pirate', isMarshal: false },
-  { id: 'corsair', label: 'Đánh Thuê', sprite: '/assets/characters/anim_corsair.gif', goal: 'Tàu sống sót duy nhất trên biển', cls: 'role-corsair', isMarshal: false },
+  { id: 'marshal', label: 'Đô Đốc', sprite: '/assets/games/loan-bien/roles/role_marshal.webp', goal: 'Hạ toàn bộ Hải Tặc & Đánh Thuê (+1 máu)', cls: 'role-marshal', isMarshal: true },
+  { id: 'officer', label: 'Sĩ Quan', sprite: '/assets/games/loan-bien/roles/role_deputy.webp', goal: 'Bảo vệ Đô Đốc giành chiến thắng', cls: 'role-officer', isMarshal: false },
+  { id: 'pirate', label: 'Hải Tặc', sprite: '/assets/games/loan-bien/roles/role_bandit.webp', goal: 'Đánh chìm Đô Đốc để thắng', cls: 'role-pirate', isMarshal: false },
+  { id: 'corsair', label: 'Đánh Thuê', sprite: '/assets/games/loan-bien/roles/role_drifter.webp', goal: 'Tàu sống sót duy nhất trên biển', cls: 'role-corsair', isMarshal: false },
 ];
 
 function triggerRoleRoll() {
@@ -809,16 +963,16 @@ function triggerDrawCard() {
   deckEl.classList.add('is-draw');
   const pMid = seatCenter(arena, deckEl);
   const pMe = meEl ? seatCenter(arena, meEl) : pMid;
-  spawnFlyIcon(arena, '/assets/cards/deck_back.png', pMid, pMe, 360);
+  spawnFlyIcon(arena, '/assets/games/loan-bien/cards/art/deck_back.webp', pMid, pMe, 360);
   const countEl = deckEl.querySelector('.t2d-count');
   if (countEl) countEl.textContent = String(state.deckCount);
   if (state.deckCount === 0) {
     deckEl.classList.add('is-empty');
     setTimeout(() => triggerReshuffle(), 420);
   }
-  state.lastEvent = { icon: '/assets/cards/deck_back.png', text: `Rút 1 lá — còn ${state.deckCount} lá` };
+  state.lastEvent = { icon: '/assets/games/loan-bien/cards/art/deck_back.webp', text: `Rút 1 lá — còn ${state.deckCount} lá` };
   const banner = host.querySelector('.t2d-event-banner');
-  if (banner) banner.innerHTML = `<img src="/assets/cards/deck_back.png" alt="" /><span>${state.lastEvent.text}</span>`;
+  if (banner) banner.innerHTML = `<img src="/assets/games/loan-bien/cards/art/deck_back.webp" alt="" /><span>${state.lastEvent.text}</span>`;
 }
 
 function triggerReshuffle() {
@@ -843,7 +997,7 @@ function triggerReshuffle() {
     setTimeout(() => {
       const img = document.createElement('img');
       img.className = 't2d-shuffle-card';
-      img.src = '/assets/cards/deck_back.png';
+      img.src = '/assets/games/loan-bien/cards/art/deck_back.webp';
       img.style.left = `${pMid.x}px`;
       img.style.top = `${pMid.y}px`;
       Object.entries(rf).forEach(([k, v]) => img.style.setProperty(`--${k}`, v));
@@ -851,9 +1005,9 @@ function triggerReshuffle() {
       setTimeout(() => img.remove(), 700);
     }, i * 85);
   });
-  state.lastEvent = { icon: '/assets/cards/deck_back.png', text: 'Xào lại chồng bài bỏ → 80 lá mới!' };
+  state.lastEvent = { icon: '/assets/games/loan-bien/cards/art/deck_back.webp', text: 'Xào lại chồng bài bỏ → 80 lá mới!' };
   const banner = host.querySelector('.t2d-event-banner');
-  if (banner) banner.innerHTML = `<img src="/assets/cards/deck_back.png" alt="" /><span>${state.lastEvent.text}</span>`;
+  if (banner) banner.innerHTML = `<img src="/assets/games/loan-bien/cards/art/deck_back.webp" alt="" /><span>${state.lastEvent.text}</span>`;
   setTimeout(() => {
     state.deckCount = 80;
     state.discardHistory = [];
@@ -879,7 +1033,7 @@ function triggerFateCheck() {
   };
   playFoley(isHeart ? 'chime' : (isMineBoom ? 'boom' : 'card'));
   state.lastEvent = {
-    icon: `/assets/cards/suit_${suit}.png`,
+    icon: '/assets/games/loan-bien/cards/art/deck_back.webp',
     text: `Xin quẻ: ${rank} ${suit.toUpperCase()} — ${state.fateCheck.title}`,
   };
   renderTabletop2D();
@@ -902,14 +1056,14 @@ function renderTabletop2D() {
   if (!host) return;
   const n = state.tableSeats;
   const roleTemplates = [
-    { role: 'Đô Đốc', sprite: '/assets/characters/base_ironclad_jules.gif', hp: 5, maxHp: 5, isMarshal: true, name: 'Jules Giáp Thép', inPlay: [{ id: 'long_repeater' }, { id: 'iron_plate' }] },
-    { role: 'Hải Tặc', sprite: '/assets/characters/base_heavy_slab.gif', hp: 4, maxHp: 4, name: 'Slab Pháo Nặng', inPlay: [{ id: 'frontier_six' }] },
-    { role: 'Sĩ Quan', sprite: '/assets/characters/base_sharp_carl.gif', hp: 4, maxHp: 4, name: 'Carl Hoa Tiêu', inPlay: [{ id: 'saddle_horse' }] },
-    { role: 'Đánh Thuê', sprite: '/assets/characters/base_dust_stranger.gif', hp: 3, maxHp: 4, name: 'Kẻ Sương Mù', inPlay: [{ id: 'stockade', trap: true }] },
-    { role: 'Hải Tặc', sprite: '/assets/characters/base_vulture_pedro.gif', hp: 4, maxHp: 4, name: 'Pedro Nhặt Xác', inPlay: [{ id: 'powder_keg', trap: true }] },
-    { role: 'Sĩ Quan', sprite: '/assets/characters/base_hawk_rose.gif', hp: 4, maxHp: 4, name: 'Rose Mắt Ưng', inPlay: [] },
-    { role: 'Hải Tặc', sprite: '/assets/characters/base_ghost_paul.gif', hp: 3, maxHp: 4, name: 'Paul Tàu Ma', inPlay: [{ id: 'brass_spyglass' }] },
-    { role: 'Đánh Thuê', sprite: '/assets/characters/base_crow_sam.gif', hp: 4, maxHp: 4, name: 'Sam Quạ Đen', inPlay: [] },
+    { role: 'Đô Đốc', sprite: '/assets/games/loan-bien/characters/base_ironclad_jules.webp', hp: 5, maxHp: 5, isMarshal: true, name: 'Jules Giáp Thép', inPlay: [{ id: 'long_repeater' }, { id: 'iron_plate' }] },
+    { role: 'Hải Tặc', sprite: '/assets/games/loan-bien/characters/base_heavy_slab.webp', hp: 4, maxHp: 4, name: 'Slab Pháo Nặng', inPlay: [{ id: 'frontier_six' }] },
+    { role: 'Sĩ Quan', sprite: '/assets/games/loan-bien/characters/base_sharp_carl.webp', hp: 4, maxHp: 4, name: 'Carl Hoa Tiêu', inPlay: [{ id: 'saddle_horse' }] },
+    { role: 'Đánh Thuê', sprite: '/assets/games/loan-bien/characters/base_dust_stranger.webp', hp: 3, maxHp: 4, name: 'Kẻ Sương Mù', inPlay: [{ id: 'stockade', trap: true }] },
+    { role: 'Hải Tặc', sprite: '/assets/games/loan-bien/characters/base_vulture_pedro.webp', hp: 4, maxHp: 4, name: 'Pedro Nhặt Xác', inPlay: [{ id: 'powder_keg', trap: true }] },
+    { role: 'Sĩ Quan', sprite: '/assets/games/loan-bien/characters/base_hawk_rose.webp', hp: 4, maxHp: 4, name: 'Rose Mắt Ưng', inPlay: [] },
+    { role: 'Hải Tặc', sprite: '/assets/games/loan-bien/characters/base_ghost_paul.webp', hp: 3, maxHp: 4, name: 'Paul Tàu Ma', inPlay: [{ id: 'brass_spyglass' }] },
+    { role: 'Đánh Thuê', sprite: '/assets/games/loan-bien/characters/base_crow_sam.webp', hp: 4, maxHp: 4, name: 'Sam Quạ Đen', inPlay: [] },
   ];
   if (state.myRoll) {
     const r = state.myRoll.role;
@@ -918,7 +1072,7 @@ function renderTabletop2D() {
     roleTemplates[0] = {
       ...roleTemplates[0],
       role: r.label,
-      sprite: ch.id?.startsWith('base_') ? `/assets/characters/${ch.id}.gif` : r.sprite,
+      sprite: ch.id?.startsWith('base_') ? `/assets/games/loan-bien/characters/${ch.id}.webp` : r.sprite,
       hp: hpVal,
       maxHp: hpVal,
       name: ch.name || ch.nameVi || 'Bạn',
@@ -948,7 +1102,7 @@ function renderTabletop2D() {
       reactive: id === 'dodge',
       suit: suits[i % 4],
       rank: ranks[i % ranks.length],
-      artUrl: `/assets/cards/${id}.png`,
+      artUrl: `/assets/games/loan-bien/cards/art/${id}.webp`,
     };
   });
 
@@ -970,7 +1124,7 @@ function renderTabletop2D() {
     const targetable = state.selectedHandIdx !== null && i !== 0;
     const sideCls = x <= 50 ? 'side-left' : 'side-right';
     const inPlayHtml = (s.inPlay || []).length
-      ? `<div class="t2d-inplay-col">${s.inPlay.map((eq) => `<span class="t2d-eq-badge ${eq.trap ? 'trap' : ''}" title="${eq.id}"><img src="/assets/cards/${eq.id}.png" alt="${eq.id}" /></span>`).join('')}</div>`
+      ? `<div class="t2d-inplay-col">${s.inPlay.map((eq) => `<span class="t2d-eq-badge ${eq.trap ? 'trap' : ''}" title="${eq.id}"><img src="/assets/games/loan-bien/cards/art/${eq.id}.webp" alt="${eq.id}" /></span>`).join('')}</div>`
       : '';
     const chatDemo = i === 1 ? `<div class="t2d-seat-chat">Bắn Hải Tặc nhé!</div>` : '';
     return `
@@ -1040,7 +1194,7 @@ function renderTabletop2D() {
         <div class="t2d-center-deck">
           <div class="t2d-deck ${state.deckCount <= 0 ? 'is-empty' : ''}" id="t2d-deck-btn" title="Bấm để rút 1 lá">
             ${Array.from({ length: Math.min(4, Math.ceil(state.deckCount / 20)) }).map((_, k) => `<div class="t2d-deck-layer" style="transform:translate(${k * 1.5}px, ${k * 2}px)"></div>`).join('')}
-            <img src="/assets/cards/deck_back.png" alt="Chồng bài" />
+            <img src="/assets/games/loan-bien/cards/art/deck_back.webp" alt="Chồng bài" />
             <span class="t2d-count">${state.deckCount}</span>
           </div>
           <div class="t2d-discard">${discardHtml}</div>
@@ -1060,7 +1214,7 @@ function renderTabletop2D() {
               </div>
               <div class="t2d-roll-card ${state.rollModal.spinning ? 'is-spinning' : 'locked'}">
                 <div class="t2d-roll-label">THUYỀN TRƯỞNG</div>
-                <img src="${state.rollModal.char.id?.startsWith('base_') ? `/assets/characters/${state.rollModal.char.id}.gif` : state.rollModal.role.sprite}" alt="" />
+                <img src="${state.rollModal.char.id?.startsWith('base_') ? `/assets/games/loan-bien/characters/${state.rollModal.char.id}.webp` : state.rollModal.role.sprite}" alt="" />
                 <div class="t2d-roll-name">${state.rollModal.char.name || state.rollModal.char.nameVi || 'Hải Vương'}</div>
                 <div class="t2d-roll-sub">${(state.rollModal.char.maxHp || state.rollModal.char.hp || 4) + (state.rollModal.role.isMarshal ? 1 : 0)} máu · ${state.rollModal.char.abilityVi || state.rollModal.char.descriptionVi || 'Kỹ năng đặc biệt'}</div>
               </div>
@@ -1078,7 +1232,7 @@ function renderTabletop2D() {
             <div style="font-size:10px;color:var(--muted);font-weight:800;letter-spacing:0.6px">LẬT BÀI XIN QUẺ</div>
             <div class="t2d-fate-suit ${state.fateCheck.suit === 'hearts' || state.fateCheck.suit === 'diamonds' ? 'red' : ''}">
               <span>${state.fateCheck.rank}</span>
-              <img src="/assets/cards/suit_${state.fateCheck.suit}.png" alt="" />
+              <span>${state.fateCheck.suit === 'hearts' ? '♥' : state.fateCheck.suit === 'diamonds' ? '♦' : state.fateCheck.suit === 'clubs' ? '♣' : '♠'}</span>
             </div>
             <div style="font-size:12px;font-weight:900;color:var(--gold)">${state.fateCheck.title}</div>
           </div>
@@ -1110,7 +1264,7 @@ function renderTabletop2D() {
             <div class="t2d-card-top">
               <div class="t2d-sr ${c.suit === 'hearts' || c.suit === 'diamonds' ? 'red' : ''}">
                 <span>${c.rank}</span>
-                <img src="/assets/cards/suit_${c.suit}.png" alt="${c.suit}" />
+                <span>${c.suit === 'hearts' ? '♥' : c.suit === 'diamonds' ? '♦' : c.suit === 'clubs' ? '♣' : '♠'}</span>
               </div>
             </div>
             ${c.grp.range ? `<div class="t2d-range-badge">${c.grp.range}</div>` : ''}
@@ -1129,7 +1283,7 @@ function renderTabletop2D() {
       <span class="t2d-test-title">Test VFX 22 lá cơ bản:</span>
       ${state.cards.filter((c) => (c.expansion || 'base') === 'base').map((c) => {
         const g = grpOf(c.category);
-        return `<button class="t2d-vfx-btn ${g.cls}" data-vfx-card="${c.id}" title="${c.descriptionVi || ''}"><img src="/assets/cards/${c.id}.png" alt="${c.nameVi}" /><span>${c.nameVi}</span></button>`;
+        return `<button class="t2d-vfx-btn ${g.cls}" data-vfx-card="${c.id}" title="${c.descriptionVi || ''}"><img src="/assets/games/loan-bien/cards/art/${c.id}.webp" alt="${c.nameVi}" /><span>${c.nameVi}</span></button>`;
       }).join('')}
     </div>
   `;
@@ -1192,7 +1346,7 @@ function renderTabletop2D() {
     state.myRoll = { role: state.rollModal.role, char: state.rollModal.char };
     state.rollRound += 1;
     state.lastEvent = {
-      icon: state.rollModal.char.id?.startsWith('base_') ? `/assets/characters/${state.rollModal.char.id}.gif` : state.rollModal.role.sprite,
+      icon: state.rollModal.char.id?.startsWith('base_') ? `/assets/games/loan-bien/characters/${state.rollModal.char.id}.webp` : state.rollModal.role.sprite,
       text: `Ván ${state.rollRound - 1}: Bạn là ${state.rollModal.role.label} — ${state.rollModal.char.name || state.rollModal.char.nameVi}`,
     };
     state.rollModal = null;
@@ -1285,6 +1439,30 @@ document.getElementById('btn-export').addEventListener('click', async () => {
   }).then((r) => r.json());
   if (!res.ok) return toast(res.error || 'Lỗi xuất file');
   toast(`Đã xuất → ${res.exportedTo}`);
+});
+
+// Keyboard shortcuts for rapid asset review: A=Approve, R=Reject+note, Up/Down=Navigate
+window.addEventListener('keydown', (e) => {
+  const tag = (e.target?.tagName || '').toLowerCase();
+  if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (!state.selectedAsset) return;
+  const key = e.key.toLowerCase();
+  if (key === 'a') {
+    e.preventDefault();
+    submitReview(state.selectedAsset.name, 'approved', '', true);
+  } else if (key === 'r') {
+    e.preventDefault();
+    state.reviewBoxOpen = true;
+    document.getElementById('rv-note-wrap')?.classList.add('open');
+    document.getElementById('rv-note-input')?.focus();
+  } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    const all = getSortedAssets();
+    const idx = all.findIndex((a) => a.name === state.selectedAsset.name);
+    if (idx === -1) return;
+    const nextIdx = e.key === 'ArrowDown' ? (idx + 1) % all.length : (idx - 1 + all.length) % all.length;
+    e.preventDefault();
+    selectAsset(all[nextIdx]);
+  }
 });
 
 loadAll();

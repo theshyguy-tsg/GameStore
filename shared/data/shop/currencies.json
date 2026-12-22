@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "currencies": [
+    {
+      "id": "gold",
+      "nameVi": "Xu Vàng Tụ Bàn",
+      "symbol": "🪙",
+      "earnable": true,
+      "descriptionVi": "Đồng xu vàng chạm la bàn Tụ Bàn kiếm được qua trận đấu, nhiệm vụ ngày và sự kiện."
+    },
+    {
+      "id": "gem",
+      "nameVi": "Kim Cương Sapphire",
+      "symbol": "💎",
+      "earnable": false,
+      "descriptionVi": "Đá quý Sapphire cao cấp dùng mở khóa skin Truyền Thuyết & Giới Hạn."
+    }
+  ],
+  "rarities": {
+    "common": { "labelVi": "Mặc định", "color": "#9aa6be" },
+    "rare": { "labelVi": "Hiếm", "color": "#4aa9cc" },
+    "epic": { "labelVi": "Sử Thi", "color": "#a875f5" },
+    "legendary": { "labelVi": "Truyền Thuyết", "color": "#f3c86b" }
+  },
+  "slots": {
+    "table": { "labelVi": "Bàn Đấu", "descriptionVi": "Nền bàn, khung gỗ & ánh sáng tổng thể." },
+    "card_frame": { "labelVi": "Khung Lá Bài", "descriptionVi": "Chất liệu giấy & viền các nhóm lá bài." },
+    "card_back": { "labelVi": "Mặt Lưng Bài", "descriptionVi": "Họa tiết chồng bài rút và lá bài úp." },
+    "hp_icon": { "labelVi": "Biểu Tượng Máu", "descriptionVi": "Ván tàu / biểu tượng sinh lực của thuyền trưởng." },
+    "seat_frame": { "labelVi": "Khung Ghế", "descriptionVi": "Viền thẻ nhân vật & hiệu ứng đến lượt." },
+    "avatar_frame": { "labelVi": "Khung Avatar 2D", "descriptionVi": "Khung vuông 2D bao quanh ảnh đại diện ở Sảnh, Phòng chờ và Bàn đấu." },
+    "nameplate": { "labelVi": "Khung Biển Tên", "descriptionVi": "Viền & nền hàng ghế riêng trong Phòng chờ và Thẻ hồ sơ." },
+    "fx": { "labelVi": "Hiệu Ứng Đòn Đánh", "descriptionVi": "Hiệu ứng bắn pháo, né đạn và kết liễu." }
+  }
+}

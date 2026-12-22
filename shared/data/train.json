@@ -1,0 +1,42 @@
+{
+  "locomotive": {
+    "id": "iron_horse_loco",
+    "name": "Silver Flagship",
+    "nameVi": "Soái Hạm Bạc (2 mặt)",
+    "frontEffectVi": "Tàu hộ tống: bỏ 1 lá hoặc trả chi phí cảng để cướp tàu hàng.",
+    "backEffectVi": "Soái hạm tăng tốc: đoàn thuyền đi nhanh hơn qua các quân cảng."
+  },
+  "railcars": [
+    { "id": "rc_baggage", "name": "Loot Hold", "nameVi": "Tàu Khoang Hành Lý", "effectVi": "Bỏ ra để lấy 1 lá từ tàu bất kỳ." },
+    { "id": "rc_caboose", "name": "Stern Guard", "nameVi": "Tàu Khóa Đuôi", "effectVi": "Bỏ ra để hủy 1 lá viền xanh của bất kỳ ai." },
+    { "id": "rc_cattle", "name": "Livestock Barge", "nameVi": "Tàu Lương Thực", "effectVi": "Tất cả bỏ 1 lá; ai bỏ cuối mất 1 máu." },
+    { "id": "rc_circus", "name": "Festival Ship", "nameVi": "Tàu Lễ Hội", "effectVi": "Tất cả đưa 1 lá trên tay cho tàu bên trái." },
+    { "id": "rc_coal", "name": "Powder Barge", "nameVi": "Tàu Than & Thuốc Súng", "effectVi": "Bỏ ra để rút 2 lá bài." },
+    { "id": "rc_dining", "name": "Galley Ship", "nameVi": "Tàu Bếp", "effectVi": "Đầu lượt lật kiểm tra: ra Cơ hồi 1 máu." },
+    { "id": "rc_express", "name": "Clipper Boat", "nameVi": "Tàu Buồm Nhanh", "effectVi": "Bỏ toàn bộ bài trên tay để được thêm 1 lượt." },
+    { "id": "rc_ghost", "name": "Phantom Hulk", "nameVi": "Xác Tàu Ma", "effectVi": "Dùng được ngay cả khi đã chìm." },
+    { "id": "rc_lounge", "name": "Admiral Yacht", "nameVi": "Du Thuyền Hạng Sang", "effectVi": "Rút thêm 1 lá trong pha rút bài." },
+    { "id": "rc_lumber", "name": "Timber Raft", "nameVi": "Bè Gỗ Sồi", "effectVi": "Tăng khoảng cách phòng thủ +1 hải lý." },
+    { "id": "rc_mail", "name": "Dispatch Vessel", "nameVi": "Tàu Thư Tín", "effectVi": "Bỏ ra rút 3 lá và tặng 1 lá cho tàu khác." },
+    { "id": "rc_observation", "name": "Crow's Nest", "nameVi": "Tàu Đài Quan Sát", "effectVi": "Nhìn mọi tàu khác gần hơn -1 hải lý." },
+    { "id": "rc_passenger", "name": "Merchant Ship", "nameVi": "Tàu Buôn", "effectVi": "Lấy 1 lá bài từ bất kỳ tàu nào." },
+    { "id": "rc_prisoner", "name": "Prison Hulk", "nameVi": "Tàu Tù Nhân", "effectVi": "Miễn nhiễm với Hầm Giam (Brig)." },
+    { "id": "rc_private", "name": "Royal Cabin", "nameVi": "Tàu Riêng Hoàng Gia", "effectVi": "Không bị bắn Khai Hỏa! khi tay có 0 lá." },
+    { "id": "rc_sleeper", "name": "Hospital Ship", "nameVi": "Tàu Quân Y", "effectVi": "Bỏ 1 lá trên tay để hồi 1 máu." }
+  ],
+  "stations": [
+    { "id": "st_boom_town", "name": "Cảng Bão", "costVi": "Bỏ 1 lá bất kỳ" },
+    { "id": "st_catico", "name": "Đảo Mèo Đen", "costVi": "Bỏ 1 lá chất Bích" },
+    { "id": "st_creepy_creek", "name": "Vịnh Ma", "costVi": "Mất 1 máu" },
+    { "id": "st_crowns_hole", "name": "Quân Cảng Hoàng Gia", "costVi": "Bỏ 1 lá chất Cơ" },
+    { "id": "st_deathwood", "name": "Eo Biển Tử Thần", "costVi": "Bỏ 1 lá Khai Hỏa!" },
+    { "id": "st_dodgeville", "name": "Vũng Bẻ Lái", "costVi": "Bỏ 1 lá Bẻ Lái!" },
+    { "id": "st_fort_wroth", "name": "Pháo Đài Sắt", "costVi": "Bỏ 1 lá viền xanh" },
+    { "id": "st_frisco", "name": "Cảng Bạc Lớn", "costVi": "Bỏ 2 lá bất kỳ" },
+    { "id": "st_miners_oath", "name": "Bến Ngọc", "costVi": "Bỏ 1 lá chất Rô" },
+    { "id": "st_san_tafe", "name": "Cảng Xanh", "costVi": "Bỏ 1 lá chất Tép" },
+    { "id": "st_tombrock", "name": "Đá Đen", "costVi": "Bỏ 1 lá Rượu Rum" },
+    { "id": "st_virginia", "name": "Cảng Hải Đăng", "costVi": "Lật kiểm tra: ra lá đỏ lấy miễn phí" },
+    { "id": "st_yooma", "name": "Quần Đảo Mù", "costVi": "Bỏ 1 lá giá trị 10–A" }
+  ]
+}

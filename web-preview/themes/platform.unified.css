@@ -1,0 +1,5327 @@
+/* ==========================================================================
+ * Tụ Bàn — Unified Studio Design System Layer (Phase 1 · 3 · 4)
+ * Guarantees 100% visual cohesion across EVERY screen, modal, popover,
+ * Waiting Room, and all 5 Secondary Pages:
+ *   - 4 Hand-Painted 9-Slice Buttons (Gold, Emerald, Walnut, Crimson)
+ *   - Hand-Painted 9-Slice Antique-Brass Frames (ui_panel_brass_9s.webp)
+ *   - Oiled Dark-Walnut Carpentry Bars (hub_walnut_grain_h / hub_walnut_rail_v)
+ *   - Zero legacy teal/Xmas/pixel-corner clutter
+ * ========================================================================== */
+
+/* 1. 4th Hand-Painted 9-Slice Button: Royal Wax-Crimson (.tb-btn-crimson & danger buttons) */
+.tb-btn-crimson,
+.btn.btn-danger,
+.lobby-leave-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  background: transparent !important;
+  border: 8px solid transparent !important;
+  border-image-source: var(--img-ui-btn-crimson) !important;
+  border-image-slice: 34 44 34 44 fill !important;
+  border-image-width: 8px 12px !important;
+  border-image-repeat: stretch !important;
+  border-radius: 0 !important;
+  padding: 4px 16px !important;
+  color: #fff3e2 !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.4px;
+  text-shadow: 0 1px 2px rgba(40, 4, 8, 0.9) !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.14s ease !important;
+}
+.tb-btn-crimson:hover,
+.btn.btn-danger:hover,
+.lobby-leave-btn:hover {
+  transform: translateY(-1px) !important;
+  filter: brightness(1.12) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.68)) !important;
+}
+.tb-btn-crimson:active,
+.btn.btn-danger:active,
+.lobby-leave-btn:active {
+  transform: translateY(2px) !important;
+  filter: brightness(0.95) !important;
+}
+
+/* Map ALL remaining legacy .btn.btn-* onto the 4 Hand-Painted 9-Slice Button Masters */
+.btn.btn-gold {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  background: transparent !important;
+  border: 9px solid transparent !important;
+  border-image-source: var(--img-ui-btn-gold) !important;
+  border-image-slice: 36 46 36 46 fill !important;
+  border-image-width: 9px 13px !important;
+  border-image-repeat: stretch !important;
+  border-radius: 0 !important;
+  padding: 4px 15px !important;
+  color: #241203 !important;
+  font-weight: 900 !important;
+  text-shadow: 0 1px 0 rgba(255, 244, 200, 0.55) !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.58));
+}
+.btn.btn-teal,
+.btn.btn-indigo {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  background: transparent !important;
+  border: 8px solid transparent !important;
+  border-image-source: var(--img-ui-btn-emerald) !important;
+  border-image-slice: 34 44 34 44 fill !important;
+  border-image-width: 8px 12px !important;
+  border-image-repeat: stretch !important;
+  border-radius: 0 !important;
+  padding: 4px 14px !important;
+  color: #ffffff !important;
+  font-weight: 900 !important;
+  text-shadow: 0 1px 2px rgba(6, 36, 26, 0.85) !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55));
+}
+.btn.btn-ghost {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  background: transparent !important;
+  border: 8px solid transparent !important;
+  border-image-source: var(--img-ui-btn-walnut) !important;
+  border-image-slice: 34 44 34 44 fill !important;
+  border-image-width: 8px 12px !important;
+  border-image-repeat: stretch !important;
+  border-radius: 0 !important;
+  padding: 4px 14px !important;
+  color: #fae6bc !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9) !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55));
+}
+.btn.btn-sm {
+  font-size: 12px !important;
+  padding: 2px 10px !important;
+  border-width: 6px !important;
+  border-image-width: 6px 9px !important;
+}
+.btn .px-icon { width: 17px !important; height: 17px !important; }
+
+/* 2. Remove ALL Legacy Xmas / Pixel-Corner / Cyan-Wave Clutter */
+.prof-corner,
+.drawer-garland,
+.pirate-waves,
+.snow-cap {
+  display: none !important;
+}
+
+/* 3. Unify ALL Modals & Popovers onto 9-Slice Brass + Nocturnal Slate + Oiled Walnut */
+.auth-prompt-card,
+.settings-modal,
+.dock-popover,
+.lobby-chat-panel,
+.lobby-bottom-pop,
+.world-dock-panel,
+.edit-prof-modal,
+.sim-modal {
+  position: relative;
+  background: linear-gradient(180deg, rgba(20, 30, 44, 0.97) 0%, rgba(11, 18, 28, 0.99) 100%) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  box-shadow:
+    inset 0 10px 26px rgba(0, 0, 0, 0.55),
+    0 22px 54px rgba(0, 0, 0, 0.78) !important;
+  overflow: hidden;
+}
+
+.auth-prompt-card::after,
+.settings-modal::after,
+.dock-popover::after,
+.lobby-chat-panel::after,
+.lobby-bottom-pop::after,
+.world-dock-panel::after,
+.edit-prof-modal::after,
+.sim-modal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  border: 13px solid transparent;
+  border-image-source: var(--img-ui-panel-brass);
+  border-image-slice: 94 94 94 94;
+  border-image-width: 13px;
+  border-image-repeat: stretch;
+  pointer-events: none;
+}
+
+.settings-head,
+.pop-head,
+.pop-tabs,
+.lobby-chat-tabs,
+.world-dock-head,
+.edit-prof-head,
+.lbpop-head {
+  background:
+    linear-gradient(180deg, rgba(255, 222, 154, 0.08) 0%, rgba(12, 7, 3, 0.36) 100%),
+    var(--img-hub-walnut-grain) center / cover no-repeat,
+    #2b180d !important;
+  border-bottom: 1.5px solid #9c763e !important;
+}
+
+.auth-prompt-close,
+.pop-close,
+.drawer-close {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 8px !important;
+  border: 1.5px solid #b58a42 !important;
+  background: rgba(14, 21, 32, 0.88) !important;
+  color: #fae3aa !important;
+  display: grid !important;
+  place-items: center !important;
+  position: relative;
+  z-index: 12;
+}
+.pop-close .px-icon,
+.drawer-close .px-icon { width: 16px !important; height: 16px !important; }
+
+/* 4. Unify Waiting Room Drawer & Bottom Bar onto Oiled Walnut */
+.lobby-drawer {
+  background:
+    linear-gradient(180deg, rgba(16, 9, 5, 0.14) 0%, rgba(12, 7, 4, 0.38) 100%),
+    var(--img-hub-walnut-rail) right center / 100% 100% no-repeat,
+    #25150b !important;
+  border-right: 2.5px solid #b58a42 !important;
+  box-shadow: 12px 0 38px rgba(0, 0, 0, 0.76) !important;
+}
+.drawer-head {
+  border-bottom: 1.5px solid rgba(201, 161, 78, 0.36) !important;
+}
+.drawer-item {
+  background: rgba(14, 21, 32, 0.56) !important;
+  border: 1px solid rgba(168, 130, 68, 0.28) !important;
+  color: #ebd8b4 !important;
+  border-radius: 10px !important;
+}
+.drawer-item.active {
+  background: linear-gradient(180deg, rgba(255, 224, 134, 0.36) 0%, rgba(196, 138, 34, 0.26) 100%) !important;
+  border-color: #f0c96d !important;
+  color: #fff3cf !important;
+}
+.drawer-user-card,
+.drawer-app-btn {
+  background: rgba(14, 21, 32, 0.72) !important;
+  border: 1px solid rgba(168, 130, 68, 0.36) !important;
+}
+
+.lobby-bottom-bar {
+  background:
+    linear-gradient(180deg, rgba(255, 222, 152, 0.08) 0%, rgba(12, 7, 3, 0.44) 100%),
+    var(--img-hub-walnut-grain) center / cover no-repeat,
+    #26150b !important;
+  border-top: 2.5px solid #b88c42 !important;
+  box-shadow: 0 -8px 26px rgba(0, 0, 0, 0.72) !important;
+}
+.lobby-px-btn,
+.lobby-spec-pill,
+.lobby-top-btn {
+  background: rgba(16, 24, 36, 0.82) !important;
+  border: 1.5px solid #96723b !important;
+  border-radius: 9px !important;
+  color: #f7e4b8 !important;
+}
+.lobby-px-btn.active,
+.lobby-top-btn.active {
+  border-color: #f5cd70 !important;
+  background: rgba(223, 169, 63, 0.24) !important;
+}
+.pirate-invite-btn {
+  background: transparent !important;
+  border: 6px solid transparent !important;
+  border-image-source: var(--img-ui-btn-emerald) !important;
+  border-image-slice: 34 44 34 44 fill !important;
+  border-image-width: 6px 10px !important;
+  border-image-repeat: stretch !important;
+  color: #ffffff !important;
+  font-weight: 900 !important;
+  padding: 2px 10px !important;
+  border-radius: 0 !important;
+}
+.pirate-code-chip {
+  background: rgba(12, 20, 31, 0.92) !important;
+  border: 1.5px solid #c99d4e !important;
+  color: #ffe49c !important;
+}
+.pirate-seat {
+  background: rgba(20, 31, 46, 0.86) !important;
+  border: 1px solid rgba(154, 124, 74, 0.32) !important;
+}
+.pirate-seat.empty {
+  background: rgba(12, 19, 30, 0.56) !important;
+  border: 1px dashed rgba(154, 124, 74, 0.34) !important;
+}
+
+/* 5. Unify ALL 5 Secondary Pages (Luật chơi, Nhiệm vụ, Xếp hạng, Bạn bè, Hồ sơ) */
+.hub-page-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hub-hero,
+.prof-hero,
+.prof-card,
+.daily-grid-card,
+.rank-board-card,
+.friends-card,
+.guide-section-card {
+  position: relative !important;
+  background:
+    radial-gradient(ellipse at 18% 0%, rgba(223, 169, 63, 0.14) 0%, transparent 62%),
+    linear-gradient(180deg, rgba(20, 30, 44, 0.95) 0%, rgba(12, 19, 30, 0.98) 100%) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  box-shadow:
+    inset 0 10px 26px rgba(0, 0, 0, 0.52),
+    0 14px 32px rgba(0, 0, 0, 0.64) !important;
+  overflow: hidden;
+}
+
+.hub-hero::after,
+.prof-hero::after,
+.prof-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  border: 13px solid transparent;
+  border-image-source: var(--img-ui-panel-brass);
+  border-image-slice: 94 94 94 94;
+  border-image-width: 13px;
+  border-image-repeat: stretch;
+  pointer-events: none;
+}
+
+.hub-hero-copy h2,
+.prof-name {
+  color: #fae5b4 !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.72) !important;
+}
+.hub-kicker {
+  color: #e6c67c !important;
+}
+
+/* Unify Daily, Leaderboard, Friends & Profile cards */
+.daily-day,
+.rank-row,
+.friend-row,
+.prof-stat-box,
+.prof-match-row {
+  background: rgba(16, 25, 38, 0.88) !important;
+  border: 1.5px solid rgba(166, 128, 66, 0.36) !important;
+  border-radius: 10px !important;
+}
+.daily-day.today,
+.rank-row.is-me {
+  border-color: #f3c86b !important;
+  background: linear-gradient(180deg, rgba(223, 169, 63, 0.18) 0%, rgba(18, 28, 42, 0.94) 100%) !important;
+}
+
+/* Unify ALL Secondary Tab Bars (Profile, Guide, Popovers, Lobby Chat) */
+.prof-tabs,
+.guide-tabs {
+  padding: 4px !important;
+  border-radius: 10px !important;
+  background: linear-gradient(180deg, #0b121c 0%, #121c2a 100%) !important;
+  border: 1.5px solid rgba(166, 128, 66, 0.45) !important;
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.72) !important;
+}
+.prof-tab,
+.guide-tab,
+.pop-tab,
+.lobby-chat-tab {
+  color: #b4c4dc !important;
+  border-radius: 7px !important;
+  transition: all 180ms ease !important;
+}
+.prof-tab.active,
+.guide-tab.active,
+.pop-tab.active,
+.lobby-chat-tab.active {
+  background: linear-gradient(180deg, #ffeba6 0%, #edc055 40%, #c98820 85%, #a86a10 100%) !important;
+  color: #241203 !important;
+  font-weight: 900 !important;
+  border-color: #fff0be !important;
+  box-shadow: inset 0 1px 0 rgba(255, 252, 232, 0.72), 0 3px 8px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Unify legacy .switch checkboxes in Settings to match Tactile Brass Sliding Toggle */
+.switch .slider {
+  background: linear-gradient(180deg, #0c141f 0%, #192638 100%) !important;
+  border: 1.5px solid #7d6237 !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.8) !important;
+}
+.switch .slider::before {
+  background: radial-gradient(circle at 35% 30%, #fff2c2 0%, #e5b44e 55%, #9d681b 100%) !important;
+  border: 1px solid #ffebb3 !important;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.7) !important;
+}
+.switch input:checked + .slider {
+  background: linear-gradient(180deg, #1d7555 0%, #2ba87b 100%) !important;
+  border-color: #7eeac2 !important;
+}
+
+/* Unify Popover Menu & Mail Rows */
+.menu-item {
+  color: #f0dfba !important;
+  border-radius: 8px !important;
+}
+.menu-item:hover {
+  background: rgba(223, 169, 63, 0.16) !important;
+}
+.menu-item.danger {
+  color: #ff9c9e !important;
+}
+.mail-item,
+.pop-row {
+  background: rgba(16, 25, 38, 0.82) !important;
+  border: 1px solid rgba(166, 128, 66, 0.28) !important;
+}
+.pop-search,
+.settings-select,
+.chat-input-wrap input {
+  background: #0c141f !important;
+  border: 1.5px solid #6b5330 !important;
+  color: #f5ead4 !important;
+}
+
+/* ==========================================================================
+ * 6. Chained & Padlocked Multi-Game Cosmetic Shop Vault ("SẮP MỞ CỬA")
+ * ========================================================================== */
+.tb-shop-vault {
+  position: relative;
+  border-radius: 12px;
+  padding: 26px 22px 30px;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(223, 169, 63, 0.14) 0%, rgba(10, 16, 26, 0.96) 68%),
+    #0b121c;
+  box-shadow: inset 0 14px 36px rgba(0, 0, 0, 0.72), 0 18px 42px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+  min-height: 440px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.tb-shop-vault::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  border: 15px solid transparent;
+  border-image-source: var(--img-ui-panel-brass);
+  border-image-slice: 94 94 94 94;
+  border-image-width: 15px;
+  border-image-repeat: stretch;
+  pointer-events: none;
+}
+
+/* Dimmed Multi-Game Board-Game Boxes Showcase visible behind the Heavy Chains */
+.tb-shop-boxes-bg {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  align-items: end;
+  padding: 16px 12px 20px;
+  filter: brightness(0.56) saturate(0.74) blur(0.6px);
+  pointer-events: none;
+  user-select: none;
+}
+.tb-shop-box-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.tb-shop-box-slot img {
+  width: 100%;
+  max-width: 170px;
+  height: auto;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.85));
+}
+.tb-shop-box-slot span {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  color: #cbb58d;
+  letter-spacing: 0.3px;
+}
+
+/* Heavy Crossed Forged-Iron & Antique-Brass Chains + Padlock Overlay */
+.tb-shop-chain-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 45%, rgba(8, 12, 20, 0.22) 0%, rgba(5, 9, 15, 0.72) 85%);
+  pointer-events: none;
+}
+.tb-shop-chain-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.96;
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.88));
+  animation: tb-chain-settle 5s ease-in-out infinite;
+}
+@keyframes tb-chain-settle {
+  0%, 100% { transform: scale(1.01) translateY(0); }
+  50%      { transform: scale(1.018) translateY(-2px); }
+}
+
+/* Floating Brass Notice Plaque below the Padlock */
+.tb-shop-seal-card {
+  position: relative;
+  z-index: 8;
+  margin: -18px auto 0;
+  max-width: 470px;
+  padding: 18px 20px;
+  text-align: center;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(24, 34, 49, 0.95) 0%, rgba(12, 18, 28, 0.98) 100%);
+  border: 2px solid #b88e44;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 174, 0.28),
+    0 16px 38px rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.tb-shop-seal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(152, 29, 34, 0.34);
+  border: 1.5px solid #e06a6e;
+  color: #ffd7c4;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+}
+.tb-shop-seal-badge .px-icon { width: 15px !important; height: 15px !important; }
+.tb-shop-seal-card h3 {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2.8vw, 22px);
+  color: #fae3a8;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+.tb-shop-seal-card p {
+  margin: 0 0 6px;
+  font-family: var(--font-body);
+  font-size: var(--type-caption);
+  color: #c2d1e6;
+  line-height: 1.48;
+}
+
+@media (max-width: 760px) {
+  .tb-shop-vault { min-height: 410px; padding: 18px 14px 22px; }
+  .tb-shop-boxes-bg {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 8px 4px 14px;
+  }
+  .tb-shop-box-slot img { max-width: 116px; }
+  .tb-shop-chain-img { object-fit: contain; transform: scale(1.22); }
+  .tb-shop-seal-card { margin-top: 8px; padding: 14px 14px; }
+}
+
+/* ==========================================================================
+ * 7. Larger Carved TỤ BÀN Header · Multi-Game Animated Hero Carousel ·
+ *    Wax-Seal HOT Image · 2-Tier Wide Wood Cabinet · Brass Shelf Slider ·
+ *    Silky Mobile Filter Swipe
+ * ========================================================================== */
+
+/* A. Bigger, bolder carved TỤ BÀN header logo (no mascot clutter on header) */
+.tb-top-mascot { display: none !important; }
+.tb-wordmark-img {
+  height: 36px !important;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.9)) !important;
+}
+@media (max-width: 760px) {
+  .tb-wordmark-img { height: 31px !important; }
+}
+
+/* B. Animated Multi-Game Hero Carousel (Ken Burns Motion + Drifting Mist/Embers + Video Slot) */
+.tb-hero-spotlight {
+  position: relative;
+  background: #0d1624 !important;
+}
+.tb-hero-media-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.tb-hero-bg-img,
+.tb-hero-bg-video {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  object-position: right center;
+  will-change: transform;
+  animation: tb-hero-kenburns 16s ease-in-out infinite alternate;
+}
+@keyframes tb-hero-kenburns {
+  0%   { transform: scale(1.0) translate3d(0%, 0%, 0); }
+  50%  { transform: scale(1.07) translate3d(-1.8%, -1.0%, 0); }
+  100% { transform: scale(1.03) translate3d(0.8%, 0.6%, 0); }
+}
+
+/* Atmospheric dark left vignette + living drifting fog/embers overlay */
+.tb-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(10, 17, 28, 0.95) 0%, rgba(10, 17, 28, 0.78) 40%, rgba(10, 17, 28, 0.16) 72%, rgba(10, 17, 28, 0.12) 100%);
+  pointer-events: none;
+}
+.tb-hero-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 36% at 72% 85%, rgba(255, 198, 98, 0.14) 0%, transparent 70%),
+    radial-gradient(circle 2px at 66% 32%, rgba(255, 226, 150, 0.7) 0%, transparent 100%),
+    radial-gradient(circle 2.5px at 78% 58%, rgba(255, 212, 128, 0.6) 0%, transparent 100%),
+    radial-gradient(circle 2px at 86% 24%, rgba(220, 238, 255, 0.65) 0%, transparent 100%),
+    radial-gradient(circle 1.8px at 54% 72%, rgba(255, 218, 138, 0.55) 0%, transparent 100%);
+  animation: tb-hero-embers 7s ease-in-out infinite alternate;
+}
+@keyframes tb-hero-embers {
+  0%   { transform: translate3d(0, 6px, 0); opacity: 0.55; }
+  100% { transform: translate3d(-10px, -12px, 0); opacity: 0.95; }
+}
+
+/* Custom Hand-Painted Crimson Wax-Seal HOT Badge Image */
+.tb-wax-hot-img {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 6;
+  width: 62px;
+  height: auto;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.75));
+  transform: rotate(6deg);
+  pointer-events: none;
+  animation: tb-hot-breathe 3.6s ease-in-out infinite;
+}
+@keyframes tb-hot-breathe {
+  0%, 100% { transform: rotate(6deg) scale(1); }
+  50%      { transform: rotate(8deg) scale(1.05); }
+}
+
+/* Carousel Controls (Brass Arrows + Slide Dots) */
+.tb-hero-nav-row {
+  position: absolute;
+  right: 22px;
+  bottom: 16px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tb-hero-arrow {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid #c69a4a;
+  background: rgba(14, 21, 33, 0.85);
+  color: #fae3a8;
+  font-size: 13px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+.tb-hero-arrow:hover { border-color: #fff0be; transform: scale(1.08); }
+.tb-hero-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(12, 19, 30, 0.78);
+  border: 1px solid rgba(198, 154, 74, 0.45);
+}
+.tb-hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(180, 196, 220, 0.4);
+  cursor: pointer;
+  padding: 0;
+  transition: width 220ms cubic-bezier(0.34, 1.46, 0.64, 1), background 180ms ease;
+}
+.tb-hero-dot.active {
+  width: 22px;
+  background: linear-gradient(90deg, #ffeba6 0%, #dfa032 100%);
+}
+
+/* C. Silky Horizontal Touch Swipe for Category Filter Pills on Mobile & Desktop */
+.tb-hub-main,
+.tb-shelf-section,
+.tb-shelf-head {
+  min-width: 0;
+  max-width: 100%;
+}
+.tb-cat-pills {
+  display: flex;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  max-width: 100%;
+  min-width: 0;
+  scrollbar-width: none;
+  touch-action: pan-x !important;
+  -webkit-overflow-scrolling: touch !important;
+  scroll-snap-type: x proximity;
+  padding: 2px 18px 4px 2px;
+}
+.tb-cat-pills::-webkit-scrollbar { display: none; }
+.tb-cat-pills > button,
+.tb-cat-pill {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  touch-action: pan-x !important;
+  scroll-snap-align: start;
+}
+
+/* Keep Hero carousel nav & badges crisply layered above animated scrim */
+.tb-banner-nav {
+  z-index: 6 !important;
+}
+.tb-box-hot-seal {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  z-index: 4;
+  width: 38px !important;
+  height: auto !important;
+  max-width: 38px !important;
+  pointer-events: none;
+  transform: rotate(7deg);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.78));
+}
+.tb-plaque-item .tb-box-cta-hint {
+  margin-top: 2px;
+}
+.tb-tier-empty {
+  padding: 18px 12px;
+  text-align: center;
+  color: #8fa5c2;
+  font-size: 13px;
+}
+
+/* D. Wide 2-Tier Oiled-Walnut Showcase Cabinet (Tier 1: Board Game Boxes · Tier 2: Party & Board Plaques) */
+.tb-cabinet-wrap {
+  position: relative;
+  border-radius: 10px;
+  background:
+    radial-gradient(ellipse 76% 42% at 50% 0%, rgba(242, 188, 92, 0.15) 0%, transparent 66%),
+    linear-gradient(180deg, rgba(16, 24, 36, 0.84) 0%, rgba(10, 16, 25, 0.96) 100%);
+  box-shadow: inset 0 14px 34px rgba(0, 0, 0, 0.65), 0 18px 38px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+  padding: 16px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.tb-cabinet-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  border: 14px solid transparent;
+  border-image-source: var(--img-ui-panel-brass);
+  border-image-slice: 94 94 94 94;
+  border-image-width: 14px;
+  border-image-repeat: stretch;
+  pointer-events: none;
+}
+
+.tb-tier-block {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+.tb-tier-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 0 4px;
+}
+.tb-tier-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: #f4d898;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+.tb-tier-label small {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  color: #93a8c4;
+  letter-spacing: 0;
+}
+
+.tb-tier-arrows {
+  display: inline-flex;
+  gap: 6px;
+}
+.tb-shelf-nav-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1.5px solid #9f793c;
+  background: linear-gradient(180deg, #3c2615 0%, #211309 100%);
+  color: #fae3a8;
+  font-size: 12px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 232, 174, 0.25), 0 3px 6px rgba(0, 0, 0, 0.55);
+}
+.tb-shelf-nav-btn:hover { border-color: #f5cd70; filter: brightness(1.12); }
+
+/* Tier 1 Horizontal Scrollable Collector Box Shelf (All 7 3D Boxes!) */
+.tb-cabinet-scroll {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  gap: 14px;
+  padding: 10px 8px 10px;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  touch-action: pan-x !important;
+  -webkit-overflow-scrolling: touch !important;
+  scroll-snap-type: x proximity;
+}
+.tb-cabinet-scroll::-webkit-scrollbar { display: none; }
+
+.tb-cabinet-scroll .tb-box-item {
+  flex: 0 0 144px !important;
+  min-width: 144px !important;
+  scroll-snap-align: start;
+  touch-action: pan-x !important;
+}
+.tb-cabinet-scroll .tb-box-item img {
+  max-width: 142px;
+}
+
+/* Tier 2 Sculpted 3D Minigame & Board Plaques (Distinct Wide Showcase Format!) */
+.tb-tier2-panel {
+  padding-top: 12px;
+  border-top: 1.5px dashed rgba(182, 144, 78, 0.28);
+}
+.tb-plaque-item {
+  position: relative;
+  flex: 0 0 212px;
+  min-width: 212px;
+  padding: 6px 8px 4px;
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  scroll-snap-align: start;
+  touch-action: pan-x !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
+}
+.tb-plaque-item img {
+  width: 100%;
+  height: 152px;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.82));
+}
+.tb-plaque-item:hover {
+  transform: translateY(-9px) scale(1.045);
+  filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 16px rgba(242, 198, 96, 0.45));
+}
+
+/* Custom Forged Brass Wooden Shelf Slider Track underneath each Wooden Ledge */
+.tb-wood-ledge-rail {
+  position: relative;
+  height: 22px;
+  margin: -4px -16px 0;
+  background:
+    linear-gradient(180deg, rgba(255, 224, 156, 0.14) 0%, rgba(14, 7, 3, 0.5) 100%),
+    var(--img-hub-walnut-grain) center / cover no-repeat,
+    #311b0d;
+  border-top: 2px solid #c49648;
+  border-bottom: 1.5px solid #4d3017;
+  box-shadow: inset 0 1.5px 0 rgba(255, 236, 182, 0.36), 0 6px 14px rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+}
+
+.tb-brass-slider-track {
+  position: relative;
+  width: min(320px, 78%);
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #120904 0%, #24140a 100%);
+  border: 1px solid rgba(196, 150, 72, 0.45);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9);
+  cursor: pointer;
+}
+.tb-brass-slider-thumb {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  height: 9px;
+  width: 36%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff0b8 0%, #e5b248 52%, #9a6416 100%);
+  border: 1px solid #fff3c6;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.85), 0 0 8px rgba(242, 198, 96, 0.38);
+  transition: left 90ms ease-out, width 140ms ease;
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .tb-hero-scrim {
+    background: linear-gradient(180deg, rgba(10, 17, 28, 0.14) 0%, rgba(10, 17, 28, 0.86) 72%, rgba(10, 17, 28, 0.96) 100%);
+  }
+  .tb-hero-bg-img { object-position: center top; }
+  .tb-wax-hot-img { width: 52px; top: 8px; right: 10px; }
+  .tb-hero-nav-row { right: 14px; bottom: 12px; gap: 6px; }
+  .tb-hero-arrow { width: 26px; height: 26px; font-size: 11px; }
+  .tb-cabinet-wrap { padding: 14px 12px 12px; }
+  .tb-cabinet-wrap::after { border-width: 11px; border-image-width: 11px; }
+  .tb-cabinet-scroll .tb-box-item { flex: 0 0 116px !important; min-width: 116px !important; }
+  .tb-plaque-item { flex: 0 0 168px; min-width: 168px; }
+  .tb-plaque-item img { height: 120px; }
+  .tb-wood-ledge-rail { margin: -4px -12px 0; }
+}
+
+
+
+
+/* ==========================================================================
+ * 8. Studio Material Variety (Zero Wood-Grain Repetition) ·
+ *    4 Individually Sculpted Button Renders · Create Modal Expansions ·
+ *    Return-to-Room Bar · Zero-Overlap Waiting Room & Room Chat (Desktop + Mobile)
+ * ========================================================================== */
+
+/* A. 4 Dedicated Hand-Painted Sculpted Button Plates (512x~190 RGBA WebP) */
+.tb-btn-gold,
+.pirate-start-btn.btn-gold {
+  background: transparent !important;
+  border: 9px solid transparent !important;
+  border-image-source: var(--img-btn-start-gold) !important;
+  border-image-slice: 46 82 46 82 fill !important;
+  border-image-width: 9px 16px !important;
+  border-image-repeat: stretch !important;
+  border-radius: 0 !important;
+  color: #241203 !important;
+  text-shadow: 0 1px 0 rgba(255, 244, 198, 0.72) !important;
+  font-weight: 900 !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.56));
+  transition: transform 0.14s ease, filter 0.14s ease !important;
+}
+.tb-btn-gold:hover,
+.pirate-start-btn.btn-gold:hover {
+  filter: brightness(1.07) drop-shadow(0 7px 14px rgba(242, 194, 88, 0.36));
+  transform: translateY(-1px);
+}
+.tb-btn-gold:active,
+.pirate-start-btn.btn-gold:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.tb-btn-crimson,
+.lobby-leave-btn {
+  background: transparent !important;
+  border: 9px solid transparent !important;
+  border-image-source: var(--img-btn-leave-crimson) !important;
+  border-image-slice: 46 82 46 82 fill !important;
+  border-image-width: 9px 15px !important;
+  border-image-repeat: stretch !important;
+  border-radius: 0 !important;
+  color: #fff2ee !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9) !important;
+  font-weight: 900 !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 4px 9px rgba(0, 0, 0, 0.65));
+  transition: transform 0.14s ease, filter 0.14s ease !important;
+}
+.tb-btn-crimson:hover,
+.lobby-leave-btn:hover {
+  filter: brightness(1.09) drop-shadow(0 6px 14px rgba(196, 46, 54, 0.42));
+  transform: translateY(-1px);
+}
+
+.tb-btn-emerald,
+.pirate-invite-btn,
+.pirate-start-btn.btn-teal,
+.tb-wr-chat-send {
+  background: transparent !important;
+  border: 8px solid transparent !important;
+  border-image-source: var(--img-btn-invite-teal) !important;
+  border-image-slice: 46 82 46 82 fill !important;
+  border-image-width: 8px 14px !important;
+  border-image-repeat: stretch !important;
+  border-radius: 0 !important;
+  color: #f4fff9 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.88) !important;
+  font-weight: 900 !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.56));
+  transition: transform 0.14s ease, filter 0.14s ease !important;
+}
+.tb-btn-emerald:hover,
+.pirate-invite-btn:hover,
+.pirate-start-btn.btn-teal:hover,
+.tb-wr-chat-send:hover {
+  filter: brightness(1.09) drop-shadow(0 6px 12px rgba(56, 206, 148, 0.35));
+  transform: translateY(-1px);
+}
+
+.tb-btn-brass-ghost,
+.pirate-privacy-btn,
+.pirate-code-chip {
+  background: transparent !important;
+  border: 7px solid transparent !important;
+  border-image-source: var(--img-btn-slate-steel) !important;
+  border-image-slice: 46 82 46 82 fill !important;
+  border-image-width: 7px 13px !important;
+  border-image-repeat: stretch !important;
+  border-radius: 0 !important;
+  color: #f4e2ba !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9) !important;
+  font-weight: 800 !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 3px 7px rgba(0, 0, 0, 0.55));
+  transition: transform 0.14s ease, filter 0.14s ease !important;
+}
+.tb-btn-brass-ghost:hover,
+.pirate-privacy-btn:hover,
+.pirate-code-chip:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+/* B. Distinct Architectural Material Surfaces (Ship-Deck Teak · Slate Leather · Parlor Baize) */
+.tb-create-modal {
+  width: min(460px, 100%) !important;
+  max-height: min(90dvh, 760px);
+  display: flex;
+  flex-direction: column;
+  background:
+    linear-gradient(180deg, rgba(14, 21, 33, 0.38) 0%, rgba(9, 14, 23, 0.62) 100%),
+    var(--img-mat-slate-brass) center / cover no-repeat,
+    #111a27 !important;
+}
+.tb-modal-head {
+  background:
+    linear-gradient(180deg, rgba(16, 12, 9, 0.22) 0%, rgba(10, 7, 5, 0.56) 100%),
+    var(--img-mat-ship-teak) center / cover no-repeat,
+    #251b14 !important;
+  flex-shrink: 0;
+}
+.tb-modal-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  flex: 1 1 auto;
+}
+.tb-modal-foot {
+  background: rgba(9, 14, 22, 0.72);
+  border-top: 1px solid rgba(182, 144, 78, 0.34);
+  flex-shrink: 0;
+}
+
+/* Create Table Modal: Expansion Deck Switcher (Parlor Baize Inlay) */
+.tb-exp-box {
+  border-radius: 11px;
+  padding: 10px 12px;
+  background:
+    linear-gradient(180deg, rgba(8, 22, 20, 0.45) 0%, rgba(7, 18, 17, 0.72) 100%),
+    var(--img-mat-parlor-felt) center / cover no-repeat,
+    #102724;
+  border: 1.5px solid rgba(178, 142, 76, 0.42);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tb-exp-box-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tb-exp-box-head .tb-field-lbl {
+  margin: 0;
+  color: #f4dfae;
+}
+.tb-exp-summary-pill {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(242, 198, 96, 0.16);
+  border: 1px solid rgba(242, 198, 96, 0.52);
+  color: #fae09e;
+  white-space: nowrap;
+}
+.tb-exp-mode-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tb-exp-toggle-chip {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(154, 174, 188, 0.32);
+  background: rgba(11, 20, 28, 0.78);
+  color: #c7d9e4;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease, transform 120ms ease;
+}
+.tb-exp-toggle-chip:hover {
+  border-color: #e8be62;
+  color: #fff3d2;
+}
+.tb-exp-toggle-chip.active {
+  background: linear-gradient(180deg, rgba(244, 202, 102, 0.26) 0%, rgba(182, 128, 32, 0.3) 100%);
+  border-color: #f6cf70;
+  color: #fff2c8;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+.tb-exp-toggle-chip.locked {
+  background: linear-gradient(180deg, rgba(48, 168, 126, 0.28) 0%, rgba(26, 102, 78, 0.34) 100%);
+  border-color: #4bd19e;
+  color: #dcfff0;
+  cursor: default;
+}
+.tb-exp-list-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 126px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+/* C. Floating Return-to-Waiting-Room Bar (when browsing Sảnh / Cửa Hàng while still seated in a room) */
+.tb-return-room-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 14px;
+  margin-bottom: 12px;
+  border-radius: 11px;
+  background:
+    linear-gradient(90deg, rgba(14, 34, 32, 0.92) 0%, rgba(16, 26, 40, 0.94) 100%),
+    var(--img-mat-parlor-felt) center / cover no-repeat;
+  border: 1.5px solid #d4a64c;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 232, 174, 0.28);
+  flex-wrap: wrap;
+}
+.tb-return-room-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #f5e6c4;
+  font-weight: 700;
+}
+.tb-return-room-code {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(242, 198, 96, 0.2);
+  border: 1px solid rgba(242, 198, 96, 0.6);
+  color: #ffe59e;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+.tb-return-room-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.tb-return-room-actions button {
+  padding: 3px 12px !important;
+  font-size: 12px !important;
+  min-height: 32px !important;
+}
+
+/* D. Completely Redesigned Waiting Room (Zero-Overlap Desktop 2-Col + Mobile Clean Stack) */
+.pirate-lobby-scene {
+  position: relative;
+  min-height: 100dvh;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 0 !important;
+  overflow-x: clip;
+}
+
+/* Waiting Room Topbar: Weathered Maritime Ship-Deck Teak (distinct from Hub walnut!) */
+.pirate-lobby-scene .lobby-topbar {
+  position: sticky !important;
+  top: 0;
+  z-index: 30;
+  width: 100%;
+  height: 56px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background:
+    linear-gradient(180deg, rgba(16, 13, 10, 0.2) 0%, rgba(10, 8, 6, 0.52) 100%),
+    var(--img-mat-ship-teak) center / cover no-repeat,
+    #241c15 !important;
+  border-bottom: 2px solid #b58a42 !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.68) !important;
+  flex-shrink: 0;
+}
+
+/* 2-Column Waiting Room Stage */
+.tb-wr-stage {
+  position: relative;
+  z-index: 4;
+  flex: 1 1 auto;
+  width: min(1060px, 100%);
+  margin: 0 auto;
+  padding: 16px 16px 94px !important;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.tb-wr-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Seat Room Card: Calm Matte Midnight Navy-Slate Leather */
+.pirate-room-card {
+  position: relative;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  border-radius: 12px !important;
+  padding: 16px 16px 14px !important;
+  background:
+    linear-gradient(180deg, rgba(14, 22, 34, 0.34) 0%, rgba(9, 15, 24, 0.64) 100%),
+    var(--img-mat-slate-brass) center / cover no-repeat,
+    #131c2b !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 232, 174, 0.16) !important;
+}
+
+.pirate-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(188, 152, 86, 0.28);
+}
+.pirate-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.pirate-privacy-btn {
+  padding: 2px 10px !important;
+  font-size: 12.5px !important;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.pirate-card-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.pirate-count {
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(9, 15, 24, 0.85);
+  border: 1.5px solid rgba(196, 154, 76, 0.55);
+  color: #fae09e;
+  font-weight: 900;
+  font-size: 12.5px;
+}
+
+.pirate-seat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.pirate-seat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: rgba(12, 20, 32, 0.78) !important;
+  border: 1px solid rgba(164, 134, 80, 0.28) !important;
+  min-height: 48px;
+}
+.pirate-seat.host {
+  background: linear-gradient(90deg, rgba(223, 169, 63, 0.14) 0%, rgba(14, 22, 34, 0.86) 65%) !important;
+  border-color: rgba(240, 198, 98, 0.52) !important;
+}
+.pirate-seat.empty {
+  justify-content: flex-start;
+  background: rgba(10, 16, 26, 0.45) !important;
+  border: 1px dashed rgba(148, 168, 194, 0.24) !important;
+  color: #7c92ad;
+}
+.pirate-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(188, 152, 86, 0.28);
+}
+.pirate-code-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pirate-code-lbl {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.9px;
+  color: #a8b9d0;
+}
+.pirate-code-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 11px !important;
+  font-size: 13px !important;
+  letter-spacing: 1px;
+}
+.pirate-start-btn {
+  min-width: 126px;
+  min-height: 42px;
+  padding: 4px 16px !important;
+  font-size: 13.5px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Waiting Room Expansion Deck Tray: Dark Sea-Emerald Parlor Baize */
+.pirate-exp-wrap {
+  border-radius: 12px;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(7, 22, 20, 0.44) 0%, rgba(6, 17, 16, 0.72) 100%),
+    var(--img-mat-parlor-felt) center / cover no-repeat,
+    #0e2421;
+  border: 1.5px solid rgba(182, 144, 78, 0.48);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.56);
+}
+.pirate-exp-toggle {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 11px 14px !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #f6e2b4 !important;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+}
+.pirate-exp-drawer {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 12px 12px !important;
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid rgba(182, 144, 78, 0.24) !important;
+  padding-top: 10px !important;
+}
+
+/* Dedicated Waiting Room Chat Panel (Docked Side-by-Side on Desktop, Clean Stacked Card on Mobile — ZERO Overlap!) */
+.tb-wr-chat-panel {
+  position: relative !important;
+  inset: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: 100% !important;
+  min-width: 0;
+  height: 520px;
+  max-height: calc(100dvh - 165px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px !important;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(8, 22, 20, 0.52) 0%, rgba(7, 16, 18, 0.82) 100%),
+    var(--img-mat-parlor-felt) center / cover no-repeat,
+    #0e2220 !important;
+  border: 1.5px solid rgba(190, 152, 82, 0.55) !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 232, 174, 0.18) !important;
+}
+.tb-wr-chat-panel .lobby-chat-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  background:
+    linear-gradient(180deg, rgba(16, 12, 9, 0.34) 0%, rgba(10, 8, 6, 0.62) 100%),
+    var(--img-mat-ship-teak) center / cover no-repeat,
+    #231a13;
+  border-bottom: 1.5px solid rgba(190, 152, 82, 0.45);
+}
+.tb-wr-chat-panel .lobby-chat-tab {
+  flex: 1 1 0;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(174, 140, 84, 0.32);
+  background: rgba(12, 20, 30, 0.68);
+  color: #b7c8dc;
+  font-size: 12.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.tb-wr-chat-panel .lobby-chat-tab.active {
+  background: linear-gradient(180deg, rgba(244, 202, 102, 0.28) 0%, rgba(182, 128, 32, 0.34) 100%);
+  border-color: #f5cd70;
+  color: #fff3cf;
+}
+.tb-wr-chat-panel .lobby-chat-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overscroll-behavior: contain;
+}
+.tb-wr-chat-panel .lobby-chat-msg {
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: rgba(10, 19, 26, 0.72);
+  border: 1px solid rgba(164, 140, 92, 0.22);
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #e8f1fa;
+  word-break: break-word;
+}
+.tb-wr-chat-panel .lobby-chat-msg b {
+  color: #f6d47e;
+  margin-right: 6px;
+}
+.tb-wr-chat-panel .lobby-chat-sys {
+  font-size: 11.5px;
+  color: #8fd2bc;
+  text-align: center;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(20, 56, 48, 0.55);
+}
+.tb-wr-chat-panel .lobby-chat-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: rgba(8, 16, 20, 0.85);
+  border-top: 1px solid rgba(182, 144, 78, 0.32);
+}
+.tb-wr-chat-panel .chat-input-wrap {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  background: rgba(13, 23, 33, 0.92);
+  border: 1.5px solid rgba(174, 140, 84, 0.42);
+  border-radius: 9px;
+  padding: 2px 6px 2px 10px;
+}
+.tb-wr-chat-panel #lobby-chat-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #f4f7fb;
+  font-size: 13px;
+  height: 34px;
+}
+.tb-wr-chat-send {
+  padding: 3px 14px !important;
+  min-height: 38px;
+  font-size: 12.5px !important;
+  flex-shrink: 0;
+}
+
+/* E. Synchronized Waiting Room Bottom Action Bar (Ship-Deck Teak + Evenly Spaced Mobile-Safe Controls) */
+.pirate-lobby-scene .lobby-bottom-bar {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 40;
+  width: 100%;
+  min-height: 62px;
+  padding: 8px 14px max(10px, env(safe-area-inset-bottom)) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  background:
+    linear-gradient(180deg, rgba(18, 14, 10, 0.25) 0%, rgba(10, 7, 5, 0.62) 100%),
+    var(--img-mat-ship-teak) center / cover no-repeat,
+    #211912 !important;
+  border-top: 2px solid #b88c42 !important;
+  box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.78) !important;
+}
+.lobby-leave-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  min-height: 42px !important;
+  padding: 4px 14px !important;
+  font-size: 13px !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+.lobby-bottom-tools {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 7px !important;
+  flex-wrap: nowrap !important;
+  min-width: 0;
+}
+.lobby-spec-pill {
+  height: 40px !important;
+  min-width: 52px !important;
+  padding: 0 10px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  font-size: 12.5px !important;
+  font-weight: 900 !important;
+  flex-shrink: 0 !important;
+}
+.lobby-px-btn {
+  position: relative;
+  width: 40px !important;
+  height: 40px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+/* Mobile Responsive Polish (Portrait 9:16 — ZERO Overlap, Clean Touch Targets) */
+@media (max-width: 860px) {
+  .tb-wr-stage {
+    grid-template-columns: 1fr;
+    padding: 12px 10px 90px !important;
+    gap: 12px;
+  }
+  .tb-wr-chat-panel {
+    height: 310px;
+    max-height: none;
+  }
+  .tb-wr-chat-panel.is-collapsed-mobile {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .pirate-room-card {
+    padding: 13px 12px 12px !important;
+  }
+  .pirate-card-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .pirate-code-wrap {
+    justify-content: space-between;
+  }
+  .pirate-start-btn {
+    width: 100%;
+  }
+  .pirate-lobby-scene .lobby-bottom-bar {
+    padding: 8px 8px max(10px, env(safe-area-inset-bottom)) !important;
+    gap: 6px !important;
+  }
+  .lobby-leave-btn {
+    padding: 3px 10px !important;
+    font-size: 12px !important;
+    min-height: 38px !important;
+  }
+  .lobby-bottom-tools {
+    gap: 5px !important;
+  }
+  .lobby-spec-pill {
+    height: 36px !important;
+    min-width: 44px !important;
+    padding: 0 7px !important;
+    font-size: 11.5px !important;
+  }
+  .lobby-px-btn {
+    width: 36px !important;
+    height: 36px !important;
+  }
+}
+
+
+/* ==========================================================================
+ * 9. Wider Slider-Free 2-Tier Cabinet · Crisp Native Vietnamese Headings ·
+ *    Sculpted Worn-Wood Menu Button · Bespoke Currencies & Capsules ·
+ *    Upgraded Quick Cards, Category Pills & Ship-Teak Mobile Bottom Nav Dock
+ * ========================================================================== */
+
+/* A. Fix Vietnamese Diacritics & Color Glitch on "KHO GAME TỤ BÀN" & Section Headings */
+.tb-shelf-heading,
+.tb-tier-label,
+.tb-board-head h3 {
+  font-family: 'Be Vietnam Pro', 'Plus Jakarta Sans', system-ui, sans-serif !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.4px !important;
+}
+.tb-shelf-heading {
+  color: #f6ead0 !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.88) !important;
+}
+.tb-shelf-heading span {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  -webkit-text-fill-color: #ffd978 !important;
+  color: #ffd978 !important;
+  text-shadow: 0 2px 7px rgba(0, 0, 0, 0.92), 0 0 12px rgba(245, 198, 86, 0.35) !important;
+  filter: none !important;
+}
+.tb-tier-label span {
+  color: #fae0a2 !important;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.88) !important;
+}
+
+/* B. Wider, Cleaner 2-Tier Cabinet (ZERO Sliders, ZERO Cluttered Arrows, More Room for 3D Boxes!) */
+.tb-cabinet-wrap {
+  padding: 14px 10px 10px !important;
+  gap: 14px !important;
+}
+.tb-tier-head {
+  margin-bottom: 6px !important;
+  padding: 0 6px !important;
+}
+.tb-cabinet-scroll {
+  gap: 14px !important;
+  padding: 8px 6px 12px !important;
+}
+.tb-cabinet-scroll .tb-box-item {
+  flex: 0 0 160px !important;
+  min-width: 160px !important;
+}
+.tb-cabinet-scroll .tb-box-item img {
+  max-width: 158px !important;
+}
+.tb-plaque-item {
+  flex: 0 0 234px !important;
+  min-width: 234px !important;
+}
+.tb-plaque-item img {
+  height: 162px !important;
+}
+
+/* Slim, clean beveled wooden display lip (replaces bulky slider track) */
+.tb-shelf-ledge-clean {
+  height: 10px;
+  margin: -4px -10px 0;
+  background:
+    linear-gradient(180deg, rgba(255, 224, 156, 0.22) 0%, rgba(14, 8, 4, 0.56) 100%),
+    var(--img-mat-ship-teak) center / cover no-repeat,
+    #2b1b10;
+  border-top: 2px solid #c69848;
+  border-bottom: 1.5px solid #482e18;
+  box-shadow: inset 0 1px 0 rgba(255, 238, 186, 0.38), 0 5px 12px rgba(0, 0, 0, 0.62);
+}
+
+/* C. Bespoke Sculpted Worn-Wood Square Menu Button (Top-Left) */
+.tb-mobile-menu-btn,
+#btn-lobby-menu {
+  width: 42px !important;
+  height: 42px !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+.tb-mobile-menu-btn:hover,
+#btn-lobby-menu:hover {
+  transform: translateY(-1px) scale(1.04);
+  filter: brightness(1.08);
+}
+.tb-mobile-menu-btn:active,
+#btn-lobby-menu:active {
+  transform: scale(0.95);
+}
+.tb-menu-wood-ico {
+  width: 40px !important;
+  height: 40px !important;
+  object-fit: contain !important;
+  display: block;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.72));
+}
+
+/* D. Bespoke Currency Icons (Xu Vàng Tụ Bàn + Kim Cương Sapphire) & Sculpted Wood-Brass Wallet Capsule */
+.tb-currency-ico {
+  width: 23px !important;
+  height: 23px !important;
+  object-fit: contain !important;
+  display: inline-block;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.78));
+}
+.tb-currency-sapphire {
+  filter: drop-shadow(0 2px 5px rgba(56, 178, 255, 0.45)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.8));
+}
+.tb-wallet-group {
+  gap: 8px !important;
+}
+.tb-wallet-pill {
+  background: transparent !important;
+  border: 8px solid transparent !important;
+  border-image-source: var(--img-wallet-capsule) !important;
+  border-image-slice: 44 68 44 68 fill !important;
+  border-image-width: 8px 14px !important;
+  border-image-repeat: stretch !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 1px 8px 1px 4px !important;
+  min-height: 36px;
+  gap: 6px !important;
+  color: #fff3d2 !important;
+  font-family: 'Be Vietnam Pro', sans-serif !important;
+  font-weight: 900 !important;
+  font-size: 13px !important;
+  font-variant-numeric: tabular-nums;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.68));
+  transition: transform 0.14s ease, filter 0.14s ease !important;
+}
+.tb-wallet-pill:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08) drop-shadow(0 5px 10px rgba(242, 198, 96, 0.34));
+}
+
+/* E. Upgraded Quick Action Plaques on Sảnh (Chơi Nhanh · Phòng Riêng · Xếp Hạng · Cửa Hàng) */
+.tb-quick-strip {
+  gap: 8px !important;
+}
+.tb-quick-card {
+  background: transparent !important;
+  border: 10px solid transparent !important;
+  border-image-source: var(--img-quick-secondary) !important;
+  border-image-slice: 44 58 44 58 fill !important;
+  border-image-width: 10px 14px !important;
+  border-image-repeat: stretch !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 6px 8px !important;
+  min-height: 60px;
+  gap: 9px !important;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.58));
+  transition: transform 0.15s ease, filter 0.15s ease !important;
+}
+.tb-quick-card.is-primary {
+  background: transparent !important;
+  border-image-source: var(--img-quick-primary) !important;
+}
+.tb-quick-card:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08) drop-shadow(0 8px 16px rgba(242, 194, 88, 0.3));
+}
+.tb-quick-card:active {
+  transform: translateY(1px) scale(0.985);
+}
+.tb-quick-ico {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 8px !important;
+  background: rgba(9, 15, 24, 0.72) !important;
+  border: 1.5px solid rgba(214, 168, 84, 0.55) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 232, 174, 0.22);
+}
+.tb-quick-copy b {
+  font-family: 'Be Vietnam Pro', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  color: #fff3d2 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.88);
+}
+.tb-quick-copy small {
+  font-size: 10.5px !important;
+  color: #c2d2e4 !important;
+}
+
+/* F. Upgraded Sculpted Category Filter Pills (Tất cả · Ẩn vai · Game bài · Board game · Tiệc vui · Cổ điển) */
+.tb-cat-pills {
+  gap: 6px !important;
+  padding: 2px 12px 4px 2px !important;
+}
+.tb-cat-pill {
+  background: transparent !important;
+  border: 7px solid transparent !important;
+  border-image-source: var(--img-pill-wood) !important;
+  border-image-slice: 36 58 36 58 fill !important;
+  border-image-width: 7px 14px !important;
+  border-image-repeat: stretch !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 2px 10px !important;
+  min-height: 34px;
+  font-family: 'Be Vietnam Pro', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  color: #e9d9ba !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9) !important;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+  transition: transform 0.14s ease, filter 0.14s ease, color 0.14s ease !important;
+}
+.tb-cat-pill:hover {
+  color: #fff6dc !important;
+  filter: brightness(1.1) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.65));
+}
+.tb-cat-pill.active {
+  background: transparent !important;
+  border-image-source: var(--img-pill-gold) !important;
+  color: #241203 !important;
+  text-shadow: 0 1px 0 rgba(255, 246, 204, 0.72) !important;
+  font-weight: 900 !important;
+  filter: drop-shadow(0 4px 9px rgba(242, 194, 88, 0.35));
+}
+
+/* G. Upgraded Mobile Bottom Navigation System (Ship-Deck Teak Wood + Sculpted Active Tab Cradle) */
+@media (max-width: 760px) {
+  .tb-cabinet-wrap {
+    padding: 10px 4px 8px !important;
+    border-radius: 10px !important;
+  }
+  .tb-cabinet-wrap::after {
+    border-width: 9px !important;
+    border-image-width: 9px !important;
+  }
+  .tb-cabinet-scroll {
+    gap: 10px !important;
+    padding: 6px 4px 10px !important;
+  }
+  .tb-cabinet-scroll .tb-box-item {
+    flex: 0 0 138px !important;
+    min-width: 138px !important;
+  }
+  .tb-cabinet-scroll .tb-box-item img {
+    max-width: 136px !important;
+  }
+  .tb-plaque-item {
+    flex: 0 0 192px !important;
+    min-width: 192px !important;
+  }
+  .tb-plaque-item img {
+    height: 138px !important;
+  }
+  .tb-shelf-ledge-clean {
+    margin: -4px -4px 0;
+  }
+  .tb-quick-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+  }
+  .tb-quick-card {
+    border-width: 8px !important;
+    border-image-width: 8px 11px !important;
+    padding: 5px 6px !important;
+    min-height: 54px;
+  }
+  .tb-wallet-pill {
+    border-width: 7px !important;
+    border-image-width: 7px 11px !important;
+    padding: 0 6px 0 3px !important;
+    min-height: 32px;
+    font-size: 12px !important;
+  }
+  .tb-currency-ico {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  .tb-mobile-bottom-nav {
+    background:
+      linear-gradient(180deg, rgba(16, 12, 9, 0.24) 0%, rgba(9, 7, 5, 0.68) 100%),
+      var(--img-mat-ship-teak) center / cover no-repeat,
+      #1f1711 !important;
+    border-top: 2.5px solid #c69848 !important;
+    box-shadow: inset 0 1.5px 0 rgba(255, 236, 184, 0.34), 0 -10px 28px rgba(0, 0, 0, 0.78) !important;
+    padding: 7px 8px calc(7px + env(safe-area-inset-bottom, 0px)) !important;
+    gap: 7px !important;
+  }
+  .tb-tabbar-avatar-corner {
+    background:
+      linear-gradient(180deg, rgba(18, 28, 42, 0.84) 0%, rgba(10, 16, 26, 0.94) 100%) !important;
+    border: 1.5px solid #c99d4e !important;
+    box-shadow: inset 0 1px 0 rgba(255, 234, 178, 0.3), 0 4px 10px rgba(0, 0, 0, 0.62) !important;
+  }
+  .tb-tabbar-tabs {
+    gap: 4px !important;
+  }
+  .tb-mbn-btn {
+    border-radius: 10px !important;
+    min-height: 52px !important;
+    color: #cab694 !important;
+    font-family: 'Be Vietnam Pro', sans-serif !important;
+    font-weight: 800 !important;
+    font-size: 10.5px !important;
+    border: 1px solid transparent !important;
+    transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease !important;
+  }
+  .tb-mbn-btn.active {
+    color: #fff2c6 !important;
+    background:
+      radial-gradient(ellipse 85% 65% at 50% 100%, rgba(244, 198, 92, 0.32) 0%, transparent 72%),
+      linear-gradient(180deg, rgba(56, 39, 19, 0.92) 0%, rgba(28, 19, 10, 0.96) 100%) !important;
+    border-color: #e6ba5e !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 238, 186, 0.36),
+      inset 0 -2px 0 #f8d274,
+      0 4px 12px rgba(0, 0, 0, 0.55) !important;
+  }
+}
+
+
+/* ==========================================================================
+ * 10. Universal Dark/Light Theme Immunity (Anti Force-Dark Lock) ·
+ *     Bespoke Carved Vietnamese Cabinet Typography ·
+ *     Luxury 9-Slice Carved Walnut Display Cabinet & Solid Shelf Beam ·
+ *     Taller Showcase & Zero-Clip CTA Badges on Hover/Tap
+ * ========================================================================== */
+
+/* A. Lock Identical Color Scheme Across Phone Dark Mode, Light Mode & Desktop Browsers */
+:root,
+html,
+body,
+button,
+input,
+textarea,
+select {
+  color-scheme: dark only !important;
+  forced-color-adjust: none !important;
+}
+
+/* Guarantee Crisp Vietnamese Typography & Exact Text Colors on All Devices (incl. Tiểu sử & Tất cả) */
+body,
+button,
+input,
+textarea,
+.prof-bio,
+.prof-field-label,
+.prof-textarea,
+.prof-card-head,
+.tb-cat-pill {
+  font-family: 'Be Vietnam Pro', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+}
+.prof-bio,
+.prof-textarea {
+  color: #f1f6fb !important;
+  -webkit-text-fill-color: #f1f6fb !important;
+}
+.prof-field-label,
+.prof-card-head b {
+  color: #f7e4b6 !important;
+  -webkit-text-fill-color: #f7e4b6 !important;
+}
+.tb-cat-pill {
+  color: #f3e4c6 !important;
+  -webkit-text-fill-color: #f3e4c6 !important;
+}
+.tb-cat-pill.active {
+  color: #241203 !important;
+  -webkit-text-fill-color: #241203 !important;
+}
+.tb-btn-gold,
+.pirate-start-btn.btn-gold {
+  color: #241203 !important;
+  -webkit-text-fill-color: #241203 !important;
+}
+
+/* B. Bespoke Hand-Carved Antique-Gold Vietnamese Title Wordmarks */
+.tb-shelf-title-img {
+  height: 30px;
+  width: auto;
+  max-width: min(260px, 68vw);
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.88));
+}
+.tb-tier-title-img {
+  height: 22px;
+  width: auto;
+  max-width: min(240px, 66vw);
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.88));
+}
+
+/* C. Luxury Carved Oiled-Walnut & Antique-Brass Filigree Display Cabinet (Taller & Spacious!) */
+.tb-cabinet-wrap {
+  position: relative;
+  border-radius: 10px !important;
+  background:
+    radial-gradient(ellipse 84% 40% at 50% 0%, rgba(255, 206, 108, 0.18) 0%, transparent 66%),
+    radial-gradient(ellipse 76% 36% at 50% 56%, rgba(255, 198, 92, 0.12) 0%, transparent 64%),
+    linear-gradient(180deg, rgba(16, 24, 36, 0.9) 0%, rgba(9, 15, 24, 0.98) 100%) !important;
+  padding: 24px 20px 22px !important;
+  gap: 20px !important;
+  box-shadow:
+    inset 0 18px 42px rgba(0, 0, 0, 0.72),
+    0 20px 44px rgba(0, 0, 0, 0.8) !important;
+}
+.tb-cabinet-wrap::after {
+  border: 20px solid transparent !important;
+  border-image-source: var(--img-ui-cabinet-frame) !important;
+  border-image-slice: 118 118 118 118 !important;
+  border-image-width: 20px !important;
+  border-image-repeat: stretch !important;
+}
+
+/* Remove cheap dashed horizontal line between Tier 1 & Tier 2 completely */
+.tb-tier2-panel {
+  border-top: none !important;
+  padding-top: 4px !important;
+}
+.tb-tier-head {
+  margin-bottom: 4px !important;
+  padding: 0 6px !important;
+}
+.tb-tier-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tb-tier-label small {
+  color: #b5c6dc !important;
+  -webkit-text-fill-color: #b5c6dc !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+}
+
+/* D. Solid Carved Walnut & Brass Display Shelf Beam (Zero Negative Margin Overlap!) */
+.tb-cabinet-shelf-beam {
+  width: calc(100% + 12px);
+  height: 22px;
+  margin: 0 -6px 0 !important;
+  border: 8px solid transparent;
+  border-image-source: var(--img-ui-cabinet-beam);
+  border-image-slice: 32 76 32 76 fill;
+  border-image-width: 8px 20px;
+  border-image-repeat: stretch;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.82));
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+/* E. Generous Vertical Breathing Room + Zero-Clip In-Flow CTA Badges ("Vào game →" / "Khám phá →") */
+.tb-cabinet-scroll {
+  padding: 20px 8px 16px !important;
+  gap: 16px !important;
+  align-items: flex-end !important;
+}
+.tb-cabinet-scroll .tb-box-item,
+.tb-plaque-item {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  padding: 6px 4px 4px !important;
+  overflow: visible !important;
+}
+.tb-cabinet-scroll .tb-box-item:hover,
+.tb-cabinet-scroll .tb-box-item:active {
+  transform: translateY(-7px) scale(1.035) !important;
+}
+.tb-plaque-item:hover,
+.tb-plaque-item:active {
+  transform: translateY(-6px) scale(1.035) !important;
+}
+
+/* Move CTA badge into clean flex flow right beneath each box — NEVER buried under the shelf! */
+.tb-cabinet-scroll .tb-box-cta-hint,
+.tb-plaque-item .tb-box-cta-hint {
+  position: relative !important;
+  inset: auto !important;
+  left: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  opacity: 0.94 !important;
+  z-index: 6 !important;
+  margin-top: 8px !important;
+  padding: 4px 11px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, rgba(18, 28, 42, 0.94) 0%, rgba(10, 17, 27, 0.98) 100%) !important;
+  border: 1px solid rgba(226, 184, 92, 0.72) !important;
+  color: #ffe8ad !important;
+  -webkit-text-fill-color: #ffe8ad !important;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.25px !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.72) !important;
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease, transform 0.16s ease !important;
+}
+.tb-cabinet-scroll .tb-box-item:hover .tb-box-cta-hint,
+.tb-cabinet-scroll .tb-box-item:active .tb-box-cta-hint,
+.tb-plaque-item:hover .tb-box-cta-hint,
+.tb-plaque-item:active .tb-box-cta-hint {
+  opacity: 1 !important;
+  transform: translateY(-1px) !important;
+  border-color: #fff0be !important;
+  background: linear-gradient(180deg, rgba(66, 44, 16, 0.96) 0%, rgba(36, 22, 8, 0.98) 100%) !important;
+  color: #fff6d4 !important;
+  -webkit-text-fill-color: #fff6d4 !important;
+}
+
+@media (max-width: 760px) {
+  .tb-shelf-title-img { height: 25px; }
+  .tb-tier-title-img { height: 19px; }
+  .tb-cabinet-wrap {
+    padding: 18px 14px 16px !important;
+    gap: 16px !important;
+  }
+  .tb-cabinet-wrap::after {
+    border-width: 15px !important;
+    border-image-width: 15px !important;
+  }
+  .tb-cabinet-scroll {
+    padding: 18px 4px 14px !important;
+    gap: 12px !important;
+  }
+  .tb-cabinet-shelf-beam {
+    height: 18px;
+    border-image-width: 6px 15px;
+    width: calc(100% + 6px);
+    margin: 0 -3px 0 !important;
+  }
+}
+
+/* ==========================================================================
+ * 22. Redesigned Loạn Biển Create Table Modal — Sculpted Gold Header,
+ *     Ornate Brass Close Button, Buoyant Forged-Gold Controls & 10 3D Expansion Boxes
+ * ========================================================================== */
+#tb-toast-host {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  pointer-events: none;
+}
+#tb-toast-host .toast {
+  pointer-events: auto;
+}
+
+.tb-create-modal {
+  width: min(540px, calc(100vw - 20px)) !important;
+  max-height: min(92dvh, 820px) !important;
+  border-radius: 14px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 174, 0.28),
+    0 26px 64px rgba(0, 0, 0, 0.86),
+    0 0 36px rgba(212, 156, 52, 0.16) !important;
+}
+
+/* A. Redesigned Sculpted Gold Header & Ornate Brass Medallion Close Button */
+.tb-create-head {
+  padding: 14px 18px !important;
+  border-bottom: 2px solid #b88a3e !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 184, 0.34),
+    inset 0 -3px 10px rgba(0, 0, 0, 0.56),
+    0 6px 16px rgba(0, 0, 0, 0.42) !important;
+}
+
+.tb-create-head-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tb-create-head-crest {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #5e3c1e 0%, #2a180a 100%);
+  border: 1.5px solid #e7bc66;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 244, 206, 0.45),
+    inset 0 -2px 0 rgba(28, 14, 4, 0.85),
+    0 3px 8px rgba(0, 0, 0, 0.55);
+}
+.tb-create-head-crest img,
+.tb-create-head-crest svg {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.tb-create-title {
+  margin: 0 !important;
+  font-family: var(--font-heading) !important;
+  font-size: clamp(19px, 4.6vw, 22px) !important;
+  font-weight: 700 !important;
+  letter-spacing: 1.2px !important;
+  line-height: 1.42 !important;
+  padding: 2px 0 !important;
+  color: #ffefc0 !important;
+  text-shadow:
+    0 1px 0 #9f6712,
+    0 2px 0 #4a2604,
+    0 4px 12px rgba(0, 0, 0, 0.88),
+    0 0 18px rgba(246, 201, 89, 0.32) !important;
+}
+
+.tb-modal-x-ornate {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 10px !important;
+  display: grid !important;
+  place-items: center !important;
+  padding: 0 !important;
+  color: #ffeec2 !important;
+  border: 1.5px solid #e6ba62 !important;
+  background:
+    radial-gradient(circle at 32% 28%, #6d2727 0%, #3d1215 62%, #24090c 100%) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 240, 198, 0.5),
+    inset 0 -2.5px 0 rgba(20, 4, 6, 0.85),
+    0 3px 0 #261408,
+    0 6px 14px rgba(0, 0, 0, 0.62) !important;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), filter 160ms ease, border-color 160ms ease !important;
+  flex-shrink: 0;
+}
+.tb-modal-x-ornate svg {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85));
+}
+.tb-modal-x-ornate:hover {
+  border-color: #fff0be !important;
+  filter: brightness(1.16) drop-shadow(0 0 10px rgba(242, 196, 88, 0.42));
+  transform: translateY(-1px) scale(1.04);
+}
+.tb-modal-x-ornate:active {
+  transform: translateY(1.5px) scale(0.95);
+}
+
+/* B. Dedicated Loạn Biển Identity Strip (replaces 3-game picker) */
+.tb-create-body {
+  padding: 15px 16px 16px !important;
+  gap: 14px !important;
+}
+
+.tb-create-game-banner {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse 75% 90% at 15% 50%, rgba(243, 198, 94, 0.16) 0%, transparent 65%),
+    linear-gradient(135deg, rgba(16, 28, 44, 0.92) 0%, rgba(10, 17, 29, 0.96) 100%);
+  border: 1.5px solid rgba(212, 166, 76, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 184, 0.22),
+    inset 0 -8px 20px rgba(0, 0, 0, 0.4),
+    0 8px 20px rgba(0, 0, 0, 0.42);
+}
+
+.tb-create-game-box-wrap {
+  width: 58px;
+  height: 74px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+.tb-create-game-box-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 10px rgba(242, 198, 96, 0.28));
+}
+
+.tb-create-game-meta {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tb-create-game-kicker {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  color: #9bb5d4;
+  text-transform: uppercase;
+}
+
+.tb-create-game-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tb-create-game-name {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  line-height: 1.25;
+  color: #ffefc2;
+  text-shadow: 0 1px 0 #8a560e, 0 3px 10px rgba(0, 0, 0, 0.82);
+}
+
+.tb-create-cap-badge {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(242, 198, 96, 0.14);
+  border: 1px solid rgba(235, 190, 92, 0.52);
+  color: #fbe19c;
+  white-space: nowrap;
+  transition: background 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+.tb-create-cap-badge.is-expanded {
+  background: linear-gradient(180deg, rgba(48, 178, 128, 0.32) 0%, rgba(22, 108, 76, 0.42) 100%);
+  border-color: #6ce8b7;
+  color: #e2fff3;
+  box-shadow: 0 0 12px rgba(72, 214, 158, 0.28);
+}
+
+.tb-create-game-sub {
+  margin: 0;
+  font-size: 11.5px;
+  color: #b7c8de;
+  line-height: 1.38;
+}
+
+/* C. Upgraded Buoyant Forged-Gold Frame & Gradient Controls (Matching MỞ BÀN NGAY) */
+.tb-create-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tb-field-head-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tb-field-head-row .tb-field-lbl {
+  margin: 0;
+  font-size: 12.5px;
+  color: #f3dfb6;
+}
+.tb-field-hint {
+  font-size: 11px;
+  font-weight: 600;
+  color: #93abc7;
+}
+.tb-field-hint.is-gold {
+  color: #f7d682;
+  font-weight: 700;
+}
+
+@keyframes tbBuoyantFloat {
+  0%, 100% {
+    box-shadow:
+      inset 0 2px 0 rgba(255, 252, 232, 0.88),
+      inset 0 -3px 0 rgba(102, 54, 6, 0.88),
+      0 3px 0 #5b3309,
+      0 6px 16px rgba(242, 192, 74, 0.34),
+      0 8px 18px rgba(0, 0, 0, 0.56);
+    filter: brightness(1);
+  }
+  50% {
+    box-shadow:
+      inset 0 2px 0 rgba(255, 252, 236, 0.96),
+      inset 0 -3px 0 rgba(102, 54, 6, 0.85),
+      0 4px 0 #5b3309,
+      0 8px 22px rgba(255, 212, 102, 0.5),
+      0 10px 22px rgba(0, 0, 0, 0.58);
+    filter: brightness(1.06);
+  }
+}
+
+.tb-gold-track {
+  padding: 5px !important;
+  border-radius: 12px !important;
+  background:
+    linear-gradient(180deg, #0b131f 0%, #131e30 56%, #0d1624 100%) !important;
+  border: 2px solid #b5893e !important;
+  box-shadow:
+    inset 0 3px 10px rgba(0, 0, 0, 0.82),
+    inset 0 -1px 0 rgba(255, 232, 174, 0.22),
+    0 1px 0 rgba(255, 234, 178, 0.16),
+    0 6px 16px rgba(0, 0, 0, 0.45) !important;
+}
+
+.tb-gold-track .tb-gold-pill {
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  width: calc((100% - 10px) / var(--cols, 2));
+  border-radius: 9px !important;
+  border: 1.5px solid #fff2c4 !important;
+  background:
+    linear-gradient(180deg,
+      #fff5c8 0%,
+      #f8d068 24%,
+      #e3a230 58%,
+      #c68018 86%,
+      #a8630d 100%) !important;
+  transition: transform 280ms cubic-bezier(0.34, 1.38, 0.64, 1), width 240ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  animation: tbBuoyantFloat 3.2s ease-in-out infinite;
+}
+.tb-gold-track .tb-gold-pill::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 6%;
+  right: 6%;
+  height: 44%;
+  border-radius: 6px 6px 50% 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.02) 100%);
+  pointer-events: none;
+}
+
+.tb-gold-track > button {
+  padding: 10px 6px !important;
+  min-height: 42px;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #b4c6df !important;
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.2px;
+}
+.tb-gold-track > button:hover:not(.active) {
+  color: #ffe9b5 !important;
+}
+.tb-gold-track > button.active {
+  color: #241103 !important;
+  font-weight: 900 !important;
+  text-shadow: 0 1px 0 rgba(255, 248, 212, 0.68) !important;
+}
+
+.tb-max-track > button {
+  flex-direction: column;
+  gap: 1px;
+  padding: 7px 4px !important;
+}
+.tb-num-val {
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+.tb-num-sub {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+  line-height: 1;
+  color: #f3c86b;
+  opacity: 0.92;
+}
+.tb-max-track > button.active .tb-num-sub {
+  color: #3a1d04;
+}
+.tb-max-track > button.is-exp-unlock:not(.active) {
+  color: #f5d88f !important;
+}
+
+/* D. Visual 3D Expansion Box Showcase (Base + ALL 10 Rendered 3D Boxes) */
+.tb-exp-showcase {
+  padding: 12px !important;
+  gap: 10px !important;
+  border-color: rgba(212, 166, 76, 0.56) !important;
+}
+.tb-exp-sub-hint {
+  display: block;
+  font-size: 10.5px;
+  color: #9ec5ba;
+  margin-top: 2px;
+}
+
+.tb-exp-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  max-height: 292px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 3px 6px 2px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 166, 76, 0.55) rgba(8, 16, 20, 0.5);
+}
+
+.tb-exp-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  padding: 8px 6px 9px;
+  border-radius: 11px;
+  background: linear-gradient(180deg, rgba(14, 24, 34, 0.86) 0%, rgba(8, 15, 23, 0.94) 100%);
+  border: 1.5px solid rgba(146, 174, 184, 0.28);
+  color: #d7e5f2;
+  cursor: pointer;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+.tb-exp-card:hover:not(.locked) {
+  transform: translateY(-2px);
+  border-color: rgba(242, 198, 96, 0.72);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.52);
+}
+.tb-exp-card:active:not(.locked) {
+  transform: scale(0.97);
+}
+
+.tb-exp-card.active {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 25%, rgba(244, 200, 96, 0.24) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(44, 32, 14, 0.88) 0%, rgba(20, 16, 10, 0.96) 100%);
+  border-color: #f8d474;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 204, 0.42),
+    0 0 16px rgba(243, 198, 94, 0.28),
+    0 6px 14px rgba(0, 0, 0, 0.54);
+}
+.tb-exp-card.is-base.locked {
+  cursor: default;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 25%, rgba(62, 194, 144, 0.22) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(16, 44, 38, 0.88) 0%, rgba(10, 26, 24, 0.96) 100%);
+  border-color: #4fd4a0;
+}
+
+.tb-exp-card-check {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  z-index: 3;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 900;
+  background: rgba(12, 20, 30, 0.88);
+  border: 1.5px solid rgba(186, 198, 214, 0.45);
+  color: #b7c8de;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease, transform 180ms ease;
+}
+.tb-exp-card.active .tb-exp-card-check {
+  background: linear-gradient(180deg, #fff0b3 0%, #dca02e 100%);
+  border-color: #fff6d2;
+  color: #241103;
+  transform: scale(1.06);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+.tb-exp-card.is-base.locked .tb-exp-card-check {
+  background: linear-gradient(180deg, #6cf0be 0%, #249e72 100%);
+  border-color: #caffea;
+  color: #07291c;
+}
+
+.tb-exp-card-tag {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  z-index: 3;
+  font-size: 8.5px;
+  font-weight: 900;
+  letter-spacing: 0.25px;
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: rgba(10, 18, 28, 0.86);
+  border: 1px solid rgba(168, 188, 210, 0.34);
+  color: #bfd2e8;
+  text-transform: uppercase;
+}
+.tb-exp-card-tag.is-gold {
+  background: rgba(242, 196, 88, 0.22);
+  border-color: #f6cf70;
+  color: #ffe8a6;
+}
+.tb-exp-card-tag.is-base {
+  background: rgba(52, 186, 136, 0.26);
+  border-color: #5ee2b0;
+  color: #d6ffef;
+}
+
+.tb-exp-card-art {
+  width: 78px;
+  height: 102px;
+  margin-top: 12px;
+  display: grid;
+  place-items: center;
+}
+.tb-exp-card-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.72));
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), filter 200ms ease;
+}
+.tb-exp-card.active .tb-exp-card-art img,
+.tb-exp-card:hover:not(.locked) .tb-exp-card-art img {
+  transform: translateY(-2px) scale(1.04);
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 12px rgba(244, 198, 92, 0.32));
+}
+
+.tb-exp-card-name {
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #fff2cf;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.4em;
+}
+.tb-exp-card-meta {
+  font-size: 10px;
+  font-weight: 700;
+  color: #9cb8ce;
+  line-height: 1.2;
+}
+.tb-exp-card.active .tb-exp-card-meta {
+  color: #f8da8b;
+}
+
+.tb-exp-detail-bar {
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(8, 15, 22, 0.78);
+  border: 1px solid rgba(182, 146, 80, 0.32);
+  font-size: 11.5px;
+  line-height: 1.42;
+  color: #c5d7e8;
+}
+.tb-exp-detail-bar strong {
+  color: #fce2a4;
+  margin-right: 4px;
+}
+
+.tb-create-foot {
+  padding: 12px 16px 15px !important;
+}
+.tb-btn-create-confirm {
+  font-size: 15.5px !important;
+  letter-spacing: 0.9px !important;
+  min-height: 48px;
+}
+
+@media (max-width: 480px) {
+  .tb-create-modal {
+    width: calc(100vw - 16px) !important;
+    max-height: 92dvh !important;
+  }
+  .tb-exp-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: 270px;
+    gap: 8px;
+  }
+  .tb-exp-card-art {
+    width: 74px;
+    height: 96px;
+  }
+  .tb-create-game-box-wrap {
+    width: 50px;
+    height: 64px;
+  }
+  .tb-create-game-name {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-gold-track .tb-gold-pill {
+    animation: none !important;
+  }
+}
+
+
+/* ==========================================================================
+ * 11. Waiting Room & In-Match Luxury Wood Overhaul:
+ *     Carved Horizontal Wood Beam Header & Footer · Bespoke LOẠN BIỂN Wordmark ·
+ *     Luxury 9-Slice Cabinet Frame on Expansions & Room Chat ·
+ *     Dedicated Sculpted Collapse Medallion · Filigree Captain Seat & + Invite Seats ·
+ *     Zero-Overlap Mobile Footer & Friends Invite Modal
+ * ========================================================================== */
+
+/* A. Matching Carved Horizontal Wood Beam for Waiting Room Header, Footer & In-Match Header */
+.pirate-lobby-scene .lobby-topbar,
+.pirate-lobby-scene .lobby-bottom-bar,
+.table-head.tb-clean {
+  background:
+    linear-gradient(180deg, rgba(14, 9, 5, 0.14) 0%, rgba(10, 6, 3, 0.28) 100%),
+    var(--img-bar-wood-beam) center / 100% 100% no-repeat,
+    #322012 !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.78) !important;
+}
+.pirate-lobby-scene .lobby-topbar {
+  height: 60px !important;
+  padding: 0 14px !important;
+}
+.pirate-lobby-scene .lobby-bottom-bar {
+  min-height: 66px !important;
+  padding: 9px 14px max(11px, env(safe-area-inset-bottom)) !important;
+  box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.82) !important;
+}
+
+/* Bespoke Carved LOẠN BIỂN Wordmark in Waiting Room & In-Match Header */
+.tb-lobby-mascot {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.72));
+}
+.tb-lobby-wordmark-img {
+  height: 28px;
+  width: auto;
+  max-width: 155px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.9));
+}
+.tb-table-wordmark-img {
+  height: 24px;
+  width: auto;
+  max-width: 132px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.9));
+}
+
+/* Single-Row Non-Clipping In-Match Header (Fixes wrapped menu & clipped 6h button on 360px mobile!) */
+.table-head.tb-clean {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  padding: 6px 10px !important;
+  min-height: 54px !important;
+  overflow: visible !important;
+}
+.table-head.tb-clean .tb-title {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden;
+}
+.table-head.tb-clean .tb-orbit-controls {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  flex-shrink: 0 !important;
+}
+.table-head.tb-clean .tb-orbit-btn {
+  min-width: 28px !important;
+  height: 30px !important;
+  padding: 0 6px !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  border-radius: 7px !important;
+  background: rgba(14, 21, 33, 0.85) !important;
+  border: 1.5px solid #b58a42 !important;
+  color: #fae3a8 !important;
+}
+.table-head.tb-clean #btn-table-nav {
+  width: 36px !important;
+  height: 36px !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+}
+.table-head.tb-clean #btn-table-nav .tb-menu-wood-ico {
+  width: 34px !important;
+  height: 34px !important;
+}
+
+/* B. Luxury Carved Wood Cabinet Frame on Expansion Deck & Room Chat Panel */
+.pirate-exp-wrap,
+.tb-wr-chat-panel {
+  position: relative !important;
+  border-radius: 10px !important;
+  border: none !important;
+  overflow: hidden !important;
+  background:
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(244, 198, 96, 0.1) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(12, 24, 28, 0.72) 0%, rgba(8, 16, 22, 0.94) 100%),
+    var(--img-mat-parlor-felt) center / cover no-repeat !important;
+  box-shadow: inset 0 12px 28px rgba(0, 0, 0, 0.65), 0 18px 38px rgba(0, 0, 0, 0.78) !important;
+}
+.pirate-exp-wrap::after,
+.tb-wr-chat-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  border: 14px solid transparent;
+  border-image-source: var(--img-ui-cabinet-frame);
+  border-image-slice: 118 118 118 118;
+  border-image-width: 14px;
+  border-image-repeat: stretch;
+  pointer-events: none;
+}
+.pirate-exp-toggle {
+  position: relative;
+  z-index: 2;
+  padding: 15px 18px !important;
+}
+.pirate-exp-drawer {
+  position: relative;
+  z-index: 2;
+  padding: 10px 18px 18px !important;
+}
+
+/* Redesigned Cohesive Room Chat Interior (Zero Ugly Floating Box-in-Box!) */
+.tb-wr-chat-panel {
+  padding: 12px 12px 12px !important;
+}
+.tb-wr-chat-panel .lobby-chat-tabs {
+  position: relative;
+  z-index: 2;
+  border-radius: 8px 8px 0 0;
+  padding: 8px 10px !important;
+  background:
+    linear-gradient(180deg, rgba(16, 11, 6, 0.25) 0%, rgba(10, 7, 4, 0.45) 100%),
+    var(--img-bar-wood-beam) center / 100% 100% no-repeat,
+    #2d1d10 !important;
+  border-bottom: 1.5px solid rgba(206, 164, 86, 0.48) !important;
+}
+.tb-wr-chat-panel .lobby-chat-body {
+  position: relative;
+  z-index: 2;
+  background: rgba(9, 16, 23, 0.56);
+  padding: 14px 12px !important;
+}
+.tb-wr-chat-empty {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 12px 8px;
+}
+.tb-wr-chat-empty b {
+  font-size: 14px;
+  font-weight: 900;
+  color: #fae5b4;
+}
+.tb-wr-chat-empty span {
+  font-size: 12px;
+  color: #a9bfd6;
+  max-width: 260px;
+}
+.tb-wr-chat-empty .chat-quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+.tb-wr-chat-empty .chat-quick-chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(15, 25, 37, 0.88);
+  border: 1px solid rgba(206, 164, 86, 0.52);
+  color: #f5e2b8;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tb-wr-chat-panel .lobby-chat-form {
+  position: relative;
+  z-index: 2;
+  border-radius: 0 0 8px 8px;
+  background: rgba(8, 14, 21, 0.88) !important;
+}
+
+/* C. Bespoke Sculpted Wood & Brass Collapse Chevron Button */
+.tb-collapse-btn {
+  width: 30px !important;
+  height: 30px !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.tb-collapse-ico {
+  width: 28px !important;
+  height: 28px !important;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.75));
+  transition: transform 220ms cubic-bezier(0.34, 1.46, 0.64, 1);
+}
+.tb-collapse-ico.is-open {
+  transform: rotate(180deg);
+}
+
+/* D. Sculpted Captain Host Seat Plaque & Interactive Empty Seat (+ Mời bạn bè) */
+.pirate-seat.host {
+  background: transparent !important;
+  border: 11px solid transparent !important;
+  border-image-source: var(--img-seat-host-plate) !important;
+  border-image-slice: 46 84 46 84 fill !important;
+  border-image-width: 11px 18px !important;
+  border-image-repeat: stretch !important;
+  border-radius: 0 !important;
+  padding: 5px 8px !important;
+  min-height: 58px !important;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.65));
+}
+.pirate-seat.empty {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  justify-content: space-between !important;
+  padding: 7px 10px !important;
+  background:
+    linear-gradient(180deg, rgba(16, 25, 38, 0.82) 0%, rgba(10, 17, 27, 0.9) 100%) !important;
+  border: 1.5px solid rgba(176, 138, 72, 0.36) !important;
+  border-radius: 10px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 232, 174, 0.1), 0 4px 10px rgba(0, 0, 0, 0.42);
+  transition: transform 0.14s ease, border-color 0.16s ease, filter 0.14s ease;
+}
+.pirate-seat.empty:hover,
+.pirate-seat.empty:active {
+  border-color: #f3c86b !important;
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+.pirate-seat-plus-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.pirate-seat-plus-ico {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.7));
+}
+.pirate-seat-empty-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.pirate-seat-empty-copy b {
+  font-size: 13px;
+  font-weight: 800;
+  color: #dce7f5;
+}
+.pirate-seat-empty-copy small {
+  font-size: 11px;
+  color: #8ca5c2;
+}
+.pirate-seat-invite-tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(34, 128, 94, 0.25);
+  border: 1px solid rgba(74, 212, 158, 0.56);
+  color: #a8ffe0;
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* E. Friends Invite Modal & Live Room Invite Toast */
+.tb-invite-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 18px 10px;
+}
+.tb-invite-empty b {
+  font-size: 15px;
+  color: #fae5b4;
+}
+.tb-invite-empty p {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  color: #aec2d8;
+  line-height: 1.45;
+  max-width: 320px;
+}
+.tb-invite-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 250px;
+  overflow-y: auto;
+}
+.tb-invite-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(11, 19, 30, 0.84);
+  border: 1px solid rgba(176, 138, 72, 0.34);
+}
+.tb-invite-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.tb-invite-av {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1.5px solid #b58a42;
+  flex-shrink: 0;
+}
+.tb-invite-av img { width: 100%; height: 100%; object-fit: cover; }
+.tb-pres-dot {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid #0b131e;
+  background: #6c7d94;
+}
+.tb-pres-dot.online { background: #3fe08e; }
+.tb-pres-dot.in_lobby { background: #f5c85c; }
+.tb-pres-dot.in_game { background: #e86b6b; }
+.tb-invite-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.tb-invite-meta b {
+  font-size: 13px;
+  color: #f6ead0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tb-invite-meta small {
+  font-size: 11px;
+  color: #93abc6;
+}
+.tb-invite-send-btn {
+  padding: 2px 12px !important;
+  min-height: 32px !important;
+  font-size: 12px !important;
+  flex-shrink: 0;
+}
+.tb-invite-search-form {
+  display: flex;
+  gap: 8px;
+}
+.tb-invite-search-form input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: rgba(10, 17, 27, 0.92);
+  border: 1.5px solid rgba(182, 144, 78, 0.48);
+  color: #f4f7fb;
+  font-size: 13px;
+  outline: none;
+}
+.tb-invite-search-form button {
+  padding: 2px 12px !important;
+  min-height: 38px !important;
+  font-size: 12.5px !important;
+  flex-shrink: 0;
+}
+.tb-invite-subhead {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #d6bc8a;
+  letter-spacing: 0.3px;
+  margin-top: 4px;
+}
+.tb-room-invite-toast {
+  position: fixed;
+  top: 66px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 120;
+  width: min(420px, calc(100vw - 20px));
+  padding: 10px 14px;
+  border-radius: 11px;
+  background: rgba(14, 24, 36, 0.96);
+  border: 1.5px solid #f0c96d;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: #f6ead0;
+}
+
+/* F. Zero-Overlap Mobile Footer Bar Spacing Guarantee (4 balanced tools + Rời phòng) */
+@media (max-width: 480px) {
+  .pirate-lobby-scene .lobby-topbar { height: 56px !important; padding: 0 10px !important; }
+  .tb-lobby-wordmark-img { height: 23px; max-width: 125px; }
+  .tb-table-wordmark-img { height: 21px; max-width: 112px; }
+  .pirate-lobby-scene .lobby-bottom-bar {
+    padding: 8px 10px max(10px, env(safe-area-inset-bottom)) !important;
+    gap: 8px !important;
+  }
+  .lobby-leave-btn {
+    padding: 3px 12px !important;
+    font-size: 12.5px !important;
+    min-height: 40px !important;
+  }
+  .lobby-bottom-tools {
+    gap: 7px !important;
+  }
+  .lobby-spec-pill {
+    height: 38px !important;
+    min-width: 48px !important;
+    padding: 0 9px !important;
+    font-size: 12px !important;
+  }
+  .lobby-px-btn {
+    width: 38px !important;
+    height: 38px !important;
+  }
+  .pirate-exp-wrap::after,
+  .tb-wr-chat-panel::after {
+    border-width: 11px;
+    border-image-width: 11px;
+  }
+}
+
+
+/* ==========================================================================
+ * 12. Chunky Tavern-Carved Subheaders & Cohesive Wood-Brass Count Badges
+ *     ("7 HỘP 3D" / "3 TRÒ CHƠI" matching Tụ Bàn board-game parlor concept)
+ * ========================================================================== */
+.tb-tier-title-img {
+  height: 26px !important;
+  max-width: min(275px, 66vw) !important;
+}
+.tb-tier-count-badge {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 1px 10px;
+  border: 6px solid transparent;
+  border-image-source: var(--img-pill-wood);
+  border-image-slice: 36 58 36 58 fill;
+  border-image-width: 6px 12px;
+  border-image-repeat: stretch;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.72));
+  line-height: 1.1;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.tb-tier-count-badge b {
+  font-family: 'Philosopher', 'Fraunces', Georgia, serif !important;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffe89e !important;
+  -webkit-text-fill-color: #ffe89e !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+  font-variant-numeric: tabular-nums;
+}
+.tb-tier-count-badge em {
+  font-family: 'Philosopher', 'Be Vietnam Pro', Georgia, serif !important;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.75px;
+  color: #e6cb96 !important;
+  -webkit-text-fill-color: #e6cb96 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+}
+@media (max-width: 760px) {
+  .tb-tier-title-img { height: 22px !important; }
+  .tb-tier-count-badge {
+    padding: 0 8px;
+    border-width: 5px;
+    border-image-width: 5px 10px;
+  }
+  .tb-tier-count-badge b { font-size: 12.5px; }
+  .tb-tier-count-badge em { font-size: 10px; letter-spacing: 0.55px; }
+}
+
+
+/* ==========================================================================
+ * 13. Fix Active "Tất cả" Gold Pill · Unify "10 TRÒ CHƠI" Count Badge ·
+ *     Unlock Smooth Mouse Drag + Mobile Touch Swipe on Cabinet & Filter Pills
+ * ========================================================================== */
+
+/* A. Restore full 9-slice compass-gold plate on .tb-cat-pill.active (overrides hub.redesign.css border shorthand!) */
+.tb-cat-pill.active {
+  background: transparent !important;
+  border: 7px solid transparent !important;
+  border-image-source: var(--img-pill-gold) !important;
+  border-image-slice: 36 58 36 58 fill !important;
+  border-image-width: 7px 14px !important;
+  border-image-repeat: stretch !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #241203 !important;
+  -webkit-text-fill-color: #241203 !important;
+  text-shadow: 0 1px 0 rgba(255, 246, 204, 0.78) !important;
+  font-weight: 900 !important;
+  filter: drop-shadow(0 4px 10px rgba(242, 194, 88, 0.42)) !important;
+}
+
+/* B. Unify "10 TRÒ CHƠI" (.tb-count-pill) with the Sculpted Dark-Oak & Antique-Brass Tavern Badge */
+.tb-count-pill {
+  background: transparent !important;
+  border: 6px solid transparent !important;
+  border-image-source: var(--img-pill-wood) !important;
+  border-image-slice: 36 58 36 58 fill !important;
+  border-image-width: 6px 12px !important;
+  border-image-repeat: stretch !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 1px 10px !important;
+  gap: 5px !important;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.75)) !important;
+}
+.tb-count-pill b {
+  font-family: 'Philosopher', 'Fraunces', Georgia, serif !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #ffe89e !important;
+  -webkit-text-fill-color: #ffe89e !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95) !important;
+}
+.tb-count-pill small {
+  font-family: 'Philosopher', 'Be Vietnam Pro', Georgia, serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.7px !important;
+  color: #e6cb96 !important;
+  -webkit-text-fill-color: #e6cb96 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95) !important;
+}
+
+/* C. Unlock Silky Mouse Drag + Native Mobile Touch Swipe on Cabinet Shelves & Category Pills */
+.tb-cabinet-scroll,
+.tb-cat-pills {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-x pan-y !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: none !important;
+}
+.tb-cabinet-scroll *,
+.tb-cat-pills * {
+  touch-action: pan-x pan-y !important;
+  -webkit-user-drag: none !important;
+  user-select: none !important;
+}
+.tb-cabinet-scroll.is-dragging,
+.tb-cat-pills.is-dragging {
+  cursor: grabbing !important;
+  scroll-behavior: auto !important;
+}
+.tb-cabinet-scroll.is-dragging .tb-box-item,
+.tb-cabinet-scroll.is-dragging .tb-plaque-item {
+  pointer-events: none;
+}
+
+
+/* ==========================================================================
+ * 14. Dedicated Wide Desktop Hero Banners (<picture>) · Sculpted SẮP RA MẮT / MỚI
+ *     Ribbon Badges · Upgraded Waiting Room Wood Plank Footer & Clean Invite Tip
+ * ========================================================================== */
+
+/* A. Wide Desktop Hero <picture> Framing (Zero Cropped Werewolf Head / Ship Masts!) */
+.tb-hero-picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@media (min-width: 761px) {
+  .tb-hero-spotlight {
+    min-height: 248px !important;
+  }
+  .tb-hero-bg-img {
+    inset: -2% !important;
+    width: 104% !important;
+    height: 104% !important;
+    object-position: right center !important;
+    animation: tb-hero-kenburns-wide 18s ease-in-out infinite alternate !important;
+  }
+}
+@keyframes tb-hero-kenburns-wide {
+  0%   { transform: scale(1.0) translate3d(0%, 0%, 0); }
+  50%  { transform: scale(1.035) translate3d(-1.0%, 0%, 0); }
+  100% { transform: scale(1.015) translate3d(0.5%, 0%, 0); }
+}
+
+/* B. Sculpted Medieval Ribbon Badges for SẮP RA MẮT & MỚI */
+.tb-hero-ribbon-badge {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 6;
+  width: 132px;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.8));
+  animation: tb-ribbon-float 4.2s ease-in-out infinite;
+}
+.tb-hero-ribbon-badge.is-new {
+  width: 104px;
+}
+@keyframes tb-ribbon-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-2px); }
+}
+@media (max-width: 760px) {
+  .tb-hero-ribbon-badge {
+    top: 8px;
+    right: 10px;
+    width: 108px;
+  }
+  .tb-hero-ribbon-badge.is-new {
+    width: 84px;
+  }
+}
+
+/* C. Upgraded Carved Wood Beam on Waiting Room Card Head & Foot + Zero-Overlap Invite Tip */
+.pirate-card-head,
+.pirate-card-foot {
+  background:
+    linear-gradient(180deg, rgba(16, 10, 5, 0.14) 0%, rgba(10, 6, 3, 0.34) 100%),
+    var(--img-bar-wood-beam) center / 100% 100% no-repeat,
+    #322012 !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 13px 16px !important;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.56) !important;
+}
+.pirate-code-lbl {
+  color: #f4da9b !important;
+  -webkit-text-fill-color: #f4da9b !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  letter-spacing: 0.9px;
+}
+.pirate-invite-tip {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  margin: 0 !important;
+  padding: 5px 11px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, #ffeba6 0%, #dfa232 100%) !important;
+  border: 1.5px solid #fff2c4 !important;
+  color: #241203 !important;
+  -webkit-text-fill-color: #241203 !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55) !important;
+  white-space: nowrap;
+}
+.pirate-invite-tip::before,
+.pirate-invite-tip::after {
+  display: none !important;
+  content: none !important;
+}
+
+
+/* ==========================================================================
+ * 15. Thicker Carved Hero Wood Bottom Beam + Inlaid Wooden Pagination Studs
+ *     (Replaces floating dark nav capsule · 10s smooth progress fill)
+ * ========================================================================== */
+.tb-hero-cabinet-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72);
+}
+.tb-hero-cabinet-shell .tb-hero-spotlight {
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Thick Carved Wooden Frame Sill along the Bottom of the Hero Banner */
+.tb-hero-wood-sill {
+  position: relative;
+  z-index: 8;
+  height: 34px;
+  margin-top: -4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  background:
+    linear-gradient(180deg, rgba(16, 10, 5, 0.14) 0%, rgba(10, 6, 3, 0.34) 100%),
+    var(--img-bar-wood-beam) center / 100% 100% no-repeat,
+    #311e10;
+  box-shadow: inset 0 1px 0 rgba(255, 232, 174, 0.28), 0 6px 14px rgba(0, 0, 0, 0.65);
+}
+
+/* Inlaid Carved Wooden Studs on the Wooden Frame Beam */
+.tb-wood-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(14, 8, 4, 0.52);
+  border: 1px solid rgba(196, 152, 74, 0.42);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.82);
+}
+.tb-wood-dot {
+  position: relative;
+  width: 22px;
+  height: 11px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1.5px solid #9e763a;
+  background:
+    linear-gradient(180deg, #5a3a20 0%, #2c1a0c 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 156, 0.25),
+    0 2px 4px rgba(0, 0, 0, 0.72);
+  cursor: pointer;
+  overflow: hidden;
+  transition: width 260ms cubic-bezier(0.34, 1.46, 0.64, 1), border-color 180ms ease, transform 140ms ease;
+}
+.tb-wood-dot:hover {
+  border-color: #f3c86b;
+  transform: scale(1.08);
+}
+.tb-wood-dot.active {
+  width: 48px;
+  border-color: #ffe7a0;
+  background: linear-gradient(180deg, #4b2f15 0%, #261508 100%);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.8),
+    0 0 10px rgba(245, 200, 92, 0.45);
+}
+.tb-wood-dot-fill {
+  position: absolute;
+  inset: 0;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c9861c 0%, #f5c95d 60%, #fff0b6 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 252, 224, 0.85);
+}
+.tb-wood-dot.active .tb-wood-dot-fill {
+  animation: tb-wood-progress var(--banner-ms, 10000ms) linear forwards;
+}
+.tb-hero-cabinet-shell.is-paused .tb-wood-dot.active .tb-wood-dot-fill {
+  animation-play-state: paused;
+}
+@keyframes tb-wood-progress {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
+@media (max-width: 760px) {
+  .tb-hero-wood-sill {
+    height: 28px;
+    padding: 0 12px;
+  }
+  .tb-wood-dots {
+    gap: 8px;
+    padding: 3px 10px;
+  }
+  .tb-wood-dot {
+    width: 18px;
+    height: 10px;
+  }
+  .tb-wood-dot.active {
+    width: 40px;
+  }
+}
+
+/* ==========================================================================
+ * 16. MOBILE BOTTOM DOCK LUXURY WOODWORK & POP-OUT CAPTAIN AVATAR MEDALLION
+ * Replaces stretched portrait teak texture with purpose-painted horizontal
+ * dark walnut dock beam + riveted ornate brass rail, sculpted 9-slice wood
+ * tab cradles (active gold-oak vs idle smoked-walnut), and elevated pop-out
+ * Captain Avatar Medallion with corner Lv.X shield & live online indicator.
+ * ========================================================================== */
+.tb-mobile-bottom-nav {
+  overflow: visible !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 13px 8px calc(8px + env(safe-area-inset-bottom, 0px)) 10px !important;
+  background-color: #211309 !important;
+  background-image: var(--img-mobile-dock-wood) !important;
+  background-position: center top !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  border-top: none !important;
+  box-shadow:
+    0 -10px 28px rgba(0, 0, 0, 0.86),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.65) !important;
+}
+
+/* Pop-Out Elevated Captain Avatar Medallion (Zero truncated name clutter!) */
+.tb-tabbar-avatar-corner {
+  position: relative !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: -22px 2px 0 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.16s ease !important;
+}
+.tb-tabbar-avatar-corner:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+.tb-tabbar-avatar-corner:active {
+  transform: translateY(1px) scale(0.95);
+}
+
+.tb-av-medallion-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #5c3a1d 0%, #241409 100%);
+  border: 2px solid #dfa844;
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.85),
+    0 0 0 2px rgba(24, 13, 6, 0.92),
+    inset 0 1px 0 rgba(255, 232, 166, 0.55);
+}
+.tb-tabbar-avatar-corner.active .tb-av-medallion-wrap {
+  border-color: #ffe89e;
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.88),
+    0 0 16px rgba(245, 198, 84, 0.68),
+    0 0 0 2px rgba(48, 28, 10, 0.95),
+    inset 0 1px 0 rgba(255, 248, 212, 0.85);
+}
+.tb-av-medallion-wrap .sq-avatar {
+  display: block;
+  border-radius: 8px;
+}
+
+/* Live Online Emerald Pulse Indicator (Top-Right of Avatar) */
+.tb-av-online-dot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #7ef7b4 0%, #22c55e 65%, #15803d 100%);
+  border: 2px solid #1e1108;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.85);
+  z-index: 3;
+}
+
+/* Engraved Antique-Gold Level Shield Badge (Bottom-Center/Right of Avatar) */
+.tb-av-lvl-badge {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 7px 2px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f6cc68 0%, #c88722 58%, #8b5510 100%);
+  border: 1.5px solid #2b1708;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 249, 214, 0.85);
+  font-family: 'Be Vietnam Pro', sans-serif !important;
+  font-size: 9.5px !important;
+  font-weight: 900 !important;
+  line-height: 1.15 !important;
+  letter-spacing: 0.2px;
+  color: #1c0f04 !important;
+  -webkit-text-fill-color: #1c0f04 !important;
+  white-space: nowrap;
+  z-index: 4;
+}
+
+/* 4 Sculpted Navigation Tab Cradles — Generous Thumb Zone */
+.tb-tabbar-tabs {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 5px !important;
+  align-items: stretch !important;
+}
+
+.tb-mbn-btn {
+  position: relative;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  min-height: 50px !important;
+  padding: 2px 2px 3px !important;
+  background: transparent !important;
+  border: 7px solid transparent !important;
+  border-image-source: var(--img-nav-tab-idle) !important;
+  border-image-slice: 44 52 44 52 fill !important;
+  border-image-width: 7px 9px !important;
+  border-image-repeat: stretch !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.65));
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.16s ease !important;
+}
+.tb-mbn-btn img,
+.tb-mbn-btn .ico-32 {
+  width: 22px !important;
+  height: 22px !important;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.72));
+  transition: transform 0.16s ease;
+}
+.tb-mbn-btn span {
+  font-family: 'Be Vietnam Pro', sans-serif !important;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  color: #d8c6a6 !important;
+  -webkit-text-fill-color: #d8c6a6 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.92);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.tb-mbn-btn.active {
+  background: transparent !important;
+  border-image-source: var(--img-nav-tab-active) !important;
+  border-image-slice: 44 52 44 52 fill !important;
+  border-image-width: 7px 9px !important;
+  transform: translateY(-3px) !important;
+  filter: drop-shadow(0 5px 12px rgba(242, 186, 68, 0.42)) !important;
+}
+.tb-mbn-btn.active img,
+.tb-mbn-btn.active .ico-32 {
+  transform: scale(1.1);
+  filter: drop-shadow(0 2px 6px rgba(255, 224, 130, 0.55));
+}
+.tb-mbn-btn.active span {
+  color: #fff6d6 !important;
+  -webkit-text-fill-color: #fff6d6 !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95), 0 0 8px rgba(255, 210, 96, 0.45);
+}
+.tb-mbn-btn:active {
+  transform: translateY(1px) scale(0.96) !important;
+}
+
+@media (max-width: 375px) {
+  .tb-mobile-bottom-nav {
+    gap: 5px !important;
+    padding: 12px 6px calc(7px + env(safe-area-inset-bottom, 0px)) 7px !important;
+  }
+  .tb-tabbar-avatar-corner {
+    margin-top: -18px !important;
+  }
+  .tb-av-medallion-wrap .sq-avatar {
+    width: 50px !important;
+    height: 50px !important;
+  }
+  .tb-tabbar-tabs {
+    gap: 4px !important;
+  }
+  .tb-mbn-btn {
+    min-height: 46px !important;
+    border-image-width: 6px 7px !important;
+  }
+  .tb-mbn-btn img,
+  .tb-mbn-btn .ico-32 {
+    width: 20px !important;
+    height: 20px !important;
+  }
+  .tb-mbn-btn span {
+    font-size: 9.5px !important;
+  }
+}
+
+/* ==========================================================================
+ * 17. DESKTOP VERTICAL SIDEBAR RAIL (.rail) — LUXURY CARVED WALNUT & BRASS
+ * Matches Section 16 Mobile Bottom Dock 1:1 with hand-painted vertical dark
+ * walnut timber planks, separate razor-sharp riveted scrolled brass right
+ * rail (::after so it never stretches when expanded), 9-slice sculpted wood
+ * nav cradles, carved utility sockets, and Captain Avatar Medallion.
+ * ========================================================================== */
+.rail {
+  position: sticky;
+  background-color: #211309 !important;
+  background-image: var(--img-sidebar-wood-plank) !important;
+  background-position: left top !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  border-right: none !important;
+  padding-right: 17px !important;
+  padding-left: 6px !important;
+  box-shadow:
+    8px 0 28px rgba(0, 0, 0, 0.78),
+    inset -8px 0 14px rgba(0, 0, 0, 0.45) !important;
+}
+.rail::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 14px;
+  background-image: var(--img-sidebar-brass-rail);
+  background-position: right top;
+  background-size: 14px auto;
+  background-repeat: repeat-y;
+  pointer-events: none;
+  z-index: 6;
+  filter: drop-shadow(-2px 0 4px rgba(0, 0, 0, 0.72));
+}
+
+/* Top Mascot Crest — Hand-Painted Ornate Gold Filigree Medallion Frame */
+.rail-header-row {
+  position: relative !important;
+  padding-bottom: 12px !important;
+  margin-bottom: 4px !important;
+  border-bottom: none !important;
+}
+.rail-header-row::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, #7d541c 18%, #f3c86b 50%, #7d541c 82%, transparent 100%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+}
+.rail .tb-mascot-crest {
+  width: 58px !important;
+  height: 58px !important;
+  padding: 0 !important;
+  background: var(--img-mascot-crest-frame) center / 100% 100% no-repeat !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.78));
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.18s ease !important;
+}
+.rail .tb-mascot-crest img {
+  width: 38px !important;
+  height: 38px !important;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.72));
+}
+.rail .tb-mascot-crest:hover {
+  transform: scale(1.06);
+  box-shadow: none !important;
+  filter: brightness(1.08) drop-shadow(0 5px 14px rgba(245, 198, 84, 0.48)) !important;
+}
+
+/* Carved Gold-Wood Tụ Bàn Wordmark in Drawer Header */
+.rail-brand-wordmark {
+  display: none;
+  height: 32px;
+  width: auto;
+  max-width: 126px;
+  object-fit: contain;
+  object-position: left center;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.88));
+}
+.rail.expanded .rail-brand-wordmark,
+.rail.mobile-open .rail-brand-wordmark {
+  display: block !important;
+}
+
+/* Sculpted 9-Slice Nav Cradles (Identical Material to Mobile Dock) */
+.rail-nav {
+  gap: 6px !important;
+  padding: 6px 2px !important;
+}
+.rail-btn {
+  background: transparent !important;
+  border: 7px solid transparent !important;
+  border-image-source: var(--img-nav-tab-idle) !important;
+  border-image-slice: 44 52 44 52 fill !important;
+  border-image-width: 7px 9px !important;
+  border-image-repeat: stretch !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 3px 2px 4px !important;
+  gap: 3px !important;
+  color: #d8c6a6 !important;
+  -webkit-text-fill-color: #d8c6a6 !important;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.62));
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.16s ease !important;
+}
+.rail-btn .px-icon,
+.rail-btn .ico-32,
+.rail-btn img {
+  width: 24px !important;
+  height: 24px !important;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.75));
+  transition: transform 0.16s ease;
+}
+.rail-btn span {
+  font-family: 'Be Vietnam Pro', sans-serif !important;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  color: #d8c6a6 !important;
+  -webkit-text-fill-color: #d8c6a6 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.92);
+}
+.rail-btn:hover {
+  background: transparent !important;
+  transform: translateX(2px);
+  filter: brightness(1.12) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.72)) !important;
+}
+.rail-btn:hover span {
+  color: #fff2cc !important;
+  -webkit-text-fill-color: #fff2cc !important;
+}
+.rail-btn.active {
+  background: transparent !important;
+  border-image-source: var(--img-nav-tab-active) !important;
+  border-image-slice: 44 52 44 52 fill !important;
+  border-image-width: 7px 9px !important;
+  box-shadow: none !important;
+  transform: translateX(2px) scale(1.03);
+  filter: drop-shadow(0 4px 12px rgba(242, 186, 68, 0.48)) !important;
+}
+.rail-btn.active .px-icon,
+.rail-btn.active .ico-32,
+.rail-btn.active img {
+  transform: scale(1.08);
+  filter: drop-shadow(0 2px 6px rgba(255, 224, 130, 0.58));
+}
+.rail-btn.active span {
+  color: #fff6d6 !important;
+  -webkit-text-fill-color: #fff6d6 !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.96), 0 0 8px rgba(255, 210, 96, 0.45);
+}
+.rail-btn:active {
+  transform: scale(0.96);
+}
+
+/* Expanded Sidebar & Mobile Drawer Row Alignment */
+.rail.expanded .rail-btn,
+.rail.mobile-open .rail-btn {
+  width: 100% !important;
+  flex-direction: row !important;
+  justify-content: flex-start !important;
+  padding: 5px 10px !important;
+  gap: 10px !important;
+}
+.rail.expanded .rail-btn span,
+.rail.mobile-open .rail-btn span {
+  font-size: 13px !important;
+}
+.rail.mobile-open {
+  padding: 12px 20px calc(86px + env(safe-area-inset-bottom, 0px)) 12px !important;
+}
+.rail.mobile-open .mobile-drawer-close {
+  width: 40px !important;
+  height: 40px !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: var(--img-btn-close-x) center / contain no-repeat !important;
+  border: none !important;
+  box-shadow: none !important;
+  font-size: 0 !important;
+  color: transparent !important;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.76));
+  transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.14s ease !important;
+}
+.rail.mobile-open .mobile-drawer-close:hover {
+  transform: scale(1.07);
+  filter: brightness(1.12) drop-shadow(0 5px 12px rgba(242, 186, 68, 0.45));
+}
+.rail.mobile-open .mobile-drawer-close:active {
+  transform: scale(0.93);
+}
+
+/* Bottom Utility Dock — Engraved Brass Divider & 9-Slice Sculpted Wood-Brass Sockets */
+.rail-bottom {
+  position: relative;
+  margin-top: auto;
+  padding-top: 14px !important;
+  gap: 8px !important;
+  border-top: none !important;
+  box-shadow: none !important;
+}
+.rail-bottom::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 6px;
+  right: 6px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, #7d541c 18%, #f3c86b 50%, #7d541c 82%, transparent 100%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+}
+.rail-icon-btn {
+  position: relative !important;
+  width: 48px !important;
+  height: 46px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 7px solid transparent !important;
+  border-image-source: var(--img-nav-tab-idle) !important;
+  border-image-slice: 44 52 44 52 fill !important;
+  border-image-width: 7px 8px !important;
+  border-image-repeat: stretch !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.68));
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.16s ease !important;
+}
+.rail-icon-btn .px-icon,
+.rail-icon-btn .ico-32,
+.rail-icon-btn img {
+  width: 24px !important;
+  height: 24px !important;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.78));
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+.rail-icon-btn:hover {
+  background: transparent !important;
+  border-image-source: var(--img-nav-tab-active) !important;
+  border-image-slice: 44 52 44 52 fill !important;
+  border-image-width: 7px 8px !important;
+  transform: translateY(-2px) scale(1.04);
+  filter: brightness(1.08) drop-shadow(0 4px 10px rgba(242, 186, 68, 0.42)) !important;
+}
+.rail-icon-btn.active {
+  background: transparent !important;
+  border-image-source: var(--img-nav-tab-active) !important;
+  border-image-slice: 44 52 44 52 fill !important;
+  border-image-width: 7px 8px !important;
+  transform: translateY(-1px) scale(1.04);
+  filter: drop-shadow(0 4px 12px rgba(242, 186, 68, 0.55)) !important;
+}
+.rail-icon-btn:hover .px-icon,
+.rail-icon-btn.active .px-icon,
+.rail-icon-btn:hover img,
+.rail-icon-btn.active img {
+  transform: scale(1.08);
+  filter: drop-shadow(0 2px 6px rgba(255, 224, 130, 0.6));
+}
+.rail-icon-btn:active {
+  transform: scale(0.95);
+}
+
+/* Sculpted Ruby-Wax Seal Notification Badge */
+.rail-icon-btn .rail-badge {
+  position: absolute !important;
+  top: -7px !important;
+  right: -7px !important;
+  min-width: 20px !important;
+  height: 20px !important;
+  padding: 0 5px !important;
+  border-radius: 999px !important;
+  background: radial-gradient(circle at 35% 30%, #ff6b6b 0%, #c81e2b 58%, #7a0c15 100%) !important;
+  border: 1.5px solid #f5cf74 !important;
+  box-shadow:
+    0 3px 7px rgba(0, 0, 0, 0.82),
+    0 0 8px rgba(220, 38, 38, 0.5),
+    inset 0 1px 1px rgba(255, 226, 226, 0.65) !important;
+  font-family: 'Be Vietnam Pro', sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+  color: #fff9ec !important;
+  -webkit-text-fill-color: #fff9ec !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+  z-index: 5;
+}
+
+.rail.expanded .rail-bottom,
+.rail.mobile-open .rail-bottom {
+  align-items: stretch !important;
+  width: 100% !important;
+  padding: 14px 2px 0 !important;
+}
+.rail.expanded .rail-icon-btn,
+.rail.mobile-open .rail-icon-btn {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 44px !important;
+  padding: 4px 10px !important;
+  flex-direction: row !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+}
+.rail.expanded .rail-icon-btn .rail-bottom-lbl,
+.rail.mobile-open .rail-icon-btn .rail-bottom-lbl {
+  display: inline-block !important;
+  font-family: 'Be Vietnam Pro', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  color: #efe1c6 !important;
+  -webkit-text-fill-color: #efe1c6 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+}
+.rail.expanded .rail-icon-btn .rail-badge,
+.rail.mobile-open .rail-icon-btn .rail-badge {
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  margin-left: auto !important;
+}
+
+/* Bottom Avatar Medallion in Desktop Sidebar Rail */
+.rail-avatar-corner {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 4px 0 8px !important;
+  overflow: visible !important;
+}
+.rail-avatar-corner:hover,
+.rail-avatar-corner.active {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.rail-avatar-corner:hover .tb-av-medallion-wrap {
+  transform: translateY(-2px) scale(1.03);
+  border-color: #ffe89e;
+}
+.rail-avatar-corner.active .tb-av-medallion-wrap {
+  border-color: #ffe89e;
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.88),
+    0 0 16px rgba(245, 198, 84, 0.68),
+    0 0 0 2px rgba(48, 28, 10, 0.95);
+}
+.rail.expanded .rail-avatar-corner,
+.rail.mobile-open .rail-avatar-corner {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  padding: 8px 10px !important;
+  margin-top: 4px !important;
+  background: linear-gradient(180deg, rgba(30, 18, 9, 0.86), rgba(14, 8, 4, 0.94)) !important;
+  border: 1.5px solid rgba(214, 166, 74, 0.52) !important;
+  border-radius: 12px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 174, 0.16),
+    0 4px 12px rgba(0, 0, 0, 0.65) !important;
+}
+.rail.expanded .rail-avatar-corner .tb-av-lvl-badge,
+.rail.mobile-open .rail-avatar-corner .tb-av-lvl-badge {
+  display: none !important;
+}
+.rail.expanded .rail-avatar-corner .rail-bottom-lbl,
+.rail.mobile-open .rail-avatar-corner .rail-bottom-lbl {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  min-width: 0 !important;
+  gap: 2px !important;
+}
+.rail.expanded .rail-avatar-corner .rail-bottom-lbl b,
+.rail.mobile-open .rail-avatar-corner .rail-bottom-lbl b {
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  color: #fff2d2 !important;
+  -webkit-text-fill-color: #fff2d2 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 150px;
+}
+.rail.expanded .rail-avatar-corner .rail-bottom-lbl small,
+.rail.mobile-open .rail-avatar-corner .rail-bottom-lbl small {
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  color: #f3c86b !important;
+  -webkit-text-fill-color: #f3c86b !important;
+}
+
+/* ==========================================================================
+ * 18. LIVE ROOMS BOARD (PHÒNG CHỜ / ĐANG ĐẤU) & KÊNH THẾ GIỚI TAVERN OVERHAUL
+ * Replaces flat CSS segmented toggle, dashed empty box, dead-navy chat body,
+ * and plain send button with sculpted wood-brass troughs, 9-slice hand-painted
+ * oak/gold tabs, recessed parlor-felt empty well, and carved chat input dock.
+ * ========================================================================== */
+
+/* A. Sculpted Wood-Brass Segmented Toggle (Phòng chờ / Đang đấu) */
+.tb-board-tabs {
+  padding: 10px 12px 6px !important;
+  background: transparent !important;
+}
+.tb-board-tabs .tb-sliding-track {
+  position: relative;
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 6px !important;
+  padding: 5px !important;
+  border-radius: 12px !important;
+  background: linear-gradient(180deg, #160d07 0%, #24150b 100%) !important;
+  border: 1.5px solid rgba(196, 148, 66, 0.45) !important;
+  box-shadow:
+    inset 0 3px 8px rgba(0, 0, 0, 0.85),
+    0 2px 6px rgba(0, 0, 0, 0.48) !important;
+}
+.tb-board-tabs .tb-sliding-pill {
+  display: none !important;
+}
+.tb-board-tabs .tb-board-tab {
+  position: relative;
+  z-index: 1;
+  min-height: 38px !important;
+  padding: 2px 10px !important;
+  background: transparent !important;
+  border: 7px solid transparent !important;
+  border-image-source: var(--img-pill-wood) !important;
+  border-image-slice: 36 58 36 58 fill !important;
+  border-image-width: 7px 14px !important;
+  border-image-repeat: stretch !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-family: 'Be Vietnam Pro', sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+  color: #cbb896 !important;
+  -webkit-text-fill-color: #cbb896 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.92);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+  transition: transform 0.15s ease, filter 0.15s ease !important;
+}
+.tb-board-tabs .tb-board-tab:hover {
+  transform: translateY(-1px);
+  color: #fff2cc !important;
+  -webkit-text-fill-color: #fff2cc !important;
+  filter: brightness(1.1) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.7));
+}
+.tb-board-tabs .tb-board-tab.active {
+  background: transparent !important;
+  border-image-source: var(--img-pill-gold) !important;
+  border-image-slice: 36 58 36 58 fill !important;
+  border-image-width: 7px 14px !important;
+  border-image-repeat: stretch !important;
+  color: #241304 !important;
+  -webkit-text-fill-color: #241304 !important;
+  font-weight: 900 !important;
+  text-shadow: 0 1px 0 rgba(255, 242, 198, 0.78) !important;
+  filter: drop-shadow(0 4px 10px rgba(242, 186, 68, 0.42)) !important;
+}
+
+/* B. Recessed Tavern Parlor-Felt Empty Rooms Well (Zero generic dashed border!) */
+.tb-room-list {
+  padding: 6px 12px 12px !important;
+}
+.tb-empty-rooms {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 18px 16px 16px !important;
+  border-radius: 12px !important;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(242, 194, 88, 0.12) 0%, rgba(12, 19, 28, 0.88) 72%),
+    var(--img-mat-parlor-felt) center / cover no-repeat !important;
+  border: 1.5px solid rgba(196, 148, 66, 0.36) !important;
+  box-shadow:
+    inset 0 4px 16px rgba(0, 0, 0, 0.78),
+    inset 0 0 0 1px rgba(255, 224, 152, 0.08),
+    0 4px 12px rgba(0, 0, 0, 0.45) !important;
+}
+.tb-empty-crest {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #3c2412 0%, #1a0f07 100%);
+  border: 1.5px solid #c9963d;
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 232, 174, 0.38);
+}
+.tb-empty-crest img,
+.tb-empty-crest .px-icon {
+  width: 26px !important;
+  height: 26px !important;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.75));
+}
+.tb-empty-rooms h4 {
+  margin: 2px 0 0 !important;
+  font-family: 'Be Vietnam Pro', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  color: #f7dc96 !important;
+  -webkit-text-fill-color: #f7dc96 !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.88);
+}
+.tb-empty-rooms p {
+  margin: 0 0 4px !important;
+  max-width: 310px;
+  font-size: 12px !important;
+  line-height: 1.48 !important;
+  color: #b7c6db !important;
+}
+.tb-empty-cta {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  min-height: 38px !important;
+  padding: 2px 18px !important;
+  font-size: 12.5px !important;
+}
+.tb-empty-cta img,
+.tb-empty-cta .px-icon {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+/* Live Room Rows — Carved Wood-Slate Card */
+.tb-room-row {
+  background: linear-gradient(180deg, rgba(24, 30, 42, 0.92) 0%, rgba(14, 18, 28, 0.96) 100%) !important;
+  border: 1.5px solid rgba(196, 148, 66, 0.34) !important;
+  border-radius: 10px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 174, 0.1),
+    0 4px 10px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* C. KÊNH THẾ GIỚI — Tavern Slate-Wood Chat Well & Carved Input Dock */
+.tb-world-title {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+}
+.tb-world-title img,
+.tb-world-title .px-icon {
+  width: 20px !important;
+  height: 20px !important;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.72));
+}
+.tb-world-count {
+  font-style: normal;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #2b1a0c 0%, #160c05 100%);
+  border: 1px solid rgba(223, 169, 63, 0.55);
+  color: #f8d888 !important;
+  -webkit-text-fill-color: #f8d888 !important;
+  font-size: 11px;
+  font-weight: 900;
+}
+.tb-world-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(14, 10, 6, 0.65);
+  border: 1px solid rgba(223, 169, 63, 0.38);
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #d7c39d;
+}
+.tb-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 7px rgba(52, 211, 153, 0.85);
+}
+
+.tb-world-msgs {
+  position: relative;
+  min-height: 148px !important;
+  margin: 10px 12px 8px !important;
+  padding: 12px !important;
+  border-radius: 10px !important;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(223, 169, 63, 0.08) 0%, rgba(10, 15, 24, 0.92) 78%),
+    var(--img-mat-slate-brass) center / cover no-repeat !important;
+  border: 1.5px solid rgba(196, 148, 66, 0.3) !important;
+  box-shadow:
+    inset 0 4px 14px rgba(0, 0, 0, 0.82),
+    0 1px 0 rgba(255, 224, 152, 0.08) !important;
+}
+.tb-world-empty {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  padding: 10px 6px;
+}
+.tb-world-empty-ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 3px;
+  background: linear-gradient(180deg, #332011 0%, #180e07 100%);
+  border: 1px solid rgba(214, 166, 74, 0.48);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.65);
+}
+.tb-world-empty-ico img,
+.tb-world-empty-ico .px-icon {
+  width: 22px !important;
+  height: 22px !important;
+}
+.tb-world-empty b {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #edd49b;
+}
+.tb-world-empty span {
+  font-size: 11.5px;
+  color: #93a6c2;
+}
+
+.tb-world-msg {
+  padding: 6px 9px !important;
+  border-radius: 8px !important;
+  background: rgba(18, 25, 38, 0.72) !important;
+  border-left: 2.5px solid #d49b38 !important;
+  color: #e4ebf5 !important;
+  font-size: 12px !important;
+  line-height: 1.42 !important;
+}
+.tb-world-msg b {
+  color: #f8d47c !important;
+  margin-right: 5px;
+}
+
+/* Carved Walnut Input Tray + 9-Slice Sculpted Gold Send Button */
+.tb-world-form {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 9px 12px 11px !important;
+  background:
+    linear-gradient(180deg, rgba(28, 17, 9, 0.92) 0%, rgba(16, 10, 5, 0.98) 100%),
+    var(--img-bar-wood-beam) center / cover no-repeat !important;
+  border-top: 1.5px solid rgba(196, 148, 66, 0.35) !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65) !important;
+}
+.tb-world-form input {
+  flex: 1 1 auto !important;
+  height: 40px !important;
+  padding: 0 13px !important;
+  border-radius: 9px !important;
+  background: linear-gradient(180deg, #0b1018 0%, #131b27 100%) !important;
+  border: 1.5px solid rgba(196, 148, 66, 0.42) !important;
+  box-shadow:
+    inset 0 3px 7px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 224, 152, 0.12) !important;
+  color: #f5ebd4 !important;
+  font-family: 'Be Vietnam Pro', sans-serif !important;
+  font-size: 12.5px !important;
+}
+.tb-world-form input::placeholder {
+  color: #7c8ea8 !important;
+}
+.tb-world-form input:focus {
+  outline: none !important;
+  border-color: #f5c95d !important;
+  box-shadow:
+    inset 0 3px 7px rgba(0, 0, 0, 0.85),
+    0 0 0 2px rgba(245, 201, 93, 0.25) !important;
+}
+.tb-world-send {
+  flex: 0 0 auto !important;
+  width: 46px !important;
+  height: 40px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border: 6px solid transparent !important;
+  border-image-source: var(--img-nav-tab-active) !important;
+  border-image-slice: 44 52 44 52 fill !important;
+  border-image-width: 6px 8px !important;
+  border-image-repeat: stretch !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #fff6d6 !important;
+  -webkit-text-fill-color: #fff6d6 !important;
+  font-size: 15px !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.92);
+  filter: drop-shadow(0 3px 7px rgba(242, 186, 68, 0.4));
+  transition: transform 0.14s ease, filter 0.14s ease !important;
+}
+.tb-world-send:hover {
+  transform: translateY(-1px) scale(1.04);
+  filter: brightness(1.1) drop-shadow(0 5px 10px rgba(242, 186, 68, 0.55));
+}
+.tb-world-send:active {
+  transform: scale(0.95);
+}
+
+/* ==========================================================================
+ * 19. PROFILE PAGE FULL LUXURY TAVERN MATERIAL OVERHAUL
+ * Panoramic hand-painted Captain's Study hero banner, 9-slice carved walnut
+ * & antique-brass cabinet frames, sculpted wood-gold sub-tabs, recessed
+ * parlor-felt/slate wells, wooden game shelf sockets, and Noel 2026 pedestal.
+ * ========================================================================== */
+.prof-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* A. Panoramic Tavern Hero Banner + Clean Brass Frame (Zero Pillar Bleed) */
+.prof-banner {
+  position: relative !important;
+  padding: 0 !important;
+  border: 12px solid transparent !important;
+  border-image-source: var(--img-ui-panel-brass) !important;
+  border-image-slice: 94 94 94 94 !important;
+  border-image-width: 12px !important;
+  border-image-repeat: stretch !important;
+  border-radius: 0 !important;
+  background-color: #121822 !important;
+  background-image:
+    linear-gradient(90deg, rgba(10, 14, 20, 0.84) 0%, rgba(12, 16, 22, 0.56) 48%, rgba(10, 14, 20, 0.16) 100%),
+    var(--img-prof-banner-luxury) !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-clip: padding-box !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.78) !important;
+  overflow: hidden !important;
+}
+.prof-banner .prof-corner,
+.prof-showcase .prof-corner {
+  display: none !important;
+}
+
+.prof-banner-top {
+  position: relative;
+  z-index: 2;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  padding: 16px 18px 14px !important;
+  flex-wrap: wrap;
+}
+.prof-id-wrap {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 14px !important;
+  min-width: 0;
+  flex: 1 1 auto !important;
+}
+.prof-avatar-box {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+.prof-av-pedestal {
+  padding: 4px !important;
+  border-radius: 14px !important;
+}
+.prof-av-pedestal .tb-av-lvl-badge {
+  font-size: 11px !important;
+  padding: 2px 10px 3px !important;
+  bottom: -8px !important;
+}
+
+.prof-id-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.prof-name {
+  margin: 0 !important;
+  font-family: 'Fraunces', 'Playfair Display', serif !important;
+  font-size: clamp(22px, 2.8vw, 30px) !important;
+  font-weight: 900 !important;
+  line-height: 1.12 !important;
+  color: #fff2cc !important;
+  -webkit-text-fill-color: #fff2cc !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.92), 0 0 18px rgba(242, 186, 68, 0.25);
+}
+.prof-handle {
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  color: #d6c5a3 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+.prof-bio {
+  font-size: 12.5px !important;
+  color: #e6dcc7 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+.prof-bio-empty {
+  color: #a9b8cc;
+  font-style: italic;
+}
+
+.prof-chips {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  margin-top: 6px !important;
+}
+.prof-chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-height: 32px !important;
+  padding: 1px 11px 1px 7px !important;
+  background: transparent !important;
+  border: 6px solid transparent !important;
+  border-image-source: var(--img-wallet-capsule) !important;
+  border-image-slice: 44 68 44 68 fill !important;
+  border-image-width: 6px 12px !important;
+  border-image-repeat: stretch !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-family: 'Be Vietnam Pro', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  color: #f4ead2 !important;
+  -webkit-text-fill-color: #f4ead2 !important;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.68));
+}
+.prof-chip .px-icon,
+.prof-chip .tb-cur-ico {
+  width: 18px !important;
+  height: 18px !important;
+  object-fit: contain;
+}
+.prof-chip.gold span {
+  color: #ffe28c !important;
+  -webkit-text-fill-color: #ffe28c !important;
+}
+.prof-chip.gem span {
+  color: #8ce4ff !important;
+  -webkit-text-fill-color: #8ce4ff !important;
+}
+
+.prof-edit-btn {
+  min-height: 42px !important;
+  padding: 4px 18px !important;
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+/* B. Carved Walnut Sub-Tab Trough + 9-Slice Sculpted Wood/Gold Tabs */
+.prof-tabs {
+  position: relative;
+  z-index: 2;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 10px 14px !important;
+  margin: 0 !important;
+  background:
+    linear-gradient(180deg, rgba(24, 14, 7, 0.92) 0%, rgba(14, 8, 4, 0.97) 100%),
+    var(--img-bar-wood-beam) center / cover no-repeat !important;
+  border-top: 1.5px solid rgba(214, 166, 74, 0.48) !important;
+  border-bottom: none !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.78) !important;
+  overflow-x: auto !important;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.prof-tabs::-webkit-scrollbar {
+  display: none;
+}
+.prof-tab {
+  flex: 0 0 auto !important;
+  min-height: 36px !important;
+  padding: 2px 12px !important;
+  background: transparent !important;
+  border: 7px solid transparent !important;
+  border-image-source: var(--img-pill-wood) !important;
+  border-image-slice: 36 58 36 58 fill !important;
+  border-image-width: 7px 14px !important;
+  border-image-repeat: stretch !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-family: 'Be Vietnam Pro', sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+  color: #d6c3a1 !important;
+  -webkit-text-fill-color: #d6c3a1 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.92);
+  white-space: nowrap;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+  transition: transform 0.14s ease, filter 0.14s ease !important;
+}
+.prof-tab:hover {
+  transform: translateY(-1px);
+  color: #fff2cc !important;
+  -webkit-text-fill-color: #fff2cc !important;
+  filter: brightness(1.1) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.7));
+}
+.prof-tab.active {
+  background: transparent !important;
+  border-image-source: var(--img-pill-gold) !important;
+  border-image-slice: 36 58 36 58 fill !important;
+  border-image-width: 7px 14px !important;
+  border-image-repeat: stretch !important;
+  color: #231204 !important;
+  -webkit-text-fill-color: #231204 !important;
+  font-weight: 900 !important;
+  text-shadow: 0 1px 0 rgba(255, 242, 198, 0.8) !important;
+  filter: drop-shadow(0 4px 10px rgba(242, 186, 68, 0.45)) !important;
+}
+
+/* C. All Profile Content Cards — Clean Brass Frame (Zero Pillar Bleed) + Real Wood Grain Header */
+.prof-card {
+  position: relative !important;
+  padding: 0 !important;
+  border: 11px solid transparent !important;
+  border-image-source: var(--img-ui-panel-brass) !important;
+  border-image-slice: 94 94 94 94 !important;
+  border-image-width: 11px !important;
+  border-image-repeat: stretch !important;
+  border-radius: 0 !important;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(223, 169, 63, 0.08) 0%, rgba(11, 16, 25, 0.94) 76%),
+    var(--img-mat-slate-brass) center / cover no-repeat !important;
+  background-clip: padding-box !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.68) !important;
+  overflow: hidden !important;
+}
+.prof-card-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  margin: 0 !important;
+  padding: 9px 14px !important;
+  background:
+    linear-gradient(180deg, rgba(20, 11, 5, 0.14) 0%, rgba(12, 6, 2, 0.34) 100%),
+    var(--img-bar-wood-beam) center / 100% 100% no-repeat !important;
+  border-bottom: 1.5px solid rgba(223, 169, 63, 0.52) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 174, 0.24),
+    0 3px 8px rgba(0, 0, 0, 0.58) !important;
+}
+.prof-card-head b {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  font-family: 'Be Vietnam Pro', sans-serif !important;
+  font-size: 13.5px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.3px;
+  color: #fff0c4 !important;
+  -webkit-text-fill-color: #fff0c4 !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95);
+}
+.prof-card-head b .px-icon,
+.prof-card-head b img {
+  width: 19px !important;
+  height: 19px !important;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.78));
+}
+.prof-head-pill,
+.prof-card-head > span {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 26px !important;
+  padding: 0 10px !important;
+  background: transparent !important;
+  border: 5px solid transparent !important;
+  border-image-source: var(--img-wallet-capsule) !important;
+  border-image-slice: 44 68 44 68 fill !important;
+  border-image-width: 5px 10px !important;
+  border-image-repeat: stretch !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-family: 'Be Vietnam Pro', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  color: #ffe59e !important;
+  -webkit-text-fill-color: #ffe59e !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.92);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.65));
+}
+
+.prof-card-body {
+  padding: 14px !important;
+}
+/* Fallback padding for non-overview sub-tabs that render direct children inside .prof-card */
+.prof-card > :not(.prof-card-head):not(.prof-card-body) {
+  margin-left: 14px;
+  margin-right: 14px;
+}
+.prof-card > :last-child:not(.prof-card-body) {
+  margin-bottom: 14px;
+}
+
+/* D. Wooden Display Sockets for 10 Games Played */
+.prof-games-grid {
+  gap: 9px !important;
+}
+.prof-game-tile {
+  position: relative;
+  padding: 6px !important;
+  border-radius: 10px !important;
+  background: linear-gradient(180deg, #1b120b 0%, #0e0a07 100%) !important;
+  border: 1.5px solid rgba(196, 148, 66, 0.34) !important;
+  box-shadow:
+    inset 0 3px 8px rgba(0, 0, 0, 0.85),
+    0 2px 6px rgba(0, 0, 0, 0.5) !important;
+  transition: transform 0.16s ease, border-color 0.16s ease, filter 0.16s ease !important;
+}
+.prof-game-tile.unplayed img {
+  filter: grayscale(0.75) brightness(0.66) contrast(1.05) !important;
+  opacity: 0.72 !important;
+}
+.prof-game-tile:hover {
+  transform: translateY(-2px);
+  border-color: #f3c86b !important;
+}
+.prof-game-tile:hover img {
+  filter: none !important;
+  opacity: 1 !important;
+}
+.prof-game-tile.is-played {
+  border-color: #e5b24c !important;
+  box-shadow:
+    inset 0 2px 8px rgba(242, 186, 68, 0.2),
+    0 0 12px rgba(242, 186, 68, 0.28) !important;
+}
+
+/* E. Rank Stats, Friends & Activity Rows (Clean Integrated Recessed Surface) */
+.prof-rank-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, rgba(16, 22, 34, 0.72) 0%, rgba(10, 14, 22, 0.84) 100%);
+  border: 1px solid rgba(214, 166, 74, 0.28);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+.prof-stat-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: #f7e4b6;
+}
+.prof-stat-sub {
+  font-size: 11.5px;
+  color: #a6b7cc;
+  margin-top: 2px;
+}
+.prof-stat-sub b {
+  color: #5eead4;
+}
+.prof-stat-big {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  font-weight: 900;
+  color: #ffd866;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+.prof-stat-big span {
+  font-size: 15px;
+  color: #a49374;
+}
+.prof-muted-empty {
+  padding: 10px 8px;
+  background: transparent;
+  border: none;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #a5b8d0;
+  text-align: center;
+}
+.prof-friend-mini-row,
+.prof-activity-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: rgba(20, 26, 38, 0.72);
+  border: 1px solid rgba(196, 148, 66, 0.22);
+  margin-bottom: 6px;
+  color: #ede2cb;
+}
+.prof-friend-lvl,
+.prof-activity-val {
+  font-weight: 800;
+  color: #ffd866;
+}
+
+/* F. SHOWCASE Noel 2026 Collector's Pedestal (Ornate Gold Filigree Crest + Parlor Felt) */
+.prof-showcase {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  padding: 20px 18px 22px !important;
+  border: 11px solid transparent !important;
+  border-image-source: var(--img-ui-panel-brass) !important;
+  border-image-slice: 94 94 94 94 !important;
+  border-image-width: 11px !important;
+  border-image-repeat: stretch !important;
+  border-radius: 0 !important;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(245, 198, 84, 0.2) 0%, rgba(14, 24, 34, 0.86) 62%, rgba(9, 14, 22, 0.96) 100%),
+    var(--img-mat-parlor-felt) center / cover no-repeat !important;
+  background-clip: padding-box !important;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.72) !important;
+}
+.prof-showcase-ribbon {
+  display: inline-block;
+  padding: 3px 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #422813 0%, #1c1007 100%);
+  border: 1.5px solid #dfa844;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.3px;
+  color: #ffe399;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 232, 174, 0.35);
+}
+.prof-showcase-title {
+  margin-top: 7px;
+  font-family: 'Fraunces', serif;
+  font-size: 19px;
+  font-weight: 900;
+  color: #fff2c8;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.92);
+}
+.prof-showcase-stage {
+  margin: 12px 0 10px;
+  width: 118px;
+  height: 118px;
+  border-radius: 0;
+  display: grid;
+  place-items: center;
+  background: var(--img-mascot-crest-frame) center / 100% 100% no-repeat !important;
+  border: none !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.82)) drop-shadow(0 0 18px rgba(245, 198, 84, 0.28));
+}
+.prof-showcase-stage img {
+  width: 74px !important;
+  height: 74px !important;
+  object-fit: contain;
+  margin: 0 !important;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.78));
+}
+.prof-showcase-cap {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(12, 17, 26, 0.68);
+  border: 1px solid rgba(214, 166, 74, 0.32);
+  font-size: 11px;
+  font-weight: 800;
+  color: #d8c8a8;
+}
+
+/* G. Dashboard KPI Plaques & Edit Profile Modal Consistency */
+.dash-kpi {
+  background:
+    linear-gradient(180deg, rgba(32, 20, 10, 0.9) 0%, rgba(15, 10, 6, 0.95) 100%) !important;
+  border: 1.5px solid rgba(214, 166, 74, 0.45) !important;
+  border-radius: 12px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 174, 0.16),
+    0 6px 16px rgba(0, 0, 0, 0.58) !important;
+}
+
+@media (max-width: 760px) {
+  .prof-banner {
+    border-width: 10px !important;
+    border-image-width: 10px !important;
+  }
+  .prof-banner-top {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 12px 12px 12px !important;
+    gap: 10px !important;
+  }
+  .prof-id-wrap {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+  .prof-av-pedestal .sq-avatar {
+    width: 72px !important;
+    height: 72px !important;
+  }
+  .prof-name {
+    font-size: 20px !important;
+  }
+  .prof-handle,
+  .prof-bio {
+    font-size: 11.5px !important;
+  }
+  .prof-chips {
+    gap: 5px !important;
+    margin-top: 4px !important;
+  }
+  .prof-chip {
+    min-height: 28px !important;
+    padding: 0 8px 0 5px !important;
+    font-size: 11px !important;
+  }
+  .prof-edit-btn {
+    width: auto !important;
+    min-height: 34px !important;
+    padding: 2px 14px !important;
+    font-size: 12px !important;
+    align-self: flex-start !important;
+  }
+  .prof-card,
+  .prof-showcase {
+    border-width: 9px !important;
+    border-image-width: 9px !important;
+  }
+}
+
+/* ==========================================================================
+ * 20. SETTINGS MODAL 60 / 90 / 120 FPS SELECTOR (SCULPTED WOOD-BRASS PILLS)
+ * ========================================================================== */
+.settings-fps-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px 0 12px;
+}
+.settings-fps-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.settings-hz-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(74, 222, 128, 0.5);
+  color: #86efac;
+  font-size: 10.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.settings-fps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.tb-fps-opt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 52px;
+  padding: 4px 4px;
+  background: transparent;
+  border: 7px solid transparent;
+  border-image-source: var(--img-nav-tab-idle);
+  border-image-slice: 44 52 44 52 fill;
+  border-image-width: 7px 9px;
+  border-image-repeat: stretch;
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+.tb-fps-opt b {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 13px;
+  font-weight: 900;
+  color: #f3e4c2;
+  line-height: 1.1;
+}
+.tb-fps-opt span {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #b7c4d6;
+  line-height: 1.15;
+  text-align: center;
+}
+.tb-fps-opt:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+.tb-fps-opt.active {
+  border-image-source: var(--img-nav-tab-active);
+  transform: translateY(-2px);
+  filter: drop-shadow(0 4px 10px rgba(242, 186, 68, 0.42));
+}
+.tb-fps-opt.active b {
+  color: #fff6d6;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.92);
+}
+.tb-fps-opt.active span {
+  color: #ffe8a8;
+}
+
+/* ==========================================================================
+   WAITING ROOM SHARP 52px AVATARS, PER-PLAYER NAMEPLATES & POKE INTERACTIONS
+   ========================================================================== */
+.pirate-seat.tb-wr-seat {
+  position: relative;
+  min-height: 68px;
+  padding: 8px 12px !important;
+  border-radius: 12px !important;
+  overflow: visible !important;
+  transition: transform 160ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+.pirate-seat.tb-wr-seat:hover {
+  transform: translateY(-1px);
+}
+.tb-seat-inspect-btn {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tb-wr-av-wrap {
+  position: relative;
+  width: 52px !important;
+  height: 52px !important;
+  flex-shrink: 0;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+.tb-wr-av-wrap .sq-avatar img {
+  image-rendering: auto !important;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.tb-me-chip {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  background: rgba(234, 185, 92, 0.2);
+  border: 1px solid rgba(234, 185, 92, 0.5);
+  color: #ffe39d;
+}
+.tb-seat-tap-hint {
+  opacity: 0.72;
+  font-size: 10.5px;
+}
+
+/* 5 Starter Per-Player Nameplate Themes */
+.pirate-seat.tb-wr-seat.np-default {
+  background: linear-gradient(180deg, rgba(22, 31, 44, 0.94), rgba(14, 20, 30, 0.96)) !important;
+  border: 1.5px solid rgba(114, 144, 178, 0.36) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 12px rgba(0, 0, 0, 0.32) !important;
+}
+.pirate-seat.tb-wr-seat.np-captain-wood {
+  background: linear-gradient(180deg, rgba(78, 52, 28, 0.94), rgba(44, 28, 14, 0.97)) !important;
+  border: 1.5px solid rgba(219, 172, 86, 0.78) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 232, 175, 0.16), 0 6px 16px rgba(0, 0, 0, 0.42) !important;
+}
+.pirate-seat.tb-wr-seat.np-admiral-gold {
+  background: linear-gradient(115deg, rgba(64, 22, 24, 0.95) 0%, rgba(112, 74, 22, 0.92) 55%, rgba(48, 28, 12, 0.96) 100%) !important;
+  border: 1.5px solid #f5cf70 !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 240, 190, 0.3), 0 0 18px rgba(243, 196, 86, 0.24) !important;
+}
+.pirate-seat.tb-wr-seat.np-pirate-crimson {
+  background: linear-gradient(120deg, rgba(46, 15, 20, 0.95) 0%, rgba(24, 14, 20, 0.97) 65%, rgba(74, 20, 26, 0.92) 100%) !important;
+  border: 1.5px solid #d44b52 !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 130, 130, 0.18), 0 4px 16px rgba(180, 32, 42, 0.25) !important;
+}
+.pirate-seat.tb-wr-seat.np-kraken-abyss {
+  background: linear-gradient(120deg, rgba(12, 44, 48, 0.95) 0%, rgba(10, 24, 34, 0.97) 60%, rgba(18, 66, 62, 0.92) 100%) !important;
+  border: 1.5px solid #45cfb0 !important;
+  box-shadow: inset 0 0 0 1px rgba(120, 255, 224, 0.18), 0 4px 16px rgba(40, 185, 160, 0.22) !important;
+}
+
+/* Real-time Poke VFX on Target Seat */
+.tb-seat-poked {
+  animation: tbSeatShake 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+@keyframes tbSeatShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px) rotate(-0.6deg); }
+  45% { transform: translateX(5px) rotate(0.6deg); }
+  70% { transform: translateX(-3px); }
+}
+.tb-poke-burst {
+  position: absolute;
+  left: 38px;
+  top: -12px;
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(18, 22, 32, 0.94);
+  border: 1.5px solid #f4ca6c;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  animation: tbPokePop 1550ms ease-out forwards;
+}
+.tb-poke-em { font-size: 20px; line-height: 1; }
+.tb-poke-lbl { font-size: 11px; font-weight: 800; color: #ffe7a8; white-space: nowrap; }
+@keyframes tbPokePop {
+  0% { opacity: 0; transform: translateY(12px) scale(0.55); }
+  18% { opacity: 1; transform: translateY(-6px) scale(1.12); }
+  32% { opacity: 1; transform: translateY(-10px) scale(1); }
+  80% { opacity: 1; transform: translateY(-20px) scale(1); }
+  100% { opacity: 0; transform: translateY(-34px) scale(0.92); }
+}
+
+/* Player Mini-Profile & Poke Modal */
+.tb-player-card-modal {
+  width: min(410px, 92vw);
+  border-radius: 16px;
+  padding: 16px;
+  background: #141a24;
+  border: 1.5px solid rgba(234, 185, 92, 0.55);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.72);
+  display: grid;
+  gap: 12px;
+  color: #f4ebd8;
+}
+.tb-player-card-modal.np-admiral-gold { border-color: #f5cf70; }
+.tb-player-card-modal.np-pirate-crimson { border-color: #d44b52; }
+.tb-player-card-modal.np-kraken-abyss { border-color: #45cfb0; }
+.tb-pcm-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+}
+.tb-pcm-av { flex-shrink: 0; }
+.tb-pcm-meta { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.tb-pcm-meta h3 { margin: 0; font-size: 16px; color: #fff2cf; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tb-pcm-sub { font-size: 11.5px; color: #b7c4d6; }
+.tb-pcm-stats { display: flex; flex-wrap: wrap; gap: 8px; font-size: 11.5px; color: #dfd4be; margin-top: 2px; }
+.tb-pcm-close { position: absolute; top: -4px; right: -4px; }
+.tb-pcm-bio {
+  font-size: 12px; font-style: italic; color: #d5ccb8;
+  background: rgba(0, 0, 0, 0.28); border-radius: 9px; padding: 8px 10px;
+}
+.tb-pcm-section-lbl { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #eab95c; }
+.tb-pcm-poke-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+.tb-poke-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 8px 6px; border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f2e8d4; font-size: 11px; font-weight: 700; cursor: pointer;
+  transition: transform 130ms, border-color 140ms, background 140ms;
+}
+.tb-poke-btn:hover { transform: translateY(-2px); border-color: #eab95c; background: rgba(234, 185, 92, 0.14); }
+.tb-poke-btn .em { font-size: 20px; line-height: 1.1; }
+.tb-pcm-self-note { font-size: 12px; color: #c7d2e2; background: rgba(255, 255, 255, 0.04); padding: 9px 11px; border-radius: 9px; }
+.tb-pcm-foot { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+
+/* Profile Nameplate Picker */
+.prof-np-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+.prof-np-opt {
+  text-align: left; padding: 9px 10px; border-radius: 10px; cursor: pointer;
+  color: #f4ebd8; display: grid; gap: 2px;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  background: rgba(18, 24, 34, 0.9);
+  transition: transform 120ms, box-shadow 140ms;
+}
+.prof-np-opt b { font-size: 12px; }
+.prof-np-opt small { font-size: 10px; color: #c4cfde; line-height: 1.25; }
+.prof-np-opt.np-captain-wood { background: linear-gradient(180deg, rgba(78, 52, 28, 0.9), rgba(44, 28, 14, 0.95)); border-color: rgba(219, 172, 86, 0.72); }
+.prof-np-opt.np-admiral-gold { background: linear-gradient(115deg, rgba(64, 22, 24, 0.92), rgba(112, 74, 22, 0.9)); border-color: #f5cf70; }
+.prof-np-opt.np-pirate-crimson { background: linear-gradient(120deg, rgba(46, 15, 20, 0.94), rgba(74, 20, 26, 0.9)); border-color: #d44b52; }
+.prof-np-opt.np-kraken-abyss { background: linear-gradient(120deg, rgba(12, 44, 48, 0.94), rgba(18, 66, 62, 0.9)); border-color: #45cfb0; }
+.prof-np-opt.selected { box-shadow: 0 0 0 2px #ffd873, 0 6px 16px rgba(243, 198, 94, 0.28); transform: translateY(-1px); }
+

@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tool Chỉnh Thiết Kế Lá Bài — Loạn Biển Studio (:8081)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0e1218;
+      --panel: #161c26;
+      --panel-2: #11161f;
+      --border: #2a3345;
+      --gold: #eab95c;
+      --text: #f3ead8;
+      --muted: #98a6bd;
+
+      /* Live editable card design tokens */
+      --rs-top: 9.2%;
+      --rs-left: 12.2%;
+      --rs-size: 20px;
+      --rs-suit-size: 16px;
+      --rs-stroke: 0.35px;
+
+      --stamp-top: 8.4%;
+      --stamp-size: 9.5px;
+
+      --art-top: 18.2%;
+      --art-bottom: 27.4%;
+      --art-inset: 24%;
+      --art-zoom: 100%;
+      --art-blend: multiply;
+
+      --title-top: 77.2%;
+      --title-top-lenh: 74.6%;
+      --title-size: 14.5px;
+      --title-stroke: 0.45px;
+      --title-track: 0.04em;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 0%, #1b2433 0%, #0d1117 65%);
+      color: var(--text);
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+    }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 18px; border-bottom: 1px solid var(--border);
+      background: rgba(14, 18, 25, 0.94); backdrop-filter: blur(8px);
+      position: sticky; top: 0; z-index: 30;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 14.5px; }
+    .brand .badge {
+      background: rgba(234, 185, 92, 0.14); color: var(--gold);
+      border: 1px solid rgba(234, 185, 92, 0.42);
+      padding: 2.5px 9px; border-radius: 999px; font-size: 11px;
+    }
+    .actions { display: flex; gap: 7px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--border); background: #1e2634; color: var(--text);
+      padding: 6.5px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+      transition: border-color 140ms, background 140ms;
+    }
+    .btn:hover { border-color: var(--gold); }
+    .btn-gold { background: linear-gradient(180deg, #f3ca74, #c68a2c); color: #1d1308; border-color: #ffe09a; }
+    .btn-ok { background: #194a36; border-color: #36a473; color: #b7ffdd; }
+    .btn-no { background: #4a1e24; border-color: #c84c59; color: #ffd1d6; }
+    .btn-sm { padding: 5px 9px; font-size: 11.5px; }
+
+    .wrap { max-width: 1260px; margin: 0 auto; padding: 18px 18px 40px; display: grid; gap: 18px; }
+    .workspace {
+      display: grid; grid-template-columns: minmax(340px, 1.12fr) minmax(330px, 0.88fr); gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .workspace { grid-template-columns: 1fr; } }
+
+    .stage-col { display: grid; gap: 12px; }
+    .stage-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px;
+    }
+    .seg-group { display: inline-flex; gap: 4px; background: var(--panel-2); padding: 3px; border-radius: 8px; border: 1px solid var(--border); }
+    .seg-btn {
+      border: none; background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 700;
+      padding: 5px 10px; border-radius: 6px; cursor: pointer;
+    }
+    .seg-btn.active { background: rgba(234, 185, 92, 0.2); color: var(--gold); }
+
+    .stage-box {
+      background: radial-gradient(circle at 50% 42%, #23342c 0%, #131c19 72%);
+      border: 1px solid #35473e; border-radius: 16px; padding: 24px 18px;
+      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.55), 0 18px 38px rgba(0, 0, 0, 0.45);
+      display: flex; flex-direction: column; align-items: center; gap: 18px;
+      min-height: 430px; justify-content: center;
+    }
+    .stage-row {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 26px;
+    }
+
+    /* Physical Cotton-Linen Card (Exact 3:4 aspect ratio matching 240x320 frames) */
+    .phys-card {
+      position: relative;
+      width: 264px; height: 352px;
+      border-radius: 14px;
+      overflow: hidden;
+      background-color: transparent;
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      filter: drop-shadow(0 20px 36px rgba(0, 0, 0, 0.65));
+      transition: transform 220ms ease;
+      user-select: none;
+    }
+    .phys-card:hover { transform: translateY(-4px) rotate(-0.5deg); }
+    .phys-card.is-mini {
+      width: 96px; height: 128px; border-radius: 7px;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.58));
+    }
+
+    .card-rank-suit {
+      position: absolute; top: var(--rs-top); left: var(--rs-left);
+      width: 24px;
+      display: flex; flex-direction: column; align-items: center; line-height: 0.92;
+      font-family: 'Playfair Display', Georgia, serif; font-weight: 900;
+      color: #1f1208; background: transparent; border: none;
+      mix-blend-mode: multiply; z-index: 5;
+    }
+    .card-rank-suit.red { color: #9e1b18; }
+    .card-rank-suit .rk { font-size: var(--rs-size); -webkit-text-stroke: var(--rs-stroke) currentColor; }
+    .card-rank-suit .st { font-size: var(--rs-suit-size); margin-top: 1px; }
+    .phys-card.is-mini .card-rank-suit { top: var(--rs-top); left: var(--rs-left); width: 11px; }
+    .phys-card.is-mini .card-rank-suit .rk { font-size: calc(var(--rs-size) * 0.5); -webkit-text-stroke: 0.2px currentColor; }
+    .phys-card.is-mini .card-rank-suit .st { font-size: calc(var(--rs-suit-size) * 0.52); margin-top: 0; }
+
+    .card-type-pill {
+      position: absolute; top: var(--stamp-top); left: 50%; transform: translateX(-50%);
+      z-index: 5;
+      display: inline-flex; align-items: center; justify-content: center;
+      height: 22px; min-width: 88px; padding: 0 14px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: var(--stamp-size); font-weight: 900; letter-spacing: 0.14em;
+      text-transform: uppercase; line-height: 1;
+      color: var(--stamp-ink, #7c2018);
+      mix-blend-mode: multiply; white-space: nowrap;
+    }
+    .card-type-pill.is-hidden { display: none; }
+    .card-type-pill .stamp-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+    .card-type-pill .stamp-txt { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 5px; -webkit-text-stroke: 0.25px currentColor; }
+    .card-type-pill.grp-lenh     { --stamp-ink: #7c2018; --stamp-fill: rgba(168, 52, 38, 0.08); }
+    .card-type-pill.grp-phao     { --stamp-ink: #1d3c5c; --stamp-fill: rgba(34, 72, 110, 0.09); }
+    .card-type-pill.grp-trang_bi { --stamp-ink: #6e4811; --stamp-fill: rgba(154, 106, 28, 0.1); }
+    .card-type-pill.grp-muu      { --stamp-ink: #1f4d43; --stamp-fill: rgba(36, 92, 78, 0.09); }
+    .phys-card.is-mini .card-type-pill { display: none; }
+
+    .card-art-win {
+      position: absolute;
+      top: var(--art-top); left: var(--art-inset); right: var(--art-inset); bottom: var(--art-bottom);
+      border-radius: 2px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      mix-blend-mode: var(--art-blend); z-index: 2;
+    }
+    .card-art-win img {
+      width: var(--art-zoom); height: var(--art-zoom); object-fit: cover; display: block;
+    }
+
+    .card-title-bar {
+      position: absolute; top: var(--title-top); left: 19%; right: 19%; height: 8.4%;
+      display: flex; align-items: center; justify-content: center; text-align: center; z-index: 4;
+      font-family: 'Playfair Display', Georgia, serif; font-weight: 900; font-size: var(--title-size);
+      line-height: 1.04; text-transform: uppercase; letter-spacing: var(--title-track);
+      color: #241307; -webkit-text-stroke: var(--title-stroke) #1b0d04;
+      text-shadow: 0 1px 0 rgba(255, 250, 235, 0.9), 0 -0.5px 0 rgba(94, 56, 22, 0.45), 0 1.5px 2px rgba(38, 19, 6, 0.25);
+      padding: 0 4px;
+    }
+    .phys-card.grp-lenh .card-title-bar { top: var(--title-top-lenh); height: 9.8%; }
+    .phys-card.is-mini .card-title-bar {
+      left: 17%; right: 17%; height: 9%;
+      font-size: calc(var(--title-size) * 0.51); line-height: 1.02; padding: 0 2px;
+      letter-spacing: 0.02em; -webkit-text-stroke: 0.2px #1b0d04;
+    }
+    .card-back-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .caption { font-size: 11px; color: #b7c8bc; text-align: center; margin-top: 7px; }
+
+    /* Live 5-card hand fan preview */
+    .fan-stage {
+      display: flex; align-items: flex-end; justify-content: center; padding: 28px 0 12px;
+    }
+    .fan-stage .phys-card.is-mini {
+      margin-left: -24px;
+      transform: rotate(var(--fan-r, 0deg)) translateY(var(--fan-y, 0px));
+    }
+    .fan-stage .phys-card.is-mini:first-child { margin-left: 0; }
+    .fan-stage .phys-card.is-mini:hover { transform: translateY(-16px) scale(1.12); z-index: 10; }
+
+    .upload-drop {
+      border: 1.5px dashed #3d4d66; border-radius: 12px; background: rgba(17, 22, 31, 0.72);
+      padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap;
+    }
+    .upload-drop.dragover { border-color: var(--gold); background: rgba(234, 185, 92, 0.12); }
+
+    /* Right Workbench Panel */
+    .editor-panel {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .editor-head {
+      padding: 14px 16px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .editor-head h2 { margin: 0; font-family: 'Playfair Display', Georgia, serif; color: var(--gold); font-size: 18px; }
+    .editor-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--border); background: var(--panel-2);
+    }
+    .etab {
+      border: none; background: transparent; color: var(--muted); padding: 10px 8px;
+      font-size: 12px; font-weight: 700; cursor: pointer; border-bottom: 2px solid transparent;
+    }
+    .etab.active { color: var(--gold); border-bottom-color: var(--gold); background: rgba(234, 185, 92, 0.08); }
+    .editor-body { padding: 14px 16px; display: grid; gap: 14px; max-height: 540px; overflow-y: auto; }
+
+    .ctrl-group {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; display: grid; gap: 9px;
+    }
+    .ctrl-group h4 {
+      margin: 0; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--gold); display: flex; justify-content: space-between; align-items: center;
+    }
+    .slider-row {
+      display: grid; grid-template-columns: 118px 1fr 48px; align-items: center; gap: 8px;
+      font-size: 11.5px; color: #d5ccb8;
+    }
+    .slider-row input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
+    .slider-row .val { text-align: right; font-variant-numeric: tabular-nums; color: var(--gold); font-weight: 700; font-size: 11px; }
+
+    .field-row { display: grid; gap: 5px; font-size: 11.5px; color: #d5ccb8; }
+    .field-row input[type="text"], .field-row select {
+      background: #0d1117; border: 1px solid var(--border); color: var(--text);
+      padding: 7px 9px; border-radius: 7px; font-size: 12.5px; font-family: inherit;
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .chip {
+      border: 1px solid var(--border); background: #141a24; color: var(--text);
+      padding: 4px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .chip.active { border-color: var(--gold); background: rgba(234, 185, 92, 0.18); color: var(--gold); }
+
+    .status-banner {
+      font-size: 12px; padding: 8px 10px; border-radius: 8px;
+      background: rgba(234, 185, 92, 0.1); border: 1px solid rgba(234, 185, 92, 0.35);
+      color: #f6dfaa;
+    }
+
+    /* Bottom 22-card selector strip */
+    .deck-strip {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px;
+    }
+    .deck-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .pill-grid { display: flex; flex-wrap: wrap; gap: 7px; }
+    .card-pick {
+      display: flex; align-items: center; gap: 7px;
+      background: #11161f; border: 1px solid var(--border); color: var(--text);
+      padding: 5px 9px; border-radius: 9px; cursor: pointer; font-size: 11.5px; font-weight: 600;
+    }
+    .card-pick.active { border-color: var(--gold); background: rgba(234, 185, 92, 0.15); }
+    .card-pick.is-new::after {
+      content: 'MỰC TAY'; font-size: 8.5px; font-weight: 800; padding: 1.5px 4.5px; border-radius: 4px;
+      background: #23533d; color: #9cf5c9; margin-left: 3px;
+    }
+    .card-pick img { width: 26px; height: 26px; border-radius: 4px; object-fit: cover; }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 99;
+      background: #1b2434; border: 1px solid var(--gold); color: #fff3d4;
+      padding: 10px 15px; border-radius: 10px; font-size: 12.5px; font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55); display: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>🛠️ Tool Chỉnh Thiết Kế Lá Bài — Loạn Biển</span>
+      <span class="badge">Live Editor • :8081</span>
+    </div>
+    <div class="actions">
+      <button class="btn btn-ok" id="btn-top-save">💾 Lưu & Áp dụng vào Game (:8080)</button>
+      <button class="btn" id="btn-export-png">⬇ Xuất PNG lá bài</button>
+      <a class="btn" href="/">← Studio :8081</a>
+      <a class="btn btn-gold" href="http://localhost:8080/" target="_blank">Mở Game :8080</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="workspace">
+      <div class="stage-col">
+        <div class="stage-toolbar">
+          <div class="seg-group">
+            <button class="seg-btn active" data-stage-mode="detail">🔍 Duyệt Chi Tiết + Mobile</button>
+            <button class="seg-btn" data-stage-mode="fan">🖐️ Quạt 5 Lá Trên Tay</button>
+          </div>
+          <span id="meta-quick" style="font-size:11.5px;color:var(--muted)"></span>
+        </div>
+
+        <div class="stage-box" id="stage-box">
+          <div class="stage-row" id="mode-detail">
+            <div>
+              <div class="phys-card" id="card-large">
+                <div class="card-rank-suit" id="lg-rs"><span class="rk">2</span><span class="st">♥</span></div>
+                <div class="card-type-pill" id="lg-type"></div>
+                <div class="card-art-win"><img id="lg-art" alt="" /></div>
+                <div class="card-title-bar" id="lg-title">Mìn Biển</div>
+              </div>
+              <div class="caption">Phóng to duyệt chi tiết (264×352 · 3:4)</div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:16px;align-items:center">
+              <div>
+                <div class="phys-card is-mini" id="card-mini">
+                  <div class="card-rank-suit" id="sm-rs"><span class="rk">2</span><span class="st">♥</span></div>
+                  <div class="card-art-win"><img id="sm-art" alt="" /></div>
+                  <div class="card-title-bar" id="sm-title">Mìn Biển</div>
+                </div>
+                <div class="caption">Cỡ thật trên tay mobile</div>
+              </div>
+              <div>
+                <div class="phys-card is-mini" style="background:#1c2430">
+                  <img class="card-back-img" src="/assets/games/loan-bien/cards/art/deck_back.webp?v=20261223j" alt="Mặt lưng" />
+                </div>
+                <div class="caption">Mặt lưng giấy cotton</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="mode-fan" style="display:none;width:100%">
+            <div class="fan-stage" id="fan-cards"></div>
+            <div class="caption">Mô phỏng quạt 5 lá trên tay — kiểm tra độ rõ Số & Chất khi bài xếp chồng</div>
+          </div>
+        </div>
+
+        <div class="upload-drop" id="upload-drop">
+          <div style="font-size:12px;color:#d6ccb8">
+            <b style="color:var(--gold)">🖼️ Thay tranh minh họa cho lá đang chọn:</b>
+            Kéo thả ảnh PNG/JPG/WebP vào đây hoặc bấm chọn file (tự nén chuẩn 384×384 WebP).
+          </div>
+          <div>
+            <input type="file" id="art-file-input" accept="image/png,image/jpeg,image/webp" style="display:none" />
+            <button class="btn btn-sm btn-gold" id="btn-pick-art">⬆ Chọn ảnh từ máy</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="editor-panel">
+        <div class="editor-head">
+          <h2 id="info-name">Mìn Biển</h2>
+          <span id="info-count" style="font-size:11.5px;color:var(--muted)"></span>
+        </div>
+
+        <div class="editor-tabs">
+          <button class="etab active" data-etab="layout">🎨 Bố cục & Chữ</button>
+          <button class="etab" data-etab="test">🃏 Thử chất & Tên</button>
+          <button class="etab" data-etab="save">💾 Lưu & Duyệt</button>
+        </div>
+
+        <div class="editor-body">
+          <!-- TAB 1: LAYOUT & TYPOGRAPHY SLIDERS -->
+          <div id="pane-layout" style="display:grid;gap:12px">
+            <div class="ctrl-group">
+              <h4><span>Số & Chất bài</span></h4>
+              <label class="slider-row"><span>Vị trí Top</span><input type="range" data-cfg="rsTop" min="6" max="15" step="0.2" /><span class="val" data-val="rsTop"></span></label>
+              <label class="slider-row"><span>Vị trí Left</span><input type="range" data-cfg="rsLeft" min="8" max="18" step="0.2" /><span class="val" data-val="rsLeft"></span></label>
+              <label class="slider-row"><span>Cỡ Số (px)</span><input type="range" data-cfg="rsSize" min="14" max="28" step="0.5" /><span class="val" data-val="rsSize"></span></label>
+              <label class="slider-row"><span>Cỡ Chất (px)</span><input type="range" data-cfg="rsSuitSize" min="11" max="24" step="0.5" /><span class="val" data-val="rsSuitSize"></span></label>
+            </div>
+
+            <div class="ctrl-group">
+              <h4>
+                <span>Dấu mộc (LỆNH / PHÁO / MƯU)</span>
+                <label style="font-size:11px;color:var(--text);text-transform:none;display:flex;align-items:center;gap:4px">
+                  <input type="checkbox" id="chk-stamp-show" checked /> Hiện dấu
+                </label>
+              </h4>
+              <div class="chip-row" id="stamp-style-row">
+                <button class="chip active" data-stamp-style="notched">Cắt góc cổ điển</button>
+                <button class="chip" data-stamp-style="double">Viền đôi</button>
+                <button class="chip" data-stamp-style="minimal">Chỉ chữ khắc</button>
+              </div>
+              <label class="slider-row"><span>Vị trí Top</span><input type="range" data-cfg="stampTop" min="6.5" max="13" step="0.2" /><span class="val" data-val="stampTop"></span></label>
+              <label class="slider-row"><span>Cỡ chữ (px)</span><input type="range" data-cfg="stampSize" min="7.5" max="13" step="0.5" /><span class="val" data-val="stampSize"></span></label>
+            </div>
+
+            <div class="ctrl-group">
+              <h4>
+                <span>Khung tranh minh họa</span>
+                <label style="font-size:11px;color:var(--text);text-transform:none;display:flex;align-items:center;gap:4px">
+                  <input type="checkbox" id="chk-art-multiply" checked /> Thấm giấy (multiply)
+                </label>
+              </h4>
+              <label class="slider-row"><span>Top (%)</span><input type="range" data-cfg="artTop" min="15" max="22" step="0.2" /><span class="val" data-val="artTop"></span></label>
+              <label class="slider-row"><span>Bottom (%)</span><input type="range" data-cfg="artBottom" min="23" max="32" step="0.2" /><span class="val" data-val="artBottom"></span></label>
+              <label class="slider-row"><span>Lề ngang (%)</span><input type="range" data-cfg="artInset" min="18" max="28" step="0.2" /><span class="val" data-val="artInset"></span></label>
+              <label class="slider-row"><span>Zoom tranh</span><input type="range" data-cfg="artZoom" min="90" max="135" step="1" /><span class="val" data-val="artZoom"></span></label>
+            </div>
+
+            <div class="ctrl-group">
+              <h4><span>Tên lá bài (Ruy-băng đáy)</span></h4>
+              <label class="slider-row"><span>Top (LỆNH)</span><input type="range" data-cfg="titleTopLenh" min="72" max="79" step="0.2" /><span class="val" data-val="titleTopLenh"></span></label>
+              <label class="slider-row"><span>Top (Khác)</span><input type="range" data-cfg="titleTop" min="74" max="81" step="0.2" /><span class="val" data-val="titleTop"></span></label>
+              <label class="slider-row"><span>Cỡ chữ (px)</span><input type="range" data-cfg="titleSize" min="10" max="20" step="0.5" /><span class="val" data-val="titleSize"></span></label>
+              <label class="slider-row"><span>Nét khắc (px)</span><input type="range" data-cfg="titleStroke" min="0" max="1" step="0.05" /><span class="val" data-val="titleStroke"></span></label>
+              <label class="slider-row"><span>Giãn chữ (em)</span><input type="range" data-cfg="titleTrack" min="0" max="0.14" step="0.01" /><span class="val" data-val="titleTrack"></span></label>
+            </div>
+          </div>
+
+          <!-- TAB 2: TEST RANK / SUIT / GROUP / TITLE -->
+          <div id="pane-test" style="display:none;gap:12px">
+            <div class="ctrl-group">
+              <h4><span>Thử Số & Chất bài</span></h4>
+              <div class="chip-row" id="pick-suit">
+                <button class="chip" data-suit="♠">♠ Bích</button>
+                <button class="chip" data-suit="♥" style="color:#ff8a84">♥ Cơ</button>
+                <button class="chip" data-suit="♦" style="color:#ff8a84">♦ Rô</button>
+                <button class="chip" data-suit="♣">♣ Tép</button>
+              </div>
+              <div class="chip-row" id="pick-rank"></div>
+            </div>
+
+            <div class="ctrl-group">
+              <h4><span>Thử Khung nhóm & Tên bài</span></h4>
+              <div class="chip-row" id="pick-group">
+                <button class="chip" data-grp="lenh">LỆNH</button>
+                <button class="chip" data-grp="phao">PHÁO</button>
+                <button class="chip" data-grp="trang_bi">TRANG BỊ</button>
+                <button class="chip" data-grp="muu">MƯU</button>
+              </div>
+              <label class="field-row">
+                <span>Sửa thử tiêu đề (kiểm tra xuống dòng / dấu tiếng Việt):</span>
+                <input type="text" id="inp-custom-title" placeholder="Nhập tên thử nghiệm..." />
+              </label>
+              <div id="info-desc" style="font-size:12px;line-height:1.45;color:var(--muted)"></div>
+            </div>
+          </div>
+
+          <!-- TAB 3: SAVE / EXPORT / REVIEW -->
+          <div id="pane-save" style="display:none;gap:12px">
+            <div class="ctrl-group">
+              <h4><span>Đồng bộ & Xuất bản</span></h4>
+              <div style="font-size:12px;color:var(--muted);line-height:1.45">
+                Bấm lưu để ghi cấu hình vào <code>studio/specs/card_design_config.json</code> và tự động cập nhật file <code>card-editor.overrides.css</code> áp dụng thẳng sang game <b>:8080</b>.
+              </div>
+              <div style="display:grid;gap:8px">
+                <button class="btn btn-ok" id="btn-save-apply">💾 Lưu cấu hình & Áp dụng sang Game (:8080)</button>
+                <button class="btn btn-gold" id="btn-export-png-2">⬇ Tải ảnh PNG lá bài hoàn chỉnh (528×704)</button>
+                <button class="btn" id="btn-copy-json">📋 Copy JSON thông số hiện tại</button>
+                <button class="btn btn-no" id="btn-reset-cfg">↺ Khôi phục thông số mặc định</button>
+              </div>
+            </div>
+
+            <div class="ctrl-group">
+              <h4><span>Trạng thái duyệt lá đang chọn</span></h4>
+              <div class="status-banner" id="review-status">Đang tải...</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn btn-ok btn-sm" id="btn-approve">✓ Duyệt lá này</button>
+                <button class="btn btn-no btn-sm" id="btn-reject">✕ Đánh dấu cần sửa</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="deck-strip">
+      <div class="deck-head">
+        <div class="seg-group" id="deck-filter">
+          <button class="seg-btn active" data-filter="all">Tất cả (22)</button>
+          <button class="seg-btn" data-filter="lenh">LỆNH</button>
+          <button class="seg-btn" data-filter="phao">PHÁO</button>
+          <button class="seg-btn" data-filter="trang_bi">TRANG BỊ</button>
+          <button class="seg-btn" data-filter="muu">MƯU</button>
+          <button class="seg-btn" data-filter="todo">Chưa vẽ mực tay</button>
+        </div>
+        <span id="progress-txt" style="font-size:12px;color:var(--muted)"></span>
+      </div>
+      <div class="pill-grid" id="pill-grid"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    const LINEN_DONE = new Set([
+      'quickdraw', 'dodge', 'whiskey', 'rustle', 'snatch', 'duel', 'trading_post', 'stampede',
+      'mail_coach', 'volley_fire', 'watering_hole', 'express_line', 'stockade', 'iron_plate',
+      'powder_keg', 'brass_spyglass', 'saddle_horse', 'twin_iron', 'frontier_six', 'long_repeater',
+      'cavalry_carbine', 'buffalo_rifle',
+    ]);
+    const FRAME_BY_GROUP = {
+      lenh: '/assets/games/loan-bien/cards/frames/card_frame_lenh.webp?v=20261223k',
+      phao: '/assets/games/loan-bien/cards/frames/card_frame_phao.webp?v=20261223k',
+      trang_bi: '/assets/games/loan-bien/cards/frames/card_frame_trangbi.webp?v=20261223k',
+      muu: '/assets/games/loan-bien/cards/frames/card_frame_muu.webp?v=20261223k',
+    };
+    const GROUP_LABEL = { lenh: 'LỆNH', phao: 'PHÁO', trang_bi: 'TRANG BỊ', muu: 'MƯU' };
+    const SAMPLE_SUIT = {
+      duel: { rank: 'Q', suit: '♦' },
+      powder_keg: { rank: '2', suit: '♥' },
+      quickdraw: { rank: 'A', suit: '♠' },
+      dodge: { rank: '10', suit: '♣' },
+      whiskey: { rank: '7', suit: '♥' },
+      iron_plate: { rank: 'Q', suit: '♠' },
+    };
+    const DEFAULT_CFG = {
+      rsTop: 9.2,
+      rsLeft: 12.2,
+      rsSize: 20,
+      rsSuitSize: 16,
+      rsStroke: 0.35,
+      stampShow: true,
+      stampStyle: 'notched',
+      stampTop: 8.4,
+      stampSize: 9.5,
+      artTop: 18.2,
+      artBottom: 27.4,
+      artInset: 24,
+      artZoom: 100,
+      artMultiply: true,
+      titleTop: 77.2,
+      titleTopLenh: 74.6,
+      titleSize: 14.5,
+      titleStroke: 0.45,
+      titleTrack: 0.04,
+    };
+
+    const params = new URLSearchParams(location.search);
+    let selectedId = params.get('card') || 'powder_keg';
+    let baseCards = [];
+    let reviews = {};
+    let cfg = { ...DEFAULT_CFG };
+    let deckFilter = 'all';
+    let stageMode = 'detail';
+    let testOverride = { rank: null, suit: null, group: null, title: '' };
+    let artBust = Date.now();
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => { el.style.display = 'none'; }, 2800);
+    }
+
+    function applyCssVars() {
+      const r = document.documentElement.style;
+      r.setProperty('--rs-top', `${cfg.rsTop}%`);
+      r.setProperty('--rs-left', `${cfg.rsLeft}%`);
+      r.setProperty('--rs-size', `${cfg.rsSize}px`);
+      r.setProperty('--rs-suit-size', `${cfg.rsSuitSize}px`);
+      r.setProperty('--rs-stroke', `${cfg.rsStroke}px`);
+      r.setProperty('--stamp-top', `${cfg.stampTop}%`);
+      r.setProperty('--stamp-size', `${cfg.stampSize}px`);
+      r.setProperty('--art-top', `${cfg.artTop}%`);
+      r.setProperty('--art-bottom', `${cfg.artBottom}%`);
+      r.setProperty('--art-inset', `${cfg.artInset}%`);
+      r.setProperty('--art-zoom', `${cfg.artZoom}%`);
+      r.setProperty('--art-blend', cfg.artMultiply ? 'multiply' : 'normal');
+      r.setProperty('--title-top', `${cfg.titleTop}%`);
+      r.setProperty('--title-top-lenh', `${cfg.titleTopLenh}%`);
+      r.setProperty('--title-size', `${cfg.titleSize}px`);
+      r.setProperty('--title-stroke', `${cfg.titleStroke}px`);
+      r.setProperty('--title-track', `${cfg.titleTrack}em`);
+
+      document.querySelectorAll('[data-cfg]').forEach((inp) => {
+        const k = inp.dataset.cfg;
+        inp.value = cfg[k];
+        const vEl = document.querySelector(`[data-val="${k}"]`);
+        if (vEl) {
+          const unit = ['rsSize', 'rsSuitSize', 'stampSize', 'titleSize', 'titleStroke'].includes(k)
+            ? 'px' : (k === 'titleTrack' ? 'em' : '%');
+          vEl.textContent = `${cfg[k]}${unit}`;
+        }
+      });
+      document.getElementById('chk-stamp-show').checked = Boolean(cfg.stampShow);
+      document.getElementById('chk-art-multiply').checked = Boolean(cfg.artMultiply);
+      document.querySelectorAll('[data-stamp-style]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.stampStyle === cfg.stampStyle);
+      });
+    }
+
+    function buildStampHtml(labelText) {
+      if (cfg.stampStyle === 'minimal') {
+        return `<span class="stamp-txt">✦ ${labelText} ✦</span>`;
+      }
+      if (cfg.stampStyle === 'double') {
+        return `
+          <svg class="stamp-svg" viewBox="0 0 120 26" preserveAspectRatio="none" aria-hidden="true">
+            <rect x="2" y="2" width="116" height="22" rx="2" fill="var(--stamp-fill)" stroke="var(--stamp-ink)" stroke-width="1.4" vector-effect="non-scaling-stroke" />
+            <rect x="5" y="5" width="110" height="16" rx="1" fill="none" stroke="var(--stamp-ink)" stroke-width="0.7" stroke-opacity="0.55" vector-effect="non-scaling-stroke" />
+          </svg>
+          <span class="stamp-txt">◆ ${labelText} ◆</span>
+        `;
+      }
+      return `
+        <svg class="stamp-svg" viewBox="0 0 120 26" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 8 2 L 112 2 Q 112 7 118 7 L 118 19 Q 112 19 112 24 L 8 24 Q 8 19 2 19 L 2 7 Q 8 7 8 2 Z"
+                fill="var(--stamp-fill)" stroke="var(--stamp-ink)" stroke-width="1.4" vector-effect="non-scaling-stroke" />
+          <path d="M 11 5 L 109 5 Q 109 9 114 9 L 114 17 Q 109 17 109 21 L 11 21 Q 11 17 6 17 L 6 9 Q 11 9 11 5 Z"
+                fill="none" stroke="var(--stamp-ink)" stroke-width="0.7" stroke-opacity="0.55" vector-effect="non-scaling-stroke" />
+        </svg>
+        <span class="stamp-txt">✦ ${labelText} ✦</span>
+      `;
+    }
+
+    function buildGameOverrideCss() {
+      const mobileFont = Math.max(6.8, Number((cfg.titleSize * 0.52).toFixed(2)));
+      const rankDesk = Math.max(9.5, Number((cfg.rsSize * 0.6).toFixed(1)));
+      const suitDesk = Math.max(8, Number((cfg.rsSuitSize * 0.62).toFixed(1)));
+      return [
+        `.lb-card-linen .lb-card-top { top: ${cfg.rsTop}% !important; left: ${cfg.rsLeft}% !important; right: ${cfg.rsLeft}% !important; }`,
+        `.lb-card-linen .suit-rank { font-size: ${rankDesk}px !important; }`,
+        `.lb-card-linen .lb-suit-svg { width: ${suitDesk}px !important; height: ${suitDesk}px !important; }`,
+        `.lb-card-linen .lb-card-art-frame { top: ${cfg.artTop}% !important; left: ${cfg.artInset}% !important; right: ${cfg.artInset}% !important; bottom: ${cfg.artBottom}% !important; mix-blend-mode: ${cfg.artMultiply ? 'multiply' : 'normal'} !important; }`,
+        `.lb-card-linen .card-art { width: ${cfg.artZoom}% !important; height: ${cfg.artZoom}% !important; }`,
+        `.lb-card-linen .lb-card-foot { top: ${cfg.titleTop}% !important; }`,
+        `.lb-card.lb-card-linen.grp-lenh .lb-card-foot { top: ${cfg.titleTopLenh}% !important; }`,
+        `.lb-card-linen .c-name { font-size: ${mobileFont}px !important; letter-spacing: ${cfg.titleTrack}em !important; -webkit-text-stroke: ${Number((cfg.titleStroke * 0.5).toFixed(2))}px #1b0d04 !important; }`,
+      ].join('\n');
+    }
+
+    function renderCardView() {
+      const card = baseCards.find((c) => c.id === selectedId) || baseCards[0];
+      if (!card) return;
+      const grp = testOverride.group || card.group || 'lenh';
+      const frameUrl = FRAME_BY_GROUP[grp] || FRAME_BY_GROUP.lenh;
+      const artUrl = `${card.artUrl || `/assets/games/loan-bien/cards/art/${card.id}.webp`}?v=${artBust}`;
+      const defRs = SAMPLE_SUIT[card.id] || { rank: 'K', suit: '♠' };
+      const rank = testOverride.rank || defRs.rank;
+      const suit = testOverride.suit || defRs.suit;
+      const isRed = suit === '♥' || suit === '♦';
+      const titleText = testOverride.title.trim() || card.nameVi;
+
+      for (const elId of ['card-large', 'card-mini']) {
+        const el = document.getElementById(elId);
+        el.style.backgroundImage = `url('${frameUrl}')`;
+        el.classList.remove('grp-lenh', 'grp-phao', 'grp-trang_bi', 'grp-muu');
+        el.classList.add(`grp-${grp}`);
+      }
+      for (const rsId of ['lg-rs', 'sm-rs']) {
+        const el = document.getElementById(rsId);
+        el.classList.toggle('red', isRed);
+        el.innerHTML = `<span class="rk">${rank}</span><span class="st">${suit}</span>`;
+      }
+      const typeEl = document.getElementById('lg-type');
+      const labelText = card.range && grp === 'phao' ? `PHÁO ⌖${card.range}` : (GROUP_LABEL[grp] || 'LỆNH');
+      typeEl.className = `card-type-pill grp-${grp}${cfg.stampShow ? '' : ' is-hidden'}`;
+      typeEl.innerHTML = buildStampHtml(labelText);
+
+      document.getElementById('lg-art').src = artUrl;
+      document.getElementById('sm-art').src = artUrl;
+      document.getElementById('lg-title').textContent = titleText;
+      document.getElementById('sm-title').textContent = titleText;
+
+      document.getElementById('info-name').textContent = card.nameVi;
+      document.getElementById('info-count').textContent = `${card.id} · ×${card.count || 1}`;
+      document.getElementById('meta-quick').textContent = `${GROUP_LABEL[grp] || grp} · ${rank}${suit} · ${LINEN_DONE.has(card.id) ? 'Mực tay ✓' : 'Chưa đổi mực tay'}`;
+      document.getElementById('info-desc').textContent = card.effectVi || card.descriptionVi || '';
+
+      document.querySelectorAll('[data-suit]').forEach((b) => b.classList.toggle('active', b.dataset.suit === suit));
+      document.querySelectorAll('[data-rank]').forEach((b) => b.classList.toggle('active', b.dataset.rank === rank));
+      document.querySelectorAll('[data-grp]').forEach((b) => b.classList.toggle('active', b.dataset.grp === grp));
+
+      // Render 5-card fan if active
+      if (stageMode === 'fan') {
+        const sampleIds = [selectedId, 'quickdraw', 'dodge', 'whiskey', 'iron_plate'].filter((v, i, a) => a.indexOf(v) === i).slice(0, 5);
+        const fanCards = sampleIds.map((id) => baseCards.find((c) => c.id === id)).filter(Boolean);
+        const rots = [-10, -5, 0, 5, 10];
+        const ys = [12, 3, 0, 3, 12];
+        document.getElementById('fan-cards').innerHTML = fanCards.map((fc, idx) => {
+          const fGrp = fc.id === selectedId ? grp : (fc.group || 'lenh');
+          const fRs = fc.id === selectedId ? { rank, suit } : (SAMPLE_SUIT[fc.id] || { rank: 'Q', suit: '♠' });
+          const fRed = fRs.suit === '♥' || fRs.suit === '♦';
+          return `
+            <div class="phys-card is-mini grp-${fGrp}" style="background-image:url('${FRAME_BY_GROUP[fGrp]}');--fan-r:${rots[idx]}deg;--fan-y:${ys[idx]}px">
+              <div class="card-rank-suit ${fRed ? 'red' : ''}"><span class="rk">${fRs.rank}</span><span class="st">${fRs.suit}</span></div>
+              <div class="card-art-win"><img src="${fc.artUrl}?v=${artBust}" alt="" /></div>
+              <div class="card-title-bar">${fc.id === selectedId ? titleText : fc.nameVi}</div>
+            </div>`;
+        }).join('');
+      }
+
+      // Review status
+      const rev = reviews[`card_${card.id}.webp`];
+      const revEl = document.getElementById('review-status');
+      if (rev?.status === 'approved') {
+        revEl.textContent = `✅ Đã DUYỆT lúc ${new Date(rev.updatedAt).toLocaleTimeString('vi-VN')}`;
+      } else if (rev?.status === 'rejected') {
+        revEl.textContent = `❌ CẦN CHỈNH SỬA (${rev.note || 'chưa có ghi chú'})`;
+      } else {
+        revEl.textContent = '⏳ Chưa duyệt lá bài này.';
+      }
+    }
+
+    function renderDeckStrip() {
+      const doneCards = baseCards.filter((c) => LINEN_DONE.has(c.id));
+      const donePhys = doneCards.reduce((s, c) => s + (c.count || 1), 0);
+      document.getElementById('progress-txt').textContent =
+        `Mực tay: ${doneCards.length}/${baseCards.length} loại (${donePhys}/80 lá vật lý)`;
+
+      const shown = baseCards.filter((c) => {
+        if (deckFilter === 'all') return true;
+        if (deckFilter === 'todo') return !LINEN_DONE.has(c.id);
+        return c.group === deckFilter;
+      });
+      const grid = document.getElementById('pill-grid');
+      grid.innerHTML = shown.map((c) => `
+        <button type="button" class="card-pick ${c.id === selectedId ? 'active' : ''} ${LINEN_DONE.has(c.id) ? 'is-new' : ''}" data-pick="${c.id}">
+          <img src="${c.artUrl || ''}?v=${artBust}" alt="" />
+          <span>${c.nameVi} ×${c.count || 1}</span>
+        </button>
+      `).join('');
+      grid.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => {
+        selectedId = b.dataset.pick;
+        testOverride = { rank: null, suit: null, group: null, title: '' };
+        document.getElementById('inp-custom-title').value = '';
+        history.replaceState(null, '', `?card=${encodeURIComponent(selectedId)}`);
+        renderCardView();
+        renderDeckStrip();
+      }));
+    }
+
+    async function saveAndApply() {
+      const res = await fetch('/api/card-config', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ config: cfg, gameCss: buildGameOverrideCss() }),
+      }).then((r) => r.json());
+      if (res.ok) toast('✅ Đã lưu cấu hình & áp dụng thẳng sang Game (:8080)!');
+      else toast('❌ Lỗi lưu: ' + (res.error || 'không rõ'));
+    }
+
+    async function uploadArtFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        toast('⏳ Đang nén 384×384 WebP...');
+        const res = await fetch('/api/card-art-upload', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ cardId: selectedId, dataUrl: reader.result }),
+        }).then((r) => r.json());
+        if (res.ok) {
+          LINEN_DONE.add(selectedId);
+          artBust = Date.now();
+          renderCardView();
+          renderDeckStrip();
+          toast(`✅ Đã nạp ${selectedId}.webp (${Math.round(res.sizeBytes / 1024)} KB) vào game!`);
+        } else {
+          toast('❌ Lỗi nạp ảnh: ' + (res.error || 'không rõ'));
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function exportCardPng() {
+      const card = baseCards.find((c) => c.id === selectedId);
+      if (!card) return;
+      const grp = testOverride.group || card.group || 'lenh';
+      const defRs = SAMPLE_SUIT[card.id] || { rank: 'K', suit: '♠' };
+      const rank = testOverride.rank || defRs.rank;
+      const suit = testOverride.suit || defRs.suit;
+      const isRed = suit === '♥' || suit === '♦';
+      const titleText = (testOverride.title.trim() || card.nameVi).toUpperCase();
+
+      const W = 528, H = 704;
+      const canvas = document.createElement('canvas');
+      canvas.width = W; canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      const loadImg = (src) => new Promise((res, rej) => {
+        const im = new Image(); im.crossOrigin = 'anonymous';
+        im.onload = () => res(im); im.onerror = rej; im.src = src;
+      });
+      const [frameIm, artIm] = await Promise.all([
+        loadImg(FRAME_BY_GROUP[grp]),
+        loadImg(`${card.artUrl}?v=${artBust}`),
+      ]);
+      ctx.drawImage(frameIm, 0, 0, W, H);
+
+      // Draw art inside art window with multiply
+      const ax = W * (cfg.artInset / 100);
+      const ay = H * (cfg.artTop / 100);
+      const aw = W * (1 - (cfg.artInset * 2) / 100);
+      const ah = H * (1 - (cfg.artTop + cfg.artBottom) / 100);
+      ctx.save();
+      ctx.beginPath(); ctx.rect(ax, ay, aw, ah); ctx.clip();
+      ctx.globalCompositeOperation = cfg.artMultiply ? 'multiply' : 'source-over';
+      const scale = Math.max(aw / artIm.width, ah / artIm.height) * (cfg.artZoom / 100);
+      const dw = artIm.width * scale, dh = artIm.height * scale;
+      ctx.drawImage(artIm, ax + (aw - dw) / 2, ay + (ah - dh) / 2, dw, dh);
+      ctx.restore();
+
+      // Draw rank & suit
+      ctx.save();
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.fillStyle = isRed ? '#9e1b18' : '#1f1208';
+      ctx.textAlign = 'center';
+      const rx = W * (cfg.rsLeft / 100) + 24;
+      const ry = H * (cfg.rsTop / 100) + cfg.rsSize * 1.6;
+      ctx.font = `900 ${cfg.rsSize * 2}px "Playfair Display", Georgia, serif`;
+      ctx.fillText(rank, rx, ry);
+      ctx.font = `900 ${cfg.rsSuitSize * 2}px "Playfair Display", Georgia, serif`;
+      ctx.fillText(suit, rx, ry + cfg.rsSuitSize * 1.9);
+
+      // Draw title inside scroll ribbon
+      const ty = H * ((grp === 'lenh' ? cfg.titleTopLenh : cfg.titleTop) / 100) + H * 0.045;
+      ctx.fillStyle = '#241307';
+      ctx.font = `900 ${cfg.titleSize * 2}px "Playfair Display", Georgia, serif`;
+      ctx.fillText(titleText, W / 2, ty + 10, W * 0.62);
+      ctx.restore();
+
+      const a = document.createElement('a');
+      a.download = `loan_bien_${card.id}_${rank}.png`;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+      toast(`⬇ Đã xuất loan_bien_${card.id}_${rank}.png (528×704)!`);
+    }
+
+    async function load() {
+      const [cRes, rRes, cfgRes] = await Promise.all([
+        fetch('/api/cards').then((r) => r.json()),
+        fetch('/api/reviews').then((r) => r.json()),
+        fetch('/api/card-config').then((r) => r.json()),
+      ]);
+      baseCards = (cRes.cards || []).filter((c) => c.expansion === 'base');
+      reviews = rRes.reviews || {};
+      if (cfgRes?.config) cfg = { ...DEFAULT_CFG, ...cfgRes.config };
+      if (!baseCards.some((c) => c.id === selectedId)) selectedId = baseCards[0]?.id || 'powder_keg';
+
+      // Build rank buttons
+      document.getElementById('pick-rank').innerHTML = ['A','2','3','4','5','6','7','8','9','10','J','Q','K']
+        .map((rk) => `<button class="chip" data-rank="${rk}">${rk}</button>`).join('');
+      document.querySelectorAll('[data-rank]').forEach((b) => b.addEventListener('click', () => {
+        testOverride.rank = b.dataset.rank; renderCardView();
+      }));
+
+      applyCssVars();
+      renderCardView();
+      renderDeckStrip();
+    }
+
+    // Bind sliders
+    document.querySelectorAll('[data-cfg]').forEach((inp) => inp.addEventListener('input', () => {
+      cfg[inp.dataset.cfg] = Number(inp.value);
+      applyCssVars();
+    }));
+    document.getElementById('chk-stamp-show').addEventListener('change', (e) => {
+      cfg.stampShow = e.target.checked; renderCardView();
+    });
+    document.getElementById('chk-art-multiply').addEventListener('change', (e) => {
+      cfg.artMultiply = e.target.checked; applyCssVars();
+    });
+    document.querySelectorAll('[data-stamp-style]').forEach((b) => b.addEventListener('click', () => {
+      cfg.stampStyle = b.dataset.stampStyle; applyCssVars(); renderCardView();
+    }));
+
+    // Tabs
+    document.querySelectorAll('[data-etab]').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-etab]').forEach((x) => x.classList.toggle('active', x === b));
+      for (const k of ['layout', 'test', 'save']) {
+        document.getElementById(`pane-${k}`).style.display = b.dataset.etab === k ? 'grid' : 'none';
+      }
+    }));
+    document.querySelectorAll('[data-stage-mode]').forEach((b) => b.addEventListener('click', () => {
+      stageMode = b.dataset.stageMode;
+      document.querySelectorAll('[data-stage-mode]').forEach((x) => x.classList.toggle('active', x === b));
+      document.getElementById('mode-detail').style.display = stageMode === 'detail' ? 'flex' : 'none';
+      document.getElementById('mode-fan').style.display = stageMode === 'fan' ? 'block' : 'none';
+      renderCardView();
+    }));
+    document.querySelectorAll('[data-filter]').forEach((b) => b.addEventListener('click', () => {
+      deckFilter = b.dataset.filter;
+      document.querySelectorAll('[data-filter]').forEach((x) => x.classList.toggle('active', x === b));
+      renderDeckStrip();
+    }));
+
+    // Test overrides
+    document.querySelectorAll('[data-suit]').forEach((b) => b.addEventListener('click', () => {
+      testOverride.suit = b.dataset.suit; renderCardView();
+    }));
+    document.querySelectorAll('[data-grp]').forEach((b) => b.addEventListener('click', () => {
+      testOverride.group = b.dataset.grp; renderCardView();
+    }));
+    document.getElementById('inp-custom-title').addEventListener('input', (e) => {
+      testOverride.title = e.target.value; renderCardView();
+    });
+
+    // Save / Export / Reset / Review
+    document.getElementById('btn-top-save').addEventListener('click', saveAndApply);
+    document.getElementById('btn-save-apply').addEventListener('click', saveAndApply);
+    document.getElementById('btn-export-png').addEventListener('click', exportCardPng);
+    document.getElementById('btn-export-png-2').addEventListener('click', exportCardPng);
+    document.getElementById('btn-copy-json').addEventListener('click', () => {
+      navigator.clipboard?.writeText(JSON.stringify(cfg, null, 2));
+      toast('📋 Đã copy JSON cấu hình!');
+    });
+    document.getElementById('btn-reset-cfg').addEventListener('click', () => {
+      cfg = { ...DEFAULT_CFG }; applyCssVars(); renderCardView(); toast('↺ Đã khôi phục mặc định.');
+    });
+
+    async function sendReview(status) {
+      const note = status === 'rejected' ? (prompt('Ghi chú cần chỉnh sửa:') || '') : 'Duyệt thiết kế';
+      const res = await fetch('/api/review', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ filename: `card_${selectedId}.webp`, status, note }),
+      }).then((r) => r.json());
+      if (res.ok) { reviews = res.reviews || reviews; renderCardView(); toast('✅ Đã lưu trạng thái duyệt!'); }
+    }
+    document.getElementById('btn-approve').addEventListener('click', () => sendReview('approved'));
+    document.getElementById('btn-reject').addEventListener('click', () => sendReview('rejected'));
+
+    // Upload / Drag & Drop art
+    const dropEl = document.getElementById('upload-drop');
+    const fileInp = document.getElementById('art-file-input');
+    document.getElementById('btn-pick-art').addEventListener('click', () => fileInp.click());
+    fileInp.addEventListener('change', (e) => { uploadArtFile(e.target.files?.[0]); e.target.value = ''; });
+    dropEl.addEventListener('dragover', (e) => { e.preventDefault(); dropEl.classList.add('dragover'); });
+    dropEl.addEventListener('dragleave', () => dropEl.classList.remove('dragover'));
+    dropEl.addEventListener('drop', (e) => {
+      e.preventDefault(); dropEl.classList.remove('dragover');
+      uploadArtFile(e.dataTransfer?.files?.[0]);
+    });
+
+    load();
+  </script>
+</body>
+</html>

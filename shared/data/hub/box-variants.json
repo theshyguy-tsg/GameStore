@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-22",
+  "variants": ["base", "hot", "new", "soon"],
+  "games": {
+    "loan_bien": {
+      "slug": "loan-bien",
+      "activeVariant": "hot",
+      "availableVariants": ["base", "hot", "new", "soon"]
+    },
+    "ma_soi": {
+      "slug": "ma-soi",
+      "activeVariant": "soon",
+      "availableVariants": ["base", "soon"]
+    },
+    "bai_thu": {
+      "slug": "bai-thu",
+      "activeVariant": "soon",
+      "availableVariants": ["base", "soon"]
+    },
+    "dao_chinh": {
+      "slug": "dao-chinh",
+      "activeVariant": "soon",
+      "availableVariants": ["base", "soon"]
+    },
+    "meo_no": {
+      "slug": "meo-no",
+      "activeVariant": "soon",
+      "availableVariants": ["base", "soon"]
+    },
+    "co_ty_phu": {
+      "slug": "co-ty-phu",
+      "activeVariant": "soon",
+      "availableVariants": ["base", "soon"]
+    },
+    "ban_tau": {
+      "slug": "ban-tau",
+      "activeVariant": "soon",
+      "availableVariants": ["base", "soon"]
+    }
+  }
+}

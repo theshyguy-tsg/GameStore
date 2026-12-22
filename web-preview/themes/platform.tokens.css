@@ -1,0 +1,99 @@
+/* ==========================================================================
+ * Tụ Bàn — Platform Core Design Tokens (Shared across all games)
+ * ========================================================================== */
+
+:root {
+  color-scheme: dark only;
+  forced-color-adjust: none;
+  /* Core Platform Palette (60-30-10 Dark Slate & Antique Brass) */
+  --bg-deep: #0e1117;
+  --bg-rail: #12151d;
+  --surface: #181c26;
+  --surface-well: #11141c;
+  --surface-2: #212633;
+  --ink: #080a0e;
+  --border: #2a3040;
+  --border-hi: rgba(255, 255, 255, 0.14);
+  --border-gold: #b8923a;
+  --gold-hi: #f2cf6c;
+  --gold: #dfa93f;
+  --gold-dk: #8f681c;
+  --pine-hi: #42b883;
+  --pine: #2c8a62;
+  --pine-dk: #1b593f;
+  --cran-hi: #df5b62;
+  --cran: #b8373e;
+  --cran-dk: #732025;
+  --ice: #dde5f0;
+  --ice-sh: #8d9eb5;
+  --text: #f1f3f7;
+  --muted: #8a93a6;
+  --teal: #3f9c92;
+  --crimson: #b8373e;
+
+  /* Semantic Game Contract (each game theme overrides these under [data-game-theme="<slug>"]) */
+  --game-bg: #0e1117;
+  --game-surface: #181c26;
+  --game-border: #b8923a;
+  --game-accent: #dfa93f;
+  --game-danger: #b8373e;
+  --game-text: #f1f3f7;
+  --game-text-muted: #8a93a6;
+
+  /* Platform Shared Image Asset Tokens */
+  --img-hub-bg-desktop: url('/assets/platform/hub/hub_bg_desktop.webp?v=20261222f');
+  --img-hub-bg-mobile: url('/assets/platform/hub/hub_bg_mobile.webp?v=20261222f');
+  --img-hub-hero-loan-bien: url('/assets/platform/hub/hero_loan_bien.webp?v=20261222f');
+  --img-hub-walnut-bar: url('/assets/platform/hub/hub_walnut_bar_h.webp?v=20261222h');
+  --img-hub-walnut-grain: url('/assets/platform/hub/hub_walnut_grain_h.webp?v=20261222h');
+  --img-hub-walnut-rail: url('/assets/platform/hub/hub_walnut_rail_v.webp?v=20261222h');
+  --img-ui-btn-gold: url('/assets/platform/hub/buttons/btn_action_start_gold.webp?v=20261222u');
+  --img-ui-btn-emerald: url('/assets/platform/hub/buttons/btn_action_invite_teal.webp?v=20261222u');
+  --img-ui-btn-walnut: url('/assets/platform/hub/buttons/btn_action_slate_steel.webp?v=20261222u');
+  --img-ui-btn-crimson: url('/assets/platform/hub/buttons/btn_action_leave_crimson.webp?v=20261222u');
+  --img-mat-ship-teak: url('/assets/platform/hub/materials/surface_ship_teak.webp?v=20261222u');
+  --img-mat-slate-brass: url('/assets/platform/hub/materials/surface_slate_brass.webp?v=20261222u');
+  --img-mat-parlor-felt: url('/assets/platform/hub/materials/surface_parlor_felt.webp?v=20261222u');
+  --img-btn-start-gold: url('/assets/platform/hub/buttons/btn_action_start_gold.webp?v=20261222v');
+  --img-btn-leave-crimson: url('/assets/platform/hub/buttons/btn_action_leave_crimson.webp?v=20261222v');
+  --img-btn-invite-teal: url('/assets/platform/hub/buttons/btn_action_invite_teal.webp?v=20261222v');
+  --img-btn-slate-steel: url('/assets/platform/hub/buttons/btn_action_slate_steel.webp?v=20261222v');
+  --img-cur-gold: url('/assets/platform/hub/currencies/currency_gold_coin.webp?v=20261222v');
+  --img-cur-sapphire: url('/assets/platform/hub/currencies/currency_sapphire_diamond.webp?v=20261222v');
+  --img-btn-menu-wood: url('/assets/platform/hub/buttons/ui_btn_menu_wood.webp?v=20261222v');
+  --img-wallet-capsule: url('/assets/platform/hub/buttons/ui_wallet_capsule.webp?v=20261222v');
+  --img-quick-primary: url('/assets/platform/hub/buttons/ui_quick_card_primary.webp?v=20261222v');
+  --img-quick-secondary: url('/assets/platform/hub/buttons/ui_quick_card_secondary.webp?v=20261222v');
+  --img-pill-gold: url('/assets/platform/hub/buttons/ui_pill_gold_active.webp?v=20261222x');
+  --img-pill-wood: url('/assets/platform/hub/buttons/ui_pill_wood_idle.webp?v=20261222x');
+  --img-ui-cabinet-frame: url('/assets/platform/hub/ui_cabinet_frame_9s.webp?v=20261222y');
+  --img-ui-cabinet-beam: url('/assets/platform/hub/ui_cabinet_shelf_beam.webp?v=20261222y');
+  --img-bar-wood-beam: url('/assets/platform/hub/buttons/ui_bar_wood_beam.webp?v=20261222y');
+  --img-btn-collapse: url('/assets/platform/hub/buttons/ui_btn_collapse_chevron.webp?v=20261222y');
+  --img-btn-plus-invite: url('/assets/platform/hub/buttons/ui_btn_plus_invite.webp?v=20261222y');
+  --img-seat-host-plate: url('/assets/platform/hub/buttons/ui_seat_host_plate.webp?v=20261222y');
+  --img-mobile-dock-wood: url('/assets/platform/hub/buttons/ui_mobile_dock_wood.webp?v=20261223o');
+  --img-nav-tab-active: url('/assets/platform/hub/buttons/ui_nav_tab_active.webp?v=20261223o');
+  --img-nav-tab-idle: url('/assets/platform/hub/buttons/ui_nav_tab_idle.webp?v=20261223o');
+  --img-sidebar-wood-plank: url('/assets/platform/hub/buttons/ui_sidebar_wood_plank.webp?v=20261223p');
+  --img-sidebar-brass-rail: url('/assets/platform/hub/buttons/ui_sidebar_brass_rail.webp?v=20261223p');
+  --img-mascot-crest-frame: url('/assets/platform/hub/buttons/ui_mascot_crest_frame.webp?v=20261223u');
+  --img-btn-close-x: url('/assets/platform/hub/buttons/ui_btn_close_x.webp?v=20261223u');
+  --img-ui-frame-hero: url('/assets/platform/hub/ui_frame_hero_9s.webp?v=20261222i');
+  --img-ui-panel-brass: url('/assets/platform/hub/ui_panel_brass_9s.webp?v=20261222m');
+  --img-av-frame-brass: url('/assets/platform/hub/frames/av_frame_brass.webp?v=20261222r');
+  --img-av-frame-admiral: url('/assets/platform/hub/frames/av_frame_admiral.webp?v=20261222r');
+  --img-prof-banner: url('/assets/platform/hub/prof_banner_tex.png?v=20261222d');
+  --img-prof-banner-luxury: url('/assets/platform/hub/profile_banner_tavern_luxury.webp?v=20261223v');
+  --img-hub-daily: url('/assets/platform/hub/hub_frame_daily.webp?v=20261222d');
+  --img-hub-rank: url('/assets/platform/hub/hub_frame_rank.webp?v=20261222d');
+  --img-hub-friends: url('/assets/platform/hub/hub_frame_friends.webp?v=20261222d');
+  --img-guide-bai-thu: url('/assets/platform/guides/guide_bg_bai_thu.webp?v=20261222d');
+  --img-guide-ban-tau: url('/assets/platform/guides/guide_bg_ban_tau.webp?v=20261222d');
+  --img-guide-co-ty-phu: url('/assets/platform/guides/guide_bg_co_ty_phu.webp?v=20261222d');
+  --img-guide-dao-chinh: url('/assets/platform/guides/guide_bg_dao_chinh.webp?v=20261222d');
+  --img-guide-hoa-thanh: url('/assets/platform/guides/guide_bg_hoa_thanh.webp?v=20261222d');
+  --img-guide-ma-soi: url('/assets/platform/guides/guide_bg_ma_soi.webp?v=20261222d');
+  --img-guide-meo-no: url('/assets/platform/guides/guide_bg_meo_no.webp?v=20261222d');
+  --img-guide-noi-tu: url('/assets/platform/guides/guide_bg_noi_tu.webp?v=20261222d');
+}

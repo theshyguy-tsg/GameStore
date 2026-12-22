@@ -1,0 +1,153 @@
+/* ==========================================================================
+ * Tụ Bàn — Custom 4-Tier Vietnamese Board-Game Typography & Carved Wood Text
+ * Supports full Vietnamese diacritics + i18n locale switching (vi / en / ...)
+ *
+ * Hierarchy:
+ *   Tier 1 (--font-display) : Engraved game titles & wood-carved section headers
+ *   Tier 2 (--font-heading) : Card names, Captain names, Modal titles, Game boxes
+ *   Tier 3 (--font-ui)      : Buttons, tabs, room codes, currency numbers, nav
+ *   Tier 4 (--font-body)    : Card rules explanations, lore captions, sub-notes
+ * ========================================================================== */
+
+:root {
+  --font-display: "Fraunces", "Playfair Display", Georgia, serif;
+  --font-heading: "Philosopher", "Signika", "Be Vietnam Pro", serif;
+  --font-ui: "Plus Jakarta Sans", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-body: "Be Vietnam Pro", system-ui, sans-serif;
+
+  /* 4-Tier Fluid Type Scale */
+  --type-display: clamp(1.35rem, 3.2vw, 2.35rem);
+  --type-heading: clamp(0.92rem, 2.3vw, 1.08rem);
+  --type-ui: clamp(0.8rem, 2.1vw, 0.9rem);
+  --type-caption: clamp(0.68rem, 1.85vw, 0.77rem);
+}
+
+body {
+  font-family: var(--font-ui);
+}
+
+/* === Carved-Into-Wood Typography Effect (Debossed / Chiseled into Oiled Walnut) === */
+.txt-carved-wood,
+.tb-board-head h3,
+.tb-modal-head h3,
+.settings-head h2,
+.pop-head h3 {
+  font-family: var(--font-heading) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.9px !important;
+  line-height: 1.38 !important;
+  padding-block: 2px;
+  color: #fce4a6 !important;
+  /* Crisp 3D chiseled gold-on-walnut relief (zero Vietnamese diacritic clipping!) */
+  text-shadow:
+    0 1px 0 #7a4b0d,
+    0 2px 0 rgba(20, 9, 2, 0.96),
+    0 4px 10px rgba(0, 0, 0, 0.82) !important;
+}
+
+/* === Burnished Engraved Gold Title (for Game Titles & Major Headings — Zero Diacritic Clip!) === */
+.txt-engraved-gold,
+.tb-shelf-head h2,
+.tb-game-hero-meta h1,
+.tb-game-header-title,
+.hub-hero-copy h2,
+.auth-prompt-title {
+  font-family: var(--font-heading) !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px;
+  line-height: 1.42 !important;
+  padding: 2px 0;
+  overflow: visible !important;
+  color: #ffebb0 !important;
+  text-shadow:
+    0 1px 0 #a36a14,
+    0 2px 0 #4d2904,
+    0 4px 12px rgba(0, 0, 0, 0.88),
+    0 0 18px rgba(242, 198, 96, 0.28) !important;
+}
+
+/* === Custom Nautical Editorial Subheadings inside Cards === */
+.tb-empty-rooms h4,
+.tb-game-hero-tagline,
+.tb-shop-mini-name {
+  font-family: var(--font-heading) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.35px;
+  line-height: 1.38 !important;
+  color: #fff2d2;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.78);
+}
+
+/* === Tier 2: Crisp Adventure Heading (Card Names, Captain Names, Game Box Titles) === */
+.txt-heading,
+.tb-room-name,
+.tb-shop-meta h4,
+.tb-mini-game-card b,
+.pirate-seat-name,
+.gci-top b,
+.lb-card .card-name,
+.lb-card-name,
+.oval-seat .pname {
+  font-family: var(--font-heading) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.2px;
+}
+
+/* === Tier 3: High-Legibility UI Controls (Buttons, Tabs, Wallet, Nav) === */
+.tb-btn-gold,
+.tb-btn-emerald,
+.tb-btn-brass-ghost,
+.tb-btn-crimson,
+.btn,
+.rail-btn,
+.tb-wallet-pill,
+.tb-cat-pill,
+.tb-sliding-track > button {
+  font-family: var(--font-ui) !important;
+}
+
+/* === Tier 4: Compact Card Explanations & Helper Captions (Smaller, Calm, Easy to Scan) === */
+.txt-caption,
+.tb-hero-desc,
+.tb-room-sub,
+.tb-empty-rooms p,
+.tb-shop-meta p,
+.tb-mini-game-card small,
+.pirate-seat-sub,
+.auth-prompt-sub,
+.settings-desc,
+.gci-desc,
+.gch-ability,
+.lb-card-desc,
+.lb-card .card-sub {
+  font-family: var(--font-body) !important;
+  font-size: var(--type-caption) !important;
+  font-weight: 500 !important;
+  line-height: 1.42 !important;
+  letter-spacing: 0.05px;
+}
+
+/* Localized Carved Wordmark Image Sizing (swappable per locale via i18n) */
+.tb-wordmark-img {
+  display: block;
+  height: 30px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85));
+  pointer-events: none;
+}
+.tb-hero-wordmark-img {
+  display: block;
+  height: clamp(40px, 5.2vw, 62px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.85));
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .tb-wordmark-img { height: 24px; }
+  .tb-hero-wordmark-img { height: 38px; }
+}

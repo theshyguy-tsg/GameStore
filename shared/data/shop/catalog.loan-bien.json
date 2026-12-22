@@ -1,0 +1,113 @@
+{
+  "gameId": "loan-bien",
+  "gameNameVi": "Loạn Biển",
+  "version": 1,
+  "slots": ["table", "card_frame", "card_back", "hp_icon", "seat_frame"],
+  "items": [
+    {
+      "id": "lb_table_default",
+      "gameId": "loan-bien",
+      "slot": "table",
+      "nameVi": "Bàn Gỗ Óc Chó Cổ Điển",
+      "descriptionVi": "Bàn gỗ óc chó đánh dầu, 4 ke đồng thau tán đinh & mặt nỉ xanh rêu quán rượu.",
+      "rarity": "common",
+      "isDefault": true,
+      "price": { "gold": 0, "gem": 0 },
+      "previewImage": "/assets/games/loan-bien/table/table_arena_master.webp",
+      "cssVars": {},
+      "assetOverrides": {}
+    },
+    {
+      "id": "lb_table_abyss_kraken",
+      "gameId": "loan-bien",
+      "slot": "table",
+      "nameVi": "Bàn Đáy Biển Kraken",
+      "descriptionVi": "Ánh sáng xanh lam đáy đại dương, viền gỗ đắm tàu và ánh đồng lạnh.",
+      "rarity": "epic",
+      "isDefault": false,
+      "available": false,
+      "price": { "gold": 2500, "gem": 120 },
+      "previewImage": "/assets/games/loan-bien/table/table_arena_master.webp",
+      "cssVars": {
+        "--lb-felt-hi": "#16485c",
+        "--lb-felt": "#0e2f3f",
+        "--lb-felt-dk": "#071822",
+        "--lb-brass": "#6fd3e8",
+        "--game-accent": "#7be3f6"
+      },
+      "assetOverrides": {}
+    },
+    {
+      "id": "lb_table_royal_galleon",
+      "gameId": "loan-bien",
+      "slot": "table",
+      "nameVi": "Bàn Chiến Hạm Hoàng Gia",
+      "descriptionVi": "Nỉ đỏ nhung hoàng gia kết hợp viền vàng kim chạm khắc.",
+      "rarity": "legendary",
+      "isDefault": false,
+      "available": false,
+      "price": { "gold": 0, "gem": 280 },
+      "previewImage": "/assets/games/loan-bien/table/table_arena_master.webp",
+      "cssVars": {
+        "--lb-felt-hi": "#5e1c24",
+        "--lb-felt": "#3e1017",
+        "--lb-felt-dk": "#21070b",
+        "--lb-brass": "#f5d376",
+        "--game-accent": "#ffe28a"
+      },
+      "assetOverrides": {}
+    },
+    {
+      "id": "lb_card_default",
+      "gameId": "loan-bien",
+      "slot": "card_frame",
+      "nameVi": "Giấy Da Hải Tặc Cổ Điển",
+      "descriptionVi": "4 khung giấy da vẽ tay phân biệt Lệnh · Hải Pháo · Trang Bị · Mưu Mẹo.",
+      "rarity": "common",
+      "isDefault": true,
+      "price": { "gold": 0, "gem": 0 },
+      "previewImage": "/assets/games/loan-bien/cards/frames/card_frame_phao.webp",
+      "cssVars": {},
+      "assetOverrides": {}
+    },
+    {
+      "id": "lb_back_default",
+      "gameId": "loan-bien",
+      "slot": "card_back",
+      "nameVi": "Lưng Bài La Bàn Đồng",
+      "descriptionVi": "Mặt lưng tiêu chuẩn của bộ 80 lá bài Loạn Biển.",
+      "rarity": "common",
+      "isDefault": true,
+      "price": { "gold": 0, "gem": 0 },
+      "previewImage": "/assets/games/loan-bien/cards/art/deck_back.webp",
+      "cssVars": {},
+      "assetOverrides": {}
+    },
+    {
+      "id": "lb_hp_default",
+      "gameId": "loan-bien",
+      "slot": "hp_icon",
+      "nameVi": "Ván Tàu Gỗ Sồi",
+      "descriptionVi": "Thanh máu chạm khắc mũi tàu gỗ sồi sáng/tối.",
+      "rarity": "common",
+      "isDefault": true,
+      "price": { "gold": 0, "gem": 0 },
+      "previewImage": "/assets/games/loan-bien/hud/hp_plank_on.png",
+      "cssVars": {},
+      "assetOverrides": {}
+    },
+    {
+      "id": "lb_seat_default",
+      "gameId": "loan-bien",
+      "slot": "seat_frame",
+      "nameVi": "Khung Ghế Gỗ Khắc Đồng",
+      "descriptionVi": "Khung thẻ thuyền trưởng mặc định của Loạn Biển.",
+      "rarity": "common",
+      "isDefault": true,
+      "price": { "gold": 0, "gem": 0 },
+      "previewImage": "/assets/games/loan-bien/roles/role_marshal.webp",
+      "cssVars": {},
+      "assetOverrides": {}
+    }
+  ]
+}

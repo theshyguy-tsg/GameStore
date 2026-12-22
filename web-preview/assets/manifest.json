@@ -1,0 +1,1229 @@
+{
+  "brand": "Tụ Bàn",
+  "generatedAt": "2026-12-22T23:40:06.486Z",
+  "totalFiles": 233,
+  "totalKB": 6370.3,
+  "groups": {
+    "games/bai-thu": [
+      {
+        "file": "thin_card.webp",
+        "url": "/assets/games/bai-thu/thin_card.webp",
+        "sizeKB": 60.7
+      },
+      {
+        "file": "thin_portrait.webp",
+        "url": "/assets/games/bai-thu/thin_portrait.webp",
+        "sizeKB": 62.5
+      }
+    ],
+    "games/loan-bien/cards/art": [
+      {
+        "file": "brass_spyglass.webp",
+        "url": "/assets/games/loan-bien/cards/art/brass_spyglass.webp",
+        "sizeKB": 39.9
+      },
+      {
+        "file": "buffalo_rifle.webp",
+        "url": "/assets/games/loan-bien/cards/art/buffalo_rifle.webp",
+        "sizeKB": 51.2
+      },
+      {
+        "file": "cavalry_carbine.webp",
+        "url": "/assets/games/loan-bien/cards/art/cavalry_carbine.webp",
+        "sizeKB": 52.6
+      },
+      {
+        "file": "deck_back.webp",
+        "url": "/assets/games/loan-bien/cards/art/deck_back.webp",
+        "sizeKB": 208.4
+      },
+      {
+        "file": "dodge.webp",
+        "url": "/assets/games/loan-bien/cards/art/dodge.webp",
+        "sizeKB": 62.2
+      },
+      {
+        "file": "duel.webp",
+        "url": "/assets/games/loan-bien/cards/art/duel.webp",
+        "sizeKB": 38.9
+      },
+      {
+        "file": "express_line.webp",
+        "url": "/assets/games/loan-bien/cards/art/express_line.webp",
+        "sizeKB": 57.1
+      },
+      {
+        "file": "frontier_six.webp",
+        "url": "/assets/games/loan-bien/cards/art/frontier_six.webp",
+        "sizeKB": 47
+      },
+      {
+        "file": "iron_plate.webp",
+        "url": "/assets/games/loan-bien/cards/art/iron_plate.webp",
+        "sizeKB": 48.1
+      },
+      {
+        "file": "long_repeater.webp",
+        "url": "/assets/games/loan-bien/cards/art/long_repeater.webp",
+        "sizeKB": 41.9
+      },
+      {
+        "file": "mail_coach.webp",
+        "url": "/assets/games/loan-bien/cards/art/mail_coach.webp",
+        "sizeKB": 51.3
+      },
+      {
+        "file": "powder_keg.webp",
+        "url": "/assets/games/loan-bien/cards/art/powder_keg.webp",
+        "sizeKB": 48.2
+      },
+      {
+        "file": "quickdraw.webp",
+        "url": "/assets/games/loan-bien/cards/art/quickdraw.webp",
+        "sizeKB": 37.7
+      },
+      {
+        "file": "rustle.webp",
+        "url": "/assets/games/loan-bien/cards/art/rustle.webp",
+        "sizeKB": 65.1
+      },
+      {
+        "file": "saddle_horse.webp",
+        "url": "/assets/games/loan-bien/cards/art/saddle_horse.webp",
+        "sizeKB": 44.2
+      },
+      {
+        "file": "snatch.webp",
+        "url": "/assets/games/loan-bien/cards/art/snatch.webp",
+        "sizeKB": 34.9
+      },
+      {
+        "file": "stampede.webp",
+        "url": "/assets/games/loan-bien/cards/art/stampede.webp",
+        "sizeKB": 58.6
+      },
+      {
+        "file": "stockade.webp",
+        "url": "/assets/games/loan-bien/cards/art/stockade.webp",
+        "sizeKB": 68.1
+      },
+      {
+        "file": "trading_post.webp",
+        "url": "/assets/games/loan-bien/cards/art/trading_post.webp",
+        "sizeKB": 52.9
+      },
+      {
+        "file": "twin_iron.webp",
+        "url": "/assets/games/loan-bien/cards/art/twin_iron.webp",
+        "sizeKB": 29.8
+      },
+      {
+        "file": "volley_fire.webp",
+        "url": "/assets/games/loan-bien/cards/art/volley_fire.webp",
+        "sizeKB": 55.2
+      },
+      {
+        "file": "watering_hole.webp",
+        "url": "/assets/games/loan-bien/cards/art/watering_hole.webp",
+        "sizeKB": 59.3
+      },
+      {
+        "file": "whiskey.webp",
+        "url": "/assets/games/loan-bien/cards/art/whiskey.webp",
+        "sizeKB": 54.2
+      }
+    ],
+    "games/loan-bien/cards/frames": [
+      {
+        "file": "card_frame_captain.webp",
+        "url": "/assets/games/loan-bien/cards/frames/card_frame_captain.webp",
+        "sizeKB": 81
+      },
+      {
+        "file": "card_frame_lenh.webp",
+        "url": "/assets/games/loan-bien/cards/frames/card_frame_lenh.webp",
+        "sizeKB": 86.6
+      },
+      {
+        "file": "card_frame_muu.webp",
+        "url": "/assets/games/loan-bien/cards/frames/card_frame_muu.webp",
+        "sizeKB": 83.4
+      },
+      {
+        "file": "card_frame_phao.webp",
+        "url": "/assets/games/loan-bien/cards/frames/card_frame_phao.webp",
+        "sizeKB": 79.2
+      },
+      {
+        "file": "card_frame_role.webp",
+        "url": "/assets/games/loan-bien/cards/frames/card_frame_role.webp",
+        "sizeKB": 83.3
+      },
+      {
+        "file": "card_frame_trangbi.webp",
+        "url": "/assets/games/loan-bien/cards/frames/card_frame_trangbi.webp",
+        "sizeKB": 77.5
+      },
+      {
+        "file": "parchment_card_tex.webp",
+        "url": "/assets/games/loan-bien/cards/frames/parchment_card_tex.webp",
+        "sizeKB": 18.9
+      }
+    ],
+    "games/loan-bien/characters": [
+      {
+        "file": "base_ace_jack.webp",
+        "url": "/assets/games/loan-bien/characters/base_ace_jack.webp",
+        "sizeKB": 24.5
+      },
+      {
+        "file": "base_crow_sam.webp",
+        "url": "/assets/games/loan-bien/characters/base_crow_sam.webp",
+        "sizeKB": 20
+      },
+      {
+        "file": "base_doc_sid.webp",
+        "url": "/assets/games/loan-bien/characters/base_doc_sid.webp",
+        "sizeKB": 25.6
+      },
+      {
+        "file": "base_dust_stranger.webp",
+        "url": "/assets/games/loan-bien/characters/base_dust_stranger.webp",
+        "sizeKB": 20.5
+      },
+      {
+        "file": "base_empty_suzy.webp",
+        "url": "/assets/games/loan-bien/characters/base_empty_suzy.webp",
+        "sizeKB": 25.2
+      },
+      {
+        "file": "base_ghost_paul.webp",
+        "url": "/assets/games/loan-bien/characters/base_ghost_paul.webp",
+        "sizeKB": 25.7
+      },
+      {
+        "file": "base_hawk_rose.webp",
+        "url": "/assets/games/loan-bien/characters/base_hawk_rose.webp",
+        "sizeKB": 26.3
+      },
+      {
+        "file": "base_heavy_slab.webp",
+        "url": "/assets/games/loan-bien/characters/base_heavy_slab.webp",
+        "sizeKB": 23.2
+      },
+      {
+        "file": "base_iron_bart.webp",
+        "url": "/assets/games/loan-bien/characters/base_iron_bart.webp",
+        "sizeKB": 26.4
+      },
+      {
+        "file": "base_ironclad_jules.webp",
+        "url": "/assets/games/loan-bien/characters/base_ironclad_jules.webp",
+        "sizeKB": 23.6
+      },
+      {
+        "file": "base_lucky_earl.webp",
+        "url": "/assets/games/loan-bien/characters/base_lucky_earl.webp",
+        "sizeKB": 33.7
+      },
+      {
+        "file": "base_pickpocket_jesse.webp",
+        "url": "/assets/games/loan-bien/characters/base_pickpocket_jesse.webp",
+        "sizeKB": 24.4
+      },
+      {
+        "file": "base_sharp_carl.webp",
+        "url": "/assets/games/loan-bien/characters/base_sharp_carl.webp",
+        "sizeKB": 26.4
+      },
+      {
+        "file": "base_twin_janet.webp",
+        "url": "/assets/games/loan-bien/characters/base_twin_janet.webp",
+        "sizeKB": 27.7
+      },
+      {
+        "file": "base_vulture_pedro.webp",
+        "url": "/assets/games/loan-bien/characters/base_vulture_pedro.webp",
+        "sizeKB": 30.3
+      },
+      {
+        "file": "base_wild_willy.webp",
+        "url": "/assets/games/loan-bien/characters/base_wild_willy.webp",
+        "sizeKB": 26.6
+      }
+    ],
+    "games/loan-bien/expansions": [
+      {
+        "file": "box_a_fistful_of_cards.webp",
+        "url": "/assets/games/loan-bien/expansions/box_a_fistful_of_cards.webp",
+        "sizeKB": 26.5
+      },
+      {
+        "file": "box_armed_and_dangerous.webp",
+        "url": "/assets/games/loan-bien/expansions/box_armed_and_dangerous.webp",
+        "sizeKB": 28.6
+      },
+      {
+        "file": "box_dodge_city.webp",
+        "url": "/assets/games/loan-bien/expansions/box_dodge_city.webp",
+        "sizeKB": 26.8
+      },
+      {
+        "file": "box_gold_rush.webp",
+        "url": "/assets/games/loan-bien/expansions/box_gold_rush.webp",
+        "sizeKB": 30.4
+      },
+      {
+        "file": "box_great_train_robbery.webp",
+        "url": "/assets/games/loan-bien/expansions/box_great_train_robbery.webp",
+        "sizeKB": 29.1
+      },
+      {
+        "file": "box_high_noon.webp",
+        "url": "/assets/games/loan-bien/expansions/box_high_noon.webp",
+        "sizeKB": 28
+      },
+      {
+        "file": "box_legends.webp",
+        "url": "/assets/games/loan-bien/expansions/box_legends.webp",
+        "sizeKB": 30
+      },
+      {
+        "file": "box_promo.webp",
+        "url": "/assets/games/loan-bien/expansions/box_promo.webp",
+        "sizeKB": 28.5
+      },
+      {
+        "file": "box_valley_of_shadows.webp",
+        "url": "/assets/games/loan-bien/expansions/box_valley_of_shadows.webp",
+        "sizeKB": 23.4
+      },
+      {
+        "file": "box_wild_west_show.webp",
+        "url": "/assets/games/loan-bien/expansions/box_wild_west_show.webp",
+        "sizeKB": 29.9
+      }
+    ],
+    "games/loan-bien/fx": [
+      {
+        "file": "loan_bien_factions_animated.gif",
+        "url": "/assets/games/loan-bien/fx/loan_bien_factions_animated.gif",
+        "sizeKB": 283.6
+      }
+    ],
+    "games/loan-bien/hud": [
+      {
+        "file": "bg_game_hero_plate.webp",
+        "url": "/assets/games/loan-bien/hud/bg_game_hero_plate.webp",
+        "sizeKB": 40.4
+      },
+      {
+        "file": "bg_game_panel_plate.webp",
+        "url": "/assets/games/loan-bien/hud/bg_game_panel_plate.webp",
+        "sizeKB": 12.6
+      },
+      {
+        "file": "hp_plank_off.png",
+        "url": "/assets/games/loan-bien/hud/hp_plank_off.png",
+        "sizeKB": 3.1
+      },
+      {
+        "file": "hp_plank_on.png",
+        "url": "/assets/games/loan-bien/hud/hp_plank_on.png",
+        "sizeKB": 3.6
+      },
+      {
+        "file": "lb_btn_combat_crimson.webp",
+        "url": "/assets/games/loan-bien/hud/lb_btn_combat_crimson.webp",
+        "sizeKB": 11
+      },
+      {
+        "file": "lb_btn_combat_gold.webp",
+        "url": "/assets/games/loan-bien/hud/lb_btn_combat_gold.webp",
+        "sizeKB": 11.5
+      },
+      {
+        "file": "lb_btn_combat_steel.webp",
+        "url": "/assets/games/loan-bien/hud/lb_btn_combat_steel.webp",
+        "sizeKB": 10.7
+      },
+      {
+        "file": "lb_hand_footer_wood.webp",
+        "url": "/assets/games/loan-bien/hud/lb_hand_footer_wood.webp",
+        "sizeKB": 33.3
+      },
+      {
+        "file": "wordmark_loan_bien_vi.webp",
+        "url": "/assets/games/loan-bien/hud/wordmark_loan_bien_vi.webp",
+        "sizeKB": 27.8
+      }
+    ],
+    "games/loan-bien/roles": [
+      {
+        "file": "role_bandit.webp",
+        "url": "/assets/games/loan-bien/roles/role_bandit.webp",
+        "sizeKB": 27.2
+      },
+      {
+        "file": "role_deputy.webp",
+        "url": "/assets/games/loan-bien/roles/role_deputy.webp",
+        "sizeKB": 27.8
+      },
+      {
+        "file": "role_drifter.webp",
+        "url": "/assets/games/loan-bien/roles/role_drifter.webp",
+        "sizeKB": 21.4
+      },
+      {
+        "file": "role_marshal.webp",
+        "url": "/assets/games/loan-bien/roles/role_marshal.webp",
+        "sizeKB": 23.1
+      }
+    ],
+    "games/loan-bien/table": [
+      {
+        "file": "deck_counter_medallion.webp",
+        "url": "/assets/games/loan-bien/table/deck_counter_medallion.webp",
+        "sizeKB": 7
+      },
+      {
+        "file": "discard_tray_base.webp",
+        "url": "/assets/games/loan-bien/table/discard_tray_base.webp",
+        "sizeKB": 18.8
+      },
+      {
+        "file": "inlaid_mascot_emblem.png",
+        "url": "/assets/games/loan-bien/table/inlaid_mascot_emblem.png",
+        "sizeKB": 6.2
+      },
+      {
+        "file": "moss_felt_tile.webp",
+        "url": "/assets/games/loan-bien/table/moss_felt_tile.webp",
+        "sizeKB": 4
+      },
+      {
+        "file": "table_arena_master.webp",
+        "url": "/assets/games/loan-bien/table/table_arena_master.webp",
+        "sizeKB": 130.7
+      },
+      {
+        "file": "walnut_frame_tex.webp",
+        "url": "/assets/games/loan-bien/table/walnut_frame_tex.webp",
+        "sizeKB": 3.8
+      },
+      {
+        "file": "walnut_rail_vert.webp",
+        "url": "/assets/games/loan-bien/table/walnut_rail_vert.webp",
+        "sizeKB": 2.3
+      }
+    ],
+    "games/ma-soi/hud": [
+      {
+        "file": "wordmark_ma_soi_vi.webp",
+        "url": "/assets/games/ma-soi/hud/wordmark_ma_soi_vi.webp",
+        "sizeKB": 28.7
+      }
+    ],
+    "platform/brand": [
+      {
+        "file": "mascot_loan_bien.gif",
+        "url": "/assets/platform/brand/mascot_loan_bien.gif",
+        "sizeKB": 57.8
+      },
+      {
+        "file": "mascot_loan_bien.png",
+        "url": "/assets/platform/brand/mascot_loan_bien.png",
+        "sizeKB": 22.3
+      },
+      {
+        "file": "mascot_ma_soi.gif",
+        "url": "/assets/platform/brand/mascot_ma_soi.gif",
+        "sizeKB": 59.1
+      },
+      {
+        "file": "mascot_ma_soi.png",
+        "url": "/assets/platform/brand/mascot_ma_soi.png",
+        "sizeKB": 24.1
+      },
+      {
+        "file": "platform_mascot_dice_xmas.gif",
+        "url": "/assets/platform/brand/platform_mascot_dice_xmas.gif",
+        "sizeKB": 57.3
+      },
+      {
+        "file": "platform_mascot_dice_xmas.png",
+        "url": "/assets/platform/brand/platform_mascot_dice_xmas.png",
+        "sizeKB": 21.5
+      },
+      {
+        "file": "platform_mascot_dice.gif",
+        "url": "/assets/platform/brand/platform_mascot_dice.gif",
+        "sizeKB": 53.1
+      },
+      {
+        "file": "platform_mascot_dice.png",
+        "url": "/assets/platform/brand/platform_mascot_dice.png",
+        "sizeKB": 20.4
+      },
+      {
+        "file": "wordmark_tu_ban_vi.webp",
+        "url": "/assets/platform/brand/wordmark_tu_ban_vi.webp",
+        "sizeKB": 18.2
+      }
+    ],
+    "platform/guides": [
+      {
+        "file": "guide_banner_loan_bien.webp",
+        "url": "/assets/platform/guides/guide_banner_loan_bien.webp",
+        "sizeKB": 122.8
+      },
+      {
+        "file": "guide_bg_bai_thu.webp",
+        "url": "/assets/platform/guides/guide_bg_bai_thu.webp",
+        "sizeKB": 6.3
+      },
+      {
+        "file": "guide_bg_ban_tau.webp",
+        "url": "/assets/platform/guides/guide_bg_ban_tau.webp",
+        "sizeKB": 3.6
+      },
+      {
+        "file": "guide_bg_co_ty_phu.webp",
+        "url": "/assets/platform/guides/guide_bg_co_ty_phu.webp",
+        "sizeKB": 6.5
+      },
+      {
+        "file": "guide_bg_dao_chinh.webp",
+        "url": "/assets/platform/guides/guide_bg_dao_chinh.webp",
+        "sizeKB": 6.6
+      },
+      {
+        "file": "guide_bg_hoa_thanh.webp",
+        "url": "/assets/platform/guides/guide_bg_hoa_thanh.webp",
+        "sizeKB": 3.6
+      },
+      {
+        "file": "guide_bg_ma_soi.webp",
+        "url": "/assets/platform/guides/guide_bg_ma_soi.webp",
+        "sizeKB": 3
+      },
+      {
+        "file": "guide_bg_meo_no.webp",
+        "url": "/assets/platform/guides/guide_bg_meo_no.webp",
+        "sizeKB": 7.1
+      },
+      {
+        "file": "guide_bg_noi_tu.webp",
+        "url": "/assets/platform/guides/guide_bg_noi_tu.webp",
+        "sizeKB": 3.5
+      },
+      {
+        "file": "guide_panel_parchment.webp",
+        "url": "/assets/platform/guides/guide_panel_parchment.webp",
+        "sizeKB": 33.8
+      },
+      {
+        "file": "guide_panel_wood_frame.webp",
+        "url": "/assets/platform/guides/guide_panel_wood_frame.webp",
+        "sizeKB": 92.3
+      },
+      {
+        "file": "guide_tab_plate.webp",
+        "url": "/assets/platform/guides/guide_tab_plate.webp",
+        "sizeKB": 33.5
+      },
+      {
+        "file": "guide_wordmark_camnang.webp",
+        "url": "/assets/platform/guides/guide_wordmark_camnang.webp",
+        "sizeKB": 81.3
+      }
+    ],
+    "platform/hub/boxes/bai-thu": [
+      {
+        "file": "box_base.webp",
+        "url": "/assets/platform/hub/boxes/bai-thu/box_base.webp",
+        "sizeKB": 30.6
+      },
+      {
+        "file": "box_soon.webp",
+        "url": "/assets/platform/hub/boxes/bai-thu/box_soon.webp",
+        "sizeKB": 43.6
+      }
+    ],
+    "platform/hub/boxes/ban-tau": [
+      {
+        "file": "box_base.webp",
+        "url": "/assets/platform/hub/boxes/ban-tau/box_base.webp",
+        "sizeKB": 33.4
+      },
+      {
+        "file": "box_soon.webp",
+        "url": "/assets/platform/hub/boxes/ban-tau/box_soon.webp",
+        "sizeKB": 36.8
+      }
+    ],
+    "platform/hub/boxes": [
+      {
+        "file": "box_bai_thu.webp",
+        "url": "/assets/platform/hub/boxes/box_bai_thu.webp",
+        "sizeKB": 30.6
+      },
+      {
+        "file": "box_ban_tau.webp",
+        "url": "/assets/platform/hub/boxes/box_ban_tau.webp",
+        "sizeKB": 33.4
+      },
+      {
+        "file": "box_co_ty_phu.webp",
+        "url": "/assets/platform/hub/boxes/box_co_ty_phu.webp",
+        "sizeKB": 33.2
+      },
+      {
+        "file": "box_dao_chinh.webp",
+        "url": "/assets/platform/hub/boxes/box_dao_chinh.webp",
+        "sizeKB": 25.2
+      },
+      {
+        "file": "box_loan_bien.webp",
+        "url": "/assets/platform/hub/boxes/box_loan_bien.webp",
+        "sizeKB": 27.7
+      },
+      {
+        "file": "box_ma_soi.webp",
+        "url": "/assets/platform/hub/boxes/box_ma_soi.webp",
+        "sizeKB": 23
+      },
+      {
+        "file": "box_meo_no.webp",
+        "url": "/assets/platform/hub/boxes/box_meo_no.webp",
+        "sizeKB": 28.3
+      }
+    ],
+    "platform/hub/boxes/co-ty-phu": [
+      {
+        "file": "box_base.webp",
+        "url": "/assets/platform/hub/boxes/co-ty-phu/box_base.webp",
+        "sizeKB": 33.2
+      },
+      {
+        "file": "box_soon.webp",
+        "url": "/assets/platform/hub/boxes/co-ty-phu/box_soon.webp",
+        "sizeKB": 40.2
+      }
+    ],
+    "platform/hub/boxes/dao-chinh": [
+      {
+        "file": "box_base.webp",
+        "url": "/assets/platform/hub/boxes/dao-chinh/box_base.webp",
+        "sizeKB": 25.2
+      },
+      {
+        "file": "box_soon.webp",
+        "url": "/assets/platform/hub/boxes/dao-chinh/box_soon.webp",
+        "sizeKB": 35.2
+      }
+    ],
+    "platform/hub/boxes/loan-bien": [
+      {
+        "file": "box_base.webp",
+        "url": "/assets/platform/hub/boxes/loan-bien/box_base.webp",
+        "sizeKB": 27.7
+      },
+      {
+        "file": "box_hot.webp",
+        "url": "/assets/platform/hub/boxes/loan-bien/box_hot.webp",
+        "sizeKB": 40.2
+      },
+      {
+        "file": "box_new.webp",
+        "url": "/assets/platform/hub/boxes/loan-bien/box_new.webp",
+        "sizeKB": 39.5
+      },
+      {
+        "file": "box_soon.webp",
+        "url": "/assets/platform/hub/boxes/loan-bien/box_soon.webp",
+        "sizeKB": 41
+      }
+    ],
+    "platform/hub/boxes/ma-soi": [
+      {
+        "file": "box_base.webp",
+        "url": "/assets/platform/hub/boxes/ma-soi/box_base.webp",
+        "sizeKB": 23
+      },
+      {
+        "file": "box_soon.webp",
+        "url": "/assets/platform/hub/boxes/ma-soi/box_soon.webp",
+        "sizeKB": 31.6
+      }
+    ],
+    "platform/hub/boxes/meo-no": [
+      {
+        "file": "box_base.webp",
+        "url": "/assets/platform/hub/boxes/meo-no/box_base.webp",
+        "sizeKB": 28.3
+      },
+      {
+        "file": "box_soon.webp",
+        "url": "/assets/platform/hub/boxes/meo-no/box_soon.webp",
+        "sizeKB": 32.9
+      }
+    ],
+    "platform/hub/buttons": [
+      {
+        "file": "btn_action_invite_teal.webp",
+        "url": "/assets/platform/hub/buttons/btn_action_invite_teal.webp",
+        "sizeKB": 13.8
+      },
+      {
+        "file": "btn_action_leave_crimson.webp",
+        "url": "/assets/platform/hub/buttons/btn_action_leave_crimson.webp",
+        "sizeKB": 17.4
+      },
+      {
+        "file": "btn_action_slate_steel.webp",
+        "url": "/assets/platform/hub/buttons/btn_action_slate_steel.webp",
+        "sizeKB": 13.7
+      },
+      {
+        "file": "btn_action_start_gold.webp",
+        "url": "/assets/platform/hub/buttons/btn_action_start_gold.webp",
+        "sizeKB": 19
+      },
+      {
+        "file": "ui_bar_wood_beam.webp",
+        "url": "/assets/platform/hub/buttons/ui_bar_wood_beam.webp",
+        "sizeKB": 25.3
+      },
+      {
+        "file": "ui_btn_close_x.webp",
+        "url": "/assets/platform/hub/buttons/ui_btn_close_x.webp",
+        "sizeKB": 11
+      },
+      {
+        "file": "ui_btn_collapse_chevron.webp",
+        "url": "/assets/platform/hub/buttons/ui_btn_collapse_chevron.webp",
+        "sizeKB": 5.3
+      },
+      {
+        "file": "ui_btn_menu_wood.webp",
+        "url": "/assets/platform/hub/buttons/ui_btn_menu_wood.webp",
+        "sizeKB": 8
+      },
+      {
+        "file": "ui_btn_plus_invite.webp",
+        "url": "/assets/platform/hub/buttons/ui_btn_plus_invite.webp",
+        "sizeKB": 4.9
+      },
+      {
+        "file": "ui_mascot_crest_frame.webp",
+        "url": "/assets/platform/hub/buttons/ui_mascot_crest_frame.webp",
+        "sizeKB": 20.5
+      },
+      {
+        "file": "ui_mobile_dock_wood.webp",
+        "url": "/assets/platform/hub/buttons/ui_mobile_dock_wood.webp",
+        "sizeKB": 23.6
+      },
+      {
+        "file": "ui_nav_tab_active.webp",
+        "url": "/assets/platform/hub/buttons/ui_nav_tab_active.webp",
+        "sizeKB": 13.2
+      },
+      {
+        "file": "ui_nav_tab_idle.webp",
+        "url": "/assets/platform/hub/buttons/ui_nav_tab_idle.webp",
+        "sizeKB": 9.5
+      },
+      {
+        "file": "ui_pill_gold_active.webp",
+        "url": "/assets/platform/hub/buttons/ui_pill_gold_active.webp",
+        "sizeKB": 8.8
+      },
+      {
+        "file": "ui_pill_wood_idle.webp",
+        "url": "/assets/platform/hub/buttons/ui_pill_wood_idle.webp",
+        "sizeKB": 9.1
+      },
+      {
+        "file": "ui_quick_card_primary.webp",
+        "url": "/assets/platform/hub/buttons/ui_quick_card_primary.webp",
+        "sizeKB": 15.3
+      },
+      {
+        "file": "ui_quick_card_secondary.webp",
+        "url": "/assets/platform/hub/buttons/ui_quick_card_secondary.webp",
+        "sizeKB": 8.5
+      },
+      {
+        "file": "ui_seat_host_plate.webp",
+        "url": "/assets/platform/hub/buttons/ui_seat_host_plate.webp",
+        "sizeKB": 16.3
+      },
+      {
+        "file": "ui_sidebar_brass_rail.webp",
+        "url": "/assets/platform/hub/buttons/ui_sidebar_brass_rail.webp",
+        "sizeKB": 11.1
+      },
+      {
+        "file": "ui_sidebar_wood_plank.webp",
+        "url": "/assets/platform/hub/buttons/ui_sidebar_wood_plank.webp",
+        "sizeKB": 14.6
+      },
+      {
+        "file": "ui_wallet_capsule.webp",
+        "url": "/assets/platform/hub/buttons/ui_wallet_capsule.webp",
+        "sizeKB": 9.8
+      }
+    ],
+    "platform/hub/currencies": [
+      {
+        "file": "currency_gold_coin.webp",
+        "url": "/assets/platform/hub/currencies/currency_gold_coin.webp",
+        "sizeKB": 9.2
+      },
+      {
+        "file": "currency_sapphire_diamond.webp",
+        "url": "/assets/platform/hub/currencies/currency_sapphire_diamond.webp",
+        "sizeKB": 7.7
+      }
+    ],
+    "platform/hub/frames": [
+      {
+        "file": "av_frame_admiral.webp",
+        "url": "/assets/platform/hub/frames/av_frame_admiral.webp",
+        "sizeKB": 16
+      },
+      {
+        "file": "av_frame_brass.webp",
+        "url": "/assets/platform/hub/frames/av_frame_brass.webp",
+        "sizeKB": 10.8
+      }
+    ],
+    "platform/hub/games": [
+      {
+        "file": "bai_thu.png",
+        "url": "/assets/platform/hub/games/bai_thu.png",
+        "sizeKB": 0.2
+      },
+      {
+        "file": "ban_tau.png",
+        "url": "/assets/platform/hub/games/ban_tau.png",
+        "sizeKB": 0.3
+      },
+      {
+        "file": "co_ty_phu.png",
+        "url": "/assets/platform/hub/games/co_ty_phu.png",
+        "sizeKB": 0.3
+      },
+      {
+        "file": "dao_chinh.png",
+        "url": "/assets/platform/hub/games/dao_chinh.png",
+        "sizeKB": 0.2
+      },
+      {
+        "file": "hoa_thanh.png",
+        "url": "/assets/platform/hub/games/hoa_thanh.png",
+        "sizeKB": 0.3
+      },
+      {
+        "file": "loan_bien_logo.png",
+        "url": "/assets/platform/hub/games/loan_bien_logo.png",
+        "sizeKB": 1.1
+      },
+      {
+        "file": "ma_soi.png",
+        "url": "/assets/platform/hub/games/ma_soi.png",
+        "sizeKB": 0.3
+      },
+      {
+        "file": "meo_no.png",
+        "url": "/assets/platform/hub/games/meo_no.png",
+        "sizeKB": 0.3
+      },
+      {
+        "file": "noi_tu.png",
+        "url": "/assets/platform/hub/games/noi_tu.png",
+        "sizeKB": 0.2
+      }
+    ],
+    "platform/hub": [
+      {
+        "file": "header_goc_giai_tri_co_ban_vi.webp",
+        "url": "/assets/platform/hub/header_goc_giai_tri_co_ban_vi.webp",
+        "sizeKB": 33.1
+      },
+      {
+        "file": "header_kho_game_tu_ban_vi.webp",
+        "url": "/assets/platform/hub/header_kho_game_tu_ban_vi.webp",
+        "sizeKB": 30.4
+      },
+      {
+        "file": "header_tu_hop_board_game_vi.webp",
+        "url": "/assets/platform/hub/header_tu_hop_board_game_vi.webp",
+        "sizeKB": 29.1
+      },
+      {
+        "file": "hero_loan_bien_desktop.webp",
+        "url": "/assets/platform/hub/hero_loan_bien_desktop.webp",
+        "sizeKB": 41.6
+      },
+      {
+        "file": "hero_loan_bien.webp",
+        "url": "/assets/platform/hub/hero_loan_bien.webp",
+        "sizeKB": 66.2
+      },
+      {
+        "file": "hero_ma_soi_desktop.webp",
+        "url": "/assets/platform/hub/hero_ma_soi_desktop.webp",
+        "sizeKB": 42.4
+      },
+      {
+        "file": "hero_ma_soi.webp",
+        "url": "/assets/platform/hub/hero_ma_soi.webp",
+        "sizeKB": 52.2
+      },
+      {
+        "file": "hub_bg_desktop.webp",
+        "url": "/assets/platform/hub/hub_bg_desktop.webp",
+        "sizeKB": 19.4
+      },
+      {
+        "file": "hub_bg_mobile.webp",
+        "url": "/assets/platform/hub/hub_bg_mobile.webp",
+        "sizeKB": 18.4
+      },
+      {
+        "file": "hub_frame_daily.webp",
+        "url": "/assets/platform/hub/hub_frame_daily.webp",
+        "sizeKB": 17.3
+      },
+      {
+        "file": "hub_frame_friends.webp",
+        "url": "/assets/platform/hub/hub_frame_friends.webp",
+        "sizeKB": 16.2
+      },
+      {
+        "file": "hub_frame_rank.webp",
+        "url": "/assets/platform/hub/hub_frame_rank.webp",
+        "sizeKB": 18
+      },
+      {
+        "file": "hub_walnut_bar_h.webp",
+        "url": "/assets/platform/hub/hub_walnut_bar_h.webp",
+        "sizeKB": 49.2
+      },
+      {
+        "file": "hub_walnut_grain_h.webp",
+        "url": "/assets/platform/hub/hub_walnut_grain_h.webp",
+        "sizeKB": 20.4
+      },
+      {
+        "file": "hub_walnut_rail_v.webp",
+        "url": "/assets/platform/hub/hub_walnut_rail_v.webp",
+        "sizeKB": 25.2
+      },
+      {
+        "file": "prof_banner_tex.png",
+        "url": "/assets/platform/hub/prof_banner_tex.png",
+        "sizeKB": 5.1
+      },
+      {
+        "file": "prof_corner.png",
+        "url": "/assets/platform/hub/prof_corner.png",
+        "sizeKB": 0.2
+      },
+      {
+        "file": "profile_banner_tavern_luxury.webp",
+        "url": "/assets/platform/hub/profile_banner_tavern_luxury.webp",
+        "sizeKB": 63.5
+      },
+      {
+        "file": "ui_badge_coming_soon.webp",
+        "url": "/assets/platform/hub/ui_badge_coming_soon.webp",
+        "sizeKB": 17.2
+      },
+      {
+        "file": "ui_badge_hot.webp",
+        "url": "/assets/platform/hub/ui_badge_hot.webp",
+        "sizeKB": 8.7
+      },
+      {
+        "file": "ui_badge_new.webp",
+        "url": "/assets/platform/hub/ui_badge_new.webp",
+        "sizeKB": 14.9
+      },
+      {
+        "file": "ui_btn_crimson_9s.webp",
+        "url": "/assets/platform/hub/ui_btn_crimson_9s.webp",
+        "sizeKB": 8.6
+      },
+      {
+        "file": "ui_btn_emerald_9s.webp",
+        "url": "/assets/platform/hub/ui_btn_emerald_9s.webp",
+        "sizeKB": 9
+      },
+      {
+        "file": "ui_btn_gold_9s.webp",
+        "url": "/assets/platform/hub/ui_btn_gold_9s.webp",
+        "sizeKB": 10.8
+      },
+      {
+        "file": "ui_btn_walnut_9s.webp",
+        "url": "/assets/platform/hub/ui_btn_walnut_9s.webp",
+        "sizeKB": 10.3
+      },
+      {
+        "file": "ui_cabinet_frame_9s.webp",
+        "url": "/assets/platform/hub/ui_cabinet_frame_9s.webp",
+        "sizeKB": 39.5
+      },
+      {
+        "file": "ui_cabinet_shelf_beam.webp",
+        "url": "/assets/platform/hub/ui_cabinet_shelf_beam.webp",
+        "sizeKB": 14.3
+      },
+      {
+        "file": "ui_frame_hero_9s.webp",
+        "url": "/assets/platform/hub/ui_frame_hero_9s.webp",
+        "sizeKB": 21.3
+      },
+      {
+        "file": "ui_panel_brass_9s.webp",
+        "url": "/assets/platform/hub/ui_panel_brass_9s.webp",
+        "sizeKB": 17.6
+      },
+      {
+        "file": "ui_shop_chains.webp",
+        "url": "/assets/platform/hub/ui_shop_chains.webp",
+        "sizeKB": 87
+      }
+    ],
+    "platform/hub/materials": [
+      {
+        "file": "surface_parlor_felt.webp",
+        "url": "/assets/platform/hub/materials/surface_parlor_felt.webp",
+        "sizeKB": 39.4
+      },
+      {
+        "file": "surface_ship_teak.webp",
+        "url": "/assets/platform/hub/materials/surface_ship_teak.webp",
+        "sizeKB": 28.5
+      },
+      {
+        "file": "surface_slate_brass.webp",
+        "url": "/assets/platform/hub/materials/surface_slate_brass.webp",
+        "sizeKB": 27.5
+      }
+    ],
+    "platform/hub/plaques": [
+      {
+        "file": "plaque_co_caro.webp",
+        "url": "/assets/platform/hub/plaques/plaque_co_caro.webp",
+        "sizeKB": 22.5
+      },
+      {
+        "file": "plaque_hoa_thanh.webp",
+        "url": "/assets/platform/hub/plaques/plaque_hoa_thanh.webp",
+        "sizeKB": 29.7
+      },
+      {
+        "file": "plaque_noi_tu.webp",
+        "url": "/assets/platform/hub/plaques/plaque_noi_tu.webp",
+        "sizeKB": 23.8
+      }
+    ],
+    "platform/icons": [
+      {
+        "file": "anchor.png",
+        "url": "/assets/platform/icons/anchor.png",
+        "sizeKB": 4.4
+      },
+      {
+        "file": "android.png",
+        "url": "/assets/platform/icons/android.png",
+        "sizeKB": 0.2
+      },
+      {
+        "file": "apple.png",
+        "url": "/assets/platform/icons/apple.png",
+        "sizeKB": 0.2
+      },
+      {
+        "file": "bell.png",
+        "url": "/assets/platform/icons/bell.png",
+        "sizeKB": 5.6
+      },
+      {
+        "file": "chat.png",
+        "url": "/assets/platform/icons/chat.png",
+        "sizeKB": 5.5
+      },
+      {
+        "file": "check.png",
+        "url": "/assets/platform/icons/check.png",
+        "sizeKB": 5.1
+      },
+      {
+        "file": "chest.png",
+        "url": "/assets/platform/icons/chest.png",
+        "sizeKB": 8.5
+      },
+      {
+        "file": "chevron.png",
+        "url": "/assets/platform/icons/chevron.png",
+        "sizeKB": 0.2
+      },
+      {
+        "file": "close.png",
+        "url": "/assets/platform/icons/close.png",
+        "sizeKB": 8.2
+      },
+      {
+        "file": "coin.png",
+        "url": "/assets/platform/icons/coin.png",
+        "sizeKB": 7.9
+      },
+      {
+        "file": "crown.png",
+        "url": "/assets/platform/icons/crown.png",
+        "sizeKB": 6.6
+      },
+      {
+        "file": "daily.png",
+        "url": "/assets/platform/icons/daily.png",
+        "sizeKB": 6
+      },
+      {
+        "file": "expand.png",
+        "url": "/assets/platform/icons/expand.png",
+        "sizeKB": 6.1
+      },
+      {
+        "file": "eye.png",
+        "url": "/assets/platform/icons/eye.png",
+        "sizeKB": 7.9
+      },
+      {
+        "file": "fire.png",
+        "url": "/assets/platform/icons/fire.png",
+        "sizeKB": 4.8
+      },
+      {
+        "file": "friends.png",
+        "url": "/assets/platform/icons/friends.png",
+        "sizeKB": 6.4
+      },
+      {
+        "file": "gear.png",
+        "url": "/assets/platform/icons/gear.png",
+        "sizeKB": 7.8
+      },
+      {
+        "file": "gem.png",
+        "url": "/assets/platform/icons/gem.png",
+        "sizeKB": 5.5
+      },
+      {
+        "file": "globe.png",
+        "url": "/assets/platform/icons/globe.png",
+        "sizeKB": 5.9
+      },
+      {
+        "file": "guide.png",
+        "url": "/assets/platform/icons/guide.png",
+        "sizeKB": 6.6
+      },
+      {
+        "file": "host_key.png",
+        "url": "/assets/platform/icons/host_key.png",
+        "sizeKB": 4.8
+      },
+      {
+        "file": "hp_off.png",
+        "url": "/assets/platform/icons/hp_off.png",
+        "sizeKB": 6.9
+      },
+      {
+        "file": "hp_on.png",
+        "url": "/assets/platform/icons/hp_on.png",
+        "sizeKB": 4.7
+      },
+      {
+        "file": "info.png",
+        "url": "/assets/platform/icons/info.png",
+        "sizeKB": 7.4
+      },
+      {
+        "file": "link.png",
+        "url": "/assets/platform/icons/link.png",
+        "sizeKB": 6
+      },
+      {
+        "file": "lock.png",
+        "url": "/assets/platform/icons/lock.png",
+        "sizeKB": 5.7
+      },
+      {
+        "file": "logout.png",
+        "url": "/assets/platform/icons/logout.png",
+        "sizeKB": 6.5
+      },
+      {
+        "file": "menu.png",
+        "url": "/assets/platform/icons/menu.png",
+        "sizeKB": 5.9
+      },
+      {
+        "file": "moon.png",
+        "url": "/assets/platform/icons/moon.png",
+        "sizeKB": 5.8
+      },
+      {
+        "file": "more.png",
+        "url": "/assets/platform/icons/more.png",
+        "sizeKB": 2.9
+      },
+      {
+        "file": "people.png",
+        "url": "/assets/platform/icons/people.png",
+        "sizeKB": 6.4
+      },
+      {
+        "file": "phone.png",
+        "url": "/assets/platform/icons/phone.png",
+        "sizeKB": 6.1
+      },
+      {
+        "file": "play.png",
+        "url": "/assets/platform/icons/play.png",
+        "sizeKB": 6.9
+      },
+      {
+        "file": "profile.png",
+        "url": "/assets/platform/icons/profile.png",
+        "sizeKB": 8
+      },
+      {
+        "file": "rank.png",
+        "url": "/assets/platform/icons/rank.png",
+        "sizeKB": 6.7
+      },
+      {
+        "file": "smile.png",
+        "url": "/assets/platform/icons/smile.png",
+        "sizeKB": 7.6
+      },
+      {
+        "file": "swords.png",
+        "url": "/assets/platform/icons/swords.png",
+        "sizeKB": 6.4
+      },
+      {
+        "file": "world_chat.png",
+        "url": "/assets/platform/icons/world_chat.png",
+        "sizeKB": 0.3
+      }
+    ]
+  }
+}

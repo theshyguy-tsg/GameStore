@@ -395,14 +395,7 @@ class HubStore {
       profile.displayName = patch.displayName.trim().slice(0, 40);
     }
     if (typeof patch.bio === 'string') profile.bio = patch.bio.trim().slice(0, 200);
-    if (typeof patch.avatarId === 'string') {
-      const av = patch.avatarId.trim();
-      const validStatic = this.db.avatarItems.some((i) => i.category === 'base_avatar' && i.id === av);
-      const validCustom = av.startsWith('custom:/assets/uploads/avatars/') || /^custom:https:\/\/.+\.(png|jpg|jpeg|gif|webp)(\?.*)?$/i.test(av);
-      if (validStatic || validCustom) {
-        profile.avatarId = av;
-      }
-    }
+    if (typeof patch.avatarId === 'string') profile.avatarId = patch.avatarId;
     if (patch.customAvatarUrl === null || (typeof patch.customAvatarUrl === 'string' && (patch.customAvatarUrl.startsWith('/assets/uploads/avatars/') || /^https:\/\/.+\.(png|jpg|jpeg|gif|webp)(\?.*)?$/i.test(patch.customAvatarUrl)))) {
       profile.customAvatarUrl = patch.customAvatarUrl;
     }
@@ -417,6 +410,13 @@ class HubStore {
         return { error: 'Bạn chưa sở hữu khung này. Hãy mua trong Cửa hàng.' };
       }
       profile.frameId = patch.frameId;
+    }
+    if (patch.nameplateId === null || typeof patch.nameplateId === 'string') {
+      const FREE_NAMEPLATES = new Set(['np_default', 'np_captain_wood', 'np_admiral_gold', 'np_pirate_crimson', 'np_kraken_abyss']);
+      if (patch.nameplateId && !FREE_NAMEPLATES.has(patch.nameplateId) && !this.ownsItem(userId, patch.nameplateId)) {
+        return { error: 'Bạn chưa sở hữu khung biển tên này.' };
+      }
+      profile.nameplateId = patch.nameplateId || 'np_default';
     }
     profile.updatedAt = new Date().toISOString();
     this._save();
@@ -497,7 +497,38 @@ class HubStore {
       .filter((f) => f.status === 'pending' && f.toUserId === userId)
       .map((f) => ({ id: f.id, from: enrich(f.fromUserId), createdAt: f.createdAt }))
       .filter((x) => x.from);
-    return { friends, incoming };
+    const outgoing = related
+      .filter((f) => f.status === 'pending' && f.fromUserId === userId)
+      .map((f) => ({ id: f.id, to: enrich(f.toUserId), createdAt: f.createdAt }))
+      .filter((x) => x.to);
+    return { friends, incoming, outgoing };
+  }
+
+  searchUsers(query, excludeUserId) {
+    const q = String(query || '').trim().toLowerCase().replace(/^@/, '');
+    const related = this.db.friendships.filter((f) => f.fromUserId === excludeUserId || f.toUserId === excludeUserId);
+    const results = [];
+    for (const u of this.db.users) {
+      if (u.id === excludeUserId) continue;
+      const p = this.db.profiles.find((x) => x.userId === u.id);
+      const displayName = p?.displayName || u.username;
+      if (q && !u.username.toLowerCase().includes(q) && !displayName.toLowerCase().includes(q)) continue;
+      const rel = related.find((f) => (f.fromUserId === u.id || f.toUserId === u.id) && f.status !== 'declined');
+      let relation = 'none';
+      if (rel?.status === 'accepted') relation = 'friend';
+      else if (rel?.status === 'pending' && rel.fromUserId === excludeUserId) relation = 'pending_out';
+      else if (rel?.status === 'pending' && rel.toUserId === excludeUserId) relation = 'pending_in';
+      results.push({
+        id: u.id,
+        username: u.username,
+        displayName,
+        level: u.level || 1,
+        avatarId: p?.avatarId || 'av_navy_01',
+        relation,
+      });
+      if (results.length >= 12) break;
+    }
+    return results;
   }
 
   sendFriendRequest(fromUserId, targetUsername) {
@@ -810,6 +841,7 @@ class HubStore {
   }
 
   ownsItem(userId, itemId) {
+    if (['frame_default', 'frame_admiral', 'frame_pirate', 'frame_kraken'].includes(itemId)) return true;
     const item = this.db.avatarItems.find((i) => i.id === itemId);
     if (!item) return false;
     if (item.isDefault || item.priceCoins <= 0) return true;

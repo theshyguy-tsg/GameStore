@@ -1,0 +1,3667 @@
+/* ==========================================================================
+ * Tụ Bàn — Studio Redesign Stylesheet (Desktop 16:9 + Mobile 9:16 + Waiting Room + Shop)
+ * Follows 60-30-10 Value Separation:
+ *   - 60% Ground: Nocturnal harbor tavern backdrop (hub_bg_desktop / hub_bg_mobile)
+ *   - 30% Structural Surfaces: Oiled dark walnut wood + antique brass corner rivets + matte dark slate wells
+ *   - 10% Interactive Accents: Heavy beveled burnished-gold CTA, emerald "Vào", crimson "HOT" wax seal
+ * ========================================================================== */
+
+/* 1. Tavern Backdrop (60% Dominant Ground — GPU-fixed pseudo-layer so Android/iOS touch scroll never freezes!) */
+body {
+  background: #080d14 !important;
+  position: relative;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(8, 13, 21, 0.25) 0%, rgba(7, 11, 18, 0.68) 100%),
+    var(--img-hub-bg-desktop) center top / cover no-repeat,
+    #080d14;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (max-width: 860px) {
+  body::before {
+    background:
+      linear-gradient(180deg, rgba(8, 13, 21, 0.22) 0%, rgba(7, 11, 18, 0.72) 100%),
+      var(--img-hub-bg-mobile) center top / cover no-repeat,
+      #080d14;
+  }
+}
+
+/* Unified 32-bit Hi-Bit Icon Clarity (smooth downscale from 64x64 lossless master) */
+.px-icon,
+.ico-32 {
+  image-rendering: auto !important;
+  object-fit: contain;
+  vertical-align: middle;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+}
+.tb-btn-gold .px-icon,
+.tb-btn-brass-ghost .px-icon,
+.tb-btn-emerald .px-icon,
+.tb-seg-btn .px-icon,
+.tb-wallet-pill .px-icon,
+.tb-room-sub .px-icon {
+  width: 18px;
+  height: 18px;
+}
+.tb-btn-gold,
+.tb-btn-brass-ghost,
+.tb-btn-emerald,
+.tb-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.tb-mobile-menu-btn .px-icon { width: 22px; height: 22px; }
+.tb-mobile-chat-btn .px-icon { width: 24px; height: 24px; }
+
+/* Hide legacy Christmas garland dots in the new clean Studio Hub */
+.garland-lights { display: none !important; }
+
+/* 2. Oiled Dark Walnut Left Rail (Desktop) & Full-Width Slide Drawer (Mobile) */
+.rail {
+  width: 86px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  background:
+    linear-gradient(180deg, rgba(58, 36, 20, 0.96) 0%, rgba(34, 21, 12, 0.98) 100%) !important;
+  border-right: 2px solid #8c6936 !important;
+  box-shadow:
+    inset -1px 0 0 rgba(248, 224, 158, 0.18),
+    6px 0 28px rgba(0, 0, 0, 0.6) !important;
+}
+.rail::-webkit-scrollbar { display: none; }
+
+/* Desktop Expanded Sidebar (full width, horizontal icons + text, never clipped) */
+@media (min-width: 761px) {
+  .rail.expanded {
+    width: 216px !important;
+    align-items: stretch !important;
+    padding: 14px 12px !important;
+    overflow-y: auto !important;
+  }
+  .rail.expanded .rail-header-row {
+    justify-content: flex-start !important;
+    padding-bottom: 10px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid rgba(201, 161, 78, 0.28);
+  }
+  .rail.expanded .rail-logo {
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+  .rail.expanded .rail-btn {
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 11px !important;
+    width: 100% !important;
+    min-height: 44px !important;
+    padding: 9px 12px !important;
+    font-size: 13.5px !important;
+    white-space: nowrap !important;
+  }
+  .rail.expanded .rail-bottom {
+    flex-direction: column !important;
+    gap: 7px !important;
+    width: 100% !important;
+    padding-top: 10px !important;
+  }
+  .rail.expanded .rail-icon-btn,
+  .rail.expanded .rail-avatar {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 40px !important;
+    padding: 8px 10px !important;
+    border-radius: 9px !important;
+    background: rgba(14, 22, 34, 0.65) !important;
+    border: 1px solid rgba(168, 130, 68, 0.35) !important;
+  }
+  .rail.expanded .rail-bottom-lbl {
+    display: inline !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    color: #ecdcb9 !important;
+    white-space: nowrap !important;
+  }
+  .rail.expanded .rail-icon-btn .rail-badge {
+    position: static !important;
+    margin-left: auto !important;
+  }
+}
+
+.rail-logo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.tb-mascot-crest {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #3c2615 0%, #1b1008 75%);
+  border: 2.5px solid #c99c4a;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 232, 168, 0.35),
+    0 4px 12px rgba(0, 0, 0, 0.65);
+  display: grid;
+  place-items: center;
+  overflow: visible;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+.tb-mascot-crest:hover {
+  transform: scale(1.06);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 236, 180, 0.55),
+    0 0 18px rgba(223, 169, 63, 0.42);
+}
+.tb-mascot-crest img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  image-rendering: auto;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
+}
+
+.rail-btn {
+  color: #cbb592 !important;
+  border-radius: 10px !important;
+  border: 1px solid transparent !important;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease !important;
+}
+.rail-btn:hover {
+  background: rgba(242, 207, 108, 0.10) !important;
+  color: #fff3d6 !important;
+}
+.rail-btn.active {
+  background: linear-gradient(90deg, rgba(223, 169, 63, 0.30) 0%, rgba(223, 169, 63, 0.12) 100%) !important;
+  border-color: rgba(235, 190, 96, 0.65) !important;
+  color: #ffe39c !important;
+  box-shadow: inset 3px 0 0 #f3c86b, 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+}
+
+.rail-icon-btn {
+  color: #cbb592 !important;
+}
+.rail-icon-btn:hover,
+.rail-icon-btn.active {
+  background: rgba(223, 169, 63, 0.18) !important;
+  color: #ffe39c !important;
+}
+.rail-avatar {
+  border: 2px solid #c99c4a !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* 3. Main Stage Container */
+.main-stage {
+  padding: 16px 22px 24px !important;
+  max-width: 1420px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* 4. Top Oiled-Walnut Header Bar */
+.tb-hub-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 16px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  background:
+    linear-gradient(180deg, rgba(66, 42, 24, 0.94) 0%, rgba(39, 24, 14, 0.96) 100%);
+  border: 2px solid #9c763e;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 174, 0.24),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.5),
+    0 10px 26px rgba(0, 0, 0, 0.55);
+}
+
+.tb-brand-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tb-mobile-menu-btn {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  border: 1.5px solid #b88c42;
+  background: linear-gradient(180deg, #4b311c 0%, #2a1a0e 100%);
+  color: #f6dd9c;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 235, 180, 0.28), 0 3px 8px rgba(0, 0, 0, 0.45);
+}
+
+.tb-top-mascot {
+  display: none;
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+  flex-shrink: 0;
+}
+
+.tb-brand-title-wrap {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+.tb-brand-wordmark {
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  background: linear-gradient(180deg, #fff1c2 0%, #e7b552 65%, #b8832a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.65));
+}
+.tb-brand-sub {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #bfa57d;
+  margin-top: 2px;
+}
+
+/* Center Room Code Join Bar */
+.tb-code-strip {
+  flex: 1 1 320px;
+  max-width: 430px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px 5px 12px;
+  border-radius: 10px;
+  background: #101926;
+  border: 1.5px solid #59472c;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+.tb-code-strip input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #f3e8d2;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+.tb-code-strip input::placeholder {
+  color: #7d8da6;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.tb-btn-emerald {
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: 1.5px solid #63cfa6;
+  background: linear-gradient(180deg, #2fa378 0%, #1d6f52 100%);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 3px 8px rgba(0, 0, 0, 0.45);
+  transition: transform 0.12s ease, filter 0.14s ease;
+}
+.tb-btn-emerald:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.tb-btn-emerald:active { transform: translateY(1px); }
+
+.tb-btn-gold {
+  padding: 11px 22px;
+  border-radius: 9px;
+  border: 1.5px solid #ffe49c;
+  background: linear-gradient(180deg, #f5cb66 0%, #c88b26 100%);
+  color: #241305;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 250, 224, 0.65),
+    inset 0 -2px 0 rgba(112, 66, 10, 0.6),
+    0 5px 14px rgba(0, 0, 0, 0.5);
+  transition: transform 0.12s ease, filter 0.14s ease;
+}
+.tb-btn-gold:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.tb-btn-gold:active { transform: translateY(1px); }
+
+.tb-btn-brass-ghost {
+  padding: 10px 18px;
+  border-radius: 9px;
+  border: 1.5px solid #9d7941;
+  background: linear-gradient(180deg, rgba(46, 33, 21, 0.92) 0%, rgba(24, 18, 13, 0.95) 100%);
+  color: #f3e0b8;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 232, 174, 0.2), 0 4px 10px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.14s ease, color 0.14s ease, transform 0.12s ease;
+}
+.tb-btn-brass-ghost:hover { border-color: #f2cb72; color: #fff6de; transform: translateY(-1px); }
+
+/* Right Wallet & Profile Pills */
+.tb-wallet-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.tb-wallet-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(14, 21, 32, 0.85);
+  border: 1.5px solid #7c6036;
+  color: #f7e8c4;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.55);
+  transition: border-color 0.14s ease, transform 0.12s ease;
+}
+.tb-wallet-pill:hover { border-color: #f0c96d; transform: translateY(-1px); }
+.tb-wallet-pill .w-ico { font-size: 14px; line-height: 1; }
+
+.tb-top-av {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid #c99c4a;
+  background: #141c28;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 0;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+}
+.tb-top-av img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 5. Asymmetric 2-Column Studio Hub Grid (Desktop 16:9) */
+.tb-hub-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.72fr) minmax(300px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.tb-hub-main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.tb-hub-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Shared Riveted Walnut & Brass Studio Panel */
+.tb-panel {
+  position: relative;
+  border-radius: 13px;
+  background: linear-gradient(180deg, rgba(20, 30, 44, 0.94) 0%, rgba(13, 20, 31, 0.97) 100%);
+  border: 2px solid #96723b;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 229, 166, 0.18),
+    inset 0 14px 28px rgba(0, 0, 0, 0.45),
+    0 14px 32px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+/* 6. Spotlight Hero Banner (Loạn Biển) */
+.tb-hero-spotlight {
+  position: relative;
+  min-height: 248px;
+  border-radius: 14px;
+  padding: 24px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background:
+    linear-gradient(90deg, rgba(11, 19, 30, 0.94) 0%, rgba(11, 19, 30, 0.78) 40%, rgba(11, 19, 30, 0.14) 72%, rgba(11, 19, 30, 0.08) 100%),
+    var(--img-hub-hero-loan-bien) right center / cover no-repeat,
+    #101b28;
+  border: 3px solid #9c753a;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 232, 168, 0.30),
+    0 16px 36px rgba(0, 0, 0, 0.62);
+  overflow: hidden;
+}
+
+/* Riveted brass corner pins on Hero */
+.tb-hero-spotlight::before,
+.tb-hero-spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 9px;
+  border: 1px solid rgba(235, 194, 108, 0.26);
+  pointer-events: none;
+}
+
+.tb-hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 56%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tb-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(16, 28, 42, 0.84);
+  border: 1px solid rgba(235, 190, 96, 0.45);
+  color: #e6cfa0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+}
+
+.tb-hero-title {
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: 0.8px;
+  background: linear-gradient(180deg, #fff6d4 0%, #f1c15a 60%, #c78b28 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.85));
+  margin: 0;
+}
+
+.tb-hero-desc {
+  font-size: 13px;
+  color: #d6e2ef;
+  line-height: 1.45;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+.tb-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.tb-hero-mascot {
+  position: relative;
+  z-index: 2;
+  width: 92px;
+  height: 92px;
+  object-fit: contain;
+  align-self: flex-end;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.7));
+  animation: tb-hero-float 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes tb-hero-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.tb-wax-hot {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 3;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e0464c 0%, #981d22 72%, #5e0e12 100%);
+  border: 2px solid #f29a8a;
+  color: #fff6e0;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.35);
+  transform: rotate(8deg);
+}
+
+/* 7. KHO GAME TỤ BÀN — Collectible Physical Board-Game Box Shelf */
+.tb-shelf-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tb-shelf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tb-shelf-head h2 {
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  color: #f4dfae;
+  margin: 0;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.tb-cat-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tb-cat-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(174, 140, 84, 0.35);
+  background: rgba(18, 27, 40, 0.82);
+  color: #b8c7dc;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.tb-cat-pill:hover { border-color: #dfa93f; color: #fff2d1; }
+.tb-cat-pill.active {
+  background: linear-gradient(180deg, #eec05e 0%, #c58a28 100%);
+  border-color: #ffe39b;
+  color: #221204;
+  font-weight: 900;
+}
+
+/* Physical Wooden Shelf holding 4 Box Art Covers */
+.tb-wood-shelf-wrap {
+  position: relative;
+  padding: 14px 14px 0;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(16, 25, 37, 0.58) 0%, rgba(12, 19, 29, 0.84) 100%);
+  border: 1.5px solid rgba(156, 118, 58, 0.45);
+}
+
+.tb-box-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  align-items: end;
+  padding: 0 6px 10px;
+}
+
+.tb-box-item {
+  position: relative;
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+}
+.tb-box-item:hover {
+  transform: translateY(-7px) scale(1.03);
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.72));
+}
+.tb-box-item img {
+  width: 100%;
+  max-width: 158px;
+  height: auto;
+  aspect-ratio: 257 / 340;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.78));
+}
+.tb-box-item.is-soon img {
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.75)) saturate(0.86);
+}
+.tb-box-item.is-soon:hover img {
+  filter: drop-shadow(0 14px 16px rgba(0, 0, 0, 0.85)) saturate(1.02);
+}
+
+.tb-box-ribbon {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  z-index: 2;
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.65);
+}
+.tb-box-ribbon.hot {
+  background: linear-gradient(180deg, #dc3c44 0%, #961b22 100%);
+  border: 1px solid #ff9c94;
+  color: #fff6e0;
+}
+.tb-box-ribbon.soon {
+  background: rgba(14, 22, 34, 0.88);
+  border: 1px solid rgba(180, 152, 102, 0.55);
+  color: #d7c39c;
+}
+
+.tb-wood-ledge {
+  height: 16px;
+  margin: -4px -14px 0;
+  border-radius: 0 0 12px 12px;
+  background: linear-gradient(180deg, #6b4426 0%, #442815 48%, #26150a 100%);
+  border-top: 2px solid #a87d41;
+  box-shadow: inset 0 1px 0 rgba(255, 232, 174, 0.32), 0 6px 14px rgba(0, 0, 0, 0.6);
+}
+
+/* Compact row for remaining upcoming games (5 more titles) */
+.tb-mini-games-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 8px;
+}
+.tb-mini-game-card {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(17, 26, 39, 0.85);
+  border: 1px solid rgba(156, 118, 58, 0.35);
+  color: #e6dec8;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease, transform 0.14s ease;
+}
+.tb-mini-game-card:hover { border-color: #dfa93f; transform: translateY(-2px); }
+.tb-mini-game-card img { width: 28px; height: 28px; object-fit: contain; flex-shrink: 0; }
+.tb-mini-game-card b { display: block; font-size: 12.5px; color: #f6e7c4; }
+.tb-mini-game-card small { font-size: 10.5px; color: #8da0bc; }
+
+/* 8. Right Column: BÀN ĐANG MỞ & KÊNH THẾ GIỚI */
+.tb-board-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 13px 15px 10px;
+  background: linear-gradient(180deg, rgba(58, 37, 21, 0.85) 0%, rgba(30, 20, 14, 0.6) 100%);
+  border-bottom: 1px solid rgba(168, 130, 68, 0.35);
+}
+.tb-board-head h3 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  color: #f6dfaa;
+}
+
+.tb-board-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 10px 14px 6px;
+}
+.tb-board-tab {
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(145, 115, 68, 0.35);
+  background: rgba(14, 22, 34, 0.72);
+  color: #9cb0cc;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.14s ease;
+}
+.tb-board-tab.active {
+  background: linear-gradient(180deg, #5e4424 0%, #3d2a15 100%);
+  border-color: #d4a44e;
+  color: #ffebc0;
+}
+
+.tb-room-list {
+  padding: 8px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  max-height: 290px;
+  overflow-y: auto;
+}
+
+.tb-room-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 11px;
+  border-radius: 10px;
+  background: rgba(24, 36, 52, 0.86);
+  border: 1px solid rgba(154, 124, 74, 0.36);
+  transition: border-color 0.14s ease, transform 0.12s ease;
+}
+.tb-room-row:hover { border-color: #e4b558; transform: translateX(2px); }
+.tb-room-row img { width: 34px; height: 34px; border-radius: 8px; background: #0e1622; padding: 3px; border: 1px solid #755b33; flex-shrink: 0; }
+.tb-room-info { flex: 1; min-width: 0; }
+.tb-room-name { font-size: 13px; font-weight: 800; color: #f6ebd4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tb-room-sub { font-size: 11.5px; color: #9ab0cc; display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+.tb-room-code {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(223, 169, 63, 0.16);
+  border: 1px solid rgba(223, 169, 63, 0.4);
+  color: #f4cf7a;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+.tb-empty-rooms {
+  padding: 20px 14px;
+  text-align: center;
+  border-radius: 10px;
+  background: rgba(12, 19, 30, 0.65);
+  border: 1px dashed rgba(168, 130, 68, 0.38);
+}
+.tb-empty-rooms h4 { margin: 0 0 4px; font-size: 13.5px; color: #f2dfb8; }
+.tb-empty-rooms p { margin: 0 0 12px; font-size: 11.5px; color: #8da2be; line-height: 1.4; }
+
+/* Docked World Chat Panel (Desktop Right Column) */
+.tb-world-panel {
+  display: flex;
+  flex-direction: column;
+}
+.tb-world-msgs {
+  padding: 10px 14px;
+  min-height: 118px;
+  max-height: 165px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+}
+.tb-world-msg { line-height: 1.38; color: #d5e2f2; word-break: break-word; }
+.tb-world-msg b { color: #f3c86b; margin-right: 5px; }
+.tb-world-form {
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px 12px;
+  border-top: 1px solid rgba(168, 130, 68, 0.24);
+}
+.tb-world-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #0d1521;
+  border: 1px solid #59472c;
+  color: #f4ead6;
+  font-size: 12.5px;
+  outline: none;
+}
+.tb-world-form input:focus { border-color: #e6b85c; }
+.tb-world-send {
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid #b58d46;
+  background: linear-gradient(180deg, #5c4020 0%, #372410 100%);
+  color: #ffe39c;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+/* 9. Create Table 2-Step Modal (TẠO BÀN MỚI — exact studio walnut & brass style) */
+.tb-modal-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  background: rgba(5, 9, 16, 0.78);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.tb-create-modal {
+  width: min(410px, 100%);
+  border-radius: 15px;
+  background: linear-gradient(180deg, #1b2738 0%, #111a27 100%);
+  border: 2.5px solid #a88142;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 232, 174, 0.25),
+    0 24px 56px rgba(0, 0, 0, 0.78);
+  overflow: hidden;
+}
+.tb-create-modal.tb-anim-enter {
+  animation: tb-modal-pop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes tb-modal-pop {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.tb-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  background: linear-gradient(180deg, #4b301b 0%, #2b1a0e 100%);
+  border-bottom: 1.5px solid #9e783c;
+}
+.tb-modal-head h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  color: #fae5b4;
+}
+.tb-modal-x {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid #8a6936;
+  background: rgba(15, 22, 34, 0.72);
+  color: #f4dfae;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.tb-modal-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.tb-field-lbl {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  color: #cbb690;
+  margin-bottom: 6px;
+  letter-spacing: 0.3px;
+}
+
+.tb-game-pick-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.tb-game-pick {
+  position: relative;
+  padding: 8px 6px 7px;
+  border-radius: 10px;
+  background: #101926;
+  border: 1.5px solid #49576e;
+  color: #d6e2f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.tb-game-pick img { width: 52px; height: 64px; object-fit: contain; }
+.tb-game-pick span { font-size: 11.5px; font-weight: 800; }
+.tb-game-pick.active {
+  border-color: #f2c96c;
+  background: rgba(223, 169, 63, 0.16);
+  box-shadow: 0 0 14px rgba(223, 169, 63, 0.25);
+  color: #fff2ce;
+}
+.tb-game-pick.disabled { opacity: 0.58; cursor: not-allowed; }
+.tb-pick-check {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #f2c96c;
+  color: #211205;
+  font-size: 11px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+}
+
+.tb-seg-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.tb-seg-btn {
+  padding: 9px 10px;
+  border-radius: 9px;
+  border: 1.5px solid #49576e;
+  background: #101926;
+  color: #b5c6dc;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.tb-seg-btn.active {
+  background: linear-gradient(180deg, #eec05e 0%, #c18727 100%);
+  border-color: #ffe39b;
+  color: #221204;
+}
+
+.tb-num-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.tb-num-btn {
+  padding: 8px;
+  border-radius: 8px;
+  border: 1.5px solid #49576e;
+  background: #101926;
+  color: #d2dfef;
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.tb-num-btn.active {
+  background: linear-gradient(180deg, #eec05e 0%, #c18727 100%);
+  border-color: #ffe39b;
+  color: #221204;
+}
+
+.tb-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(12, 19, 30, 0.72);
+  border: 1px solid rgba(156, 118, 58, 0.35);
+  font-size: 13px;
+  font-weight: 700;
+  color: #e6dec8;
+}
+.tb-toggle-row input { width: 18px; height: 18px; accent-color: #2fa378; cursor: pointer; }
+
+.tb-modal-foot {
+  padding: 12px 16px 16px;
+  background: linear-gradient(180deg, rgba(46, 30, 17, 0.85) 0%, rgba(27, 17, 10, 0.95) 100%);
+  border-top: 1.5px solid #8a6835;
+}
+.tb-modal-foot .tb-btn-gold { width: 100%; padding: 13px; font-size: 15px; }
+
+/* 10. Oiled-Walnut & Brass Waiting Room Upgrade (matches Step 2 concept!) */
+.pirate-lobby-scene {
+  background:
+    linear-gradient(180deg, rgba(8, 13, 21, 0.30) 0%, rgba(7, 11, 18, 0.75) 100%),
+    var(--img-hub-bg-desktop) center top / cover no-repeat fixed !important;
+}
+.lobby-topbar {
+  background: linear-gradient(180deg, #4b301b 0%, #2a1a0e 100%) !important;
+  border-bottom: 2px solid #9e783c !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55) !important;
+}
+.pirate-room-card {
+  background: linear-gradient(180deg, rgba(19, 29, 43, 0.96) 0%, rgba(12, 19, 30, 0.98) 100%) !important;
+  border: 2.5px solid #9f793d !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 232, 174, 0.22),
+    0 18px 42px rgba(0, 0, 0, 0.68) !important;
+}
+.pirate-card-head {
+  background: linear-gradient(180deg, #4b301b 0%, #2b1a0e 100%) !important;
+  border-bottom: 1.5px solid #8e6b35 !important;
+}
+.pirate-seat.host {
+  background: linear-gradient(90deg, rgba(223, 169, 63, 0.20) 0%, rgba(44, 30, 16, 0.62) 100%) !important;
+  border: 1.5px solid #d4a64c !important;
+}
+.pirate-card-foot {
+  background: linear-gradient(180deg, #3c2615 0%, #23150b 100%) !important;
+  border-top: 1.5px solid #8e6b35 !important;
+}
+.pirate-exp-toggle {
+  background: linear-gradient(180deg, rgba(46, 30, 18, 0.92) 0%, rgba(25, 16, 10, 0.95) 100%) !important;
+  border: 1.5px solid #8e6b35 !important;
+  color: #f4dfae !important;
+}
+
+/* 11. Cosmetic Shop View (Live Catalog Preview) */
+.tb-shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.tb-shop-card {
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(22, 33, 48, 0.95) 0%, rgba(13, 21, 32, 0.98) 100%);
+  border: 2px solid #8d6b37;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+.tb-shop-preview {
+  position: relative;
+  height: 132px;
+  background: #0c1420;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  border-bottom: 1px solid rgba(156, 118, 58, 0.35);
+}
+.tb-shop-preview img { max-width: 100%; max-height: 108px; object-fit: contain; border-radius: 6px; }
+.tb-shop-rarity {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 900;
+  background: rgba(10, 16, 26, 0.88);
+  border: 1px solid currentColor;
+}
+.tb-shop-meta { padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.tb-shop-meta h4 { margin: 0; font-size: 14px; color: #f7e7c1; }
+.tb-shop-meta p { margin: 0; font-size: 12px; color: #9ab0cc; line-height: 1.4; flex: 1; }
+.tb-shop-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(156, 118, 58, 0.25);
+}
+
+/* 12. Mobile 9:16 Bottom Thumb-Zone Dock (Hidden on Desktop) */
+.tb-mobile-cta-dock {
+  display: none;
+}
+
+/* Desktop: hide redundant floating world dock on Play home since Chat is docked cleanly on right column */
+@media (min-width: 961px) {
+  .tb-hide-floating-world .world-dock,
+  .tb-hide-floating-world .world-edge-tab {
+    display: none !important;
+  }
+}
+
+/* 13. Responsive Tablet & Mobile 9:16 Adaptation */
+@media (max-width: 960px) {
+  .tb-hub-grid {
+    grid-template-columns: 1fr;
+  }
+  .tb-world-panel {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  /* Hide old floating top-left hamburger since new walnut topbar embeds it cleanly */
+  .mobile-nav-trigger { display: none !important; }
+  .tb-mobile-menu-btn { display: inline-flex; }
+  .tb-top-mascot { display: block; }
+
+  .main-stage {
+    padding: 0 12px calc(86px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .tb-hub-topbar {
+    margin: 0 -12px 14px;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
+    flex-wrap: nowrap;
+  }
+  .tb-brand-sub { display: none; }
+  .tb-brand-wordmark { font-size: 18px; }
+  .tb-hub-topbar .tb-code-strip { display: none; }
+  .tb-wallet-pill { padding: 5px 8px; font-size: 12px; }
+  .tb-top-av { width: 34px; height: 34px; }
+
+  .tb-mobile-code-strip {
+    display: flex !important;
+    max-width: 100%;
+    margin-bottom: 14px;
+  }
+
+  .tb-hero-spotlight {
+    min-height: 196px;
+    padding: 16px;
+    background:
+      linear-gradient(180deg, rgba(11, 19, 30, 0.16) 0%, rgba(11, 19, 30, 0.88) 76%, rgba(11, 19, 30, 0.96) 100%),
+      var(--img-hub-hero-loan-bien) center top / cover no-repeat,
+      #101b28;
+    align-items: flex-end;
+  }
+  .tb-hero-copy { max-width: 100%; gap: 6px; }
+  .tb-hero-title { font-size: 26px; }
+  .tb-hero-desc { display: none; }
+  .tb-hero-mascot { width: 68px; height: 68px; }
+  .tb-hero-actions .tb-btn-gold { display: none; } /* Primary CTA moves to bottom thumb-zone dock on mobile! */
+
+  .tb-box-row {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 10px;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+  }
+  .tb-box-row::-webkit-scrollbar { display: none; }
+  .tb-box-item {
+    flex: 0 0 31%;
+    min-width: 104px;
+    scroll-snap-align: start;
+  }
+
+  /* Bottom Thumb-Zone Walnut & Brass Action Dock */
+  .tb-mobile-cta-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(180deg, #4b301b 0%, #24150a 100%);
+    border-top: 2px solid #a88042;
+    box-shadow: 0 -8px 26px rgba(0, 0, 0, 0.65);
+  }
+  .tb-mobile-cta-dock .tb-btn-gold {
+    flex: 1;
+    padding: 13px 16px;
+    font-size: 15px;
+    text-align: center;
+  }
+  .tb-mobile-chat-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    border: 1.5px solid #b88c42;
+    background: linear-gradient(180deg, #563920 0%, #2f1d0f 100%);
+    color: #fae2a8;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: inset 0 1px 0 rgba(255, 232, 174, 0.25), 0 4px 10px rgba(0, 0, 0, 0.45);
+  }
+
+  .pirate-lobby-scene {
+    background:
+      linear-gradient(180deg, rgba(8, 13, 21, 0.30) 0%, rgba(7, 11, 18, 0.78) 100%),
+      var(--img-hub-bg-mobile) center top / cover no-repeat fixed !important;
+  }
+}
+
+.tb-mobile-code-strip { display: none; }
+
+/* ==========================================================================
+ * 14. Interactive 3D Collectible Box Hover Motion, Foil Sheen & Game Portal Transition
+ * ========================================================================== */
+
+.tb-box-row {
+  perspective: 950px;
+}
+
+.tb-box-item {
+  --box-glow: rgba(242, 201, 108, 0.52);
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  transform-style: preserve-3d;
+  will-change: transform, filter;
+  animation: tb-box-idle 4.2s ease-in-out infinite;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), filter 0.24s ease, opacity 0.22s ease !important;
+}
+
+.tb-box-item:nth-child(2) { animation-delay: -1.0s; }
+.tb-box-item:nth-child(3) { animation-delay: -2.1s; }
+.tb-box-item:nth-child(4) { animation-delay: -3.2s; }
+
+/* Per-game signature hover aura colors */
+.tb-box-item[data-game-id="loan_bien"] { --box-glow: rgba(243, 198, 94, 0.62); }
+.tb-box-item[data-game-id="ma_soi"]    { --box-glow: rgba(132, 174, 245, 0.62); }
+.tb-box-item[data-game-id="bai_thu"]   { --box-glow: rgba(66, 204, 146, 0.62); }
+.tb-box-item[data-game-id="dao_chinh"] { --box-glow: rgba(226, 84, 96, 0.62); }
+
+@keyframes tb-box-idle {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-3px); }
+}
+
+/* Floor contact shadow directly beneath each standing box */
+.tb-box-item::before {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 16%;
+  right: 16%;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, transparent 72%);
+  transition: transform 0.24s ease, opacity 0.24s ease;
+  pointer-events: none;
+}
+
+/* Foil specular sheen overlay on hover */
+.tb-box-art-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.tb-box-sheen {
+  position: absolute;
+  inset: -10%;
+  background: radial-gradient(
+    circle 120px at var(--mx) var(--my),
+    rgba(255, 245, 206, 0.34) 0%,
+    rgba(255, 232, 165, 0.12) 38%,
+    transparent 70%
+  );
+  opacity: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.tb-box-row:hover .tb-box-item:not(:hover) {
+  opacity: 0.78;
+  filter: saturate(0.82);
+}
+
+.tb-box-item:hover {
+  animation-play-state: paused;
+  z-index: 6;
+  transform: translateY(-14px) scale(1.075) !important;
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.82)) drop-shadow(0 0 18px var(--box-glow)) !important;
+}
+
+.tb-box-item:hover::before {
+  transform: translateY(12px) scaleX(0.76);
+  opacity: 0.45;
+}
+
+.tb-box-item:hover .tb-box-sheen {
+  opacity: 1;
+}
+
+.tb-box-item:active {
+  transform: translateY(-8px) scale(1.03) !important;
+}
+
+.tb-box-cta-hint {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(14, 22, 34, 0.92);
+  border: 1px solid #f0c96d;
+  color: #ffe8ad;
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+  transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tb-box-item:hover .tb-box-cta-hint {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* === Cinematic Game Portal Transition Overlay === */
+.tb-portal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 50%, var(--portal-glow, rgba(223, 169, 63, 0.28)) 0%, rgba(7, 11, 18, 0.96) 66%);
+  opacity: 0;
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tb-portal-overlay.phase-in {
+  opacity: 1;
+  pointer-events: auto;
+}
+.tb-portal-overlay.phase-out {
+  opacity: 0;
+  transition: opacity 0.28s ease-out;
+}
+
+.tb-portal-fly-box {
+  position: fixed;
+  margin: 0;
+  z-index: 1001;
+  object-fit: contain;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 24px 44px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 28px var(--portal-glow, rgba(243, 200, 107, 0.65)));
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+}
+
+.tb-portal-center-badge {
+  position: relative;
+  z-index: 1002;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 230px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(14px) scale(0.94);
+  transition: opacity 0.22s ease 0.1s, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+.tb-portal-overlay.phase-in .tb-portal-center-badge {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.tb-portal-title {
+  font-size: clamp(24px, 4vw, 34px);
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  color: #fff2cc;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.85);
+}
+.tb-portal-sub {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #cddaf0;
+  text-transform: uppercase;
+}
+
+/* === Dedicated Per-Game Detail Page (Entered via Portal Transition) === */
+.tb-game-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.tb-game-page.tb-anim-enter {
+  animation: tb-page-enter 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes tb-page-enter {
+  from { opacity: 0; transform: translateY(18px) scale(0.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.tb-game-hero-card {
+  position: relative;
+  border-radius: 15px;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr) auto;
+  gap: 22px;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 20% 20%, var(--gp-glow, rgba(223, 169, 63, 0.22)) 0%, transparent 60%),
+    linear-gradient(135deg, rgba(16, 25, 39, 0.95) 0%, rgba(10, 16, 26, 0.98) 100%);
+  border: 2.5px solid var(--gp-border, #a88142);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 232, 174, 0.22),
+    0 18px 42px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+
+.tb-game-hero-box {
+  width: 170px;
+  height: auto;
+  justify-self: center;
+  filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.82)) drop-shadow(0 0 20px var(--gp-glow, rgba(223, 169, 63, 0.32)));
+  animation: tb-hero-float 3.4s ease-in-out infinite;
+}
+
+.tb-game-hero-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.tb-game-hero-meta h1 {
+  margin: 0;
+  font-size: clamp(26px, 3.4vw, 38px);
+  font-weight: 900;
+  color: #fff2cc;
+  line-height: 1.05;
+}
+.tb-game-hero-meta p {
+  margin: 0;
+  font-size: 13.5px;
+  color: #d2dfef;
+  line-height: 1.5;
+  max-width: 640px;
+}
+.tb-game-stat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tb-game-stat-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(12, 19, 30, 0.82);
+  border: 1px solid rgba(186, 150, 88, 0.45);
+  color: #f3dfb6;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.tb-game-hero-mascot {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.72));
+  animation: tb-hero-float 3s ease-in-out infinite;
+}
+
+.tb-game-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 820px) {
+  .tb-game-hero-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 18px;
+  }
+  .tb-game-hero-box { width: 132px; }
+  .tb-game-stat-pills,
+  .tb-game-hero-meta .tb-hero-actions { justify-content: center; }
+  .tb-game-hero-mascot { display: none; }
+  .tb-game-detail-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-box-item, .tb-hero-mascot, .tb-game-hero-box, .tb-game-hero-mascot {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+ * 15. Studio Oiled-Walnut Carpentry Bars (Matching Loạn Biển Tabletop)
+ *     & 3D Embossed Multi-Stop Gradient Interactive Buttons
+ * ========================================================================== */
+
+/* --- A. Real Oiled-Walnut Vertical Sidebar Rail & Mobile Drawer --- */
+.rail {
+  background:
+    linear-gradient(180deg, rgba(16, 9, 5, 0.14) 0%, rgba(12, 7, 4, 0.34) 100%),
+    var(--img-hub-walnut-rail) right center / 100% 100% no-repeat,
+    #25150b !important;
+  border-right: 2px solid #9e773c !important;
+  box-shadow:
+    inset -2px 0 8px rgba(0, 0, 0, 0.45),
+    inset 1px 0 0 rgba(255, 224, 152, 0.14),
+    8px 0 30px rgba(0, 0, 0, 0.68) !important;
+}
+
+/* --- B. True Seamless 9-Slice Oiled-Walnut Header Bar & Mobile Bottom Dock --- */
+.tb-hub-topbar {
+  background:
+    linear-gradient(180deg, rgba(255, 224, 160, 0.06) 0%, rgba(0, 0, 0, 0.24) 100%),
+    var(--img-hub-walnut-grain) center / cover no-repeat,
+    #2a180d !important;
+  border: 10px solid transparent !important;
+  border-image-source: var(--img-hub-walnut-bar) !important;
+  border-image-slice: 62 62 62 62 fill !important;
+  border-image-repeat: stretch !important;
+  border-radius: 10px !important;
+  padding: 6px 12px !important;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.65),
+    0 2px 0 rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Mobile full-bleed topbar & bottom thumb-zone dock with genuine oiled walnut grain + brass rim */
+@media (max-width: 680px) {
+  .tb-hub-topbar {
+    border-image: none !important;
+    border: none !important;
+    border-bottom: 2.5px solid #b88c42 !important;
+    border-radius: 0 !important;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px !important;
+    background:
+      linear-gradient(180deg, rgba(255, 222, 152, 0.09) 0%, rgba(14, 8, 4, 0.34) 100%),
+      var(--img-hub-walnut-grain) center / cover no-repeat,
+      #2b180d !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 232, 174, 0.28),
+      inset 0 -3px 8px rgba(0, 0, 0, 0.55),
+      0 8px 24px rgba(0, 0, 0, 0.68) !important;
+  }
+
+  .tb-mobile-cta-dock {
+    background:
+      linear-gradient(180deg, rgba(255, 222, 152, 0.08) 0%, rgba(12, 7, 3, 0.42) 100%),
+      var(--img-hub-walnut-grain) center / cover no-repeat,
+      #26150b !important;
+    border-top: 2.5px solid #c29548 !important;
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 238, 186, 0.36),
+      inset 0 -4px 10px rgba(0, 0, 0, 0.55),
+      0 -10px 30px rgba(0, 0, 0, 0.72) !important;
+  }
+}
+
+/* Real oiled walnut grain on Board Headers, Modals, Waiting Room Bars & Game Shelf Ledge */
+.tb-board-head,
+.tb-modal-head,
+.tb-modal-foot,
+.lobby-topbar,
+.pirate-card-head,
+.pirate-card-foot,
+.pirate-exp-toggle {
+  background:
+    linear-gradient(180deg, rgba(255, 222, 154, 0.08) 0%, rgba(12, 7, 3, 0.36) 100%),
+    var(--img-hub-walnut-grain) center / cover no-repeat,
+    #2b180d !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 174, 0.24),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.48) !important;
+}
+
+.tb-wood-ledge {
+  height: 20px !important;
+  background:
+    linear-gradient(180deg, rgba(255, 222, 152, 0.12) 0%, rgba(14, 7, 3, 0.46) 100%),
+    var(--img-hub-walnut-grain) center / cover no-repeat,
+    #321c0e !important;
+  border-top: 2px solid #c49648 !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 236, 182, 0.38),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.65),
+    0 8px 18px rgba(0, 0, 0, 0.68) !important;
+}
+
+/* --- C. Studio 3D Embossed Multi-Stop Gradient Buttons (Tactile Raised Craft) --- */
+
+/* 1. Primary Burnished Gold Embossed CTA (.tb-btn-gold & .pirate-start-btn) */
+.tb-btn-gold,
+.pirate-start-btn.btn-gold {
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid #ffebb3 !important;
+  background:
+    linear-gradient(180deg,
+      #fff0b5 0%,
+      #f6c959 24%,
+      #df9e2c 54%,
+      #c68018 82%,
+      #a8640d 100%) !important;
+  color: #241103 !important;
+  text-shadow: 0 1px 0 rgba(255, 244, 200, 0.58) !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 252, 232, 0.78),
+    inset 0 -3px 0 rgba(98, 52, 5, 0.85),
+    inset 0 0 12px rgba(255, 225, 130, 0.35),
+    0 4px 0 #5b3309,
+    0 8px 18px rgba(0, 0, 0, 0.58) !important;
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), filter 0.16s ease, box-shadow 0.12s ease !important;
+}
+.tb-btn-gold::before {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 6%;
+  right: 6%;
+  height: 44%;
+  border-radius: 6px 6px 50% 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.04) 100%);
+  pointer-events: none;
+}
+.tb-btn-gold:hover,
+.pirate-start-btn.btn-gold:hover {
+  filter: brightness(1.09) saturate(1.06);
+  transform: translateY(-1.5px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 252, 232, 0.88),
+    inset 0 -3px 0 rgba(98, 52, 5, 0.85),
+    0 5px 0 #5b3309,
+    0 10px 22px rgba(0, 0, 0, 0.62),
+    0 0 18px rgba(245, 200, 92, 0.35) !important;
+}
+.tb-btn-gold:active,
+.pirate-start-btn.btn-gold:active {
+  transform: translateY(2px) !important;
+  box-shadow:
+    inset 0 2px 4px rgba(84, 44, 4, 0.55),
+    inset 0 -1px 0 rgba(98, 52, 5, 0.7),
+    0 1px 0 #5b3309,
+    0 3px 8px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* 2. Emerald-Jade Embossed Action Button (.tb-btn-emerald) */
+.tb-btn-emerald {
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid #8cf2cb !important;
+  background:
+    linear-gradient(180deg,
+      #58d6a6 0%,
+      #31ab7d 30%,
+      #1f845e 62%,
+      #146245 100%) !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(7, 42, 29, 0.78) !important;
+  box-shadow:
+    inset 0 2px 0 rgba(210, 255, 236, 0.55),
+    inset 0 -3px 0 rgba(9, 54, 37, 0.88),
+    0 3px 0 #0c3d2a,
+    0 6px 14px rgba(0, 0, 0, 0.52) !important;
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), filter 0.14s ease, box-shadow 0.12s ease !important;
+}
+.tb-btn-emerald::before {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 8%;
+  right: 8%;
+  height: 44%;
+  border-radius: 5px 5px 50% 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.02) 100%);
+  pointer-events: none;
+}
+.tb-btn-emerald:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+.tb-btn-emerald:active {
+  transform: translateY(2px) !important;
+  box-shadow:
+    inset 0 2px 4px rgba(6, 38, 26, 0.65),
+    0 1px 0 #0c3d2a,
+    0 2px 6px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* 3. Embossed Antique-Bronze Secondary Buttons (.tb-btn-brass-ghost, Menu, Chat, Tabs, Pills) */
+.tb-btn-brass-ghost,
+.tb-mobile-menu-btn,
+.tb-mobile-chat-btn {
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid #c99d4e !important;
+  background:
+    linear-gradient(180deg,
+      #593d24 0%,
+      #3b2615 48%,
+      #25160b 84%,
+      #1b0f07 100%) !important;
+  color: #fce9be !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 232, 174, 0.38),
+    inset 0 -3px 0 rgba(12, 6, 2, 0.78),
+    0 3px 0 #160c05,
+    0 6px 14px rgba(0, 0, 0, 0.52) !important;
+  transition: transform 0.12s ease, border-color 0.14s ease, filter 0.14s ease !important;
+}
+.tb-btn-brass-ghost:hover,
+.tb-mobile-menu-btn:hover,
+.tb-mobile-chat-btn:hover {
+  border-color: #f6d27a !important;
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+.tb-btn-brass-ghost:active,
+.tb-mobile-menu-btn:active,
+.tb-mobile-chat-btn:active {
+  transform: translateY(2px) !important;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.68),
+    0 1px 0 #160c05 !important;
+}
+
+/* 4. Raised Gradient Active State for Tab Bars, Filter Pills, Rail Nav & Segmented Controls */
+.tb-board-tab,
+.tb-cat-pill,
+.tb-seg-btn,
+.tb-num-btn {
+  background: linear-gradient(180deg, #1d2a3d 0%, #121b29 100%) !important;
+  border: 1.5px solid rgba(154, 124, 74, 0.44) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.35) !important;
+  transition: transform 0.12s ease, filter 0.14s ease, border-color 0.14s ease !important;
+}
+
+.tb-board-tab.active,
+.tb-cat-pill.active,
+.tb-seg-btn.active,
+.tb-num-btn.active {
+  border: 1.5px solid #ffe7a8 !important;
+  background:
+    linear-gradient(180deg,
+      #ffe8a1 0%,
+      #efc052 38%,
+      #cf8e24 78%,
+      #b06f12 100%) !important;
+  color: #231103 !important;
+  font-weight: 900 !important;
+  text-shadow: 0 1px 0 rgba(255, 245, 206, 0.5) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 252, 232, 0.72),
+    inset 0 -2.5px 0 rgba(94, 50, 4, 0.8),
+    0 3px 10px rgba(0, 0, 0, 0.48) !important;
+}
+
+/* Raised Golden Glow Pill on Active Left-Rail Nav Item */
+.rail-btn.active {
+  background:
+    linear-gradient(180deg,
+      rgba(255, 224, 134, 0.38) 0%,
+      rgba(218, 158, 46, 0.24) 55%,
+      rgba(138, 86, 16, 0.28) 100%) !important;
+  border: 1.5px solid #f0c96d !important;
+  color: #fff3cf !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 244, 204, 0.45),
+    inset 0 -2px 0 rgba(64, 34, 6, 0.75),
+    0 4px 14px rgba(0, 0, 0, 0.48),
+    0 0 14px rgba(235, 184, 72, 0.28) !important;
+}
+
+/* ==========================================================================
+ * 16. True Hand-Painted 9-Slice Master Plates (Zero Plastic CSS!)
+ *     + Bulletproof Mobile Full-Bleed Topbar & 50px Code Bar Fix
+ * ========================================================================== */
+
+/* 1. Hand-Painted 9-Slice Forged Gold Riveted Button */
+.tb-btn-gold,
+.pirate-start-btn.btn-gold {
+  background: transparent !important;
+  border: 10px solid transparent !important;
+  border-image-source: var(--img-ui-btn-gold) !important;
+  border-image-slice: 36 46 36 46 fill !important;
+  border-image-width: 10px 14px !important;
+  border-image-repeat: stretch !important;
+  border-radius: 0 !important;
+  padding: 5px 16px !important;
+  color: #241203 !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.5px;
+  text-shadow: 0 1px 0 rgba(255, 242, 198, 0.55) !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.62));
+}
+.tb-btn-gold::before { display: none !important; }
+.tb-btn-gold:hover,
+.pirate-start-btn.btn-gold:hover {
+  transform: translateY(-1.5px) !important;
+  box-shadow: none !important;
+  filter: brightness(1.08) drop-shadow(0 7px 14px rgba(0, 0, 0, 0.68)) drop-shadow(0 0 12px rgba(242, 196, 88, 0.32)) !important;
+}
+.tb-btn-gold:active,
+.pirate-start-btn.btn-gold:active {
+  transform: translateY(2px) scale(0.99) !important;
+  box-shadow: none !important;
+  filter: brightness(0.95) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6)) !important;
+}
+
+/* 2. Hand-Painted 9-Slice Emerald-Jade Brass-Beveled Button */
+.tb-btn-emerald {
+  background: transparent !important;
+  border: 8px solid transparent !important;
+  border-image-source: var(--img-ui-btn-emerald) !important;
+  border-image-slice: 34 44 34 44 fill !important;
+  border-image-width: 8px 12px !important;
+  border-image-repeat: stretch !important;
+  border-radius: 0 !important;
+  padding: 3px 14px !important;
+  color: #ffffff !important;
+  font-weight: 900 !important;
+  text-shadow: 0 1px 2px rgba(6, 36, 26, 0.85) !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.58));
+}
+.tb-btn-emerald::before { display: none !important; }
+.tb-btn-emerald:hover {
+  transform: translateY(-1px) !important;
+  filter: brightness(1.1) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.65)) !important;
+}
+.tb-btn-emerald:active {
+  transform: translateY(2px) !important;
+  box-shadow: none !important;
+  filter: brightness(0.95) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55)) !important;
+}
+
+/* 3. Hand-Painted 9-Slice Oiled-Walnut & Antique-Brass Button */
+.tb-btn-brass-ghost,
+.tb-mobile-menu-btn,
+.tb-mobile-chat-btn {
+  background: transparent !important;
+  border: 8px solid transparent !important;
+  border-image-source: var(--img-ui-btn-walnut) !important;
+  border-image-slice: 34 44 34 44 fill !important;
+  border-image-width: 8px 12px !important;
+  border-image-repeat: stretch !important;
+  border-radius: 0 !important;
+  color: #fae6bc !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9) !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
+}
+.tb-btn-brass-ghost { padding: 4px 14px !important; }
+.tb-mobile-menu-btn,
+.tb-mobile-chat-btn {
+  border-image-width: 6px 6px !important;
+  border-width: 6px !important;
+  padding: 0 !important;
+}
+.tb-btn-brass-ghost:hover,
+.tb-mobile-menu-btn:hover,
+.tb-mobile-chat-btn:hover {
+  transform: translateY(-1px) !important;
+  filter: brightness(1.12) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.65)) !important;
+}
+.tb-btn-brass-ghost:active,
+.tb-mobile-menu-btn:active,
+.tb-mobile-chat-btn:active {
+  transform: translateY(2px) !important;
+  box-shadow: none !important;
+  filter: brightness(0.94) !important;
+}
+
+/* 4. Genuine Loạn Biển Oiled-Walnut & 4-Riveted-Brass-Corner 9-Slice Hero Showcase Frame */
+.tb-hero-spotlight {
+  border: none !important;
+  border-radius: 6px !important;
+  padding: 28px 30px !important;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.72) !important;
+}
+.tb-hero-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0 !important;
+  z-index: 4;
+  border: 22px solid transparent !important;
+  border-image-source: var(--img-ui-frame-hero) !important;
+  border-image-slice: 96 96 96 96 !important;
+  border-image-width: 22px !important;
+  border-image-repeat: stretch !important;
+  border-radius: 0 !important;
+  pointer-events: none;
+}
+.tb-hero-spotlight::after { display: none !important; }
+.tb-wax-hot {
+  top: 14px !important;
+  right: 16px !important;
+  z-index: 6 !important;
+}
+
+/* 5. Fix Mobile Vertical Touch Scroll (ZERO scroll lock!), Full-Bleed Topbar & 50px Code Bar */
+@media (max-width: 760px) {
+  html {
+    overflow-x: clip !important;
+    overflow-y: auto !important;
+    height: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  body {
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+    height: auto !important;
+    touch-action: pan-y;
+  }
+  .phone-shell,
+  .hub-layout {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 100dvh;
+    touch-action: pan-y;
+  }
+  .main-stage {
+    padding: 0 12px calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+    touch-action: pan-y;
+  }
+  .tb-box-row {
+    touch-action: pan-x pan-y !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* TRUE 100% Full-Bleed Edge-to-Edge Oiled-Walnut Topbar (no 100vw overflow!) */
+  .tb-hub-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 55;
+    width: calc(100% + 24px) !important;
+    max-width: none !important;
+    margin: 0 -12px 14px -12px !important;
+    border-image: none !important;
+    border: none !important;
+    border-bottom: 2.5px solid #c29548 !important;
+    border-radius: 0 !important;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px !important;
+    background:
+      linear-gradient(180deg, rgba(255, 224, 156, 0.08) 0%, rgba(12, 6, 3, 0.32) 100%),
+      var(--img-hub-walnut-grain) center / cover no-repeat,
+      #2b180d !important;
+    box-shadow:
+      inset 0 -3px 8px rgba(0, 0, 0, 0.55),
+      0 8px 22px rgba(0, 0, 0, 0.72) !important;
+  }
+
+  .mobile-nav-trigger { display: none !important; }
+  .tb-mobile-menu-btn { display: inline-flex !important; width: 40px; height: 40px; }
+  .tb-top-mascot { display: block !important; }
+  .tb-brand-sub { display: none !important; }
+  .tb-brand-wordmark { font-size: 18px !important; }
+  .tb-hub-topbar .tb-code-strip { display: none !important; }
+
+  /* Hide old floating right-edge yellow chat tab on Mobile Play Home (bottom dock already has Chat!) */
+  .tb-hide-floating-world .world-edge-tab,
+  .tb-hide-floating-world .world-dock:not(.open) {
+    display: none !important;
+  }
+
+  /* FIX 320px tall code-strip bug: enforce crisp 1-row 50px height! */
+  .tb-mobile-code-strip {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 50px !important;
+    min-height: 50px !important;
+    margin: 0 0 2px !important;
+    padding: 4px 5px 4px 12px !important;
+    border-radius: 10px !important;
+    border: 2px solid #8a6936 !important;
+    background: linear-gradient(180deg, #101926 0%, #0b121c 100%) !important;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.75), 0 4px 12px rgba(0, 0, 0, 0.45) !important;
+  }
+  .tb-mobile-code-strip input {
+    height: 36px !important;
+    font-size: 13px !important;
+  }
+  .tb-mobile-code-strip .tb-btn-emerald {
+    height: 38px !important;
+    padding: 0 14px !important;
+    font-size: 13px !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Tighter, cleaner Hero card inside the 9-slice walnut frame on Mobile */
+  .tb-hero-spotlight {
+    min-height: 190px !important;
+    padding: 20px 22px !important;
+  }
+  .tb-hero-spotlight::before {
+    border-width: 16px !important;
+    border-image-width: 16px !important;
+  }
+  .tb-hero-kicker {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    font-size: 11px !important;
+    color: #e6d7b8 !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  }
+
+  /* Full-bleed Bottom Thumb-Zone Dock */
+  .tb-mobile-cta-dock {
+    display: flex !important;
+    width: 100vw !important;
+    left: 0 !important;
+    right: 0 !important;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .tb-mobile-cta-dock .tb-btn-gold {
+    flex: 1;
+    min-height: 48px !important;
+    padding: 4px 12px !important;
+    font-size: 15px !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tb-mobile-cta-dock .tb-mobile-chat-btn {
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  /* FIX Mobile Slide-Out Navigation Drawer (Full 272px width, 100% visible items, never clipped!) */
+  .mobile-nav-backdrop {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 115 !important;
+    background: rgba(4, 9, 16, 0.72) !important;
+    backdrop-filter: blur(3px);
+  }
+  .rail {
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: auto !important;
+    width: min(82vw, 276px) !important;
+    max-width: 82vw !important;
+    height: 100dvh !important;
+    z-index: 120 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 14px calc(22px + env(safe-area-inset-bottom, 0px)) 14px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    transform: translate3d(-108%, 0, 0) !important;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  .rail.mobile-open {
+    transform: translate3d(0, 0, 0) !important;
+  }
+  .rail-header-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    padding-bottom: 12px !important;
+    margin-bottom: 10px !important;
+    border-bottom: 1.5px solid rgba(201, 161, 78, 0.38) !important;
+    flex-shrink: 0 !important;
+  }
+  .rail-logo {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    width: auto !important;
+    height: auto !important;
+  }
+  .tb-mascot-crest {
+    width: 44px !important;
+    height: 44px !important;
+    flex-shrink: 0 !important;
+  }
+  .tb-mascot-crest img {
+    width: 36px !important;
+    height: 36px !important;
+  }
+  .mobile-show-brand {
+    display: inline !important;
+    font-size: 18px !important;
+    font-weight: 900 !important;
+    color: #ffe39b !important;
+    white-space: nowrap !important;
+  }
+  .mobile-drawer-close {
+    display: grid !important;
+    place-items: center !important;
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 9px !important;
+    border: 1.5px solid #b88c42 !important;
+    background: rgba(16, 24, 36, 0.85) !important;
+    color: #fae3aa !important;
+    font-size: 20px !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+  }
+  .rail-nav {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    width: 100% !important;
+    flex: 0 0 auto !important;
+  }
+  .rail-btn {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    width: 100% !important;
+    min-height: 46px !important;
+    padding: 10px 14px !important;
+    font-size: 14.5px !important;
+    font-weight: 800 !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    background: rgba(14, 21, 32, 0.56) !important;
+    border: 1px solid rgba(168, 130, 68, 0.28) !important;
+    color: #ebd8b4 !important;
+  }
+  .rail-btn .px-icon { width: 24px !important; height: 24px !important; }
+  .rail-bottom {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin-top: 14px !important;
+    padding-top: 14px !important;
+    border-top: 1.5px solid rgba(201, 161, 78, 0.32) !important;
+    flex-shrink: 0 !important;
+  }
+  .rail-icon-btn,
+  .rail-avatar {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    width: 100% !important;
+    min-height: 44px !important;
+    height: auto !important;
+    padding: 9px 14px !important;
+    border-radius: 10px !important;
+    background: rgba(14, 21, 32, 0.68) !important;
+    border: 1px solid rgba(168, 130, 68, 0.34) !important;
+    color: #ebd8b4 !important;
+    flex-shrink: 0 !important;
+  }
+  .rail-avatar img { width: 28px !important; height: 28px !important; border-radius: 50% !important; }
+  .rail-bottom-lbl {
+    display: inline !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    color: #f3e4c3 !important;
+    white-space: nowrap !important;
+  }
+  .rail-icon-btn .rail-badge {
+    position: static !important;
+    margin-left: auto !important;
+  }
+}
+
+/* ==========================================================================
+ * 17. 100% Studio Cohesion Pass:
+ *     - Hand-Painted 9-Slice Antique-Brass Frames on ALL Panels & Modals
+ *     - Spring-Gliding Sliding Tabs & Custom Brass Sliding Toggle Switch
+ *     - Periodic Ambient Metallic Glint Sweep on Primary Gold CTAs
+ *     - Single-Row Mobile Filter Strip + Persistent Mobile Subpage Topbar
+ * ========================================================================== */
+
+/* 1. Hand-Painted 9-Slice Antique-Brass Frame on EVERY Panel, Shelf, Modal & Room Card */
+.tb-panel,
+.tb-create-modal,
+.tb-wood-shelf-wrap,
+.tb-game-hero-card,
+.tb-shop-card,
+.pirate-room-card {
+  position: relative;
+  border: none !important;
+  border-radius: 8px !important;
+  box-shadow:
+    inset 0 12px 28px rgba(0, 0, 0, 0.52),
+    0 16px 36px rgba(0, 0, 0, 0.68) !important;
+}
+
+.tb-panel::after,
+.tb-create-modal::after,
+.tb-wood-shelf-wrap::after,
+.tb-game-hero-card::after,
+.tb-shop-card::after,
+.pirate-room-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  border: 14px solid transparent;
+  border-image-source: var(--img-ui-panel-brass);
+  border-image-slice: 94 94 94 94;
+  border-image-width: 14px;
+  border-image-repeat: stretch;
+  pointer-events: none;
+}
+
+/* Warm overhead lantern spotlight illuminating the 4 physical board-game boxes */
+.tb-wood-shelf-wrap {
+  background:
+    radial-gradient(ellipse 72% 55% at 50% 0%, rgba(242, 188, 92, 0.17) 0%, transparent 70%),
+    linear-gradient(180deg, rgba(16, 25, 38, 0.72) 0%, rgba(10, 16, 26, 0.94) 100%) !important;
+  padding: 18px 16px 0 !important;
+}
+.tb-wood-ledge {
+  margin: -4px -16px 0 !important;
+}
+
+/* 2. Spring-Gliding Sliding Tab / Segmented Control Track */
+.tb-board-tabs {
+  display: block !important;
+  padding: 10px 14px 6px !important;
+}
+.tb-sliding-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+  padding: 4px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #0b121c 0%, #121c2a 100%);
+  border: 1.5px solid rgba(166, 128, 66, 0.48);
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.75);
+}
+.tb-sliding-pill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / var(--cols, 2));
+  transform: translate3d(calc(var(--idx, 0) * 100%), 0, 0);
+  transition: transform 260ms cubic-bezier(0.34, 1.46, 0.64, 1);
+  border-radius: 7px;
+  background: linear-gradient(180deg, #ffeba6 0%, #edc055 38%, #c98820 82%, #a86a10 100%);
+  border: 1px solid #fff0be;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 252, 232, 0.78),
+    inset 0 -2px 0 rgba(88, 46, 4, 0.75),
+    0 3px 10px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  will-change: transform;
+}
+.tb-sliding-track > button {
+  position: relative;
+  z-index: 2;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #a6b8d2 !important;
+  font-weight: 800 !important;
+  padding: 8px 6px !important;
+  transition: color 180ms ease !important;
+}
+.tb-sliding-track > button.active {
+  color: #241203 !important;
+  text-shadow: 0 1px 0 rgba(255, 244, 200, 0.5) !important;
+}
+
+/* 3. Custom Tactile Brass Sliding Toggle Switch (replaces ugly native checkbox!) */
+.tb-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 52px;
+  height: 28px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.tb-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.tb-switch-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #0c141f 0%, #192638 100%);
+  border: 1.5px solid #7d6237;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.8);
+  transition: background 220ms ease, border-color 220ms ease;
+}
+.tb-switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff2c2 0%, #e5b44e 55%, #9d681b 100%);
+  border: 1px solid #ffebb3;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+  transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.tb-switch input:checked + .tb-switch-track {
+  background: linear-gradient(180deg, #1d7555 0%, #2ba87b 100%);
+  border-color: #7eeac2;
+}
+.tb-switch input:checked + .tb-switch-track .tb-switch-knob {
+  transform: translate3d(24px, 0, 0);
+}
+
+/* 4. Periodic Ambient Metallic Glint Sweep on Primary Gold CTAs */
+.tb-btn-gold {
+  overflow: hidden !important;
+}
+.tb-btn-gold::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -45%;
+  width: 34%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 250, 224, 0.08) 32%,
+    rgba(255, 252, 232, 0.52) 50%,
+    rgba(255, 250, 224, 0.08) 68%,
+    transparent 100%
+  );
+  transform: translate3d(0, 0, 0) skewX(-18deg);
+  animation: tb-gold-glint 4.6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes tb-gold-glint {
+  0%, 72%   { transform: translate3d(0, 0, 0) skewX(-18deg); opacity: 0; }
+  76%       { opacity: 1; }
+  94%       { transform: translate3d(460%, 0, 0) skewX(-18deg); opacity: 0.9; }
+  100%      { transform: translate3d(500%, 0, 0) skewX(-18deg); opacity: 0; }
+}
+
+/* 5. Single-Row Smooth Horizontal Category Filter Strip on Mobile (No awkward orphan wrap!) */
+@media (max-width: 760px) {
+  .tb-shelf-head {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+  .tb-cat-pills {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+  }
+  .tb-cat-pills::-webkit-scrollbar { display: none; }
+  .tb-cat-pill {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+  .tb-panel::after,
+  .tb-create-modal::after,
+  .tb-wood-shelf-wrap::after,
+  .tb-game-hero-card::after,
+  .tb-shop-card::after,
+  .pirate-room-card::after {
+    border-width: 11px;
+    border-image-width: 11px;
+  }
+}
+
+/* Persistent Mobile Subpage Topbar (hidden on Desktop where left walnut rail is always visible) */
+.tb-subpage-mobile-bar { display: none !important; }
+@media (max-width: 760px) {
+  .tb-subpage-mobile-bar { display: flex !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-btn-gold::after { animation: none !important; display: none; }
+}
+
+/* ==========================================================================
+ * E1-01 – E1-04: Dynamic Hub Banner Carousel, Quick Action Strip & Mobile Bottom Nav
+ * ========================================================================== */
+.tb-banner-wrap {
+  position: relative;
+}
+
+.tb-hero-spotlight {
+  transition: background-image 280ms ease, border-color 240ms ease;
+}
+
+.tb-banner-nav {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: fit-content;
+  margin: 8px auto 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(10, 16, 26, 0.84);
+  border: 1px solid rgba(201, 156, 74, 0.45);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42);
+}
+
+.tb-banner-arrow {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(226, 186, 104, 0.35);
+  background: rgba(24, 34, 48, 0.9);
+  color: #f4dfad;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: border-color 140ms ease, transform 120ms ease;
+}
+.tb-banner-arrow:hover { border-color: #f6cf6c; transform: scale(1.06); }
+
+.tb-banner-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 4px;
+}
+
+.tb-banner-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: rgba(212, 224, 240, 0.36);
+  cursor: pointer;
+  transition: width 200ms ease, background 180ms ease;
+}
+.tb-banner-dot.active {
+  width: 20px;
+  background: #f3c86b;
+}
+
+/* Quick Action Strip (Chơi nhanh · Phòng riêng · Xếp hạng · Cửa hàng) */
+.tb-quick-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tb-quick-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 11px;
+  border: 1.5px solid rgba(156, 118, 62, 0.52);
+  background: linear-gradient(180deg, rgba(22, 33, 49, 0.92) 0%, rgba(13, 20, 31, 0.96) 100%);
+  color: #f3ead4;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: inset 0 1px 0 rgba(255, 232, 174, 0.14), 0 8px 20px rgba(0, 0, 0, 0.42);
+  transition: transform 140ms ease, border-color 140ms ease, filter 140ms ease;
+}
+.tb-quick-card:hover {
+  transform: translateY(-2px);
+  border-color: #f3c86b;
+}
+.tb-quick-card.is-primary {
+  background: linear-gradient(135deg, rgba(58, 42, 18, 0.94) 0%, rgba(26, 20, 14, 0.96) 100%);
+  border-color: #dfa93f;
+}
+.tb-quick-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(10, 16, 24, 0.72);
+  border: 1px solid rgba(201, 156, 74, 0.4);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.tb-quick-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tb-quick-copy b {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #fff3d6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tb-quick-copy small {
+  font-size: 10.5px;
+  color: #9cb0c9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Mobile Bottom Tab Bar with Dedicated Bottom-Left Square Avatar Corner */
+.tb-mobile-bottom-nav {
+  display: none;
+}
+
+/* ==========================================================================
+ * Unified Wider Square Avatar + 2D Frame System (Synchronized 12.2% Inset Contract)
+ * High-specificity overrides ensure legacy .prof-avatar-box img / .portrait img /
+ * .rail-avatar img rules NEVER shrink or misalign the 2D frame overlay.
+ * ========================================================================== */
+.av-sq-box {
+  --av-size: 58px;
+  --av-frame-inset: 12.2%;
+  --av-inner-radius: 3px;
+  position: relative !important;
+  display: inline-block !important;
+  width: var(--av-size) !important;
+  height: var(--av-size) !important;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  border-radius: 6px;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.56);
+  user-select: none;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+.av-sq-box > .av-sq-well {
+  position: absolute !important;
+  inset: var(--av-frame-inset) !important;
+  border-radius: var(--av-inner-radius) !important;
+  overflow: hidden !important;
+  z-index: 1 !important;
+  background: radial-gradient(circle at 42% 30%, #243b4e 0%, #0d1722 86%);
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.av-sq-box > .av-sq-well > .av-sq-img,
+.prof-avatar-box .av-sq-img,
+.prof-preview-frame .av-sq-img,
+.rail-avatar-corner .av-sq-img,
+.tb-tabbar-avatar-corner .av-sq-img,
+.oval-seat .portrait .av-sq-img,
+.char-card-player-av .av-sq-img {
+  position: static !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  display: block !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.av-sq-box > .av-sq-well > .av-sq-img.is-custom-av {
+  image-rendering: auto !important;
+}
+
+.av-sq-box > .av-sq-frame-art,
+.prof-avatar-box .av-sq-frame-art,
+.prof-preview-frame .av-sq-frame-art,
+.rail-avatar-corner .av-sq-frame-art,
+.tb-tabbar-avatar-corner .av-sq-frame-art,
+.oval-seat .portrait .av-sq-frame-art,
+.char-card-player-av .av-sq-frame-art {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: fill !important;
+  display: block !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+  image-rendering: auto !important;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+}
+
+/* Frame theme accents */
+.av-sq-box.av-sq-admiral {
+  box-shadow: 0 0 14px rgba(242, 207, 108, 0.32), 0 6px 16px rgba(0, 0, 0, 0.6);
+}
+.av-sq-box.av-sq-pirate > .av-sq-frame-art {
+  filter: sepia(0.32) hue-rotate(-34deg) saturate(1.45) drop-shadow(0 2px 5px rgba(180, 32, 32, 0.45));
+}
+.av-sq-box.av-sq-kraken > .av-sq-frame-art {
+  filter: hue-rotate(18deg) saturate(1.35) brightness(1.06) drop-shadow(0 2px 6px rgba(48, 208, 232, 0.45));
+}
+
+/* Desktop Left Rail — Dedicated Bottom-Left Square Avatar Corner */
+.rail-bottom {
+  margin-top: auto;
+  flex-shrink: 0;
+}
+.rail-avatar-corner {
+  width: 68px !important;
+  height: 68px !important;
+  padding: 3px !important;
+  border-radius: 10px !important;
+  background: linear-gradient(180deg, rgba(24, 15, 9, 0.92), rgba(12, 8, 5, 0.96)) !important;
+  border: 1.5px solid rgba(201, 156, 74, 0.55) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px;
+  cursor: pointer;
+  overflow: visible !important;
+  flex-shrink: 0 !important;
+  transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+.rail-avatar-corner:hover,
+.rail-avatar-corner.active {
+  transform: translateY(-2px);
+  border-color: #f6cf6c !important;
+  box-shadow: 0 0 16px rgba(243, 200, 107, 0.35), 0 6px 14px rgba(0, 0, 0, 0.6) !important;
+}
+.rail-avatar-corner .rail-bottom-lbl {
+  display: none;
+}
+
+@media (min-width: 761px) {
+  .rail.expanded .rail-avatar-corner {
+    width: 100% !important;
+    height: auto !important;
+    padding: 8px 10px !important;
+    justify-content: flex-start !important;
+  }
+  .rail.expanded .rail-avatar-corner .rail-bottom-lbl {
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+  }
+  .rail.expanded .rail-avatar-corner .rail-bottom-lbl b {
+    font-size: 13px;
+    color: #fff2cf;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 112px;
+  }
+  .rail.expanded .rail-avatar-corner .rail-bottom-lbl small {
+    font-size: 10.5px;
+    color: #b7a27e;
+  }
+}
+
+/* Profile Banner & Wardrobe Preview — Synchronized Wider Square Box */
+.prof-avatar-box.is-sq-host {
+  width: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.prof-preview-frame.is-sq-host {
+  width: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.prof-frame-picker {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.prof-frame-opt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 5px;
+  border-radius: 9px;
+  border: 1.5px solid rgba(156, 118, 62, 0.35);
+  background: rgba(14, 22, 34, 0.72);
+  color: #d8caa8;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 140ms ease, transform 120ms ease;
+}
+.prof-frame-opt:hover { border-color: #e6ba5a; transform: translateY(-1px); }
+.prof-frame-opt.selected {
+  border-color: #f6cf6c;
+  background: rgba(223, 169, 63, 0.16);
+  color: #fff3d6;
+  box-shadow: 0 0 12px rgba(243, 200, 107, 0.25);
+}
+
+@media (max-width: 760px) {
+  /* Hide legacy duplicate mobile CTA dock so the single Bottom Tab Bar + Bottom-Left Square Avatar NEVER overlaps */
+  .tb-mobile-cta-dock {
+    display: none !important;
+  }
+  /* Clean full-width Square Avatar card inside slide-out mobile drawer */
+  .rail .rail-avatar-corner {
+    width: 100% !important;
+    height: auto !important;
+    padding: 8px 10px !important;
+    justify-content: flex-start !important;
+  }
+  .rail .rail-avatar-corner .rail-bottom-lbl {
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+  }
+  .rail .rail-avatar-corner .rail-bottom-lbl b {
+    font-size: 13px;
+    color: #fff2cf;
+  }
+  .rail .rail-avatar-corner .rail-bottom-lbl small {
+    font-size: 10.5px;
+    color: #c8b087;
+  }
+  .tb-quick-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .tb-quick-card {
+    padding: 9px 10px;
+    gap: 8px;
+  }
+  .main-stage {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .tb-mobile-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 75;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(180deg, rgba(46, 29, 16, 0.98) 0%, rgba(21, 13, 8, 0.99) 100%);
+    border-top: 2px solid #9c753a;
+    box-shadow: 0 -10px 26px rgba(0, 0, 0, 0.68);
+  }
+  /* Dedicated Sculpted Bottom-Left Square Avatar Corner inside Tab Bar (zero negative-margin overlap!) */
+  .tb-tabbar-avatar-corner {
+    position: relative;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 8px 3px 3px;
+    margin-top: 0;
+    border-radius: 10px;
+    border: 1.5px solid #b88c42;
+    background: linear-gradient(180deg, #3c2413 0%, #1d1109 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 232, 174, 0.28);
+    cursor: pointer;
+    touch-action: manipulation;
+    gap: 7px;
+  }
+  .tb-tabbar-avatar-corner.active {
+    border-color: #ffe28a;
+    box-shadow: 0 0 14px rgba(243, 200, 107, 0.42);
+  }
+  .tb-tabbar-av-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 62px;
+    line-height: 1.15;
+  }
+  .tb-tabbar-av-meta b {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #fff2cf;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .tb-tabbar-av-meta small {
+    font-size: 9px;
+    font-weight: 700;
+    color: #d6b67c;
+  }
+  .tb-tabbar-tabs {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+  .tb-mbn-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 52px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #bfa988;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .tb-mbn-btn .px-icon {
+    width: 20px;
+    height: 20px;
+  }
+  .tb-mbn-btn.active {
+    color: #ffe39c;
+    background: rgba(223, 169, 63, 0.18);
+    box-shadow: inset 0 -2px 0 #f3c86b;
+  }
+}
+
+@media (max-width: 410px) {
+  .tb-tabbar-av-meta {
+    display: none;
+  }
+  .tb-tabbar-avatar-corner {
+    padding: 3px;
+  }
+}
+
+/* ==========================================================================
+ * 60fps GPU-Composited Spring Motion System (Boxes, Hero Banner, Modals, Tabs)
+ * ========================================================================== */
+.tb-box-item {
+  position: relative;
+  animation: none !important;
+  transform: none !important;
+  filter: none !important;
+  transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  will-change: opacity;
+}
+.tb-box-item.tb-anim-enter {
+  animation: tbBoxReveal 420ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  animation-delay: calc(var(--stagger-i, 0) * 55ms) !important;
+}
+.tb-box-item:hover,
+.tb-box-item:active {
+  transform: none !important;
+  filter: none !important;
+  z-index: 6;
+}
+.tb-box-item::before {
+  display: none !important;
+}
+
+.tb-box-art-wrap {
+  position: relative;
+  z-index: 2;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transform: perspective(760px) translate3d(0, 0, 0);
+}
+.tb-box-art-wrap img {
+  display: block;
+  width: 100%;
+  max-width: 162px;
+  height: auto;
+  aspect-ratio: 308 / 408;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.65));
+  transition: filter 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tb-box-item.is-playable:hover .tb-box-art-wrap img {
+  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 16px rgba(242, 198, 96, 0.36));
+}
+
+.tb-box-sheen {
+  position: absolute;
+  inset: 4px 6px;
+  border-radius: 10px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 3;
+  background: radial-gradient(
+    circle 90px at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 248, 214, 0.36) 0%,
+    rgba(255, 232, 168, 0.12) 45%,
+    transparent 74%
+  );
+  mix-blend-mode: screen;
+  will-change: opacity;
+}
+
+.tb-box-ground-shadow {
+  position: relative;
+  z-index: 1;
+  width: 78%;
+  height: 12px;
+  margin: -6px auto 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0) 72%);
+  opacity: 0.72;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.tb-box-cta-hint {
+  transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1), transform 260ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+@keyframes tbBoxReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Smooth Hero Banner Crossfade & Spring Entrance (gated by .tb-anim-enter to prevent flicker!) */
+.tb-hero-spotlight.tb-anim-enter {
+  animation: tbBannerFadeIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.tb-hero-copy.tb-anim-enter {
+  animation: tbBannerCopyIn 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes tbBannerFadeIn {
+  from { opacity: 0.65; transform: scale(0.992); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes tbBannerCopyIn {
+  from { opacity: 0; transform: translate3d(-10px, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* Smooth Spring Pop for Modals & Quick Cards (gated to initial open to prevent re-render flash!) */
+.tb-create-modal.tb-anim-enter,
+.char-card-modal.tb-anim-enter,
+.auth-prompt-card.tb-anim-enter,
+.prof-edit-modal.tb-anim-enter,
+.settings-modal.tb-anim-enter {
+  animation: tbSpringPop 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes tbSpringPop {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.96); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.tb-quick-card,
+.tb-mbn-btn,
+.tb-tabbar-avatar-corner,
+.rail-btn,
+.rail-avatar-corner {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, background 180ms ease, box-shadow 220ms ease !important;
+}
+.tb-quick-card:active,
+.tb-mbn-btn:active,
+.tb-tabbar-avatar-corner:active {
+  transform: scale(0.955) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-box-item,
+  .tb-hero-spotlight,
+  .tb-hero-copy,
+  .tb-create-modal,
+  .char-card-modal,
+  .auth-prompt-card,
+  .prof-edit-modal,
+  .settings-modal {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+ * Redesigned "KHO GAME TỤ BÀN" Header + Dynamic Count Pill & Tactile Brass Drawer Slider
+ * ========================================================================== */
+.tb-shelf-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tb-shelf-emblem {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  color: #ffe8a6;
+  background: linear-gradient(180deg, #4b3019 0%, #24150a 100%);
+  border: 1.5px solid #c99a45;
+  box-shadow: inset 0 1px 0 rgba(255, 236, 180, 0.35), 0 3px 8px rgba(0, 0, 0, 0.52);
+  flex-shrink: 0;
+}
+
+.tb-shelf-heading {
+  margin: 0 !important;
+  font-family: var(--font-display, 'Fraunces', serif) !important;
+  font-size: clamp(17px, 2.2vw, 22px) !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.9px;
+  line-height: 1.1;
+  color: #f3e6cb !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+  white-space: nowrap;
+}
+.tb-shelf-heading span {
+  background: linear-gradient(180deg, #fff5ce 0%, #f1c158 58%, #be8424 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.72));
+}
+
+.tb-count-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(20, 32, 48, 0.92) 0%, rgba(11, 18, 28, 0.96) 100%);
+  border: 1.5px solid rgba(201, 156, 74, 0.62);
+  box-shadow: inset 0 1px 0 rgba(255, 232, 174, 0.2), 0 3px 10px rgba(0, 0, 0, 0.45);
+  flex-shrink: 0;
+}
+.tb-count-pill b {
+  font-size: 13px;
+  font-weight: 900;
+  color: #ffe28a;
+  font-variant-numeric: tabular-nums;
+}
+.tb-count-pill small {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #b7c8dd;
+}
+
+/* Redesigned Sculpted Brass Cabinet Slider Rail ("Phần gạt tủ Boardgame") */
+.tb-wood-ledge-rail {
+  height: 36px !important;
+  padding: 0 14px !important;
+  gap: 10px !important;
+  border-top: 2px solid #c99b4a !important;
+  border-bottom: 2px solid #3c220f !important;
+}
+
+.tb-rail-step-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 1.5px solid rgba(201, 156, 74, 0.55);
+  background: linear-gradient(180deg, #3c2514 0%, #1d1007 100%);
+  color: #f6dfaa;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 232, 174, 0.26), 0 2px 6px rgba(0, 0, 0, 0.5);
+  transition: transform 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.tb-rail-step-btn:hover { border-color: #ffe28a; color: #fff6da; transform: scale(1.06); }
+.tb-rail-step-btn:active { transform: scale(0.92); }
+
+.tb-brass-slider-track {
+  position: relative !important;
+  flex: 1 1 auto !important;
+  max-width: 380px !important;
+  height: 11px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, #0b0603 0%, #1d1109 65%, #2a180d 100%) !important;
+  border: 1.5px solid rgba(201, 156, 74, 0.5) !important;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.92), 0 1px 0 rgba(255, 230, 170, 0.18) !important;
+  cursor: grab !important;
+  touch-action: none !important;
+}
+.tb-brass-slider-track::before {
+  content: '';
+  position: absolute;
+  inset: -12px 0;
+}
+.tb-brass-slider-track.is-dragging {
+  cursor: grabbing !important;
+}
+
+.tb-brass-slider-thumb {
+  position: absolute !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  height: 21px !important;
+  min-width: 56px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, #fff1ba 0%, #e7b44b 48%, #9f6718 100%) !important;
+  border: 1.5px solid #fff5cc !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 240, 0.72),
+    inset 0 -2px 2px rgba(92, 52, 6, 0.6),
+    0 3px 9px rgba(0, 0, 0, 0.75),
+    0 0 10px rgba(242, 198, 96, 0.35) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: left 60ms linear, width 160ms ease, box-shadow 160ms ease, filter 160ms ease !important;
+  pointer-events: none !important;
+}
+.tb-brass-slider-track:hover .tb-brass-slider-thumb,
+.tb-brass-slider-track.is-dragging .tb-brass-slider-thumb {
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 240, 0.85),
+    inset 0 -2px 2px rgba(92, 52, 6, 0.6),
+    0 4px 12px rgba(0, 0, 0, 0.85),
+    0 0 16px rgba(255, 218, 120, 0.62) !important;
+}
+.tb-brass-slider-track.is-dragging .tb-brass-slider-thumb {
+  transition: width 160ms ease !important;
+}
+
+.tb-thumb-grip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.tb-thumb-grip i {
+  display: block;
+  width: 2px;
+  height: 9px;
+  border-radius: 2px;
+  background: rgba(64, 34, 6, 0.72);
+  box-shadow: 1px 0 0 rgba(255, 246, 206, 0.55);
+}
+
+/* ==========================================================================
+ * Universal Cross-Device Viewport Containment & Zero Horizontal Clipping Fix
+ * Root cause eliminated:
+ *   1. `.main-stage` previously used `align-items: center`, so any wide flex/grid
+ *      child centered past 100vw and got sliced symmetrically on BOTH left & right.
+ *   2. `.tb-game-page` lacked `width: 100%; max-width: 100%; min-width: 0;` and
+ *      its topbar had nowrap buttons wider than 390px.
+ *   3. `grid-template-columns: 1fr` (without `minmax(0, 1fr)`) allowed wide text/rows
+ *      to expand grid tracks beyond mobile viewport width.
+ * ========================================================================== */
+html,
+body,
+#app,
+.phone-shell,
+.hub-layout {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.main-stage {
+  width: 100% !important;
+  max-width: 1420px;
+  min-width: 0 !important;
+  align-items: stretch !important;
+  box-sizing: border-box !important;
+}
+
+.main-stage > *,
+.tb-game-page,
+.tb-hub-grid,
+.tb-hub-main,
+.tb-hub-side,
+.tb-game-detail-grid,
+.tb-game-hero-card,
+.tb-panel,
+.hub-page-shell,
+.prof-shell,
+.tb-shop-shell {
+  width: 100%;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Dedicated Responsive Game Detail Topbar */
+.tb-game-topbar {
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  flex-wrap: wrap !important;
+  gap: 8px 10px !important;
+}
+.tb-game-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.tb-game-bar-left .tb-brand-wordmark {
+  font-size: clamp(15px, 4.2vw, 20px) !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tb-game-bar-left .tb-brand-sub {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tb-game-back-btn {
+  padding: 6px 11px !important;
+  font-size: 12px !important;
+  flex-shrink: 0;
+}
+.tb-game-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+.tb-game-action-btn {
+  padding: 6px 11px !important;
+  font-size: 12px !important;
+}
+
+/* Prevent headings, descriptions & pills from overflowing any card */
+.tb-panel h2,
+.tb-panel h3,
+.tb-panel p,
+.tb-board-head h3,
+.tb-game-hero-meta h1,
+.tb-game-hero-meta p {
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: normal;
+  white-space: normal;
+}
+
+.tb-board-head {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tb-hero-actions {
+  flex-wrap: wrap !important;
+  max-width: 100%;
+}
+
+@media (max-width: 820px) {
+  .tb-game-hero-card {
+    grid-template-columns: minmax(0, 1fr) !important;
+    padding: 16px 14px !important;
+    gap: 14px !important;
+  }
+  .tb-game-detail-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .tb-hub-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .main-stage {
+    padding: 8px 10px calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .tb-hub-topbar {
+    margin: 0 0 12px 0 !important;
+    width: 100% !important;
+    border-radius: 10px !important;
+    padding: 8px 10px !important;
+    gap: 8px !important;
+  }
+  .tb-game-topbar {
+    padding: 8px 10px !important;
+  }
+  .tb-game-bar-actions {
+    width: 100%;
+    justify-content: stretch;
+  }
+  .tb-game-bar-actions .tb-game-action-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: center;
+  }
+  .tb-game-stat-pills {
+    width: 100%;
+    max-width: 100%;
+    justify-content: center;
+    gap: 6px !important;
+  }
+  .tb-game-stat-pill {
+    font-size: 11px !important;
+    padding: 4px 9px !important;
+    max-width: 100%;
+  }
+  .tb-game-hero-meta .tb-hero-actions {
+    width: 100%;
+    justify-content: center;
+    gap: 8px;
+  }
+  .tb-game-hero-meta .tb-hero-actions > button {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+  .tb-board-head h3 {
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+  }
+  .world-edge-tab {
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+    top: auto !important;
+    right: 8px !important;
+  }
+}
+
+/* ==========================================================================
+ * Game Detail Page Studio Upgrade (Painted Interior Plates, Unclipped Gold Header,
+ * Unified 3-Cell Spec Bar, & Dedicated Per-Game Shop Showcase Card)
+ * ========================================================================== */
+.tb-game-topbar {
+  position: relative !important;
+  top: auto !important;
+  z-index: 10 !important;
+  min-height: 54px;
+  padding: 8px 14px !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+}
+
+.tb-game-header-center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 2px 0;
+  overflow: visible !important;
+}
+
+.tb-game-header-title {
+  display: block;
+  font-size: clamp(19px, 4.6vw, 24px) !important;
+  line-height: 1.42 !important;
+  padding: 2px 2px !important;
+  white-space: nowrap;
+  overflow: visible !important;
+}
+
+.tb-game-header-sub {
+  font-size: 11px;
+  font-weight: 600;
+  color: #cbb68e;
+  letter-spacing: 0.4px;
+  line-height: 1.2;
+}
+
+/* Painted Nocturnal Harbor Hero Interior Plate */
+.tb-game-hero-card.has-painted-hero {
+  background:
+    linear-gradient(180deg, rgba(8, 15, 24, 0.36) 0%, rgba(8, 15, 24, 0.72) 58%, rgba(7, 13, 21, 0.94) 100%),
+    var(--img-lb-game-hero-bg) center top / cover no-repeat,
+    #0b1420 !important;
+}
+
+.tb-game-hero-box-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.tb-game-hero-box-stage::before {
+  content: '';
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242, 198, 96, 0.24) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.tb-game-wordmark-center {
+  display: block;
+  height: clamp(40px, 9.5vw, 56px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.85));
+}
+
+.tb-game-hero-tagline {
+  margin: 0 !important;
+  font-size: clamp(13px, 3.3vw, 15px) !important;
+  color: #efe1c4 !important;
+}
+
+/* Sleek Unified 3-Cell Nautical Spec Bar (Replaces awkward floating ovals) */
+.tb-game-spec-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  max-width: 460px;
+  border-radius: 10px;
+  background: rgba(9, 16, 26, 0.82);
+  border: 1.5px solid rgba(201, 156, 74, 0.5);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.65), 0 4px 12px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  backdrop-filter: blur(4px);
+}
+.tb-spec-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 6px;
+  font-size: clamp(10.5px, 2.7vw, 12px);
+  font-weight: 800;
+  color: #f3e2bc;
+  text-align: center;
+  position: relative;
+}
+.tb-spec-cell + .tb-spec-cell::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 20%;
+  bottom: 20%;
+  width: 1px;
+  background: rgba(201, 156, 74, 0.35);
+}
+.tb-spec-cell .px-icon {
+  width: 15px !important;
+  height: 15px !important;
+}
+.tb-spec-cell.is-live {
+  color: #ffe399;
+}
+
+/* Painted Dark Sea-Chart Interior Background for Panels */
+.tb-game-panel-painted {
+  background:
+    linear-gradient(180deg, rgba(10, 18, 29, 0.45) 0%, rgba(8, 14, 24, 0.78) 100%),
+    var(--img-lb-game-panel-bg) center / cover no-repeat,
+    #0c1522 !important;
+}
+
+.tb-shop-sub-tag {
+  font-size: 11px;
+  font-weight: 800;
+  color: #e6c47a;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(12, 20, 32, 0.72);
+  border: 1px solid rgba(201, 156, 74, 0.48);
+}
+
+/* Dedicated Per-Game Shop Showcase Card (Replaces "Điểm nổi bật") */
+.tb-game-shop-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tb-game-shop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.tb-shop-mini-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 7px 9px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(18, 29, 43, 0.88) 0%, rgba(10, 17, 27, 0.94) 100%);
+  border: 1.5px solid rgba(182, 144, 78, 0.48);
+  color: #f6ead0;
+  cursor: pointer;
+  text-align: center;
+  box-shadow: inset 0 1px 0 rgba(255, 236, 180, 0.16), 0 6px 14px rgba(0, 0, 0, 0.48);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms ease;
+}
+.tb-shop-mini-card:hover {
+  transform: translateY(-3px);
+  border-color: #f6cf6c;
+}
+.tb-shop-mini-card:active {
+  transform: scale(0.96);
+}
+
+.tb-shop-mini-rarity {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+.tb-shop-mini-rarity.rare { background: rgba(74, 169, 204, 0.22); color: #8fe0ff; border: 1px solid rgba(74, 169, 204, 0.55); }
+.tb-shop-mini-rarity.epic { background: rgba(168, 117, 245, 0.22); color: #d3b2ff; border: 1px solid rgba(168, 117, 245, 0.55); }
+.tb-shop-mini-rarity.legendary { background: rgba(243, 200, 107, 0.22); color: #ffe599; border: 1px solid rgba(243, 200, 107, 0.62); }
+
+.tb-shop-mini-thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  background: rgba(8, 13, 22, 0.78);
+  border: 1px solid rgba(201, 156, 74, 0.36);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 4px;
+}
+.tb-shop-mini-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tb-shop-mini-name {
+  font-size: 11.5px !important;
+  line-height: 1.25 !important;
+  color: #fff2cf;
+}
+.tb-shop-mini-price {
+  font-size: 11px;
+  font-weight: 800;
+  color: #f3c86b;
+}
+
+.tb-game-shop-cta {
+  width: 100%;
+  justify-content: center;
+  min-height: 44px;
+}
+
+@media (max-width: 820px) {
+  .tb-game-hero-meta {
+    align-items: center !important;
+  }
+  .tb-game-wordmark-center {
+    margin: 0 auto !important;
+  }
+  .tb-game-spec-bar {
+    margin: 2px auto !important;
+  }
+  .tb-game-header-sub {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .tb-game-shop-grid {
+    gap: 6px;
+  }
+  .tb-shop-mini-thumb {
+    width: 54px;
+    height: 54px;
+  }
+  .tb-shop-mini-name {
+    font-size: 10.5px !important;
+  }
+}
+
+
+
+

@@ -1,0 +1,48 @@
+/* ==========================================================================
+ * Ma Sói (Werewolf) — Dedicated Game Theme Pack
+ * 60-30-10 Value Separation:
+ *   - Night Phase (default): Moonlit Obsidian (#090d1a) · Fog Slate (#161e36) · Blood Crimson (#c82838) & Lunar Silver (#d7e3f8)
+ *   - Day Phase ([data-game-phase="day"]): Dawn Timber (#211610) · Parchment Mist (#342319) · Sunlit Amber (#eab354)
+ * ========================================================================== */
+
+[data-game-theme="ma-soi"] {
+  /* Semantic Game Contract */
+  --game-bg: #090d1a;
+  --game-surface: #141c31;
+  --game-border: #4e6394;
+  --game-accent: #d7e3f8;
+  --game-danger: #c82838;
+  --game-text: #eef3fc;
+  --game-text-muted: #93a4c7;
+
+  /* Ma Sói Night Tokens */
+  --ms-sky-top: #070b16;
+  --ms-sky-mid: #101930;
+  --ms-moon-glow: rgba(188, 214, 255, 0.22);
+  --ms-wood-frame: #1c2030;
+  --ms-wood-edge: #495a84;
+  --ms-silver-hi: #f0f6ff;
+  --ms-silver: #a8bbd8;
+  --ms-wolf-red: #c82838;
+  --ms-wolf-glow: rgba(200, 40, 56, 0.38);
+  --ms-seer-violet: #8b68e8;
+  --ms-witch-emerald: #2ea87e;
+  --ms-villager-amber: #d9a44b;
+
+  /* Ma Sói Asset Slots (ready to drop in WebP plates from web-preview/assets/games/ma-soi/) */
+  --img-ms-arena-night: radial-gradient(circle at 50% 24%, rgba(152, 184, 240, 0.20) 0%, rgba(16, 25, 48, 0.92) 48%, #070b16 100%);
+  --img-ms-arena-day: radial-gradient(circle at 50% 20%, rgba(244, 185, 98, 0.24) 0%, rgba(46, 30, 20, 0.92) 52%, #1a110c 100%);
+}
+
+/* Day / Voting Phase Override */
+[data-game-theme="ma-soi"][data-game-phase="day"] {
+  --game-bg: #1a110c;
+  --game-surface: #2a1c14;
+  --game-border: #b8843f;
+  --game-accent: #f3c46b;
+  --game-danger: #c83232;
+  --game-text: #fdf4e3;
+  --game-text-muted: #c9b293;
+  --ms-wood-frame: #2c1c12;
+  --ms-wood-edge: #a6783d;
+}

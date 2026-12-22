@@ -14,6 +14,8 @@
       <span class="tag">Nhân vật & Hiệu ứng • :8081</span>
     </div>
     <div class="top-actions" style="display:flex;gap:8px;align-items:center">
+      <a class="btn btn-gold" href="/card-review.html?card=powder_keg">🛠️ Tool Chỉnh Bài</a>
+      <button class="btn btn-teal" id="btn-mode-creator">✦ Xưởng NV</button>
       <button class="btn btn-gold" id="btn-mode-table">Bàn đấu 2D</button>
       <a class="btn btn-ghost" href="http://localhost:8080/" target="_blank">Mở Sảnh Game (:8080)</a>
     </div>
@@ -63,6 +65,7 @@
           <div class="vfx-layer" id="vfx-layer"></div>
         </div>
         <div id="tabletop-2d" class="tabletop-2d" style="display:none"></div>
+        <div id="creator-workshop" class="creator-workshop" style="display:none"></div>
         <div class="ruler" id="ruler-label">64×64 • 3x</div>
       </div>
 
@@ -108,5 +111,6 @@
   </main>
 
   <script type="module" src="/app.js"></script>
+  <script type="module" src="/creator.js"></script>
 </body>
 </html>

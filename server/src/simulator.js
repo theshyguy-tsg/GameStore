@@ -34,10 +34,13 @@ export function runSimulation(catalog, { matches = 20, playerCount = 6, maxSteps
         isBot: true,
       }));
       const engine = new GameEngine(catalog, players, expList);
-      const initialTotal =
+      const countAllCards = () =>
         engine.deck.length +
         engine.discardPile.length +
+        (engine.pending?.pool?.length || 0) +
+        (engine.pending?.cards?.length || 0) +
         engine.players.reduce((s, p) => s + p.hand.length + p.inPlay.length, 0);
+      const initialTotal = countAllCards();
 
       // Invariant 1: Marshal takes Turn 1 (or was skipped by no jail at start)
       const marshal = engine.players.find((p) => p.role === 'marshal');
@@ -66,11 +69,8 @@ export function runSimulation(catalog, { matches = 20, playerCount = 6, maxSteps
           stats.totalChecks += 1;
         }
 
-        // Invariant 2: card conservation
-        const nowTotal =
-          engine.deck.length +
-          engine.discardPile.length +
-          engine.players.reduce((s, p) => s + p.hand.length + p.inPlay.length, 0);
+        // Invariant 2: card conservation (including temporary pending pools like Chợ Nổi & Carl Hoa Tiêu)
+        const nowTotal = countAllCards();
         if (nowTotal !== initialTotal) {
           stats.issues.push({
             match: m,
@@ -82,9 +82,9 @@ export function runSimulation(catalog, { matches = 20, playerCount = 6, maxSteps
           break;
         }
 
-        // Invariant 3: living players have hp > 0, no jailed Marshal, no duplicate non-weapon blue cards
+        // Invariant 3: living players have hp > 0 (except during interactive save_death), no jailed Marshal, no duplicate non-weapon blue cards
         for (const p of engine.players) {
-          if (p.alive && p.hp <= 0) {
+          if (p.alive && p.hp <= 0 && !(engine.pending?.type === 'save_death' && engine.pending.targetId === p.id)) {
             stats.issues.push({ match: m, step: steps, type: 'LIVING_ZERO_HP', detail: `${p.name} còn sống nhưng hp=${p.hp}` });
             stats.invariantsPassed = false;
           }
