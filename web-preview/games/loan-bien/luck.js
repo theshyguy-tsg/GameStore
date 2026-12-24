@@ -10,6 +10,7 @@ import { embers, flash, play, ring, sparks, streaks } from './fx/fx-stage.js?v=2
 
 const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const SUIT = { hearts: '♥\uFE0E', diamonds: '♦\uFE0E', clubs: '♣\uFE0E', spades: '♠\uFE0E' };
+export const checkLabel = (card) => card.rank + (SUIT[card.suit] || '');
 const RED = ['hearts', 'diamonds'];
 
 /**

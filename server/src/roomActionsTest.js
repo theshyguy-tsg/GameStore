@@ -47,6 +47,25 @@ let seq = 0;
 const card = (id) => ({ ...catalog.cards.find((c) => c.id === id), instances: undefined, uid: `r${(seq += 1)}`, suit: 'clubs', rank: '10' });
 
 const tests = {
+  'Earl tự chọn khi lật khiên, gửi lại cùng lệnh không áp dụng hai lần'() {
+    const { rooms, host, guests: [b], e, me, foe } = match();
+    e.players = [me, foe, ...e.players.filter((p) => p !== me && p !== foe)]; e.turnIndex = 0;
+    foe.character = catalog.characters.find((c) => c.id === 'base_lucky_earl');
+    foe.inPlay.push(card('iron_plate'));
+    me.hand.push(card('quickdraw'));
+    const heart = { ...card('whiskey'), suit: 'hearts', rank: '6' };
+    e.deck.push(heart, card('dodge'));
+    rooms.handleAction(host, { type: 'play_card', cardUid: me.hand[0].uid, targetId: foe.id });
+    rooms.handleAction(b, { type: 'barrel_check' });
+    const pending = b.state().game.pending;
+    assert.equal(pending.type, 'draw_earl');
+    assert.equal(pending.cards[1].uid, heart.uid);
+    assert.equal(host.state().game.pending.cards[1].uid, undefined);
+    const msg = { type: 'choose_draw', choice: { cardUid: heart.uid }, actionId: 'earl-1' };
+    rooms.handleAction(b, msg); rooms.handleAction(b, msg);
+    assert.deepEqual([e.phase, foe.hp, e.lastCheck.suit, e.checkHistory.length], ['play', 4, 'hearts', 1]);
+    assert.equal(b.find('error'), undefined);
+  },
   'Đuổi người, chỉ chủ phòng làm được'() {
     const { rooms, host, guests: [b, c], room } = lobby(3);
     rooms.kickPlayer(b, c.id); assert.equal(room.players.length, 3);

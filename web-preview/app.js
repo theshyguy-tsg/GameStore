@@ -60,7 +60,7 @@ import {
 import { handLayout, renderCaptainCard, renderCardBack, renderHandCard, renderPlayCard, renderRoleCard } from './games/loan-bien/card/card-template.js?v=20270120a';
 import { combatFxRemainingMs, faceFor, gearBoxOf, drawNow, matchSnapshot, runLoanBienCombatFx, secretMs } from './games/loan-bien/combatFx.js?v=20270120c';
 import { liftTop, renderPiles, riffle } from './games/loan-bien/deck.js?v=20270119m';
-import { luckCall } from './games/loan-bien/luck.js?v=20270120c';
+import { checkLabel, luckCall, luckOf } from './games/loan-bien/luck.js?v=20270120c';
 import { createHandPlay } from './games/loan-bien/hand-play.js?v=20270119m';
 import { createMatchSummary } from './games/loan-bien/match-summary.js?v=20270120c';
 import { fetchSounds, playSound, preloadSounds, setMaster, setSounds } from './games/loan-bien/audio/sounds.js?v=20270119m';
@@ -1654,7 +1654,7 @@ const summary = createMatchSummary({
   },
 });
 
-const PENDING_DIALOGS = ['trading_post', 'draw_carl', 'draw_pedro', 'draw_jesse', 'draw_pat', 'copy_captain', 'save_death'];
+const PENDING_DIALOGS = ['trading_post', 'draw_earl', 'draw_carl', 'draw_pedro', 'draw_jesse', 'draw_pat', 'copy_captain', 'save_death'];
 const PENDING_ATTACKS = ['attack', 'aoe_dodge', 'aoe_quickdraw', 'duel'];
 
 /** Tự tay rút lá xin quẻ: nút dưới tay bài, chồng rút và hình lá trước tàu đều gọi vào đây. Trả về false nếu không phải lúc rút. */
@@ -1756,9 +1756,12 @@ function renderTabletop() {
   // Lá phóng to giữa bàn: lá mình đang chọn, không thì lá đang tấn công
   const attackCard = isHostile && !g.winner && state.catalog?.cards?.find((x) => x.id === g.pending.cardId);
   const myPick = isMyTurn && (it.kind === 'card' || it.kind === 'inPlay') ? it.card : null;
+  const revealed = (face) => ({ ...state.catalog?.cards?.find((c) => c.id === face.id), ...face });
+  const jack = g.phase === 'play' && g.jackReveal;
   const showcaseHtml = myPick
     ? renderShowcase({ faceHtml: renderPlayCard(faceFor(myPick, me)), caption: '', tone: it.reason ? 'warn' : 'mine' })
-    : attackCard ? renderShowcase({ faceHtml: renderPlayCard({ ...faceFor(attackCard, g.players.find((p) => p.id === g.pending.attackerId)), suit: null, rank: '' }), caption: '', tone: awaitingDef ? 'danger' : 'wait' }) : '';
+    : attackCard ? renderShowcase({ faceHtml: renderPlayCard({ ...faceFor(attackCard, g.players.find((p) => p.id === g.pending.attackerId)), suit: null, rank: '' }), caption: '', tone: awaitingDef ? 'danger' : 'wait' })
+      : jack ? renderShowcase({ faceHtml: renderPlayCard(revealed(jack)), caption: captainName('base_ace_jack') + ' · Lá thứ hai', tone: 'wait' }) : '';
 
   // Chợ Nổi: ai cũng thấy các lá còn lại, người đang chọn chạm một lá để xem to rồi mới lấy
   const pool = pendingType === 'trading_post' && !g.winner ? g.pending.pool || [] : [];
@@ -1845,6 +1848,19 @@ function renderTabletop() {
           </div>
         </div>
       ` : ''}
+      ${awaitingDef && pendingType === 'draw_earl' ? `
+        <div class="modal-bg" id="draw-earl-bg">
+          <div class="sim-modal-card tp-modal">
+            <h3 class="tp-title">${esc(captainName('base_lucky_earl'))}: chọn 1 lá</h3>
+            <p class="tp-desc">${esc(g.pending.source)} · ${esc(luckOf(g.pending.luckCard).why)} Cả hai lá đều vào chồng bỏ.</p>
+            <div class="tp-pool-grid">
+              ${g.pending.cards.map((c) => `
+                <button type="button" class="tp-card-btn is-card" data-draw-choice="${esc(JSON.stringify({ cardUid: c.uid }))}">
+                  ${renderPlayCard(revealed(c))}<b>Chọn ${esc(checkLabel(c))}</b>
+                </button>`).join('')}
+            </div>
+          </div>
+        </div>` : ''}
       ${awaitingDef && pendingType === 'draw_carl' ? `
         <div class="modal-bg" id="draw-carl-bg">
           <div class="sim-modal-card tp-modal">

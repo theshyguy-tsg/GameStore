@@ -2,7 +2,7 @@
  * Loạn Biển — Các khối hiển thị của bàn chơi: ghế quanh bàn, dòng hướng dẫn, lúc bị loại, màn kết thúc.
  * Chỉ nhận dữ liệu và trả về HTML, không giữ trạng thái. Kiểu dáng: themes/games/loan-bien/arena.css
  */
-import { luckOf } from './luck.js?v=20270120c';
+import { checkLabel, luckOf } from './luck.js?v=20270120c';
 import { captainName, cardName, roleName, roleShortName } from './card/card-content.js?v=20270119m';
 
 const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -109,6 +109,7 @@ export function describeTurn({ g, me, isSpectator, isMyTurn, isMyResponse, it, c
       case 'duel': return { tone: 'danger', title: `${attacker} ra ${cardName('duel')} với bạn!`, sub: answer(shot, 'đáp trả') };
       case 'save_death': return { tone: 'danger', title: 'Tàu của bạn sắp chìm!', sub: `Cần hồi ${pend.needed || 1} máu ngay để sống sót.` };
       case 'trading_post': return { tone: 'turn', title: `${cardName('trading_post')}: chọn 1 lá`, sub: 'Chạm một lá để xem, rồi bấm Lấy lá này.' };
+      case 'draw_earl': return { tone: 'turn', title: 'Chọn một lá xin quẻ', sub: luckOf(pend.luckCard).why };
       case 'draw_carl': return { tone: 'turn', title: captainName('base_sharp_carl'), sub: 'Chọn 1 lá trả lên đỉnh chồng bài.' };
       case 'draw_pedro': return { tone: 'turn', title: captainName('base_vulture_pedro'), sub: 'Chọn rút từ chồng bỏ hay chồng bài.' };
       case 'draw_jesse': return { tone: 'turn', title: captainName('base_pickpocket_jesse'), sub: 'Chọn nơi rút lá đầu tiên.' };
@@ -126,6 +127,9 @@ export function describeTurn({ g, me, isSpectator, isMyTurn, isMyResponse, it, c
   }
   if (g.phase === 'awaiting_response' && pend) {
     const target = nameOf(pend.targetId);
+    if (pend.type === 'draw_earl') {
+      return { tone: 'wait', title: `${target} đang chọn lá xin quẻ`, sub: pend.cards.map((c) => c.nameVi + ' ' + checkLabel(c)).join(' · ') };
+    }
     const attacker = nameOf(pend.attackerId);
     const mine = pend.attackerId === me?.id && !isSpectator;
     const who = mine ? 'Bạn' : attacker;
