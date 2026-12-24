@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "currencies": [
     {
       "id": "gold",
@@ -17,19 +17,103 @@
     }
   ],
   "rarities": {
-    "common": { "labelVi": "Mặc định", "color": "#9aa6be" },
-    "rare": { "labelVi": "Hiếm", "color": "#4aa9cc" },
-    "epic": { "labelVi": "Sử Thi", "color": "#a875f5" },
-    "legendary": { "labelVi": "Truyền Thuyết", "color": "#f3c86b" }
+    "common": {
+      "labelVi": "Mặc định",
+      "color": "#9aa6be"
+    },
+    "rare": {
+      "labelVi": "Hiếm",
+      "color": "#4aa9cc"
+    },
+    "epic": {
+      "labelVi": "Sử Thi",
+      "color": "#a875f5"
+    },
+    "legendary": {
+      "labelVi": "Truyền Thuyết",
+      "color": "#f3c86b"
+    }
   },
   "slots": {
-    "table": { "labelVi": "Bàn Đấu", "descriptionVi": "Nền bàn, khung gỗ & ánh sáng tổng thể." },
-    "card_frame": { "labelVi": "Khung Lá Bài", "descriptionVi": "Chất liệu giấy & viền các nhóm lá bài." },
-    "card_back": { "labelVi": "Mặt Lưng Bài", "descriptionVi": "Họa tiết chồng bài rút và lá bài úp." },
-    "hp_icon": { "labelVi": "Biểu Tượng Máu", "descriptionVi": "Ván tàu / biểu tượng sinh lực của thuyền trưởng." },
-    "seat_frame": { "labelVi": "Khung Ghế", "descriptionVi": "Viền thẻ nhân vật & hiệu ứng đến lượt." },
-    "avatar_frame": { "labelVi": "Khung Avatar 2D", "descriptionVi": "Khung vuông 2D bao quanh ảnh đại diện ở Sảnh, Phòng chờ và Bàn đấu." },
-    "nameplate": { "labelVi": "Khung Biển Tên", "descriptionVi": "Viền & nền hàng ghế riêng trong Phòng chờ và Thẻ hồ sơ." },
-    "fx": { "labelVi": "Hiệu Ứng Đòn Đánh", "descriptionVi": "Hiệu ứng bắn pháo, né đạn và kết liễu." }
-  }
+    "table": {
+      "labelVi": "Bàn Đấu",
+      "descriptionVi": "Nền bàn, khung gỗ & ánh sáng tổng thể."
+    },
+    "character": {
+      "labelVi": "Trang phục",
+      "descriptionVi": "Bộ đồ mới cho một thuyền trưởng. Cả bàn đều thấy."
+    },
+    "card_frame": {
+      "labelVi": "Khung Lá Bài",
+      "descriptionVi": "Chất liệu giấy & viền các nhóm lá bài."
+    },
+    "card_back": {
+      "labelVi": "Mặt Lưng Bài",
+      "descriptionVi": "Họa tiết chồng bài rút và lá bài úp."
+    },
+    "hp_icon": {
+      "labelVi": "Biểu Tượng Máu",
+      "descriptionVi": "Ván tàu / biểu tượng sinh lực của thuyền trưởng."
+    },
+    "seat_frame": {
+      "labelVi": "Khung Ghế",
+      "descriptionVi": "Viền thẻ nhân vật & hiệu ứng đến lượt."
+    },
+    "avatar_frame": {
+      "labelVi": "Khung Avatar 2D",
+      "descriptionVi": "Khung vuông 2D bao quanh ảnh đại diện ở Sảnh, Phòng chờ và Bàn đấu."
+    },
+    "nameplate": {
+      "labelVi": "Khung Biển Tên",
+      "descriptionVi": "Viền & nền hàng ghế riêng trong Phòng chờ và Thẻ hồ sơ."
+    },
+    "fx": {
+      "labelVi": "Hiệu Ứng Đòn Đánh",
+      "descriptionVi": "Hiệu ứng bắn pháo, né đạn và kết liễu."
+    },
+    "mini_profile": {
+      "labelVi": "Nền thẻ hồ sơ",
+      "descriptionVi": "Tranh nền của thẻ hiện khi rê chuột vào ảnh đại diện."
+    }
+  },
+  "categories": [
+    {
+      "id": "table",
+      "labelVi": "Bàn",
+      "slots": [
+        "table"
+      ]
+    },
+    {
+      "id": "character",
+      "labelVi": "Nhân vật",
+      "slots": [
+        "character"
+      ]
+    },
+    {
+      "id": "card",
+      "labelVi": "Lá bài",
+      "slots": [
+        "card_back",
+        "card_frame"
+      ]
+    },
+    {
+      "id": "frame",
+      "labelVi": "Khung",
+      "slots": [
+        "seat_frame",
+        "hp_icon"
+      ]
+    },
+    {
+      "id": "mini",
+      "labelVi": "Thẻ hồ sơ",
+      "slots": [
+        "mini_profile"
+      ],
+      "only": "tu-ban"
+    }
+  ]
 }

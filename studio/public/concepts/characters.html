@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Thiết kế lại thuyền trưởng Loạn Biển</title>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@800&family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root { color-scheme: dark only; }
+  body { margin: 0; padding: 32px clamp(16px, 4vw, 56px) 64px; background: #10151e; color: #e9e2d2; font: 400 16px/1.55 'Be Vietnam Pro', sans-serif; }
+  h1, h2, h3 { font-family: 'Alegreya SC', serif; line-height: 1.25; margin: 0; color: #f6d68c; }
+  h1 { font-size: 38px; } h2 { font-size: 27px; margin: 44px 0 16px; } h3 { font-size: 21px; }
+  .intro { max-width: 68ch; color: #b9b3a5; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 370px), 1fr)); gap: 16px; }
+  li { display: grid; grid-template-columns: 128px 1fr; gap: 16px; padding: 14px; border-radius: 12px; background: #182131; }
+  .pic { position: relative; height: 128px; border-radius: 9px; overflow: hidden; background: radial-gradient(circle at 50% 35%, var(--a), var(--b)); }
+  .pic img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+  .swatch { display: flex; height: 12px; margin-top: 8px; border-radius: 6px; overflow: hidden; }
+  .swatch i { flex: 1; } .swatch i:first-child { flex: 3; } .swatch i:nth-child(2) { flex: 2; }
+  dl { margin: 6px 0 0; font-size: 15px; } dt { font-weight: 700; color: #cdbf9d; } dd { margin: 0 0 6px; }
+</style>
+</head>
+<body>
+<h1>Thiết kế lại thuyền trưởng</h1>
+<p class="intro">Mỗi người có ba màu riêng, một họa tiết riêng và bộ phụ kiện gắn với kỹ năng. Ảnh trong ô là tranh đang dùng, đặt trên nền màu mới. Khi có tranh mới, ảnh sẽ tự đổi.</p>
+<main></main>
+<script type="module">
+  const SETS = [['base_', 'Bộ gốc'], ['dc_', 'Cảng Bạc'], ['sm_', 'Thủy Quái Trỗi Dậy']];
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const [spec, cast] = await Promise.all([fetch('/concepts/characters.json').then((r) => r.json()), fetch('/api/characters').then((r) => r.json())]);
+  const info = new Map(cast.characters.map((c) => [c.id, c]));
+  document.querySelector('main').innerHTML = SETS.map(([key, name]) => {
+    const list = spec.characters.filter((c) => c.id.startsWith(key));
+    return `<h2>${name}, ${list.length} người</h2><ul>${list.map((c) => `
+      <li><div><div class="pic" style="--a:${c.colors[1]};--b:${c.colors[0]}"><img loading="lazy" src="/assets/games/loan-bien/characters/${c.id}.webp" alt="" /></div>
+        <div class="swatch">${c.colors.map((x) => `<i style="background:${x}"></i>`).join('')}</div></div>
+        <div><h3>${esc(info.get(c.id)?.name || c.id)}</h3><dl><dt>Họa tiết</dt><dd>${esc(c.motifVi)}</dd><dt>Phụ kiện</dt><dd>${esc(c.accessoriesVi)}</dd></dl></div></li>`).join('')}</ul>`;
+  }).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,393 @@
+/* ==========================================================================
+ * Loạn Biển — Mẫu lá bài dùng chung
+ * HTML: games/loan-bien/card/card-template.js
+ * Số đo: card.tokens.css (do Card Studio sinh ra, không sửa tay)
+ *
+ * Lá chỉ cần được đặt vào một khung có chiều rộng. Chiều cao tự theo tỉ lệ 3:4
+ * và mọi cỡ chữ tính bằng cqw nên không cần viết lại kiểu cho từng màn hình.
+ * ========================================================================== */
+
+.lbk {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  container: lbk / inline-size;
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.lbk-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 4.6cqw;
+  background: var(--frame) center / 100% 100% no-repeat;
+  color: #241307;
+  text-shadow: none;
+}
+.lbk-face > * { position: absolute; box-sizing: border-box; margin: 0; }
+
+/* Khung theo nhóm. Đổi skin chỉ cần đổi biến --img-lb-card-* */
+.lbk-play.grp-lenh    { --frame: var(--img-lb-card-lenh); }
+.lbk-play.grp-phao    { --frame: var(--img-lb-card-phao); }
+.lbk-play.grp-trangbi { --frame: var(--img-lb-card-trangbi); }
+.lbk-play.grp-muu     { --frame: var(--img-lb-card-muu); }
+.lbk-event            { --frame: var(--img-lb-card-captain); }
+.lbk-captain          { --frame: var(--img-lb-card-captain); }
+.lbk-role             { --frame: var(--img-lb-card-role); }
+
+/* --- Tên (chung cho cả ba loại lá) --- */
+.lbk-name {
+  top: var(--name-top);
+  left: var(--name-inset, 19%);
+  right: var(--name-inset, 19%);
+  height: var(--name-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+}
+.lbk-name > span {
+  font-family: var(--name-font);
+  font-size: calc(var(--name-size) * var(--name-fit));
+  font-weight: 900;
+  font-variant-numeric: lining-nums;
+  line-height: 1.14;
+  letter-spacing: var(--name-track, 0.03em);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* --- Lá thường --- */
+.lbk-play .lbk-face {
+  --name-top: var(--lbk-play-large-name-top);
+  --name-top-lenh: var(--lbk-play-large-name-top-lenh);
+  --name-height: var(--lbk-play-large-name-height);
+  --name-inset: var(--lbk-play-large-name-inset);
+  --name-size: var(--lbk-play-large-name-size);
+  --name-track: var(--lbk-play-large-name-track);
+  --name-font: var(--lbk-play-large-name-font);
+  --name-plate: var(--lbk-play-large-name-plate);
+  --name-fit: var(--fit-large);
+  --rank-top: var(--lbk-play-large-rank-top);
+  --rank-left: var(--lbk-play-large-rank-left);
+  --rank-size: var(--lbk-play-large-rank-size);
+  --suit-size: var(--lbk-play-large-suit-size);
+  --art-top: var(--lbk-play-large-art-top);
+  --art-bottom: var(--lbk-play-large-art-bottom);
+  --art-inset: var(--lbk-play-large-art-inset);
+  --art-zoom: var(--lbk-play-large-art-zoom);
+  --art-multiply: var(--lbk-play-large-art-multiply);
+  --stamp-top: var(--lbk-play-large-stamp-top);
+  --stamp-size: var(--lbk-play-large-stamp-size);
+}
+/* 170px = SMALL_TIER_MAX_PX trong card-layout.js */
+@container lbk (max-width: 170px) {
+  .lbk-play .lbk-face {
+    --name-top: var(--lbk-play-small-name-top);
+    --name-top-lenh: var(--lbk-play-small-name-top-lenh);
+    --name-height: var(--lbk-play-small-name-height);
+    --name-inset: var(--lbk-play-small-name-inset);
+    --name-size: var(--lbk-play-small-name-size);
+    --name-track: var(--lbk-play-small-name-track);
+    --name-font: var(--lbk-play-small-name-font);
+    --name-plate: var(--lbk-play-small-name-plate);
+    --name-fit: var(--fit-small);
+    --rank-top: var(--lbk-play-small-rank-top);
+    --rank-left: var(--lbk-play-small-rank-left);
+    --rank-size: var(--lbk-play-small-rank-size);
+    --suit-size: var(--lbk-play-small-suit-size);
+    --art-top: var(--lbk-play-small-art-top);
+    --art-bottom: var(--lbk-play-small-art-bottom);
+    --art-inset: var(--lbk-play-small-art-inset);
+    --art-zoom: var(--lbk-play-small-art-zoom);
+    --art-multiply: var(--lbk-play-small-art-multiply);
+    --stamp-top: var(--lbk-play-small-stamp-top);
+    --stamp-size: var(--lbk-play-small-stamp-size);
+  }
+}
+
+.lbk-play.grp-lenh .lbk-name { top: var(--name-top-lenh); }
+.lbk-play .lbk-name::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 2cqw;
+  background: #f1e4c3;
+  opacity: var(--name-plate);
+}
+.lbk-play .lbk-name > span { position: relative; }
+
+.lbk-rank {
+  top: var(--rank-top);
+  left: var(--rank-left);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6cqw;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: var(--rank-size);
+  font-weight: 900;
+  font-variant-numeric: lining-nums;
+  line-height: 0.95;
+  color: #1f1208;
+  z-index: 5;
+}
+.lbk-rank.is-red { color: #9e1b18; }
+.lbk-suit { display: block; width: var(--suit-size); height: var(--suit-size); }
+
+.lbk-art {
+  top: var(--art-top);
+  bottom: var(--art-bottom);
+  left: var(--art-inset);
+  right: var(--art-inset);
+  overflow: hidden;
+  mix-blend-mode: var(--art-multiply);
+  z-index: 2;
+}
+.lbk-art img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--art-zoom);
+  height: var(--art-zoom);
+  max-width: none;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+}
+
+.lbk-stamp {
+  --ink: #6d211a;
+  top: var(--stamp-top);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.42em 1.5em 0.46em;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: var(--stamp-size);
+  font-weight: 900;
+  font-variant-numeric: lining-nums;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: var(--ink);
+  z-index: 5;
+}
+.grp-phao .lbk-stamp    { --ink: #1d3c5c; }
+.grp-trangbi .lbk-stamp { --ink: #6b4608; }
+.grp-muu .lbk-stamp     { --ink: #1c5145; }
+.lbk-stamp-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lbk-stamp-svg.is-notched { display: var(--lbk-play-large-stamp-notched); }
+.lbk-stamp-svg.is-double  { display: var(--lbk-play-large-stamp-double); }
+.lbk-stamp-svg * { vector-effect: non-scaling-stroke; stroke: var(--ink); }
+.lbk-stamp-svg .fill { fill: #f1e4c3; stroke-width: 1.4px; }
+.lbk-stamp-svg .line { fill: none; stroke-width: 0.7px; stroke-opacity: 0.55; }
+.lbk-stamp-label, .lbk-range { position: relative; }
+.lbk-stamp-label { display: var(--lbk-play-large-stamp-show); }
+.lbk-range { display: inline-flex; align-items: center; gap: 0.12em; vertical-align: bottom; }
+.lbk-range svg { width: 0.95em; height: 0.95em; }
+.lbk-stamp-label + .lbk-range { margin-left: 0.4em; }
+
+/* Cỡ nhỏ: chữ nhóm không đọc nổi nên chỉ giữ tầm bắn (thông tin cần để chơi) */
+@container lbk (max-width: 170px) {
+  .lbk-stamp { padding: 0; letter-spacing: 0; }
+  .lbk-stamp-label, .lbk-stamp-svg.is-notched, .lbk-stamp-svg.is-double { display: none; }
+  .lbk-stamp-label + .lbk-range { margin-left: 0; }
+}
+
+/* --- Thuyền trưởng và vai trò --- */
+.lbk-captain .lbk-face {
+  --portrait-top: var(--lbk-cap-portrait-top, var(--lbk-captain-large-portrait-top));
+  --portrait-height: var(--lbk-cap-portrait-height, var(--lbk-captain-large-portrait-height));
+  --portrait-inset: var(--lbk-cap-portrait-inset, var(--lbk-captain-large-portrait-inset));
+  --name-top: var(--lbk-cap-name-top, var(--lbk-captain-large-name-top));
+  --name-height: var(--lbk-cap-name-height, var(--lbk-captain-large-name-height));
+  --name-size: var(--lbk-cap-name-size, var(--lbk-captain-large-name-size));
+  --name-font: var(--lbk-cap-name-font, var(--lbk-captain-large-name-font));
+  --name-fit: var(--fit-large);
+  --text-top: var(--lbk-cap-text-top, var(--lbk-captain-large-text-top));
+  --text-bottom: var(--lbk-cap-text-bottom, var(--lbk-captain-large-text-bottom));
+  --text-inset: var(--lbk-cap-text-inset, var(--lbk-captain-large-text-inset));
+  --text-size: var(--lbk-cap-text-size, var(--lbk-captain-large-text-size));
+  --tag-top: var(--lbk-cap-tag-top, var(--lbk-captain-large-tag-top));
+  --tag-size: var(--lbk-cap-tag-size, var(--lbk-captain-large-tag-size));
+}
+.lbk-role .lbk-face {
+  --portrait-top: var(--lbk-role-large-portrait-top);
+  --portrait-height: var(--lbk-role-large-portrait-height);
+  --portrait-inset: var(--lbk-role-large-portrait-inset);
+  --name-top: var(--lbk-role-large-name-top);
+  --name-height: var(--lbk-role-large-name-height);
+  --name-size: var(--lbk-role-large-name-size);
+  --name-font: var(--lbk-role-large-name-font);
+  --name-fit: var(--fit-large);
+  --text-top: var(--lbk-role-large-text-top);
+  --text-bottom: var(--lbk-role-large-text-bottom);
+  --text-inset: var(--lbk-role-large-text-inset);
+  --text-size: var(--lbk-role-large-text-size);
+  --tag-top: var(--lbk-role-large-tag-top);
+  --tag-size: var(--lbk-role-large-tag-size);
+}
+.lbk-portrait {
+  top: var(--portrait-top);
+  height: var(--portrait-height);
+  left: var(--portrait-inset);
+  right: var(--portrait-inset);
+  overflow: hidden;
+  z-index: 2;
+}
+.lbk-role .lbk-portrait { border-radius: 36% 36% 4px 4px / 14% 14% 4px 4px; }
+.lbk-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: var(--lbk-portrait-fit, contain);
+  object-position: var(--lbk-portrait-pos, center);
+}
+.lbk-text {
+  top: var(--text-top);
+  bottom: var(--text-bottom);
+  left: var(--text-inset);
+  right: var(--text-inset);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: calc(var(--text-size) * var(--fit-text));
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+  z-index: 3;
+}
+.lbk-tag {
+  top: var(--tag-top);
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  padding: 0.2em 0.9em;
+  border-radius: 0.35em;
+  border: 1px solid #d9a752;
+  background: #6c2119;
+  color: #fff6de;
+  font-family: 'Philosopher', Georgia, serif;
+  font-size: var(--tag-size);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  z-index: 4;
+}
+.lbk-tag.is-law     { background: #1c446c; }
+.lbk-tag.is-bandit  { background: #7f1e1b; }
+.lbk-tag.is-drifter { background: #542f69; }
+.lbk-captain .lbk-tag { border-radius: 4px; background: #22140a; color: #ffe49f; letter-spacing: 0; }
+.lbk-tag img { width: 1.5em; height: 1.1em; object-fit: contain; }
+
+/* --- Mặt lưng --- */
+.lbk-back img { inset: 0; width: 100%; height: 100%; }
+
+/* Soi lá trong trận */
+.lb-zoom-face { width: min(264px, 72vw); filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.8)); }
+.lb-zoom-desc {
+  width: min(300px, 84vw);
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #f1e4c3;
+  color: #2b1608;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.48;
+  text-align: center;
+}
+
+/* --- Lá Thời Tiết / Thủy Quái / Sự Kiện: khớp đúng ruy-băng & ô chữ của card_frame_captain.webp --- */
+.lbk-ev-badge {
+  top: 7.4%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22em 0.9em;
+  border-radius: 0.35em;
+  border: 1px solid #d9a752;
+  background: #1c4e44;
+  color: #fff6e0;
+  font-family: 'Philosopher', Georgia, serif;
+  font-size: 4.2cqw;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  z-index: 4;
+}
+.lbk-event.is-monster .lbk-ev-badge { background: #7f1e1b; }
+.lbk-event.is-final .lbk-ev-badge {
+  background: linear-gradient(180deg, #b82924, #6c1210);
+  border-color: #ffe28c;
+  box-shadow: 0 0 8px rgba(240, 88, 66, 0.55);
+}
+.lbk-ev-crest {
+  top: 17.4%;
+  left: 22.4%;
+  right: 22.4%;
+  height: 44%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 46%, rgba(248, 224, 162, 0.28), transparent 68%);
+  z-index: 2;
+}
+.lbk-event.is-monster .lbk-ev-crest {
+  background: radial-gradient(circle at 50% 46%, rgba(200, 72, 62, 0.2), transparent 68%);
+}
+.lbk-ev-crest img {
+  width: 74%;
+  height: 74%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(26, 14, 4, 0.42));
+}
+.lbk-ev-name {
+  top: 62.4%;
+  left: 19%;
+  right: 19%;
+  height: 8.2%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 2%;
+  font-family: 'Philosopher', 'Playfair Display', Georgia, serif;
+  font-size: calc(5.5cqw * var(--fit-large, 0.88));
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: #241206;
+  z-index: 4;
+}
+.lbk-ev-text {
+  top: 76.6%;
+  bottom: 9.6%;
+  left: 16%;
+  right: 16%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: calc(4.25cqw * var(--fit-text, 0.88));
+  font-weight: 700;
+  line-height: 1.24;
+  color: #261408;
+  text-wrap: balance;
+  overflow: hidden;
+  z-index: 3;
+}
+.lbk-ev-text span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}

@@ -1,0 +1,81 @@
+/* Bảng "Tạo bàn mới" (features/new-table.js). Trái: trò và ai vào được. Phải: các hộp mở rộng. Khung, chữ khắc, nút dùng của pages.css. */
+.nt { width: min(980px, 100%); height: min(720px, 100%); }
+.nt.is-plain { width: min(460px, 100%); height: auto; }
+.nt .pg-sheet-body { display: grid; grid-template: minmax(0, 1fr) / 312px minmax(0, 1fr); padding: 0; overflow: hidden; }
+.nt.is-plain .pg-sheet-body { grid-template-columns: minmax(0, 1fr); }
+.nt h4, .nt h5, .nt p { margin: 0; }
+
+/* ---------- Trò đang mở, đứng trên mặt bàn ---------- */
+.nt-side { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; border-right: 1.5px solid rgba(214, 166, 74, 0.38); background: linear-gradient(180deg, rgba(20, 15, 11, 0.55), rgba(10, 11, 16, 0.92)); }
+.nt-game { display: grid; align-content: end; justify-items: center; gap: 10px; min-height: 0; padding: 14px 18px 18px; text-align: center; background: linear-gradient(transparent 44%, rgba(12, 10, 9, 0.72) 66%, rgba(12, 10, 9, 0.96)), var(--img-hub-table-scene) 58% 0 / auto 116% no-repeat, #0d0b0a; }
+.nt-game > img { height: 214px; max-width: 100%; object-fit: contain; filter: drop-shadow(0 16px 14px rgb(0 0 0 / 0.75)) drop-shadow(0 0 22px color-mix(in srgb, var(--game) 45%, transparent)); }
+.nt-game h4 { font-size: 30px; line-height: 1.2; }
+.nt-game .pg-facts { justify-content: center; margin-top: 8px; font-size: 15px; }
+.nt-game .pg-facts li:nth-child(3) { flex-basis: 100%; justify-content: center; margin: 4px 0 0; padding: 0; background: none; }
+
+/* ---------- Công khai, riêng tư ---------- */
+.nt-modes { display: grid; gap: 8px; padding: 10px 16px 16px; background: linear-gradient(180deg, rgba(12, 10, 9, 0.96), rgba(9, 11, 15, 0.98)); border-top: 1px solid rgba(214, 166, 74, 0.22); }
+.nt-modes button { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr) 20px; align-items: center; gap: 13px; min-height: 66px; box-sizing: border-box; padding: 8px 14px; border: 1.5px solid rgba(186, 142, 66, 0.34); border-radius: 9px; background: linear-gradient(180deg, rgba(28, 20, 14, 0.72), rgba(14, 13, 15, 0.88)); color: var(--pg-ink); text-align: left; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255, 232, 174, 0.12); transition: border-color 140ms ease, filter 140ms ease; }
+.nt-modes button::after { content: ''; width: 18px; height: 18px; box-sizing: border-box; border: 2px solid rgba(203, 182, 142, 0.65); border-radius: 50%; }
+.nt-modes button:hover { border-color: rgba(243, 200, 107, 0.75); filter: brightness(1.08); }
+.nt-modes [aria-checked='true'] { border-color: var(--pg-accent); background: linear-gradient(90deg, rgba(243, 200, 107, 0.22), rgba(46, 30, 14, 0.6) 65%, rgba(18, 14, 11, 0.9)); box-shadow: inset 3px 0 0 var(--pg-accent), inset 0 1px 0 rgba(255, 236, 184, 0.24), 0 4px 12px rgb(0 0 0 / 0.45); }
+.nt-modes [aria-checked='true']::after { border: 5px solid var(--pg-accent); background: #2a1708; }
+.nt-modes b { display: block; font: 700 17px/1.35 var(--font-heading); color: var(--pg-title); }
+.nt-modes small { font: 500 13.5px/1.4 var(--font-body); color: #d6c5a3; }
+
+/* ---------- Các hộp mở rộng ---------- */
+.nt-exps { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-width: 0; min-height: 0; background: radial-gradient(90% 200px at 50% 0%, rgba(218, 166, 68, 0.09), transparent 72%); }
+.nt-exps header { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 12px 18px 8px 20px; border-bottom: 1px solid rgba(214, 166, 74, 0.22); }
+.nt-exps h4 { font: 800 19px/1.25 'Alegreya SC', 'Philosopher', var(--font-heading), serif; letter-spacing: 0.03em; color: var(--pg-title); }
+.nt-exps h5 { margin: 18px 0 8px; padding-top: 12px; border-top: 1px solid rgba(214, 166, 74, 0.22); font: 700 15px/1.4 var(--font-heading); color: #cbb68e; letter-spacing: 0.04em; text-transform: uppercase; }
+.nt-scroll { min-height: 0; padding: 10px 16px 14px 20px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #8d5f2a transparent; }
+.nt-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.nt-box { display: grid; grid-template-rows: auto auto 1fr; justify-items: center; gap: 2px; padding: 12px 6px 10px; border: 1.5px solid rgba(186, 142, 66, 0.16); border-radius: 10px; background: rgba(255, 240, 204, 0.02); color: var(--pg-ink); text-align: center; cursor: pointer; transition: border-color 140ms ease, background 140ms ease; }
+.nt-box:hover { border-color: rgba(243, 200, 107, 0.48); background: rgba(243, 200, 107, 0.06); }
+.nt-box span { position: relative; display: grid; height: 128px; margin-bottom: 6px; }
+.nt-box img { height: 128px; max-width: 100%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 8px 9px rgb(0 0 0 / 0.7)); transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1); }
+.nt-box:hover img { transform: translateY(-4px); }
+.nt-box b { font: 700 16px/1.3 var(--font-heading); }
+.nt-box small { font: 500 13.5px/1.35 var(--font-body); color: var(--pg-muted); }
+.nt-box[aria-pressed='true'] { border-color: var(--pg-accent); background: radial-gradient(ellipse 90% 60% at 50% 42%, rgba(243, 200, 107, 0.36), rgba(46, 30, 14, 0.42) 72%); box-shadow: inset 0 1px 0 rgba(255, 236, 184, 0.25), 0 6px 14px rgb(0 0 0 / 0.45); }
+.nt-box[aria-pressed='true'] b { color: var(--pg-title); }
+.nt-box[aria-pressed='true'] small { color: var(--pg-ink); }
+.nt-box i { position: absolute; right: -10px; bottom: -4px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 6px; background: #17100a; box-shadow: 0 0 0 2px var(--pg-accent), 0 3px 6px rgb(0 0 0 / 0.6); }
+.nt-box i img { width: 24px; height: 24px; filter: none; transform: none !important; }
+.nt-box.is-soon img { filter: saturate(0.4) brightness(0.62) drop-shadow(0 6px 7px rgb(0 0 0 / 0.6)); }
+.nt-box.is-soon b { color: var(--pg-muted); }
+.nt-box:focus-visible, .nt-modes button:focus-visible { outline: 2px solid var(--pg-accent); outline-offset: 2px; }
+.nt-about { min-height: 66px; box-sizing: border-box; padding: 11px 20px; border-top: 1px solid rgba(214, 166, 74, 0.28); background: rgba(10, 9, 8, 0.68); font: 500 14.5px/1.5 var(--font-body); color: #efe0bd; }
+.nt-about b { color: var(--pg-title); }
+.nt .pg-sheet-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px; }
+.nt .pg-sheet-foot p { font: 600 15px/1.4 var(--font-body); color: var(--pg-ink); }
+.nt .pg-sheet-foot .pg-btn { min-width: 210px; min-height: 54px; font-size: 18px; }
+
+@media (max-width: 760px) {
+  .nt { height: 100%; }
+  .nt .pg-sheet-body { display: block; overflow-y: auto; }
+  .nt-side { border: 0; }
+  .nt-game { grid-template-columns: auto minmax(0, 1fr); align-items: center; justify-items: start; gap: 14px; padding: 12px 16px; text-align: left; background-size: auto, 150% auto, auto; background-position: 0 0, 60% 30%, 0 0; background-image: linear-gradient(90deg, rgb(9 13 22 / 0.5), rgb(9 13 22 / 0.9) 50%), var(--img-hub-table-scene); }
+  .nt-game > img { height: 104px; }
+  .nt-game h4 { font-size: 25px; }
+  .nt-game .pg-facts { justify-content: start; font-size: 14px; }
+  .nt-game .pg-facts li:nth-child(3) { justify-content: start; }
+  .nt-modes { grid-template-columns: 1fr 1fr; padding: 12px 14px 6px; }
+  .nt-modes button { grid-template-columns: minmax(0, 1fr) 20px; align-items: start; gap: 4px 6px; padding: 10px 11px; }
+  .nt-modes button > img { grid-area: 1 / 1; }
+  .nt-modes button > span { grid-area: 2 / 1 / auto / -1; }
+  .nt-modes button::after { grid-area: 1 / 2; }
+  .nt-exps { display: block; }
+  .nt-exps header { padding: 10px 14px 4px 16px; }
+  .nt-scroll { padding: 2px 10px 10px; overflow: visible; }
+  .nt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .nt-box { padding: 10px 2px 8px; }
+  .nt-box span, .nt-box > span > img { height: 96px; }
+  .nt-box b { font-size: 14.5px; }
+  .nt-box small { font-size: 13px; }
+  .nt-about { position: sticky; bottom: 0; min-height: 0; padding: 10px 16px; background: var(--pg-ground); font-size: 14px; }
+  .nt .pg-sheet-foot { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .nt .pg-sheet-foot p { overflow: hidden; text-align: center; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+  .nt .pg-sheet-foot .pg-btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .nt-box img { transition: none; } }

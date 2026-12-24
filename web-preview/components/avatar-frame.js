@@ -9,7 +9,7 @@
  *    ZERO corner bleed, and pixel-flush alignment across all sizes (44px → 140px).
  */
 
-import { ASSET_VERSION } from '../assets-registry.js';
+import { ASSET_VERSION } from '../assets-registry.js?v=20270127a';
 
 const withVer = (p) => `${p}?v=${ASSET_VERSION}`;
 
@@ -83,7 +83,7 @@ export function renderSquareAvatar({
       <span class="av-sq-well">
         <img ${imgAttr} class="av-sq-img ${isCustom ? 'is-custom-av' : 'pixel-sprite'}" src="${escAttr(src)}" alt="${escAttr(alt)}" />
       </span>
-      <img class="av-sq-frame-art" src="${escAttr(frame.imgUrl)}" alt="" aria-hidden="true" onerror="this.style.display='none'" />
+      <img class="av-sq-frame-art" src="${escAttr(frame.imgUrl)}" alt="" aria-hidden="true" />
       ${badgeHtml}
     </span>
   `;

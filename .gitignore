@@ -3,6 +3,8 @@ node_modules/
 server/logs/*.jsonl
 server/data/*.json
 server/data/*.tmp
+server/data/*.sqlite
+server/data/*.sqlite-*
 server/data/backups/
 web-preview/assets/uploads/
 *.log
@@ -33,3 +35,15 @@ app/android/.gradle/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Studio: bản nháp thiết kế lá, chưa duyệt
+studio/drafts/
+
+# Mã đăng nhập Google của từng máy chủ, sửa ở Studio > Quản trị
+shared/data/hub/login.json
+
+# Bản nhạc nháp: dựng lại bằng tools/music/
+docs/mockups/**/*.mp3
+
+# Python
+__pycache__/

@@ -21,3 +21,10 @@ export function loadGameModules() {
   }
   return modules.sort((a, b) => Number(b.isPlayable) - Number(a.isPlayable));
 }
+
+let names = null;
+/** Tên trò để ghi vào sổ xu và thông báo. */
+export function gameName(gameId) {
+  names ??= new Map(loadGameModules().map((g) => [g.id, g.name]));
+  return names.get(gameId) || 'Tụ Bàn';
+}

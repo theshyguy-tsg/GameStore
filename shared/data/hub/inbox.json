@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "upd_4_expansions",
+      "pinned": true,
+      "icon": "calendar",
+      "title": "Loạn Biển có 4 bản mở rộng chơi được",
+      "preview": "Cảng Bạc, Thời Tiết Biển, Hải Đồ Bí Ẩn và Thủy Quái Trỗi Dậy. Chủ phòng bật khi tạo bàn.",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "evt_xmas_2026",
+      "pinned": false,
+      "icon": "calendar",
+      "title": "Phiên bản Giáng Sinh",
+      "preview": "Sảnh có tuyết rơi và linh vật Xúc Xắc Vương Miện.",
+      "date": "2026-12-22"
+    }
+  ]
+}

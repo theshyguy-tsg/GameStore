@@ -4,7 +4,7 @@
   "name": "Cờ Tỷ Phú",
   "category": "board",
   "categoryVi": "Board game",
-  "tagline": "Mua đất, xây nhà, đấu giá",
+  "tagline": "Mua đất, xây nhà, đấu giá.",
   "branch": "game/co-ty-phu",
   "minPlayers": 2,
   "maxPlayers": 6,

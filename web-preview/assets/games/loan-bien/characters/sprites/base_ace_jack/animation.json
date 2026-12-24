@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "gameSlug": "loan-bien",
+  "characterId": "base_ace_jack",
+  "defaultAction": "idle",
+  "anchor": {
+    "x": 0.5,
+    "y": 1.0,
+    "scale": 1.0,
+    "offsetY": 0
+  },
+  "palette": [
+    "#0f6b63",
+    "#f2e6c9",
+    "#c81e2b"
+  ],
+  "updatedAt": "2026-12-23T16:15:00Z",
+  "clips": {
+    "idle": {
+      "sheet": "sheet_idle.webp",
+      "cols": 4,
+      "rows": 2,
+      "frames": 8,
+      "frameW": 240,
+      "frameH": 240,
+      "fps": 8,
+      "loop": "loop",
+      "durationsMs": [
+        125,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125
+      ]
+    }
+  }
+}

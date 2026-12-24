@@ -1,8 +1,8 @@
 {
-  "version": 3,
-  "updatedAt": "2026-12-22",
+  "version": 4,
+  "updatedAt": "2026-12-24",
   "autoPlayMs": 10000,
-  "schemaNote": "Zero-hardcode Event & Game Banner CMS. Them/tat/hen lich banner su kien chi can sua JSON nay: active, priority, startAt/endAt (ISO-8601), durationMs, badgeType ('hot'|'coming_soon'|'new'|'none') hoac badgeImage tuy chinh, bgImage (mobile), bgImageDesktop (web), wordmarkImage, mascotImage/mascotVariant, audit.",
+  "schemaNote": "Slide game_spotlight cho sanh lay tranh nen (bgImage, bgImageDesktop) cua tro co gameId do; priority cao nhat la tro mo san. Slide event co placement 'hero' nam trong bang ron chinh, tu chuyen theo thanh sang: bgImage, focus (cho can giu khi anh bi cat), align left|center|right, tone gold|ivory|silver, accentColor, durationMs. Slide event khong co placement hien thanh mot dong trong khung Hom nay (title, kicker, primaryCta). Them/tat/hen lich chi can sua JSON nay: active, priority, startAt/endAt (ISO-8601). primaryCta.action: create_public, quick_play, new_table:<tro>:<ban mo rong,...>, open_game:<tro>, open_guide:<tro>, open_rank, open_shop, open_url:<https...>.",
   "slides": [
     {
       "id": "loan_bien_flagship",
@@ -28,8 +28,16 @@
       "mascotVariant": "loan-bien",
       "mascotImage": null,
       "accentColor": "#f1c15a",
-      "primaryCta": { "label": "TẠO BÀN CHƠI", "action": "create_public", "icon": "swords" },
-      "secondaryCta": { "label": "Luật chơi", "action": "open_guide:loan_bien", "icon": "guide" },
+      "primaryCta": {
+        "label": "TẠO BÀN CHƠI",
+        "action": "create_public",
+        "icon": "swords"
+      },
+      "secondaryCta": {
+        "label": "Luật chơi",
+        "action": "open_guide:loan_bien",
+        "icon": "guide"
+      },
       "audit": {
         "owner": "tu-ban-studio",
         "createdAt": "2026-12-22",
@@ -60,8 +68,16 @@
       "mascotVariant": "ma-soi",
       "mascotImage": null,
       "accentColor": "#9eb4d6",
-      "primaryCta": { "label": "KHÁM PHÁ MA SÓI", "action": "open_game:ma_soi", "icon": "play" },
-      "secondaryCta": { "label": "Luật chơi", "action": "open_guide:ma_soi", "icon": "guide" },
+      "primaryCta": {
+        "label": "KHÁM PHÁ MA SÓI",
+        "action": "open_game:ma_soi",
+        "icon": "play"
+      },
+      "secondaryCta": {
+        "label": "Luật chơi",
+        "action": "open_guide:ma_soi",
+        "icon": "guide"
+      },
       "audit": {
         "owner": "tu-ban-studio",
         "createdAt": "2026-12-22",
@@ -69,9 +85,169 @@
       }
     },
     {
+      "id": "event_sea_monsters",
+      "type": "event",
+      "placement": "hero",
+      "active": true,
+      "priority": 80,
+      "startAt": null,
+      "endAt": null,
+      "durationMs": 9000,
+      "gameId": "loan_bien",
+      "kicker": "Bản mở rộng Loạn Biển",
+      "title": "Thủy Quái Trỗi Dậy",
+      "desc": "Mỗi vòng một thủy quái mới khuấy đảo cả bàn.",
+      "bgImage": "/assets/platform/hub/banners/banner_sea_monsters.webp",
+      "focus": "76% 50%",
+      "align": "left",
+      "tone": "silver",
+      "accentColor": "#4fc3b5",
+      "primaryCta": {
+        "label": "Mở bàn với bản này",
+        "action": "new_table:loan_bien:sea_monsters"
+      },
+      "secondaryCta": {
+        "label": "Luật chơi",
+        "action": "open_guide:loan_bien"
+      },
+      "audit": {
+        "owner": "tu-ban-studio",
+        "createdAt": "2026-12-24",
+        "note": "Tranh 3D dựng bằng tools/render3d"
+      }
+    },
+    {
+      "id": "event_upcoming_ma_soi",
+      "type": "event",
+      "placement": "hero",
+      "active": true,
+      "priority": 55,
+      "startAt": null,
+      "endAt": null,
+      "durationMs": 9000,
+      "gameId": "ma_soi",
+      "kicker": "Game sắp ra mắt · Ẩn vai đêm trăng",
+      "title": "Ma Sói",
+      "desc": "Trăng máu lên đỉnh, Sói ẩn mình giữa Dân Làng — hẹn thông báo để chơi ngay khi mở cửa.",
+      "bgImage": "/assets/platform/hub/hero_ma_soi_desktop.webp",
+      "focus": "68% 45%",
+      "align": "left",
+      "tone": "silver",
+      "accentColor": "#9eb4d6",
+      "primaryCta": {
+        "label": "Xem trước Ma Sói",
+        "action": "open_game:ma_soi"
+      },
+      "secondaryCta": {
+        "label": "Xem kho game",
+        "action": "open_guide:loan_bien"
+      },
+      "audit": {
+        "owner": "tu-ban-studio",
+        "createdAt": "2026-12-24",
+        "note": "Banner game sắp ra mắt trên sảnh Tụ Bàn"
+      }
+    },
+    {
+      "id": "event_shop_showcase",
+      "type": "event",
+      "placement": "hero",
+      "active": true,
+      "priority": 50,
+      "startAt": null,
+      "endAt": null,
+      "durationMs": 9000,
+      "gameId": "loan_bien",
+      "kicker": "Cửa hàng Tụ Bàn · Trang bị & Skin",
+      "title": "Cửa Hàng Skin",
+      "desc": "Sưu tập mặt bàn, khung thẻ bài, ván máu & nền hồ sơ độc quyền bằng xu vàng và ngọc.",
+      "bgImage": "/assets/platform/hub/profile_banner_tavern_luxury.webp",
+      "focus": "30% 50%",
+      "align": "right",
+      "tone": "gold",
+      "accentColor": "#f3c86b",
+      "primaryCta": {
+        "label": "Vào Cửa Hàng",
+        "action": "open_shop"
+      },
+      "secondaryCta": {
+        "label": "Bảng xếp hạng",
+        "action": "open_rank"
+      },
+      "audit": {
+        "owner": "tu-ban-studio",
+        "createdAt": "2026-12-24",
+        "note": "Banner quảng bá Cửa hàng & bộ Skin"
+      }
+    },
+    {
+      "id": "event_hidden_chart",
+      "type": "event",
+      "placement": "hero",
+      "active": true,
+      "priority": 70,
+      "startAt": null,
+      "endAt": null,
+      "durationMs": 9000,
+      "gameId": "loan_bien",
+      "kicker": "Bản mở rộng Loạn Biển",
+      "title": "Hải Đồ Bí Ẩn",
+      "desc": "Gom Mảnh Hải Đồ để đào kho báu ngay giữa trận.",
+      "bgImage": "/assets/platform/hub/banners/banner_hidden_chart.webp",
+      "focus": "26% 50%",
+      "align": "right",
+      "tone": "gold",
+      "accentColor": "#f3b04f",
+      "primaryCta": {
+        "label": "Mở bàn với bản này",
+        "action": "new_table:loan_bien:hidden_chart"
+      },
+      "secondaryCta": {
+        "label": "Luật chơi",
+        "action": "open_guide:loan_bien"
+      },
+      "audit": {
+        "owner": "tu-ban-studio",
+        "createdAt": "2026-12-24",
+        "note": "Tranh 3D dựng bằng tools/render3d"
+      }
+    },
+    {
+      "id": "event_silver_port",
+      "type": "event",
+      "placement": "hero",
+      "active": true,
+      "priority": 60,
+      "startAt": null,
+      "endAt": null,
+      "durationMs": 9000,
+      "gameId": "loan_bien",
+      "kicker": "Bản mở rộng Loạn Biển",
+      "title": "Cảng Bạc",
+      "desc": "Bàn rộng tới 8 người, thêm 15 thuyền trưởng và 27 lá bài.",
+      "bgImage": "/assets/platform/hub/banners/banner_silver_port.webp",
+      "focus": "16% 50%",
+      "align": "center",
+      "tone": "ivory",
+      "accentColor": "#c79be0",
+      "primaryCta": {
+        "label": "Mở bàn với bản này",
+        "action": "new_table:loan_bien:dodge_city"
+      },
+      "secondaryCta": {
+        "label": "Luật chơi",
+        "action": "open_guide:loan_bien"
+      },
+      "audit": {
+        "owner": "tu-ban-studio",
+        "createdAt": "2026-12-24",
+        "note": "Tranh 3D dựng bằng tools/render3d"
+      }
+    },
+    {
       "id": "tu_ban_quick_play",
       "type": "event",
-      "active": true,
+      "active": false,
       "priority": 75,
       "startAt": null,
       "endAt": null,
@@ -92,8 +268,16 @@
       "mascotVariant": "base",
       "mascotImage": null,
       "accentColor": "#42b883",
-      "primaryCta": { "label": "CHƠI NHANH", "action": "quick_play", "icon": "play" },
-      "secondaryCta": { "label": "Bảng Xếp Hạng", "action": "open_rank", "icon": "rank" },
+      "primaryCta": {
+        "label": "CHƠI NHANH",
+        "action": "quick_play",
+        "icon": "play"
+      },
+      "secondaryCta": {
+        "label": "Bảng Xếp Hạng",
+        "action": "open_rank",
+        "icon": "rank"
+      },
       "audit": {
         "owner": "tu-ban-studio",
         "createdAt": "2026-12-22",

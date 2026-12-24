@@ -1,0 +1,125 @@
+{
+  "daily": [
+    150,
+    150,
+    150,
+    150,
+    150,
+    150,
+    300
+  ],
+  "quests": [
+    {
+      "id": "q_daily",
+      "title": "Điểm danh hôm nay",
+      "kind": "daily",
+      "target": 1,
+      "rewardCoins": 60
+    },
+    {
+      "id": "q_play_1",
+      "title": "Chơi 1 trận",
+      "kind": "play",
+      "target": 1,
+      "rewardCoins": 80
+    },
+    {
+      "id": "q_win_1",
+      "title": "Thắng 1 trận",
+      "kind": "win",
+      "target": 1,
+      "rewardCoins": 150
+    },
+    {
+      "id": "q_play_3",
+      "title": "Chơi 3 trận",
+      "kind": "play",
+      "target": 3,
+      "rewardCoins": 180
+    }
+  ],
+  "achievements": [
+    {
+      "id": "ach_first_match",
+      "title": "Trận đầu tiên",
+      "desc": "Chơi xong trận đầu tiên",
+      "kind": "play",
+      "target": 1,
+      "rewardCoins": 100
+    },
+    {
+      "id": "ach_first_win",
+      "title": "Chiến công đầu",
+      "desc": "Thắng trận đầu tiên",
+      "kind": "win",
+      "target": 1,
+      "rewardCoins": 150
+    },
+    {
+      "id": "ach_win_5",
+      "title": "Tay chơi lão luyện",
+      "desc": "Thắng 5 trận",
+      "kind": "win",
+      "target": 5,
+      "rewardCoins": 300
+    },
+    {
+      "id": "ach_streak_3",
+      "title": "Bền bỉ",
+      "desc": "Điểm danh 3 ngày liền",
+      "kind": "streak",
+      "target": 3,
+      "rewardCoins": 180
+    },
+    {
+      "id": "ach_rich_1500",
+      "title": "Túi xu đầy",
+      "desc": "Có 1.500 xu trong ví",
+      "kind": "coins",
+      "target": 1500,
+      "rewardCoins": 120
+    },
+    {
+      "id": "ach_gmail_verified",
+      "title": "Thành viên chính thức",
+      "desc": "Liên kết tài khoản Gmail",
+      "kind": "google",
+      "target": 1,
+      "rewardCoins": 200
+    },
+    {
+      "id": "ach_hours_1",
+      "title": "Giờ đầu tiên",
+      "desc": "Chơi đủ 1 giờ, tính cả mọi trò",
+      "kind": "hours",
+      "target": 1,
+      "rewardCoins": 100
+    },
+    {
+      "id": "ach_game_level_5",
+      "title": "Quen tay",
+      "desc": "Đạt cấp 5 ở một trò",
+      "kind": "gameLevel",
+      "target": 5,
+      "rewardCoins": 400
+    },
+    {
+      "id": "ach_game_level_20",
+      "title": "Bậc thầy",
+      "desc": "Đạt cấp 20 ở một trò",
+      "kind": "gameLevel",
+      "target": 20,
+      "rewardCoins": 2000
+    }
+  ],
+  "match": {
+    "winCoins": 120,
+    "winXp": 100,
+    "winElo": 24,
+    "lossCoins": 40,
+    "lossXp": 35,
+    "lossElo": 12,
+    "minElo": 800,
+    "xpPerLevel": 250
+  }
+}

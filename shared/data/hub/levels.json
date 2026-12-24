@@ -1,0 +1,5 @@
+{
+  "minutesPerLevel": 60,
+  "slowFromLevel": 20,
+  "slowMinutesPerLevel": 120
+}

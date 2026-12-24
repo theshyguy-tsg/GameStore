@@ -1,0 +1,97 @@
+{
+  "gameId": "tu-ban",
+  "gameNameVi": "Tụ Bàn",
+  "version": 1,
+  "items": [
+    {
+      "id": "tb_mini_plain",
+      "slot": "mini_profile",
+      "nameVi": "Ánh Đèn Vàng",
+      "descriptionVi": "Nền tối gọn, ánh đèn vàng hắt nhẹ.",
+      "rarity": "common",
+      "status": "live",
+      "isDefault": true,
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
+      "previewImage": "/assets/platform/hub/mini/mini_plain.webp",
+      "cssVars": {
+        "--img-mini-profile": "url('/assets/platform/hub/mini/mini_plain.webp')"
+      },
+      "assetOverrides": {}
+    },
+    {
+      "id": "tb_mini_tavern",
+      "slot": "mini_profile",
+      "nameVi": "Góc Quán Quen",
+      "descriptionVi": "Bàn gỗ, đèn bão và kệ sách của quán Tụ Bàn.",
+      "rarity": "common",
+      "status": "draft",
+      "isDefault": false,
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
+      "previewImage": "/assets/platform/hub/mini/mini_tavern.webp",
+      "cssVars": {
+        "--img-mini-profile": "url('/assets/platform/hub/mini/mini_tavern.webp')"
+      },
+      "assetOverrides": {}
+    },
+    {
+      "id": "tb_mini_misty_hall",
+      "slot": "mini_profile",
+      "nameVi": "Đèn Trong Sương",
+      "descriptionVi": "Một ngọn đèn giữa gian nhà mù sương.",
+      "rarity": "rare",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 500,
+        "gem": 0
+      },
+      "previewImage": "/assets/platform/hub/mini/mini_misty_hall.webp",
+      "cssVars": {
+        "--img-mini-profile": "url('/assets/platform/hub/mini/mini_misty_hall.webp')"
+      },
+      "assetOverrides": {}
+    },
+    {
+      "id": "tb_mini_night_sea",
+      "slot": "mini_profile",
+      "nameVi": "Biển Đêm",
+      "descriptionVi": "Con tàu căng buồm dưới trăng.",
+      "rarity": "rare",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 900,
+        "gem": 0
+      },
+      "previewImage": "/assets/platform/hub/mini/mini_night_sea.webp",
+      "cssVars": {
+        "--img-mini-profile": "url('/assets/platform/hub/mini/mini_night_sea.webp')"
+      },
+      "assetOverrides": {}
+    },
+    {
+      "id": "tb_mini_moon_village",
+      "slot": "mini_profile",
+      "nameVi": "Làng Dưới Trăng",
+      "descriptionVi": "Ma sói tru trên mỏm đá, cả làng còn sáng đèn.",
+      "rarity": "epic",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 1800,
+        "gem": 90
+      },
+      "previewImage": "/assets/platform/hub/mini/mini_moon_village.webp",
+      "cssVars": {
+        "--img-mini-profile": "url('/assets/platform/hub/mini/mini_moon_village.webp')"
+      },
+      "assetOverrides": {}
+    }
+  ]
+}

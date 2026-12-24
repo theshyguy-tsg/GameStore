@@ -2,6 +2,23 @@
 
 > **Sảnh Game đa trò chơi** có tài khoản & phân quyền riêng, avatar & tương tác riêng, hệ thống **Logs có cấu trúc** (phục vụ animation, replay & audit), và **Dust & Lead (BANG! IP-safe)** là game đầu tiên.
 
+## 0. Bản đang chạy (Node + SQLite)
+
+- **8080 là client, 8081 là quản trị.** Người chơi chỉ nói chuyện với 8080. Studio 8081 chỉ mở trên máy chủ, ghi nội dung vào file và đọc cơ sở dữ liệu ở chế độ chỉ đọc.
+- **API chia theo phần:** mỗi phần là một file trong `server/src/api/` (tài khoản, hồ sơ, bạn bè, chat, phòng, trận, nhiệm vụ, cửa hàng, bang hội, nội dung, vận hành); `router.js` lo đăng nhập, quyền và giới hạn chung, `socket.js` là phần trực tiếp trong bàn. Danh sách đủ ở `docs/API.md`, sinh bằng `node scripts/api-docs.mjs`.
+- **Một file dữ liệu:** `server/data/tuban.sqlite`. Danh sách bảng nằm ở `TABLES` trong `server/src/db/store.js` (tài khoản, bạn bè, phòng, trận, sổ xu, cửa hàng, thông báo). Lần chạy đầu tự chuyển `hub_db.json` và `shop_db.json` sang, file cũ giữ nguyên.
+- **Thời gian thực:** mọi lần `store.save()` phát sự kiện `changes`; `server/src/realtime.js` gửi tin `sync` cho đúng người bị ảnh hưởng.
+- **Nội dung:** Studio ghi `shared/data/shop`, `shared/data/hub`, `web-preview/games/loan-bien/design`; game thấy file đổi thì đẩy `shop_updated`, `hub_updated`, `design_updated`.
+- **Nội dung sảnh không nằm trong code:** `shared/data/hub/{missions,ranks,ui,guide.<slug>}.json`. Mỗi file có một bản mô tả trường trong `server/src/content/hubSchema.js`; game và Studio cùng kiểm bằng bản đó, và ô nhập trong Studio được dựng từ nó. `ui.json` là màu, bo góc, cỡ chữ `--pg-*` của mọi màn sảnh.
+- **Chất liệu (gỗ, đồng, nút):** mỗi chất liệu là một biến `--mat-*` trong `themes/platform.tokens.css`; `ui.json` chỉ ghi tên đã chọn. Thêm chất liệu: thêm một biến và một lựa chọn trong `hubSchema.js`.
+- **Thoại trong bàn:** `server/src/voice.js` giữ quyền nghe, nói và chuyển lời chào kết nối; `web-preview/features/voice.js` nối WebRTC thẳng giữa các máy (tối đa 16 người một bàn). Máy chủ không nghe, không ghi, không lưu tiếng. Người xem theo `spectatorsHearVoice` và `spectatorsSpeak` của bàn. Người chặn nhau không nối với nhau. Mạng 4G cần TURN: điền `TURN_KEY_ID`, `TURN_KEY_TOKEN` trong `.env`.
+- **Bạn bè:** `getFriendsData` trả thêm `recent` (vừa chơi cùng) và `blocked`; mọi thay đổi tự tới client qua tin `sync`.
+- **Nhiệm vụ, thưởng, bậc hạng:** `server/src/progression.js`. Mỗi lần cộng xu ghi một dòng `wallet_ledger` có `refId` (điểm danh là ngày, nhiệm vụ là `ngày:mã`, thành tựu là mã, trận là mã trận). Studio → Quản trị → Kiểm tra nhiệm vụ đối chiếu các dòng này.
+- **Phòng chờ và trận** được lưu liên tục vào bảng `rooms`, nên khởi động lại máy chủ không mất bàn.
+- **Kiểm tra:** chạy `npm test` trong thư mục `server`.
+
+Các mục bên dưới là thiết kế PostgreSQL cho giai đoạn sau.
+
 ## 1. Các phân hệ chính
 
 1. **Auth & Phân quyền (`users`, `user_sessions`)**

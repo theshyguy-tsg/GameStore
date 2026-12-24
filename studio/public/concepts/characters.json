@@ -1,0 +1,422 @@
+{
+ "style": "Premium AAA game studio character key art for a pirate card game: hand-painted digital illustration, bold instantly readable silhouette, sculpted light and shadow with a warm lantern key light and a cool sea-blue rim light, rich material rendering of cloth, leather, metal and bone, expressive face, crisp painterly brushwork, refined costume detail, controlled three-colour palette.",
+ "framing": "Exactly one character, dynamic half-body view from the thighs up, three-quarter turn, face clearly visible, the whole silhouette and every prop fully inside the canvas with about 6 percent empty margin at the top and sides, body cut cleanly by the bottom edge.",
+ "ban": "No text, no letters, no numbers, no logo, no watermark, no frame, no border. All cards show only simple suit shapes. Every glow and wisp is solid and opaque.",
+ "background": "Background: solid flat pure magenta #FF00FF everywhere outside the character, no shadow, no ground, no glow on the background.",
+ "characters": [
+  {
+   "id": "base_iron_bart",
+   "colors": [
+    "#3e4a57",
+    "#c65a2e",
+    "#d9b36a"
+   ],
+   "motifVi": "Đinh tán và vết hàn đỏ rực, mỗi vết là một lần trúng đạn",
+   "accessoriesVi": "Vai giáp từ mảnh vỏ tàu, khiên tháp gắn mỏ neo, khuyên tai đinh ốc",
+   "look": "a colossal broad-shouldered captain with a braided black beard clasped in iron rings; lopsided armour hammered together from curved ship hull plates with glowing orange weld scars and rivets; a huge hull-plank tower shield with an anchor boss on his back; steel blue, ember orange, old brass; stubborn grin"
+  },
+  {
+   "id": "base_ace_jack",
+   "colors": [
+    "#0f6b63",
+    "#f2e6c9",
+    "#c81e2b"
+   ],
+   "motifVi": "Chất Cơ và Rô thêu chỉ vàng, vạt áo cắt hình lá bài",
+   "accessoriesVi": "Áo choàng lót lưng bài, găng một ngón, đồng xu xỏ dây, lá Át giắt vành mũ",
+   "look": "a slim charming card sharp captain fanning four glowing playing cards between his fingers with one card spinning in the air; emerald teal tailcoat whose tails are cut like playing cards, gold heart and diamond embroidery, ivory cravat, tilted tricorn with a card tucked in the band; teal, ivory, card red; one raised eyebrow"
+  },
+  {
+   "id": "base_twin_janet",
+   "colors": [
+    "#b3262e",
+    "#1f3358",
+    "#f4c35a"
+   ],
+   "motifVi": "Hai nửa đối xứng: một bên lửa đỏ, một bên sóng xanh",
+   "accessoriesVi": "Hai súng khảm xà cừ, bao súng chéo, khuyên tai lệch đôi, găng hai màu",
+   "look": "a fierce red-haired duelist woman with a long side braid, a split two-tone coat, left half crimson with flame embroidery and right half navy with wave embroidery, two ornate mirrored flintlock pistols crossed in front of her chest; crimson, navy, gold; daring smirk"
+  },
+  {
+   "id": "base_dust_stranger",
+   "colors": [
+    "#4d5f6b",
+    "#7fe3c4",
+    "#1a2228"
+   ],
+   "motifVi": "Sương cuộn thành bàn tay, chỉ bạc mờ như mạng nhện",
+   "accessoriesVi": "Đèn ma xương cá, mặt nạ gỗ trôi, dây chuyền chìa khóa han gỉ",
+   "look": "a hooded faceless stranger whose tattered cloak dissolves into curling solid stylised mist shaped like reaching hands, a pale driftwood mask with two glowing mint eyes, holding a fishbone lantern with a mint flame, a chain of stolen rusty keys around the neck; slate grey, mint glow, near black"
+  },
+  {
+   "id": "base_pickpocket_jesse",
+   "colors": [
+    "#d9622b",
+    "#5b3b28",
+    "#f0d9a0"
+   ],
+   "motifVi": "Miếng vá nhiều màu, móc câu nhỏ khâu làm cúc",
+   "accessoriesVi": "Dây móc cổ tay, thắt lưng treo đồng hồ và nhẫn ăn trộm, khỉ con",
+   "look": "a wiry teenage thief with messy dark hair and freckles, patched burnt-orange sash vest covered in tiny pockets, belt hung with stolen watches and rings, a thin fishing hook line looping from his wrist around a gold coin, a tiny capuchin monkey on his shoulder wearing a mini tricorn; burnt orange, leather brown, cream; cheeky grin"
+  },
+  {
+   "id": "base_ironclad_jules",
+   "colors": [
+    "#2f4a7a",
+    "#c9d2da",
+    "#d8a740"
+   ],
+   "motifVi": "Vảy tàu bọc thép xếp lớp, la bàn khắc trên ngực",
+   "accessoriesVi": "Khiên cửa hầm tàu, cầu vai pháo đài, bộ ria chẻ sáp",
+   "look": "an elderly noble knight-captain with a grand waxed white moustache, layered ironclad ship plate armour like overlapping scales over a royal blue coat, fortress-shaped pauldrons, a round porthole-hatch shield with thick glass and an engraved compass; royal blue, polished steel, gold; proud and calm"
+  },
+  {
+   "id": "base_sharp_carl",
+   "colors": [
+    "#6b4a8f",
+    "#d9b980",
+    "#2b2438"
+   ],
+   "motifVi": "Chòm sao và đường hải trình thêu trên áo choàng",
+   "accessoriesVi": "Kính lục phân nhiều tròng, ống bản đồ, ba lá bài lơ lửng",
+   "look": "a scholarly navigator with a silver-streaked goatee, midnight violet long coat embroidered with golden star constellations and sea routes, a multi-lens brass sextant monocle over one eye, map tubes on his back, three solid cards hovering above an open brass astrolabe in his palm; violet, parchment, brass",
+   "key": "green"
+  },
+  {
+   "id": "base_lucky_earl",
+   "colors": [
+    "#1f8a4c",
+    "#f3c86b",
+    "#f7f0dc"
+   ],
+   "motifVi": "Cỏ bốn lá và móng ngựa dệt kim tuyến",
+   "accessoriesVi": "Áo khoác cúc xúc xắc, mèo thần tài, gậy đầu móng ngựa",
+   "look": "a jolly flamboyant gambler lord with curled golden hair, a clover-green brocade coat with dice for buttons and golden four-leaf clover pattern, tossing two big ivory dice, a horseshoe-topped cane, a tiny golden lucky cat charm hanging from his belt; clover green, gold, cream; delighted laugh"
+  },
+  {
+   "id": "base_ghost_paul",
+   "colors": [
+    "#7fb7c9",
+    "#1d3a4a",
+    "#dfeef0"
+   ],
+   "motifVi": "Rong biển và hà bám thành hoa văn quân phục",
+   "accessoriesVi": "Bánh lái vỡ sau lưng như vầng hào quang, chuông tàu đắm, xích neo",
+   "look": "a drowned ghost admiral with a flowing kelp beard, a decayed naval coat encrusted with barnacles and coral as ornaments, a broken ship wheel behind his shoulders like a halo, holding a cracked shipwreck bell, translucent-looking pale skin painted with opaque icy blue tones; icy cyan, deep teal, bone white; hollow stare"
+  },
+  {
+   "id": "base_vulture_pedro",
+   "colors": [
+    "#8a5a2b",
+    "#b7a44a",
+    "#3a2a20"
+   ],
+   "motifVi": "Lông kền kền và mảnh đồ nhặt được khâu chồng",
+   "accessoriesVi": "Móc sắt, bao tải kho báu vụn, kền kền con trên vai",
+   "look": "a hunched sly scavenger with a crooked nose and gold tooth, a ruff collar of dusty vulture feathers, a layered coat stitched from sails, flags and scraps, an iron hook hand holding a tattered card, a bald vulture chick peeking from his treasure sack; rust brown, mustard, dark umber"
+  },
+  {
+   "id": "base_hawk_rose",
+   "colors": [
+    "#a63a5b",
+    "#2e3f33",
+    "#e6c38a"
+   ],
+   "motifVi": "Cánh ưng và hoa hồng gai chạm trên súng",
+   "accessoriesVi": "Súng trường ống ngắm dài, khăn lông ưng, bao tay da nuôi ưng",
+   "look": "a stern elegant sharpshooter woman with dark braids woven with feathers, a rose-red cloak shaped like folded hawk wings over a dark green hunting jacket, a very long scoped rifle engraved with thorned roses resting on her shoulder, a falconer glove; rose red, forest green, pale gold; one eye glinting amber"
+  },
+  {
+   "id": "base_doc_sid",
+   "colors": [
+    "#f0e9da",
+    "#2a8f86",
+    "#c8443c"
+   ],
+   "motifVi": "Mạch tim và rắn quấn mỏ neo thêu chỉ ngọc",
+   "accessoriesVi": "Đai ống thuốc phát sáng, kính phẫu thuật, túi vải băng gạc",
+   "look": "a kind stout ship surgeon with round glasses and rolled sleeves, a cream medical coat with teal embroidery of a serpent around an anchor, a bandolier of glowing teal and red potion vials, a big curved suture needle in one hand and a bubbling flask in the other; cream, teal, medical red; warm smile"
+  },
+  {
+   "id": "base_heavy_slab",
+   "colors": [
+    "#2c2f36",
+    "#e0742b",
+    "#a7793a"
+   ],
+   "motifVi": "Vết nứt dung nham và chữ khắc nòng pháo",
+   "accessoriesVi": "Khẩu thần công vác vai, tạp dề da thợ rèn, dây ngòi cháy quanh cổ",
+   "look": "a gigantic bald cannoneer with a thick handlebar moustache and tattooed arms, a blackened leather blacksmith apron, carrying an entire ornate bronze cannon on his shoulder with molten orange light in its mouth, lit fuse rope around his neck; charcoal, molten orange, bronze; heavy scowl"
+  },
+  {
+   "id": "base_empty_suzy",
+   "colors": [
+    "#f2b632",
+    "#3b6fb0",
+    "#fff3dc"
+   ],
+   "motifVi": "Gió xoáy và chim én bay",
+   "accessoriesVi": "Khăn vàng dài tung bay, hai dao ném buộc ruy băng, túi rỗng lộn ngược",
+   "look": "an agile young woman in mid-spin with short auburn hair and a very long sunny yellow bandana streaming like wind, light sky-blue sailor vest with swallow embroidery, two throwing knives tied with ribbons, empty turned-out pockets; sunny yellow, sky blue, warm white; playful laugh"
+  },
+  {
+   "id": "base_crow_sam",
+   "colors": [
+    "#14161c",
+    "#b01f2e",
+    "#b8c2cf"
+   ],
+   "motifVi": "Lông quạ, vuốt bạc và mắt đỏ",
+   "accessoriesVi": "Áo choàng lông quạ, sọ quạ bạc cài mũ, con quạ ngậm lá bài",
+   "look": "a gaunt captain with a mantle of glossy blue-black raven feathers, long charcoal coat with crimson lining and silver claw embroidery, wide black hat with a silver crow skull brooch, silver claw rings, a large raven with a crimson eye on his raised forearm holding a stolen card in its beak; raven black, crimson, silver; cold stare"
+  },
+  {
+   "id": "base_wild_willy",
+   "colors": [
+    "#e8452c",
+    "#f2a93b",
+    "#4a5a3a"
+   ],
+   "motifVi": "Tia lửa, dấu cháy sém và bánh răng",
+   "accessoriesVi": "Súng bốn nòng tự chế, kính bay lệch, dây đạn chéo, tóc cháy xém",
+   "look": "a manic inventor pirate with wild smoking hair and crooked brass goggles, scorched olive vest held by bandoliers of mismatched shells, firing a ridiculous four-barrelled gear-driven hand cannon, sparks drawn as solid shapes; hot red, amber, olive; huge crazy laugh"
+  },
+  {
+   "id": "dc_canyon_kid",
+   "colors": [
+    "#ff7f6b",
+    "#1fa7a0",
+    "#fff0df"
+   ],
+   "motifVi": "San hô và vảy cá",
+   "accessoriesVi": "Vòng cổ san hô, giáo xiên cá, khiên mai rùa nhỏ",
+   "look": "a barefoot sun-tanned island boy with turquoise-dyed curly hair, living coral growing as shoulder armour, a small turtle-shell shield deflecting a diamond-shaped shard, a fishing spear; coral pink, turquoise, shell white; fearless smile"
+  },
+  {
+   "id": "dc_bella_dusk",
+   "colors": [
+    "#6d2a5c",
+    "#f08a4b",
+    "#2a1a3a"
+   ],
+   "motifVi": "Hoàng hôn chuyển màu từ cam sang tím",
+   "accessoriesVi": "Quạt hoàng hôn, vương miện nhật thực, khăn voan dài",
+   "look": "a regal sorceress-like captain with long dark plum hair, a gown coat dyed as a sunset gradient from orange to deep violet, an eclipse-shaped golden crown, opening a large folding fan painted with a setting sun; plum, sunset orange, night violet; half-closed knowing eyes",
+   "key": "green"
+  },
+  {
+   "id": "dc_blank_bill",
+   "colors": [
+    "#8b2f2f",
+    "#9aa7ad",
+    "#e7dcc6"
+   ],
+   "motifVi": "Sẹo khâu chỉ bạc và gạch đếm vết thương",
+   "accessoriesVi": "Băng quấn tay, mắt kính nứt, xích gãy đeo cổ",
+   "look": "a battered veteran brawler with silver-stitched scars across a shaved head, tally marks tattooed on his arms, torn oxblood vest and bloodless clean bandages, a broken chain necklace, cracked eyepatch lens; oxblood, steel grey, bone; unbreakable grin"
+  },
+  {
+   "id": "dc_gambler_chuck",
+   "colors": [
+    "#c81e2b",
+    "#111318",
+    "#e9c15d"
+   ],
+   "motifVi": "Đầu lâu trong chất Bích và ngọn lửa cược",
+   "accessoriesVi": "Chồng xu cược, dao găm qua lá bài, áo gi lê sọc",
+   "look": "a reckless high-stakes gambler with slicked black hair and a scar through his lip, black and crimson pinstripe waistcoat with spade skull pattern, pushing forward a tower of gold chips, a dagger stuck through a playing card; crimson, black, gold; intense stare"
+  },
+  {
+   "id": "dc_doc_holiday",
+   "colors": [
+    "#5a1720",
+    "#b9c4cc",
+    "#66d18f"
+   ],
+   "motifVi": "Móc phẫu thuật và khói thuốc",
+   "accessoriesVi": "Tay móc phẫu thuật nhiều lưỡi, vali thuốc nổ, khăn tay ren",
+   "look": "a pale elegant rogue surgeon with a thin moustache, burgundy velvet coat over silver brocade, one hand replaced by a multi-tool surgical hook, an open doctor case holding bottles and a pistol, a lace handkerchief; burgundy, silver, poison green; tired sly look"
+  },
+  {
+   "id": "dc_mirage_elena",
+   "colors": [
+    "#8f6be0",
+    "#5fd6e8",
+    "#f5e9ff"
+   ],
+   "motifVi": "Ảnh soi vỡ thành lăng kính",
+   "accessoriesVi": "Áo choàng sa mạc nước, gương tay, mạng che lấp lánh",
+   "look": "a mysterious illusionist woman with silver-lilac hair, layered iridescent veils breaking into solid prism shards at the edges, two smaller mirrored reflections of her face in floating crystal shards, a hand mirror; lilac, aqua, pearl; serene smile",
+   "key": "green"
+  },
+  {
+   "id": "dc_gravedigger_greg",
+   "colors": [
+    "#3f6b57",
+    "#c9a45a",
+    "#22302b"
+   ],
+   "motifVi": "Xác tàu, rong rêu và đèn lồng vớt đồ",
+   "accessoriesVi": "Cần trục vai, đèn dầu, xẻng mỏ neo, ủng cao",
+   "look": "a broad quiet salvager with a mossy green beard, waxed deep-green coat strung with shipwreck charms, a small brass crane arm mounted on his shoulder lifting a glowing heart-shaped lantern, an anchor-headed shovel; moss green, brass, dark teal; gentle solemn face"
+  },
+  {
+   "id": "dc_tracker_herb",
+   "colors": [
+    "#7a5a32",
+    "#d8cbb0",
+    "#a33b2a"
+   ],
+   "motifVi": "Dấu chân, răng thú và nút thắt",
+   "accessoriesVi": "Chó săn, sổ truy nã, dây nút đếm mồi",
+   "look": "a weathered bounty tracker with a grey stubble beard and a fur-lined ochre coat hung with teeth and knotted ropes, a loyal lean hound at his side sniffing a card, a bundle of blank wanted sheets, a hunting horn; ochre, bone, brick red; narrowed eyes"
+  },
+  {
+   "id": "dc_merchant_jose",
+   "colors": [
+    "#e08a2c",
+    "#2f7a5b",
+    "#fbe6b8"
+   ],
+   "motifVi": "Hoa văn thảm chợ và con dấu thương hội",
+   "accessoriesVi": "Ba lô cửa hàng gấp, cân đồng, vẹt nhiều màu",
+   "look": "a cheerful round merchant with a curly moustache and patterned turban, an orange market-carpet robe with green trim, an enormous folding shop backpack overflowing with lamps, scrolls and jars, a brass scale in hand, a colourful parrot; saffron orange, market green, cream; welcoming grin"
+  },
+  {
+   "id": "dc_steady_molly",
+   "colors": [
+    "#24568c",
+    "#f1f4f6",
+    "#e0a33a"
+   ],
+   "motifVi": "Nút dây thừng và sóng cuộn đều",
+   "accessoriesVi": "Bánh lái đeo lưng, găng da lái tàu, dây thừng cuốn eo",
+   "look": "a strong composed helmswoman with a tied-up brown bun, navy double-breasted coat with braided rope epaulettes and knot patterns, one hand on a polished ship wheel shield, a calm wave pattern hem; navy, white, amber; steady confident gaze"
+  },
+  {
+   "id": "dc_scout_pat",
+   "colors": [
+    "#4f8a2c",
+    "#c7d08a",
+    "#54402a"
+   ],
+   "motifVi": "Lá cây, mắt ống nhòm và dấu bản đồ",
+   "accessoriesVi": "Ống nhòm ba khúc, áo choàng lá, móc leo dây",
+   "look": "a lean ranger scout with short blond hair and face paint, a camouflage cloak of layered leaves and netting, a three-section telescope to the eye, a grappling hook on a rope stealing a small shield; leaf green, pale lime, bark brown; focused"
+  },
+  {
+   "id": "dc_nimble_pete",
+   "colors": [
+    "#f05a7e",
+    "#2d3a6b",
+    "#ffe07a"
+   ],
+   "motifVi": "Tia chớp và vệt chạy",
+   "accessoriesVi": "Giày cánh mòng biển, khăn quàng dài, ba lá bài kẹp tay",
+   "look": "a grinning nimble acrobat with spiky magenta-tipped hair, a short indigo jacket with lightning stripes, small seagull-wing ornaments on his boots and shoulders, leaping forward with three cards between his fingers; magenta pink, indigo, lemon",
+   "key": "green"
+  },
+  {
+   "id": "dc_hoarder_sean",
+   "colors": [
+    "#2f5a4d",
+    "#b98a45",
+    "#7a3b2a"
+   ],
+   "motifVi": "Ổ khóa, thùng hàng và dây niêm phong",
+   "accessoriesVi": "Rương làm giáp ngực, chùm chìa khóa, ba lô chất cao",
+   "look": "a huge possessive quartermaster with a bushy ginger beard, a chest plate made from an actual open treasure chest full of cards, dozens of padlocks and keys, crates strapped high on his back; bottle green, brass, ginger; suspicious side-eye"
+  },
+  {
+   "id": "dc_brawler_joe",
+   "colors": [
+    "#8a3b1c",
+    "#f2c14b",
+    "#3c2a1e"
+   ],
+   "motifVi": "Thùng rượu, bọt rum và lá nho",
+   "accessoriesVi": "Găng thùng gỗ, nút bần đeo cổ, vại rum khổng lồ",
+   "look": "a barrel-chested jolly brawler with a red nose and wild brown beard with foam in it, barrel-stave armour with iron hoops, knuckle guards made from keg taps, raising a giant overflowing tankard; rum brown, foam gold, dark oak; roaring laugh"
+  },
+  {
+   "id": "dc_mirror_vera",
+   "colors": [
+    "#3d8f94",
+    "#d7e6ee",
+    "#a24b8f"
+   ],
+   "motifVi": "Gương vỡ và sóng phản chiếu",
+   "accessoriesVi": "Mặt nạ gương nửa mặt, áo vảy gương, trâm san hô",
+   "look": "an enigmatic woman with sea-blue hair, a dress coat covered in small mirror scales, half of her face behind a silver mirror mask that reflects a different captain, holding a cracked round sea mirror; sea teal, mirror silver, magenta accent",
+   "key": "green"
+  },
+  {
+   "id": "sm_nam_diver",
+   "colors": [
+    "#c98a2e",
+    "#1b5f7a",
+    "#e8dcc0"
+   ],
+   "motifVi": "Bọt nước và đồng thau ám xanh",
+   "accessoriesVi": "Mũ lặn đồng mở kính, ống thở, dao san hô",
+   "look": "a young Vietnamese pearl diver with wet black hair and a calm smile, an open antique brass diving helmet resting on his shoulders, rope-wrapped teal diving suit, breathing hose, a glowing pearl in his hand and a coral knife; brass, deep teal, sand"
+  },
+  {
+   "id": "sm_lorelei",
+   "colors": [
+    "#2fa39a",
+    "#f29ab0",
+    "#f7e7c6"
+   ],
+   "motifVi": "Vảy tiên cá và khuông nhạc sóng",
+   "accessoriesVi": "Đàn hạc vỏ ốc, tóc cài ngọc trai, váy vây cá",
+   "look": "an enchanting siren singer with long flowing sea-green hair pinned with pearls, iridescent fish-scale bodice and fin-like sleeves, playing a harp made from a giant conch shell, solid ribbon-like sound waves; sea green, coral pink, pearl; mesmerising look",
+   "key": "green"
+  },
+  {
+   "id": "sm_ahab",
+   "colors": [
+    "#26323d",
+    "#e4e8ea",
+    "#a8442f"
+   ],
+   "motifVi": "Xương cá voi khắc và vết lao",
+   "accessoriesVi": "Lao móc khổng lồ, chân xương, áo choàng da cá",
+   "look": "a grim obsessed whaler with a white-streaked beard and a scar down his face, a storm-dark coat with carved whalebone armour, a gigantic barbed harpoon wrapped in rope over his shoulder; storm slate, whalebone white, dried red; burning eyes"
+  },
+  {
+   "id": "sm_otto",
+   "colors": [
+    "#7a3fa0",
+    "#f08b5a",
+    "#2a1b3d"
+   ],
+   "motifVi": "Giác bạch tuộc và vòng xoáy",
+   "accessoriesVi": "Sáu cánh tay máy bạch tuộc, kính lúp thợ, đai dụng cụ",
+   "look": "an eccentric engineer with a bald head and purple beard styled like tentacles, six brass-and-leather mechanical octopus arms from his back each holding a different tool or card, magnifier goggles; royal purple, coral orange, dark plum; gleeful",
+   "key": "green"
+  },
+  {
+   "id": "sm_dong_tide",
+   "colors": [
+    "#1f4f8f",
+    "#f3d27a",
+    "#c8443c"
+   ],
+   "motifVi": "Mặt trăng, sóng triều và hoa văn đồng bào biển",
+   "accessoriesVi": "Khăn đóng, chuỗi vỏ ốc, quạt lông và chuông triều",
+   "look": "an elderly Vietnamese sea shaman woman with a wrinkled wise face, a traditional layered red and indigo ceremonial robe and round headwrap decorated with a golden moon and tide patterns, strings of shells, a feather fan and small bells, two curling solid water ribbons; indigo, moon gold, ritual red"
+  },
+  {
+   "id": "sm_jonah",
+   "colors": [
+    "#4d7f8c",
+    "#f2b9a0",
+    "#263b45"
+   ],
+   "motifVi": "Xương sườn cá voi và chất nhầy phát sáng",
+   "accessoriesVi": "Lồng đèn trong bụng cá, mỏ neo răng cá, áo mưa rách",
+   "look": "a wide-eyed survivor sailor with a soggy beard, wearing a ragged sea-green raincoat inside a collar of giant whale teeth, holding a jar lantern with a glowing jellyfish, a tooth-shaped anchor; foggy teal, soft salmon, deep slate; relieved crazy smile"
+  }
+ ]
+}

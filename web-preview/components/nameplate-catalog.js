@@ -46,15 +46,6 @@ export const NAMEPLATE_CATALOG = [
   },
 ];
 
-export const ROOM_POKE_ACTIONS = [
-  { id: 'tomato', emoji: '🍅', label: 'Ném cà chua', sfx: 'cannon' },
-  { id: 'rum',    emoji: '🍺', label: 'Cụng ly Rum', sfx: 'chime' },
-  { id: 'rose',   emoji: '🌹', label: 'Tặng hoa',    sfx: 'chime' },
-  { id: 'cannon', emoji: '💣', label: 'Pháo trêu',   sfx: 'cannon' },
-  { id: 'egg',    emoji: '🥚', label: 'Ném trứng',   sfx: 'card' },
-  { id: 'cheer',  emoji: '👏', label: 'Cổ vũ',       sfx: 'chime' },
-];
-
 export function resolveNameplate(nameplateId, isHost = false) {
   const found = NAMEPLATE_CATALOG.find((x) => x.id === nameplateId);
   if (found) return found;

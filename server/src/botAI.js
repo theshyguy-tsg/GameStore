@@ -42,6 +42,15 @@ export function runBotStep(engine) {
     const target = engine.players.find((p) => p.id === engine.pending.targetId);
     if (!target || !target.isBot) return false;
     const pType = engine.pending.type;
+    if (pType === 'claim' || pType === 'draw_start' || engine.pending.pair) { // vào chơi hộ đúng lúc người kia đang lấy bài
+      if (engine.pending.pair && pType !== 'luck') engine.useBarrelCheck(target.id);
+      else engine.forceResolvePendingTimeout();
+      return true;
+    }
+    if (pType === 'luck') { // vừa vào chơi hộ đúng lúc người kia đang phải rút
+      engine.drawLuck(target.id);
+      return true;
+    }
 
     if (pType === 'draw_carl') {
       engine.resolveDrawChoice(target.id, { returnIndex: 2 });
@@ -57,8 +66,12 @@ export function runBotStep(engine) {
       engine.resolveDrawChoice(target.id, pick ? { targetId: pick.id } : { fromDeck: true });
       return true;
     }
+    if (pType === 'draw_pat' || pType === 'copy_captain') {
+      engine.forceResolvePendingTimeout(); // chỉ gặp khi bot tiếp quản chỗ người chơi vừa rời
+      return true;
+    }
     if (pType === 'save_death') {
-      if (engine.livingPlayers().length > 2) {
+      if (engine._rumAllowed()) {
         const rum = target.hand.find((c) => c.id === 'whiskey');
         if (rum) {
           engine.respondSaveDeath(target.id, 'use_rum', { cardUid: rum.uid });
@@ -93,111 +106,81 @@ export function runBotStep(engine) {
       const bRes = engine.useBarrelCheck(target.id);
       if (bRes.ok) return true;
     }
-    const dodge = target.hand.find(
-      (c) => engine._isDefenseCardFor(target, c) || target.character.id === 'dc_mirage_elena'
-    );
-    engine.respondAttack(target.id, dodge ? dodge.uid : null, true);
+    const guard = target.inPlay.find((c) => engine.canRespondWith(target, c, true))
+      || target.hand.find((c) => c.category === 'defense' && engine.canRespondWith(target, c))
+      || target.hand.find((c) => engine.canRespondWith(target, c));
+    engine.respondAttack(target.id, guard ? guard.uid : null, true);
     return true;
   }
 
   const player = engine.currentPlayer;
   if (!player || !player.isBot || engine.phase !== 'play') return false;
 
-  // 1. Equip weapons/equipment (never duplicate blue gear, never downgrade weapon range!)
-  const curWeapon = player.inPlay.find((eq) => eq.category === 'weapon');
-  const curRange = curWeapon?.range || 1;
-  const bangCount = player.hand.filter((c) => engine._isQuickdrawCardFor(player, c)).length;
-  const equip = player.hand.find((c) => {
-    if (c.border !== 'blue' || c.id === 'stockade' || c.id === 'powder_keg') return false;
-    if (c.category === 'weapon') {
-      if (c.id === 'rapid_cannon') return curWeapon?.id !== 'rapid_cannon' && bangCount >= 2;
-      return (c.range || 1) > curRange;
-    }
-    if (player.inPlay.some((eq) => eq.id === c.id)) return false;
-    return true;
-  });
-  if (equip && engine.playCard(player.id, equip.uid).ok) return true;
-
-  // 2. Place Stockade (Jail) on a valid non-marshal opponent if available
-  const jail = player.hand.find((c) => c.id === 'stockade');
-  if (jail) {
-    const jTargets = engine.livingPlayers().filter(
-      (t) => t.id !== player.id && t.role !== 'marshal' && !t.inPlay.some((c) => c.id === 'stockade')
-    );
-    if (jTargets.length > 0) {
-      const pick = chooseTarget(engine, player, jTargets);
-      if (pick && engine.playCard(player.id, jail.uid, pick.id).ok) return true;
-    }
+  for (const move of plannedMoves(engine, player)) {
+    if (move.run().ok) return true;
   }
-
-  // 3. Draw & utility cards
-  const drawCard = player.hand.find((c) => c.id === 'mail_coach' || c.id === 'express_line' || c.id === 'trading_post');
-  if (drawCard && engine.playCard(player.id, drawCard.uid).ok) return true;
-
-  // 4. Heal if injured (Rum when > 2 ships, Safe Harbor, or Doc Sid)
-  if (player.hp < player.maxHp) {
-    if (engine.livingPlayers().length > 2) {
-      const whiskey = player.hand.find((c) => c.id === 'whiskey');
-      if (whiskey && engine.playCard(player.id, whiskey.uid).ok) return true;
-    }
-    const harbor = player.hand.find((c) => c.id === 'watering_hole');
-    if (harbor && engine.playCard(player.id, harbor.uid).ok) return true;
-    if (player.character.id === 'base_doc_sid' && player.hand.length >= 2) {
-      if (engine.useSidHeal(player.id, player.hand[0].uid, player.hand[1].uid).ok) return true;
-    }
-  }
-
-  // 5. Disruption (Sabotage / Plunder) against enemies
-  const disrupt = player.hand.find((c) => c.id === 'rustle' || c.id === 'snatch');
-  if (disrupt) {
-    const dTargets = engine.livingPlayers().filter((t) => {
-      if (t.id === player.id) return false;
-      if (t.hand.length === 0 && t.inPlay.length === 0) return false;
-      if (disrupt.id === 'snatch' && engine.getDistance(player.id, t.id) > 1) return false;
-      return true;
-    });
-    if (dTargets.length > 0) {
-      const pick = chooseTarget(engine, player, dTargets);
-      if (pick && engine.playCard(player.id, disrupt.uid, pick.id).ok) return true;
-    }
-  }
-
-  // 6. Duel against enemy when holding >= 1 BANG!
-  const duelCard = player.hand.find((c) => c.id === 'duel');
-  const hasBang = player.hand.some((c) => c.id === 'quickdraw' || c.id === 'dc_quickdraw');
-  if (duelCard && hasBang) {
-    const opponents = engine.livingPlayers().filter((t) => t.id !== player.id);
-    const pick = chooseTarget(engine, player, opponents);
-    if (pick && engine.playCard(player.id, duelCard.uid, pick.id).ok) return true;
-  }
-
-  // 7. AoE attack cards (Gatling / Indians!)
-  const aoe = player.hand.find((c) => c.id === 'volley_fire' || c.id === 'stampede');
-  if (aoe && engine.playCard(player.id, aoe.uid).ok) return true;
-
-  // 8. Fire Quickdraw! at best in-range target (respecting Deputy never shooting Marshal!)
-  if (engine.canPlayUnlimitedQuickdraw(player) || player.quickdrawUsed < 1) {
-    const q = player.hand.find((c) =>
-      c.id === 'quickdraw' ||
-      c.id === 'dc_quickdraw' ||
-      (player.character.id === 'base_twin_janet' && c.category === 'defense')
-    );
-    if (q) {
-      const range = engine.getAttackRange(player);
-      const targets = engine.livingPlayers().filter((t) => {
-        if (t.id === player.id) return false;
-        if (player.role === 'deputy' && t.role === 'marshal') return false;
-        if (engine.getDistance(player.id, t.id) > range) return false;
-        return true;
-      });
-      if (targets.length > 0) {
-        const pick = chooseTarget(engine, player, targets);
-        if (pick && engine.playCard(player.id, q.uid, pick.id).ok) return true;
-      }
-    }
-  }
-
-  // 9. End turn
   engine.endTurn(player.id);
   return true;
+}
+
+/** Càng cao càng đánh trước: trang bị và rút bài đi trước, bắn sau cùng. */
+const PRIORITY = {
+  equip: 90, jail: 80, trap: 78, draw: 75, market: 74, salvage: 73, rum: 70, heal: 70, heal_all: 68,
+  steal: 62, discard: 60, wave: 58, discard_all: 57, swap: 56, duel: 50, attack: 48, shot_all: 45, attack_all: 45, shot: 40,
+};
+/** Lá nào đáng bỏ trước khi phải trả giá: giữ lại lá né và lá hồi máu. */
+const keepValue = (c) => (c.category === 'defense' ? 3 : c.category === 'heal' ? 2 : c.category === 'attack' ? 1 : 0);
+
+function plannedMoves(engine, player) {
+  const opts = engine.getOptions(player.id);
+  if (opts?.mode !== 'turn') return [];
+  const marshal = engine.players.find((p) => p.role === 'marshal');
+  const hurt = player.hp < player.maxHp;
+  const spare = (exceptUid, n) => player.hand.filter((c) => c.uid !== exceptUid).sort((a, b) => keepValue(a) - keepValue(b)).slice(0, n).map((c) => c.uid);
+  /** Mục tiêu hợp lệ đáng đánh nhất. Sĩ Quan không bao giờ nhắm Đô Đốc. */
+  const foe = (targets) => chooseTarget(engine, player, engine.livingPlayers().filter((t) => targets[t.id] === '' && t.id !== player.id && !(player.role === 'deputy' && t.role === 'marshal')));
+  const moves = [];
+
+  const consider = (card, opt, fromPlay) => {
+    if (!opt?.ok || card.id === 'powder_keg') return;
+    let target = null;
+    if (opt.kind === 'equip' && card.category === 'weapon') {
+      const cur = player.inPlay.find((c) => c.category === 'weapon');
+      const shots = player.hand.filter((c) => engine._isQuickdrawCardFor(player, c)).length;
+      if (card.unlimitedQuickdraw ? cur?.unlimitedQuickdraw || shots < 2 : (card.range || 1) <= (cur?.range || 1)) return;
+    }
+    if (opt.kind === 'heal' && opt.targets) {
+      target = hurt ? player : player.role === 'deputy' && opt.targets[marshal.id] === '' ? marshal : null;
+      if (!target) return;
+    } else if (opt.targets) {
+      target = foe(opt.targets);
+      if (!target) return;
+    }
+    if (opt.kind === 'heal_all' && !hurt) return;
+    if (opt.kind === 'swap' && target.hand.length < player.hand.length + 1) return;
+    if (opt.kind === 'duel' && !player.hand.some((c) => engine._isQuickdrawCardFor(player, c))) return;
+    if (['shot_all', 'attack_all'].includes(opt.kind) && player.role === 'deputy' && marshal.hp <= 1) return;
+    if (opt.cost && player.hand.length - (fromPlay ? 0 : 1) <= opt.cost && opt.kind !== 'heal') return;
+    const choice = { costUids: spare(card.uid, opt.cost) };
+    const act = fromPlay ? 'useInPlay' : 'playCard';
+    moves.push({ score: PRIORITY[opt.kind] || 0, run: () => engine[act](player.id, card.uid, target?.id || null, choice) });
+  };
+  for (const c of player.inPlay) consider(c, opts.inPlay[c.uid], true);
+  for (const c of player.hand) consider(c, opts.cards[c.uid], false);
+
+  for (const ab of opts.abilities) {
+    if (!ab.ok) continue;
+    const worthIt = {
+      base_doc_sid: hurt,
+      dc_gambler_chuck: player.hp >= 3 && player.hand.length <= 1,
+      dc_doc_holiday: player.hand.length >= 4,
+      dc_merchant_jose: player.hand.length > 1,
+      hc_dice_rolls: player.hand.length > player.hp,
+    }[ab.id];
+    const target = ab.targets ? foe(ab.targets) : null;
+    if (!worthIt || (ab.targets && !target)) continue;
+    const pool = ab.border ? player.hand.filter((c) => c.border === ab.border).map((c) => c.uid) : spare(null, ab.cards);
+    moves.push({ score: 55, run: () => engine.useAbility(player.id, { uids: pool.slice(0, ab.cards), targetId: target?.id }) });
+  }
+  return moves.sort((a, b) => b.score - a.score);
 }

@@ -1,0 +1,11 @@
+{
+  "minRanked": 2,
+  "tiers": [
+    { "id": "rookie", "nameVi": "Tập Sự", "minElo": 0, "color": "#8d9eb5", "icon": "play" },
+    { "id": "bronze", "nameVi": "Đồng", "minElo": 1000, "color": "#b98757", "icon": "coin" },
+    { "id": "silver", "nameVi": "Bạc", "minElo": 1080, "color": "#c9d3de", "icon": "swords" },
+    { "id": "gold", "nameVi": "Vàng", "minElo": 1200, "color": "#f3c86b", "icon": "rank" },
+    { "id": "platinum", "nameVi": "Bạch Kim", "minElo": 1360, "color": "#5fc7b4", "icon": "crown" },
+    { "id": "diamond", "nameVi": "Kim Cương", "minElo": 1560, "color": "#58b4f0", "icon": "gem" }
+  ]
+}

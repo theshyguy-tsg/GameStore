@@ -4,19 +4,12 @@
  * Core Guarantees:
  *  1. Event Handler Bus (`tableEvents`): decouples real-time WS events (`player_avatar_updated`,
  *     `turn_changed`, `perspective_rotated`, `stage_resized`, `seat_inspected`) from full DOM rebuilds.
- *  2. Canonical Clockwise 6-o'Clock Perspective:
- *     - Server owns canonical seat order (`seat: 0..N-1`) with `turnDirection = +1` (clockwise).
- *     - Every player sits at 6 o'clock (`slot = 0`, 90°) on their own screen; seats 1..N-1 wrap
- *       sequentially clockwise: 6h -> 8h/9h (left) -> 12h (top) -> 3h/4h (right).
- *     - Optional `viewOffset` smoothly orbits the table perspective for inspection/spectating and
- *       snaps back to 6 o'clock (`viewOffset = 0`) in one tap.
- *  3. Responsive Mobile & Desktop Scaling:
- *     - `ResizeObserver` measures actual stage `(width, height)` and computes mathematically safe
- *       ellipse radii `(rx, ry)` + adaptive `seatScale` for 3–8 players so seats never overlap or
- *       clip the 9-slice walnut rail on 360px phones or 1440px desktops.
+ *  2. Chiều kim đồng hồ: máy chủ giữ thứ tự ghế, mỗi người thấy mình ở phía dưới (hướng 6 giờ), người kế tiếp ở bên trái.
+ *     Kim giữa bàn chỉ vào người đang phải đi và chỉ quay theo chiều kim đồng hồ khi sang lượt. Khán giả xoay được góc nhìn.
+ *  3. `ResizeObserver` đo mặt bàn thật rồi xếp ghế thành vòng quanh chồng bài, cỡ ghế lớn nhất mà không chạm nhau.
  */
 
-import { resolveSquareFrame } from '../../components/avatar-frame.js';
+import { resolveSquareFrame } from '../../components/avatar-frame.js?v=20270127a';
 
 class EventBus {
   constructor() {
@@ -65,70 +58,125 @@ export function orderPlayersClockwise(players = [], anchorPlayerId = null, viewO
   return canonical.map((_, i) => canonical[(shift + i) % n]);
 }
 
-/**
- * Computes mathematically safe clockwise coordinates (% of inner stage) for 3–8 seats.
- * Angle 90° (PI/2) = 6 o'clock (bottom). Increasing angle moves clockwise on screen:
- * 6h (bottom) -> 9h (left) -> 12h (top) -> 3h (right).
+/*
+ * Các ghế nằm trên một vòng tròn đều quanh chồng bài, đi theo chiều kim đồng hồ từ chỗ mình (6 giờ).
+ * Bàn dọc thì vòng kéo cao, bàn ngang thì vòng hơi dẹt nhưng không trải ra tận mép.
+ * Cỡ ghế là cỡ lớn nhất mà không ghế nào chạm nhau, đã tính cả cột trang bị ở phía trong ghế.
+ * Các số dưới đây là px khi chưa thu phóng, phải khớp với themes/games/loan-bien/seats.css.
  */
-export function computeClockwiseSeatLayout({ count, stageW, stageH }) {
-  const n = Math.max(1, count || 1);
+const SIZE = {
+  wide: { w: 98, h: 146, gear: 38, edge: 22, deckW: 192, deckH: 124 },
+  phone: { w: 72, h: 116, gear: 30, edge: 9, deckW: 140, deckH: 96 },
+};
+const MAX_SEAT = 1.35;
+const hits = (a, b, gx = 6, gy = 3) => a.l < b.r + gx && b.l < a.r + gx && a.t < b.b + gy && b.t < a.b + gy;
+let memo = { key: '', value: null };
+
+/**
+ * Tính toạ độ ghế (% của mặt nỉ). Ghế 0 là người đang xem, luôn ở hướng 6 giờ; các ghế sau đi theo chiều kim đồng hồ.
+ */
+export function computeSeatLayout({ count, stageW, stageH }) {
   const w = Math.max(260, stageW || window.innerWidth || 390);
-  const h = Math.max(240, stageH || Math.round((window.innerHeight || 720) * 0.56));
-  const isCompact = w <= 680 || h <= 430;
-  const isVeryCompact = w <= 420 || h <= 340;
+  const h = Math.max(220, stageH || Math.round((window.innerHeight || 720) * 0.6));
+  const key = `${count}:${w}:${h}`;
+  if (memo.key === key) return memo.value;
+  const isCompact = w <= 680;
+  const S = isCompact ? SIZE.phone : SIZE.wide;
+  const low = !isCompact && h < 340; // điện thoại xoay ngang: ghế dàn sang hai bên tấm biển
+  const n = Math.min(8, Math.max(2, count));
+  const topMid = n % 2 === 0; // số chẵn thì có một ghế ngay hướng 12 giờ
+  // Chừa mép trên cho thanh tên phòng và dòng tin; không có ghế ở giữa thì ghế được sát lên
+  const barH = low ? (topMid ? 52 : 6) : isCompact ? 84 : topMid ? 100 : 64;
+  const dirs = Array.from({ length: n }, (_, i) => {
+    const a = (2 * Math.PI * i) / n;
+    return { x: -Math.sin(a), y: Math.cos(a) };
+  });
+  const topDir = Math.min(...dirs.map((d) => d.y));
+  const sideDir = Math.max(0.6, ...dirs.map((d) => d.x));
 
-  // Adaptive seat scale so 3–8 players look bold and comfortable on our expanded tabletop
-  let seatScale = 1;
-  if (isVeryCompact) {
-    seatScale = n >= 7 ? 0.78 : n >= 5 ? 0.86 : 0.94;
-  } else if (isCompact) {
-    seatScale = n >= 7 ? 0.85 : n >= 5 ? 0.92 : 0.98;
-  } else if (n >= 8) {
-    seatScale = 0.94;
-  }
-
-  // True rendered bounding box of `.oval-seat` (stats + portrait + role-tag + pname + hp-row)
-  const seatW = (isVeryCompact ? 92 : isCompact ? 102 : 116) * seatScale;
-  const seatH = (isVeryCompact ? 126 : isCompact ? 134 : 144) * seatScale;
-
-  // Keep every seat (and bottom 6h HP plank row!) 100% inside the green felt with safe margin
-  const padX = Math.min(34, ((seatW * 0.52) / w) * 100 + 2.4);
-  const padTop = Math.min(28, ((seatH * 0.54) / h) * 100 + 4.0);
-  const padBottom = Math.min(30, ((seatH * 0.58) / h) * 100 + 2.6);
-
-  const minX = padX;
-  const maxX = 100 - padX;
-  const minY = padTop;
-  const maxY = 100 - padBottom;
-
-  const cx = 50;
-  const cy = (minY + maxY) / 2;
-  const rx = Math.max(18, (maxX - minX) / 2);
-  const ry = Math.max(18, (maxY - minY) / 2);
-
-  const coords = [];
-  for (let i = 0; i < n; i += 1) {
-    // Clockwise from 6 o'clock (PI/2)
-    const angle = Math.PI / 2 + (2 * Math.PI * i) / n;
-    let x = cx + rx * Math.cos(angle);
-    let y = cy + ry * Math.sin(angle);
-
-    // Slight top/bottom breathing room when N is even so 12h & 6h sit crisp on the axis
-    if (i === 0) {
-      x = 50;
-      y = maxY;
-    }
-
-    coords.push({
-      slot: i,
-      angleDeg: Math.round(((angle * 180) / Math.PI) % 360),
-      x: Number(Math.max(minX, Math.min(maxX, x)).toFixed(2)),
-      y: Number(Math.max(minY, Math.min(maxY, y)).toFixed(2)),
+  /** Thử xếp với cỡ ghế `s`, vòng dẹt `flat`, `square` càng nhỏ thì ghế càng dạt ra hai bên. Không vừa thì trả về null. */
+  const place = (s, flat, square) => {
+    const halfW = (S.w * s) / 2;
+    const halfH = (S.h * s) / 2;
+    const yTop = barH + halfH;
+    const yBottom = h - 6 - halfH;
+    if (yBottom - yTop < 40) return null;
+    const rx = Math.min((w / 2 - halfW - S.edge * Math.min(1, s)) / sideDir ** square, ((yBottom - yTop) / 2) * flat);
+    const seats = dirs.map((d) => {
+      const x = w / 2 + Math.sign(d.x) * Math.abs(d.x) ** square * rx;
+      const y = yBottom - ((1 - d.y) / (1 - topDir)) * (yBottom - yTop);
+      const right = x > w / 2 + 4;
+      return { x, y, right, l: x - halfW - (right ? S.gear * s : 0), r: x + halfW + (right ? 0 : S.gear * s), t: y - halfH, b: y + halfH };
     });
-  }
+    for (let i = 0; i < n; i += 1) for (let k = i + 1; k < n; k += 1) if (hits(seats[i], seats[k])) return null;
+    return seats;
+  };
+  /** Chỗ đặt chồng bài to nhất ở cột giữa. */
+  const placeDeck = (seats, s) => {
+    const from = topMid ? seats[n / 2].b : low ? 52 : barH;
+    const to = seats[0].t;
+    const least = low ? 0.34 : 0.6;
+    let best = null;
+    for (let k = 0; k <= 12; k += 1) {
+      const y = from + ((to - from) * k) / 12;
+      let ds = Math.min(1.2, Math.max(1, s), (2 * (to - y) - 8) / S.deckH, (2 * (y - from) - 8) / S.deckH);
+      for (; ds >= least; ds -= 0.04) {
+        const box = { l: w / 2 - (S.deckW * ds) / 2, r: w / 2 + (S.deckW * ds) / 2, t: y - (S.deckH * ds) / 2, b: y + (S.deckH * ds) / 2 };
+        if (!seats.some((q) => hits(box, q, 6, 2))) break;
+      }
+      const score = ds - Math.abs(y - (from + to) / 2) / h / 2;
+      if (ds >= least && (!best || score > best.score)) best = { score, ds, deckY: y };
+    }
+    return best;
+  };
 
-  return { coords, seatScale: Number(seatScale.toFixed(3)), cx, cy, rx, ry, isCompact };
+  let best = null;
+  for (const flat of isCompact ? [4] : low ? [3, 4, 5, 6] : [1.75, 2.1, 2.5, 3]) {
+    for (const square of [1, 0.85, 0.7]) {
+      for (let s = MAX_SEAT; s >= (low ? 0.4 : 0.6); s -= 0.03) {
+        const loss = low ? 0 : isCompact ? (1 - square) * 0.1 : (flat - 1.75) * 0.12 + (1 - square) * 0.2;
+        if (best && s + 0.42 - loss <= best.score) break; // có tìm tiếp cũng không hơn
+        const seats = place(s, flat, square);
+        const deck = seats && placeDeck(seats, s);
+        const score = deck && s + 0.35 * Math.min(1.2, deck.ds) - Math.max(0, 0.95 - deck.ds) * 1.5 - loss; // chồng bài không được teo hơn ghế
+        if (deck && (!best || score > best.score)) best = { s, seats, ds: deck.ds, deckY: deck.deckY, score };
+      }
+    }
+  }
+  // Bàn thấp quá mức: chấp nhận ghế sát nhau còn hơn không vẽ được
+  best ||= { s: low ? 0.42 : 0.6, ds: low ? 0.4 : 0.6, deckY: h * 0.45, seats: dirs.map((d) => ({ x: w / 2 + d.x * (w / 2 - 60) / sideDir, y: h * 0.5 + d.y * (h * 0.5 - 52), right: d.x > 0.02 })) };
+
+  // Lá phóng to đứng bên phải chồng bài nếu đủ chỗ. Không đủ thì nằm đè lên chồng bỏ, chồng rút vẫn nhìn thấy.
+  const deckW = S.deckW * best.ds;
+  let mid = null;
+  for (let showW = Math.min(190, h * 0.34); !mid && showW >= 110; showW -= 6) {
+    const cx = w / 2 + deckW / 2 + 6;
+    const box = { l: cx - showW / 2, r: cx + showW / 2, t: best.deckY - (showW * 2) / 3, b: best.deckY + (showW * 2) / 3 };
+    const left = w / 2 - showW / 2 - 6 - deckW / 2;
+    const deckBox = { l: left, r: left + deckW, t: best.deckY - (S.deckH * best.ds) / 2, b: best.deckY + (S.deckH * best.ds) / 2 };
+    if (best.seats.every((q) => q.l === undefined || (!hits(box, q, 8, 4) && !hits(deckBox, q, 4, 2)))) mid = { showW, showDx: deckW / 2 + 6, deckDx: showW / 2 + 6 };
+  }
+  if (!mid) {
+    // Bàn chẵn người: ghế trên và ghế dưới chặn cột giữa, lá phóng to phải lọt giữa hai ghế
+    const free = best.seats[0].t === undefined ? h : best.seats[0].t - (topMid ? best.seats[n / 2].b : barH);
+    const showW = Math.max(84, Math.min(isCompact ? 100 : 130, h * (isCompact ? 1 : 0.24), (free - 6) * 0.75));
+    const pile = S.deckW * 0.44 * best.ds;
+    mid = { showW, showDx: (pile + 6) / 2, deckDx: (showW + 6 + pile) / 2 - deckW / 2 };
+  }
+  const value = {
+    coords: best.seats.map((q) => ({ x: Number(((q.x / w) * 100).toFixed(2)), y: Number(((q.y / h) * 100).toFixed(2)) })),
+    seatScale: Number(best.s.toFixed(3)), deckY: Number(((best.deckY / h) * 100).toFixed(2)), deckScale: Number(best.ds.toFixed(3)),
+    mid: { showW: Math.round(mid.showW), showDx: Math.round(mid.showDx), deckDx: Math.round(mid.deckDx) }, isCompact,
+  };
+  memo = { key, value };
+  return value;
 }
+
+/** Biến CSS cho giữa bàn: chồng bài dạt sang trái, lá phóng to đứng bên phải. */
+export const midVars = (mid) => ({ '--deck-dx': `${-mid.deckDx}px`, '--show-dx': `${mid.showDx}px`, '--show-w': `${mid.showW}px` });
+
+/** Đường cong từ ghế này tới ghế kia, võng qua giữa bàn. */
+export const seatPath = (a, b) => `M ${a.x} ${a.y} Q 50 ${((a.y + b.y) / 2).toFixed(1)} ${b.x} ${b.y}`;
 
 /**
  * Maps a player's frameId (or role fallback) to a 2D Square Avatar Frame class + art URL.
@@ -139,66 +187,86 @@ export function resolveAvatarFrameMeta(frameId, role = 'hidden') {
 }
 
 /**
- * Applies live responsive coordinates to an already-mounted `.table-oval` DOM element
- * without recreating nodes — triggered by ResizeObserver or perspective rotation.
+ * Đặt lại ghế, chồng bài và các đường nhắm theo kích thước thật của mặt bàn, không dựng lại DOM.
  */
-export function applyLiveTableLayout(ovalEl, { orderedPlayers = [], targetableIds = new Set(), isSpectator = false } = {}) {
+export function applyLiveTableLayout(ovalEl, { orderedPlayers = [], turnId = null, reactId = null } = {}) {
   if (!ovalEl) return null;
-  const rect = ovalEl.getBoundingClientRect();
-  // Subtract border width so coordinates live strictly inside the inner felt box
-  const cs = getComputedStyle(ovalEl);
-  const bwL = parseFloat(cs.borderLeftWidth) || 0;
-  const bwR = parseFloat(cs.borderRightWidth) || 0;
-  const bwT = parseFloat(cs.borderTopWidth) || 0;
-  const bwB = parseFloat(cs.borderBottomWidth) || 0;
-  const innerW = Math.max(240, rect.width - bwL - bwR);
-  const innerH = Math.max(220, rect.height - bwT - bwB);
-
-  const layout = computeClockwiseSeatLayout({
-    count: orderedPlayers.length,
-    stageW: innerW,
-    stageH: innerH,
-  });
-
+  const innerW = ovalEl.clientWidth;
+  const innerH = ovalEl.clientHeight;
+  const layout = computeSeatLayout({ count: orderedPlayers.length, stageW: innerW, stageH: innerH });
   ovalEl.style.setProperty('--seat-scale', String(layout.seatScale));
-  ovalEl.dataset.seatCount = String(orderedPlayers.length);
+  ovalEl.style.setProperty('--stage-h', `${innerH}px`);
+  ovalEl.style.setProperty('--deck-y', `${layout.deckY}%`);
+  ovalEl.style.setProperty('--deck-scale', String(layout.deckScale));
+  for (const [k, v] of Object.entries(midVars(layout.mid))) ovalEl.style.setProperty(k, v);
 
   const coordById = new Map();
   orderedPlayers.forEach((p, idx) => {
     const c = layout.coords[idx];
     if (!c) return;
     coordById.set(p.id, c);
-    const seatEl = ovalEl.querySelector(`.oval-seat[data-seat="${CSS.escape(p.id)}"]`);
+    const seatEl = ovalEl.querySelector(`.cap-seat[data-seat="${CSS.escape(p.id)}"]`);
     if (seatEl) {
       seatEl.style.left = `${c.x}%`;
       seatEl.style.top = `${c.y}%`;
-      seatEl.dataset.slot = String(idx);
-      seatEl.classList.toggle('side-left', c.x < 48);
-      seatEl.classList.toggle('side-right', c.x > 52);
-      seatEl.classList.toggle('slot-six', idx === 0);
+      seatEl.classList.toggle('is-right', c.x > 50.5);
     }
   });
+  ovalEl.querySelectorAll('.lb-range-svg path').forEach((path) => {
+    const a = coordById.get(path.dataset.from);
+    const b = coordById.get(path.dataset.to);
+    if (a && b) path.setAttribute('d', seatPath(a, b));
+  });
 
-  // Refresh SVG aiming arcs cleanly if present
-  const svgEl = ovalEl.querySelector('.lb-range-svg');
-  if (svgEl && !isSpectator && orderedPlayers.length > 1) {
-    const origin = layout.coords[0];
-    if (origin) {
-      const paths = orderedPlayers
-        .slice(1)
-        .map((p, i) => {
-          if (!targetableIds.has(p.id)) return '';
-          const dest = layout.coords[i + 1];
-          if (!dest) return '';
-          return `<path class="lb-range-line" d="M ${origin.x} ${origin.y} Q 50 ${layout.cy.toFixed(1)} ${dest.x} ${dest.y}" />`;
-        })
-        .join('');
-      svgEl.innerHTML = paths;
-    }
-  }
-
+  pointHand(ovalEl, { x: innerW / 2, y: (layout.deckY / 100) * innerH }, coordById.get(reactId || turnId), innerW, innerH, turnId);
   tableEvents.emit('stage_resized', { innerW, innerH, layout });
   return layout;
+}
+
+let hand = { deg: 0, turnId: null };
+/** Quay kim giữa bàn. Sang lượt mới thì luôn quay xuôi; chỉ đổi người phải đỡ hay đổi cỡ bàn thì đi đường ngắn nhất. */
+function pointHand(ovalEl, from, seat, w, h, turnId) {
+  if (!seat) return;
+  const to = (Math.atan2((seat.y / 100) * h - from.y, (seat.x / 100) * w - from.x) * 180) / Math.PI + 90;
+  let step = (((to - hand.deg) % 360) + 360) % 360;
+  if (step > 180 && (hand.turnId === turnId || step > 350)) step -= 360;
+  hand = { deg: hand.deg + step, turnId };
+  const dial = ovalEl.querySelector('.dial');
+  placeHand(ovalEl, dial, turnId);
+  dial?.style.setProperty('--turn-deg', `${hand.deg.toFixed(1)}deg`);
+  dial?.classList.toggle('is-home', Math.abs(to - 180) < 20 && seat.y > 60); // đang chỉ vào chính mình
+}
+
+/**
+ * Mũi tên đứng giữa khoảng trống từ chồng bài tới ghế đang phải đi và tự co theo khoảng trống đó, nên không bị ghế hay lá bài che.
+ * Đo bằng khung thật trên màn hình. Hẹp quá thì ẩn: ghế đang sáng và cái tên đã đủ báo lượt.
+ */
+function placeHand(ovalEl, dial, turnId) {
+  const target = ovalEl.querySelector('.cap-seat:is(.is-react, .is-turn)') || ovalEl.querySelector(`.cap-seat[data-seat="${CSS.escape(turnId || '')}"]`);
+  const piles = ovalEl.querySelector('.piles');
+  if (!dial || !target || !piles) return;
+  const d = dial.getBoundingClientRect();
+  if (!d.width) return;
+  const c = { x: d.left + d.width / 2, y: d.top + d.height / 2 };
+  const a = piles.getBoundingClientRect();
+  const parts = [...target.querySelectorAll('.cap-stats, .cap-plate, .cap-head, .hp-pips')].map((n) => n.getBoundingClientRect()).filter((r) => r.width);
+  const b = { left: Math.min(...parts.map((r) => r.left)), right: Math.max(...parts.map((r) => r.right)), top: Math.min(...parts.map((r) => r.top)), bottom: Math.max(...parts.map((r) => r.bottom)) };
+  const to = { x: (b.left + b.right) / 2, y: (b.top + b.bottom) / 2 };
+  const len = Math.hypot(to.x - c.x, to.y - c.y) || 1;
+  const ux = (to.x - c.x) / len;
+  const uy = (to.y - c.y) / len;
+  const edge = (r, inside) => { // quãng từ tâm tới lúc ra khỏi khung (inside) hoặc chạm vào khung
+    const tx = ux ? [(r.left - c.x) / ux, (r.right - c.x) / ux].sort((p, q) => p - q) : [-1e9, 1e9];
+    const ty = uy ? [(r.top - c.y) / uy, (r.bottom - c.y) / uy].sort((p, q) => p - q) : [-1e9, 1e9];
+    return inside ? Math.min(tx[1], ty[1]) : Math.max(tx[0], ty[0]);
+  };
+  const near = Math.max(0, edge(a, true)) + 6;
+  const far = edge(b, false) - 6;
+  const room = far - near;
+  const size = Math.max(0, Math.min(54, room * 0.86));
+  dial.style.setProperty('--hand-r', `${Math.round(((near + far) / 2) * (dial.offsetWidth / d.width))}px`);
+  dial.style.setProperty('--hand-size', `${Math.round(size)}px`);
+  dial.classList.toggle('no-hand', size < 17);
 }
 
 let activeResizeObserver = null;
@@ -240,44 +308,32 @@ export function disconnectTableStage() {
 }
 
 /**
- * Patches a player's Avatar & 2D Frame directly inside the live tabletop DOM when
- * `player_avatar_updated` arrives over WebSocket — zero full-table re-render!
+ * Đổi ảnh đại diện của một người ngay trên bàn khi nhận `player_avatar_updated`, không vẽ lại cả bàn.
  */
 export function patchSeatAvatarInDom(payload, resolveAvatarSrc, isCustomAvatar) {
   if (!payload?.playerId) return false;
-  const seatEl = document.querySelector(`.oval-seat[data-seat="${CSS.escape(payload.playerId)}"]`);
+  const seatEl = document.querySelector(`.cap-seat[data-seat="${CSS.escape(payload.playerId)}"]`);
   if (!seatEl) return false;
-
   const img = seatEl.querySelector('img[data-seat-av]');
   if (img && payload.avatarId) {
-    const nextSrc = resolveAvatarSrc(payload.avatarId);
-    img.src = nextSrc;
-    img.classList.toggle('is-custom-av', Boolean(isCustomAvatar(payload.avatarId)));
-    img.classList.toggle('pixel-sprite', !isCustomAvatar(payload.avatarId));
+    img.src = resolveAvatarSrc(payload.avatarId);
+    img.classList.toggle('is-pixel', !isCustomAvatar(payload.avatarId));
   }
-
-  const portrait = seatEl.querySelector('.av-sq-box, .portrait');
-  if (portrait && payload.frameId) {
-    portrait.classList.remove('av-sq-brass', 'av-sq-admiral', 'av-sq-pirate', 'av-sq-kraken', 'frame-2d-brass', 'frame-2d-admiral', 'frame-2d-pirate', 'frame-2d-kraken');
-    const meta = resolveAvatarFrameMeta(payload.frameId);
-    portrait.classList.add(meta.cls);
-    const frameArt = portrait.querySelector('.av-sq-frame-art');
-    if (frameArt && meta.imgUrl) frameArt.src = meta.imgUrl;
-    portrait.classList.add('avatar-synced-flash');
-    setTimeout(() => portrait.classList.remove('avatar-synced-flash'), 650);
+  const plate = seatEl.querySelector('.cap-av');
+  if (plate && payload.frameId) {
+    plate.classList.remove('av-sq-brass', 'av-sq-admiral', 'av-sq-pirate', 'av-sq-kraken');
+    plate.classList.add(resolveAvatarFrameMeta(payload.frameId).cls);
   }
-
-  const nameEl = seatEl.querySelector('.pname');
-  if (nameEl && payload.name && !seatEl.classList.contains('is-me')) {
-    nameEl.textContent = payload.name;
-  }
+  const nameEl = seatEl.querySelector('.cap-player');
+  if (nameEl && payload.name && !seatEl.classList.contains('is-me')) nameEl.textContent = payload.name;
   return true;
 }
 
 export default {
   tableEvents,
   orderPlayersClockwise,
-  computeClockwiseSeatLayout,
+  computeSeatLayout,
+  seatPath,
   resolveAvatarFrameMeta,
   applyLiveTableLayout,
   observeTableStage,

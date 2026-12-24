@@ -1,0 +1,117 @@
+/* Thanh trên và ảnh của mình: chữ hiệu, linh vật, ảnh đại diện, đèn trạng thái, thẻ hiện khi rê chuột.
+   Không vòng vàng quanh ảnh: lúc thường ảnh đứng trần, rê chuột vào thì phía sau hắt sáng vàng. */
+
+/* ---------- Chữ hiệu ---------- */
+.tb-hub-topbar .tb-wordmark-img { height: 50px !important; margin: -4px 0 -7px; filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.55)) !important; }
+/* Dòng phụ bắt đầu sau viên xúc xắc (dấu nặng) để không bị che */
+.tb-hub-topbar .tb-brand-sub { white-space: nowrap; padding-left: 58px; letter-spacing: 0.02em; }
+.rail .rail-brand-wordmark { height: 46px; max-width: 150px; filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.55)); }
+
+/* Máy tính đã có thanh bên, không cần nút ba gạch. Phòng chờ không có thanh bên nên vẫn giữ. */
+@media (min-width: 761px) { .rail ~ * .tb-mobile-menu-btn, .rail ~ .tb-mobile-menu-btn { display: none !important; } }
+
+/* ---------- Linh vật và ảnh của mình ---------- */
+.rail .tb-mascot-crest, .me-face { position: relative; display: grid; place-items: center; }
+.rail .tb-mascot-crest { width: 60px; height: 60px; }
+.rail .tb-mascot-crest img { width: 54px; height: 54px; object-fit: contain; filter: drop-shadow(0 4px 5px rgb(0 0 0 / 0.65)); }
+.rail .tb-mascot-crest::before, .me-face::before {
+  content: ''; position: absolute; inset: -16px; z-index: 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgb(255 214 110 / 0.85), rgb(243 170 50 / 0.42) 42%, transparent 70%);
+  opacity: 0; transform: scale(0.7); transition: opacity 200ms ease, transform 260ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.rail .tb-mascot-crest > *, .me-face > * { position: relative; z-index: 1; }
+.rail .tb-mascot-crest > img, .me-face > img { transition: transform 220ms cubic-bezier(0.2, 0.8, 0.3, 1); }
+.rail-logo:hover .tb-mascot-crest::before, [data-nav='profile']:hover .me-face::before, [data-nav='profile']:focus-visible .me-face::before { opacity: 1; transform: none; }
+.rail-logo:hover .tb-mascot-crest > img, [data-nav='profile']:hover .me-face > img { transform: translateY(-2px) scale(1.05); }
+[data-nav='profile'].active .me-face::before { opacity: 0.6; transform: none; }
+[data-nav='profile']:focus-visible { outline: none; }
+
+.me-face { --me: 54px; width: var(--me); height: var(--me); }
+.me-face > img { width: 100%; height: 100%; border-radius: 13px; object-fit: cover; background: radial-gradient(circle at 45% 30%, #2f4a5e, #101b27 85%); box-shadow: 0 5px 12px rgb(0 0 0 / 0.6); }
+.me-lv { position: absolute; right: -6px; bottom: -6px; z-index: 3 !important; display: grid; place-items: center; min-width: 22px; height: 22px; box-sizing: border-box; padding: 0 5px; border-radius: 7px; background: #17100a; font: 800 12px/1 var(--font-ui); color: #ffe2a0; box-shadow: 0 2px 5px rgb(0 0 0 / 0.7); }
+.tb-tabbar-avatar-corner .me-face { --me: 58px; }
+.rail.expanded .me-lv, .rail.mobile-open .me-lv { display: none; }
+
+/* ---------- Đèn trạng thái: viên ngọc lục bảo, có vòng sáng lan ra khi đang nối máy chủ ---------- */
+.me-live { position: absolute !important; top: -5px; right: -5px; z-index: 2 !important; width: 14px; height: 14px; }
+.me-live::before { content: ''; position: absolute; inset: 1px; border-radius: 3px; transform: rotate(45deg); background: linear-gradient(135deg, #d6ffe9 8%, #4ee6a0 34%, #12a566 66%, #06683f); box-shadow: 0 0 0 2px #17100a, 0 0 10px 2px rgb(52 211 153 / 0.6); }
+.me-live::after { content: ''; position: absolute; inset: 0; border-radius: 4px; border: 2px solid #5ff0b0; transform: rotate(45deg); opacity: 0; animation: me-wave 2.6s cubic-bezier(0.2, 0.6, 0.4, 1) infinite; }
+@keyframes me-wave { 0% { opacity: 0.85; transform: rotate(45deg) scale(0.8); } 60%, 100% { opacity: 0; transform: rotate(45deg) scale(2.3); } }
+.is-offline .me-live::before { background: linear-gradient(135deg, #cfd6de, #6b7683 60%, #434c57); box-shadow: 0 0 0 2px #17100a; }
+.is-offline .me-live::after { animation: none; }
+
+/* ---------- Thẻ hồ sơ mini (features/mini-profile.js). Không viền, chỉ có ánh vàng hắt nhẹ. Tranh nền là --img-mini-profile, mua trong cửa hàng của sảnh ---------- */
+.me-card { display: none; }
+@media (min-width: 761px) and (hover: hover) {
+  .me-card {
+    position: fixed; left: 100px; bottom: 16px; z-index: 90; display: grid; gap: 14px; width: 292px; box-sizing: border-box; padding: 18px; border-radius: 14px;
+    background:
+      radial-gradient(ellipse 90% 70% at 20% 0, rgb(243 200 107 / 0.16), transparent),
+      linear-gradient(rgb(14 17 23 / 0.42), rgb(14 17 23 / 0.86) 46%),
+      var(--img-mini-profile, none) center / cover, var(--pg-ground);
+    box-shadow: 0 18px 44px rgb(0 0 0 / 0.75), 0 0 34px rgb(243 190 90 / 0.16);
+    font: 500 14px/1.45 var(--font-body); color: var(--pg-ink);
+    visibility: hidden; opacity: 0; transform: translateX(-10px); transition: opacity 150ms ease, transform 200ms cubic-bezier(0.2, 0.8, 0.3, 1), visibility 0s 200ms;
+  }
+  .me-card.is-open { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  /* Cầu nối: khoảng hở giữa ảnh và thẻ vẫn tính là đang ở trên thẻ */
+  .me-card::before { content: ''; position: absolute; top: 0; bottom: 0; right: 100%; width: 40px; }
+  .rail.expanded ~ .me-card { left: 258px; }
+}
+.me-card header { display: flex; align-items: center; gap: 14px; }
+.me-card header img { flex: none; width: 68px; height: 68px; border-radius: 14px; object-fit: cover; background: radial-gradient(circle at 45% 30%, #2f4a5e, #101b27 85%); }
+.me-card header span { display: grid; min-width: 0; text-shadow: 0 1px 3px #000; }
+.me-card header b { font: 700 19px/1.35 var(--font-heading); color: var(--pg-title); overflow-wrap: anywhere; }
+.me-card small { font-size: 13px; color: var(--pg-muted); }
+.me-card p { margin: 0; }
+.me-card-time { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px; font-weight: 700; }
+.me-card-time i { flex: 0 0 100%; height: 8px; border-radius: 9px; background: rgb(0 0 0 / 0.5); overflow: hidden; }
+.me-card-time em { display: block; height: 100%; border-radius: 9px; background: linear-gradient(90deg, #c9852c, #ffe08a); }
+.me-card ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0; padding: 0; list-style: none; text-align: center; }
+.me-card li { display: grid; justify-items: center; gap: 1px; }
+.me-card li b { font: 700 15px/1.4 var(--font-ui); font-variant-numeric: tabular-nums; }
+.me-card-go { display: flex; justify-content: space-between; margin: -8px 0; }
+.me-card-go button { padding: 8px 0; border: 0; background: none; color: var(--pg-accent); font: 700 14px/1.45 var(--font-body); cursor: pointer; }
+.me-card-go button:hover { color: var(--pg-title); text-decoration: underline; text-underline-offset: 4px; }
+.me-card-go button:focus-visible { outline: 2px solid var(--pg-accent); outline-offset: 2px; }
+.me-card header span { flex: 1 1 auto; }
+.me-out-link {
+  flex: none;
+  align-self: flex-start;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: -2px -4px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: rgba(206, 190, 162, 0.56);
+  cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+.me-out-link:hover { color: #f58c84; background: rgba(245, 140, 132, 0.12); }
+.me-out-link:focus-visible { outline: 1.5px solid #f58c84; outline-offset: 1px; }
+
+/* Nền thẻ hồ sơ trong cửa hàng và trong thẻ người chơi ở phòng chờ */
+.sp-pv.is-mini-profile { place-items: end start; background: linear-gradient(transparent 40%, rgb(11 15 23 / 0.85)), var(--img-mini-profile) center / cover; }
+.sp-pv.is-mini-profile span { display: flex; align-items: center; gap: 9px; max-width: 100%; box-sizing: border-box; padding: 0 9px 8px; }
+.sp-pv.is-mini-profile img { flex: none; width: 34px; height: 34px; border-radius: 6px; object-fit: cover; box-shadow: 0 0 0 2px #c8954a; }
+.sp-pv.is-mini-profile b { min-width: 0; font: 700 14px/1.3 var(--font-heading); color: var(--pg-title); text-shadow: 0 1px 3px #000; overflow-wrap: anywhere; }
+.sp-grid.is-mini_profile { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.sp-stage .sp-pv.is-mini-profile { min-height: 210px; }
+.sp-stage .sp-pv.is-mini-profile img { width: 62px; height: 62px; }
+.sp-stage .sp-pv.is-mini-profile b { font-size: 20px; }
+
+@media (max-width: 760px) { .tb-hub-topbar .tb-wordmark-img { height: 44px !important; margin: -3px 0 -5px; } }
+@media (prefers-reduced-motion: reduce) { .me-live::after { animation: none; } .me-card, .me-face *, .me-face::before, .tb-mascot-crest * { transition: none !important; } }
+/* ---------- Cấp theo giờ chơi ---------- */
+.rk-play .pg-bar { height: 8px; border-radius: 9px; background: rgb(0 0 0 / 0.5); overflow: hidden; }
+.rk-play { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: baseline; margin-bottom: 14px; }
+.rk-play b { font: 700 25px/1.2 var(--font-heading); color: var(--pg-title); }
+.rk-play > span:not(.pg-bar) { justify-self: end; color: var(--pg-ink); font: 600 14.5px/1.4 var(--font-body); }
+.rk-play .pg-bar, .rk-play small { grid-column: 1 / -1; }
+.rk-play small { color: var(--pg-muted); font: 500 13px/1.4 var(--font-body); }
+.rk-lv { font: 600 13px/1.3 var(--font-ui); color: var(--pg-ink); }
+.rk-record small { display: block; text-align: right; }

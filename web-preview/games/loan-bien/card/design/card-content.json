@@ -1,0 +1,566 @@
+{
+  "version": 1,
+  "revision": 1,
+  "updatedAt": "2026-12-23T01:16:32.577Z",
+  "play": {
+    "quickdraw": {
+      "art": "cards/art/quickdraw.webp"
+    },
+    "dodge": {
+      "art": "cards/art/dodge.webp"
+    },
+    "whiskey": {
+      "art": "cards/art/whiskey.webp"
+    },
+    "rustle": {
+      "art": "cards/art/rustle.webp"
+    },
+    "snatch": {
+      "art": "cards/art/snatch.webp"
+    },
+    "duel": {
+      "art": "cards/art/duel.webp"
+    },
+    "trading_post": {
+      "art": "cards/art/trading_post.webp"
+    },
+    "stampede": {
+      "art": "cards/art/stampede.webp"
+    },
+    "mail_coach": {
+      "art": "cards/art/mail_coach.webp"
+    },
+    "volley_fire": {
+      "art": "cards/art/volley_fire.webp"
+    },
+    "watering_hole": {
+      "art": "cards/art/watering_hole.webp"
+    },
+    "express_line": {
+      "art": "cards/art/express_line.webp"
+    },
+    "stockade": {
+      "art": "cards/art/stockade.webp"
+    },
+    "frontier_six": {
+      "art": "cards/art/frontier_six.webp"
+    },
+    "iron_plate": {
+      "art": "cards/art/iron_plate.webp"
+    },
+    "twin_iron": {
+      "art": "cards/art/twin_iron.webp"
+    },
+    "brass_spyglass": {
+      "art": "cards/art/brass_spyglass.webp"
+    },
+    "powder_keg": {
+      "art": "cards/art/powder_keg.webp"
+    },
+    "saddle_horse": {
+      "art": "cards/art/saddle_horse.webp"
+    },
+    "long_repeater": {
+      "art": "cards/art/long_repeater.webp"
+    },
+    "cavalry_carbine": {
+      "art": "cards/art/cavalry_carbine.webp"
+    },
+    "buffalo_rifle": {
+      "art": "cards/art/buffalo_rifle.webp"
+    },
+    "dc_quickdraw": {
+      "art": "cards/art/quickdraw.webp",
+      "borrowed": true
+    },
+    "dc_dodge": {
+      "art": "cards/art/dodge.webp",
+      "borrowed": true
+    },
+    "dc_sidestep": {
+      "art": "cards/art/dodge.webp",
+      "borrowed": true
+    },
+    "dc_punch": {
+      "art": "cards/art/quickdraw.webp",
+      "borrowed": true
+    },
+    "dc_springfield": {
+      "art": "cards/art/long_repeater.webp",
+      "borrowed": true
+    },
+    "dc_brawl": {
+      "art": "cards/art/rustle.webp",
+      "borrowed": true
+    },
+    "dc_tequila": {
+      "art": "cards/art/whiskey.webp",
+      "borrowed": true
+    },
+    "dc_rag_time": {
+      "art": "cards/art/snatch.webp",
+      "borrowed": true
+    },
+    "dc_hideout": {
+      "art": "cards/art/saddle_horse.webp",
+      "borrowed": true
+    },
+    "dc_silver_plate": {
+      "art": "cards/art/iron_plate.webp",
+      "borrowed": true
+    },
+    "dc_bible": {
+      "art": "cards/art/dodge.webp",
+      "borrowed": true
+    },
+    "dc_canteen": {
+      "art": "cards/art/whiskey.webp",
+      "borrowed": true
+    },
+    "dc_derringer": {
+      "art": "cards/art/quickdraw.webp",
+      "borrowed": true
+    },
+    "dc_howitzer": {
+      "art": "cards/art/volley_fire.webp",
+      "borrowed": true
+    },
+    "dc_knife": {
+      "art": "cards/art/duel.webp",
+      "borrowed": true
+    },
+    "dc_pepperbox": {
+      "art": "cards/art/frontier_six.webp",
+      "borrowed": true
+    },
+    "dc_pony_express": {
+      "art": "cards/art/express_line.webp",
+      "borrowed": true
+    },
+    "dc_sombrero": {
+      "art": "cards/art/dodge.webp",
+      "borrowed": true
+    },
+    "dc_iron_shield": {
+      "art": "cards/art/iron_plate.webp",
+      "borrowed": true
+    },
+    "dc_buffalo_bill": {
+      "art": "cards/art/buffalo_rifle.webp",
+      "borrowed": true
+    },
+    "dc_conestoga": {
+      "art": "cards/art/snatch.webp",
+      "borrowed": true
+    },
+    "dc_can_can": {
+      "art": "cards/art/rustle.webp",
+      "borrowed": true
+    },
+    "dc_ten_gallon": {
+      "art": "cards/art/dodge.webp",
+      "borrowed": true
+    },
+    "vos_aim": {
+      "art": "cards/art/quickdraw.webp",
+      "borrowed": true
+    },
+    "vos_backfire": {
+      "art": "cards/art/dodge.webp",
+      "borrowed": true
+    },
+    "vos_bandidos": {
+      "art": "cards/art/stampede.webp",
+      "borrowed": true
+    },
+    "vos_escape": {
+      "art": "cards/art/dodge.webp",
+      "borrowed": true
+    },
+    "vos_fanning": {
+      "art": "cards/art/twin_iron.webp",
+      "borrowed": true
+    },
+    "vos_last_call": {
+      "art": "cards/art/whiskey.webp",
+      "borrowed": true
+    },
+    "vos_poker": {
+      "art": "cards/art/trading_post.webp",
+      "borrowed": true
+    },
+    "vos_saved": {
+      "art": "cards/art/dodge.webp",
+      "borrowed": true
+    },
+    "vos_tornado": {
+      "art": "cards/art/stampede.webp",
+      "borrowed": true
+    },
+    "vos_bounty": {
+      "art": "cards/art/snatch.webp",
+      "borrowed": true
+    },
+    "vos_ghost": {
+      "art": "cards/art/powder_keg.webp",
+      "borrowed": true
+    },
+    "vos_lemat": {
+      "art": "cards/art/frontier_six.webp",
+      "borrowed": true
+    },
+    "vos_rattlesnake": {
+      "art": "cards/art/powder_keg.webp",
+      "borrowed": true
+    },
+    "vos_shotgun": {
+      "art": "cards/art/cavalry_carbine.webp",
+      "borrowed": true
+    },
+    "gr_shop_sample": {
+      "art": "cards/art/trading_post.webp",
+      "borrowed": true
+    },
+    "aad_dangerous_orange": {
+      "art": "cards/art/powder_keg.webp",
+      "borrowed": true
+    },
+    "aad_new_brown": {
+      "art": "cards/art/quickdraw.webp",
+      "borrowed": true
+    },
+    "gtr_cards": {
+      "art": "cards/art/express_line.webp",
+      "borrowed": true
+    }
+  },
+  "captain": {
+    "base_iron_bart": {
+      "art": "characters/base_iron_bart.webp"
+    },
+    "base_ace_jack": {
+      "art": "characters/base_ace_jack.webp"
+    },
+    "base_twin_janet": {
+      "art": "characters/base_twin_janet.webp"
+    },
+    "base_dust_stranger": {
+      "art": "characters/base_dust_stranger.webp"
+    },
+    "base_pickpocket_jesse": {
+      "art": "characters/base_pickpocket_jesse.webp"
+    },
+    "base_ironclad_jules": {
+      "art": "characters/base_ironclad_jules.webp"
+    },
+    "base_sharp_carl": {
+      "art": "characters/base_sharp_carl.webp"
+    },
+    "base_lucky_earl": {
+      "art": "characters/base_lucky_earl.webp"
+    },
+    "base_ghost_paul": {
+      "art": "characters/base_ghost_paul.webp"
+    },
+    "base_vulture_pedro": {
+      "art": "characters/base_vulture_pedro.webp"
+    },
+    "base_hawk_rose": {
+      "art": "characters/base_hawk_rose.webp"
+    },
+    "base_doc_sid": {
+      "art": "characters/base_doc_sid.webp"
+    },
+    "base_heavy_slab": {
+      "art": "characters/base_heavy_slab.webp"
+    },
+    "base_empty_suzy": {
+      "art": "characters/base_empty_suzy.webp"
+    },
+    "base_crow_sam": {
+      "art": "characters/base_crow_sam.webp"
+    },
+    "base_wild_willy": {
+      "art": "characters/base_wild_willy.webp"
+    },
+    "dc_canyon_kid": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "dc_bella_dusk": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "dc_blank_bill": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "dc_gambler_chuck": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "dc_doc_holiday": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "dc_mirage_elena": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "dc_gravedigger_greg": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "dc_tracker_herb": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "dc_merchant_jose": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "dc_steady_molly": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "dc_scout_pat": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "dc_nimble_pete": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "dc_hoarder_sean": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "dc_brawler_joe": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "dc_mirror_vera": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "wws_colossus": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "wws_flint_west": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "wws_looter_gary": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "wws_mask_greg": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "wws_iron_pain": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "wws_lee_swift": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "wws_undying_terry": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "wws_barber_youl": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "gr_lucky_bell": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "gr_dutch_gold": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "gr_jacky_gold": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "gr_josh_shop": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "gr_madam_y": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "gr_luzena": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "gr_raddie_s": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "gr_simeon_p": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "vos_black_rose": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "vos_colorado_b": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "vos_burst_spot": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "vos_evelyn_s": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "vos_henry_b": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "vos_lemon_jim": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "vos_mick_d": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "vos_tuco_f": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "aad_al_p": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "aad_bass_g": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "aad_crimson_mary": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "aad_frankie_c": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "aad_julie_c": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "aad_mex_kid": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "aad_ms_abigail": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "aad_red_ringo": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "gtr_benny_b": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "gtr_evan_b": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "gtr_jimmy_t": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "gtr_manuelita": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "gtr_sancho": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "gtr_sgt_blaze": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "gtr_shade_o": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "gtr_zippy_roy": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "pro_annie_v": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "pro_claus": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "pro_emiliano": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "pro_johnny_k": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    },
+    "pro_uncle_will": {
+      "art": "roles/role_marshal.webp",
+      "borrowed": true
+    }
+  },
+  "role": {
+    "marshal": {
+      "name": "Đô Đốc",
+      "shortName": "Đô Đốc",
+      "badge": "CÔNG KHAI · +1 MÁU",
+      "short": "Lộ vai từ đầu (+1 máu). Thắng khi đánh chìm toàn bộ Hải Tặc & Đánh Thuê.",
+      "full": "Đô Đốc lộ diện ngay từ đầu, đi lượt 1 và nhận +1 máu tối đa (tướng 3 máu thành 4 máu, tướng 4 máu thành 5 máu). Nếu Đô Đốc tự tay hạ Sĩ Quan sẽ bị phạt bỏ toàn bộ bài trên tay và trang bị trước mặt.",
+      "art": "roles/role_marshal.webp"
+    },
+    "deputy": {
+      "name": "Sĩ Quan",
+      "shortName": "Sĩ Quan",
+      "badge": "ẨN VAI · HẢI QUÂN",
+      "short": "Bảo vệ Đô Đốc từ trong bóng tối. Cùng phe Hải Quân thắng khi diệt sạch địch.",
+      "full": "Sĩ Quan (Phó Đô Đốc) hỗ trợ Đô Đốc từ trong bóng tối. Dù Sĩ Quan đã bị đánh chìm, vẫn giành chiến thắng chung nếu Đô Đốc sống sót và loại sạch Hải Tặc cùng Lính Đánh Thuê.",
+      "art": "roles/role_deputy.webp"
+    },
+    "bandit": {
+      "name": "Hải Tặc",
+      "shortName": "Hải Tặc",
+      "badge": "ẨN VAI · TRUY SÁT",
+      "short": "Đánh chìm chiến hạm của Đô Đốc! Ai hạ Hải Tặc đều được thưởng rút 3 lá.",
+      "full": "Băng Hải Tặc phối hợp hạ gục Đô Đốc càng nhanh càng tốt. Bất kỳ người chơi nào (kể cả Hải Tặc khác) kết liễu 1 Hải Tặc đều lập tức được rút thưởng 3 lá bài.",
+      "art": "roles/role_bandit.webp"
+    },
+    "drifter": {
+      "name": "Lính Đánh Thuê",
+      "shortName": "Đánh Thuê",
+      "badge": "ẨN VAI · ĐỘC HÀNH",
+      "short": "Loại hết Hải Tặc & Sĩ Quan trước, rồi tự tay hạ Đô Đốc để sống sót cuối cùng.",
+      "full": "Vai trò cân não nhất của Loạn Biển: vừa phải bảo vệ Đô Đốc không chết quá sớm trước Hải Tặc, vừa phải âm thầm dọn sạch cả 2 phe để đấu tay đôi kết liễu Đô Đốc ở cuối trận.",
+      "art": "roles/role_drifter.webp"
+    }
+  },
+  "back": {
+    "deck_back": {
+      "art": "cards/art/deck_back.webp"
+    }
+  }
+}

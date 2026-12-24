@@ -11,6 +11,7 @@
 
 :root {
   --font-display: "Fraunces", "Playfair Display", Georgia, serif;
+  --font-carved: "Alegreya SC", "Philosopher", Georgia, serif; /* tên màn và tên tầng tủ, đi với .pg-carve */
   --font-heading: "Philosopher", "Signika", "Be Vietnam Pro", serif;
   --font-ui: "Plus Jakarta Sans", "Be Vietnam Pro", system-ui, sans-serif;
   --font-body: "Be Vietnam Pro", system-ui, sans-serif;
@@ -30,7 +31,6 @@ body {
 .txt-carved-wood,
 .tb-board-head h3,
 .tb-modal-head h3,
-.settings-head h2,
 .pop-head h3 {
   font-family: var(--font-heading) !important;
   font-weight: 700 !important;
@@ -47,10 +47,8 @@ body {
 
 /* === Burnished Engraved Gold Title (for Game Titles & Major Headings — Zero Diacritic Clip!) === */
 .txt-engraved-gold,
-.tb-shelf-head h2,
 .tb-game-hero-meta h1,
 .tb-game-header-title,
-.hub-hero-copy h2,
 .auth-prompt-title {
   font-family: var(--font-heading) !important;
   font-weight: 700 !important;
@@ -84,10 +82,7 @@ body {
 .tb-shop-meta h4,
 .tb-mini-game-card b,
 .pirate-seat-name,
-.gci-top b,
-.lb-card .card-name,
-.lb-card-name,
-.oval-seat .pname {
+.lb-card-name {
   font-family: var(--font-heading) !important;
   font-weight: 700 !important;
   letter-spacing: 0.2px;
@@ -100,26 +95,19 @@ body {
 .tb-btn-crimson,
 .btn,
 .rail-btn,
-.tb-wallet-pill,
-.tb-cat-pill,
-.tb-sliding-track > button {
+.tb-wallet-pill {
   font-family: var(--font-ui) !important;
 }
 
 /* === Tier 4: Compact Card Explanations & Helper Captions (Smaller, Calm, Easy to Scan) === */
 .txt-caption,
-.tb-hero-desc,
 .tb-room-sub,
 .tb-empty-rooms p,
 .tb-shop-meta p,
 .tb-mini-game-card small,
 .pirate-seat-sub,
 .auth-prompt-sub,
-.settings-desc,
-.gci-desc,
-.gch-ability,
-.lb-card-desc,
-.lb-card .card-sub {
+.lb-card-desc {
   font-family: var(--font-body) !important;
   font-size: var(--type-caption) !important;
   font-weight: 500 !important;

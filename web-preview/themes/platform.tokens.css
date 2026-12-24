@@ -70,6 +70,8 @@
   --img-ui-cabinet-beam: url('/assets/platform/hub/ui_cabinet_shelf_beam.webp?v=20261222y');
   --img-bar-wood-beam: url('/assets/platform/hub/buttons/ui_bar_wood_beam.webp?v=20261222y');
   --img-btn-collapse: url('/assets/platform/hub/buttons/ui_btn_collapse_chevron.webp?v=20261222y');
+  --img-btn-rail-expand: url('/assets/platform/hub/buttons/ui_btn_rail_expand.webp?v=20270116c');
+  --img-btn-rail-collapse: url('/assets/platform/hub/buttons/ui_btn_rail_collapse.webp?v=20270116c');
   --img-btn-plus-invite: url('/assets/platform/hub/buttons/ui_btn_plus_invite.webp?v=20261222y');
   --img-seat-host-plate: url('/assets/platform/hub/buttons/ui_seat_host_plate.webp?v=20261222y');
   --img-mobile-dock-wood: url('/assets/platform/hub/buttons/ui_mobile_dock_wood.webp?v=20261223o');
@@ -78,22 +80,50 @@
   --img-sidebar-wood-plank: url('/assets/platform/hub/buttons/ui_sidebar_wood_plank.webp?v=20261223p');
   --img-sidebar-brass-rail: url('/assets/platform/hub/buttons/ui_sidebar_brass_rail.webp?v=20261223p');
   --img-mascot-crest-frame: url('/assets/platform/hub/buttons/ui_mascot_crest_frame.webp?v=20261223u');
+  --img-mic-on: url('/assets/platform/icons/mic_on.png?v=20270127a');
+  --img-mic-off: url('/assets/platform/icons/mic_off.png?v=20270127a');
+  --img-info-seal: url('/assets/platform/icons/info_seal.webp?v=20270127a');
   --img-btn-close-x: url('/assets/platform/hub/buttons/ui_btn_close_x.webp?v=20261223u');
   --img-ui-frame-hero: url('/assets/platform/hub/ui_frame_hero_9s.webp?v=20261222i');
   --img-ui-panel-brass: url('/assets/platform/hub/ui_panel_brass_9s.webp?v=20261222m');
+
+  /* Chất liệu của bộ khung chung, chọn trong Studio (Bộ khung giao diện). Mỗi dòng là một giá trị border-image. */
+  /* Nhịp bố cục chung: màn mới chỉ dùng các bước này, xem mục Bố cục trong docs/DESIGN_AND_ANIMATION_MEMORY.md */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px;
+  --radius-s: 6px; --radius-m: 9px; --radius-l: 12px;
+  --tap: 44px; /* cạnh nhỏ nhất của thứ bấm được */
+  --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px); --safe-l: env(safe-area-inset-left, 0px); --safe-r: env(safe-area-inset-right, 0px);
+  --mat-frame-walnut: var(--img-ui-frame-hero) 96 / 22px stretch;
+  --mat-frame-cabinet: var(--img-ui-cabinet-frame) 118 / 20px stretch;
+  --mat-frame-brass: var(--img-ui-panel-brass) 94 / 14px stretch;
+  --mat-frame-none: none;
+  --mat-head-walnut: linear-gradient(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.46)), var(--img-hub-walnut-grain) center / cover;
+  --mat-head-none: none;
+  --mat-beam-wood: var(--img-ui-cabinet-beam) 32 76 32 76 fill / 7px 16px stretch;
+  --mat-beam-none: none;
+  --mat-title-gold: linear-gradient(#ffe6a8 20%, #f0bd62 46%, #c27c2c 62%, #eab254 82%);
+  --mat-title-ivory: linear-gradient(#fffaf0 20%, #f3dfb4 46%, #c9a062 62%, #f0d9a8 82%);
+  --mat-title-silver: linear-gradient(#f7fbff 20%, #c3d2e6 46%, #7f93b0 62%, #cbd8ea 82%);
+  --pg-carve-edge: #4a1c0a;
+  --mat-btn-gold: var(--img-btn-start-gold) 46 82 46 82 fill / 9px 16px stretch;
+  --mat-btn-teal: var(--img-btn-invite-teal) 46 82 46 82 fill / 9px 16px stretch;
+  --mat-btn-steel: var(--img-btn-slate-steel) 46 82 46 82 fill / 9px 16px stretch;
+  --mat-btn-crimson: var(--img-btn-leave-crimson) 46 82 46 82 fill / 9px 16px stretch;
+  --mat-btn-wood: var(--img-nav-tab-idle) 44 52 44 52 fill / 10px 12px stretch;
+  /* Bảng gỗ góc vát: thẻ đếm, số xu, nhãn nhỏ. Thay cho mọi khung bo tròn kiểu viên thuốc. */
+  --mat-plate: var(--img-seat-host-plate) 54 82 54 82 fill / 8px 12px stretch;
+  --mat-tile: var(--img-nav-tab-idle) 44 52 44 52 fill / 12px 14px stretch;
+  --mat-tile-on: var(--img-nav-tab-active) 44 52 44 52 fill / 12px 14px stretch;
+  --mat-card: var(--img-quick-secondary) 44 48 44 48 fill / 11px 12px stretch;
+  --mat-card-wood: var(--img-quick-primary) 48 54 48 54 fill / 12px 13px stretch;
   --img-av-frame-brass: url('/assets/platform/hub/frames/av_frame_brass.webp?v=20261222r');
   --img-av-frame-admiral: url('/assets/platform/hub/frames/av_frame_admiral.webp?v=20261222r');
   --img-prof-banner: url('/assets/platform/hub/prof_banner_tex.png?v=20261222d');
+  --img-hub-table-scene: url('/assets/platform/hub/scene_game_table.webp');
   --img-prof-banner-luxury: url('/assets/platform/hub/profile_banner_tavern_luxury.webp?v=20261223v');
-  --img-hub-daily: url('/assets/platform/hub/hub_frame_daily.webp?v=20261222d');
-  --img-hub-rank: url('/assets/platform/hub/hub_frame_rank.webp?v=20261222d');
-  --img-hub-friends: url('/assets/platform/hub/hub_frame_friends.webp?v=20261222d');
-  --img-guide-bai-thu: url('/assets/platform/guides/guide_bg_bai_thu.webp?v=20261222d');
-  --img-guide-ban-tau: url('/assets/platform/guides/guide_bg_ban_tau.webp?v=20261222d');
-  --img-guide-co-ty-phu: url('/assets/platform/guides/guide_bg_co_ty_phu.webp?v=20261222d');
-  --img-guide-dao-chinh: url('/assets/platform/guides/guide_bg_dao_chinh.webp?v=20261222d');
-  --img-guide-hoa-thanh: url('/assets/platform/guides/guide_bg_hoa_thanh.webp?v=20261222d');
-  --img-guide-ma-soi: url('/assets/platform/guides/guide_bg_ma_soi.webp?v=20261222d');
-  --img-guide-meo-no: url('/assets/platform/guides/guide_bg_meo_no.webp?v=20261222d');
-  --img-guide-noi-tu: url('/assets/platform/guides/guide_bg_noi_tu.webp?v=20261222d');
+  /* Ảnh đầu trang của từng màn phụ */
+  --img-page-missions: url('/assets/platform/hub/profile_banner_tavern_luxury.webp?v=20261223v');
+  --img-page-guide: url('/assets/platform/guides/guide_banner_loan_bien.webp?v=20261224c');
+  --img-page-friends: url('/assets/platform/hub/hub_bg_desktop.webp?v=20261222f');
+  --img-page-friends-at: 50% 12%;
 }

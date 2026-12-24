@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Xem trước bộ khung</title>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Philosopher:wght@700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/game/themes/platform.tokens.css" />
+  <link rel="stylesheet" href="/game/themes/typography.tokens.css" />
+  <link rel="stylesheet" href="/game/themes/pages.css" />
+  <style>body { margin: 0; padding: 12px; background: var(--pg-ground); } .pg-name { display: block !important; }</style>
+</head>
+<body>
+  <script type="module">
+    // Dùng đúng các mảnh giao diện của game, nên thứ thấy ở đây là thứ người chơi sẽ thấy
+    import { avatar, button, cabinet, coins, icon, page, panel, progress, row, tabs } from '/game/features/page-kit.js';
+    const face = '/assets/games/loan-bien/characters/base_wild_willy.webp';
+    document.body.innerHTML = page({
+      name: 'Tên màn', art: 'missions', lead: 'Một dòng giới thiệu ngắn.',
+      body: `
+        ${tabs([['a', 'Đang chọn'], ['b', 'Mục khác']], 'a', () => ({}))}
+        ${cabinet([panel({ title: 'Việc hôm nay', count: 2, unit: 'việc', body: `<div class="pg-list">
+          ${row({ lead: icon('swords', 34), title: 'Chơi 1 trận', extra: progress(1, 1), actions: button('', { kind: 'main', html: `Nhận ${coins(80)}` }) })}
+          ${row({ lead: icon('rank', 34), title: 'Chơi 3 trận', extra: progress(1, 3), actions: coins(180) })}</div>` }),
+        panel({ title: 'Bạn bè', count: 1, unit: 'người', body: `<div class="pg-list">${row({ lead: avatar(face, { status: 'online' }), title: 'Thuyền viên', sub: 'Trực tuyến', actions: button('Mời', { kind: 'chip' }) + button('Xóa', { kind: 'danger' }) })}</div>
+          <input class="pg-input" placeholder="Tên hoặc @username" />${button('Nút phụ', { kind: 'wide' })}` })])}`,
+    });
+    window.setVars = (vars) => { for (const [k, v] of Object.entries(vars)) document.documentElement.style.setProperty(k, v); };
+    parent.document.querySelector('.cf-preview iframe')?.dispatchEvent(new Event('load'));
+  </script>
+</body>
+</html>

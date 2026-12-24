@@ -4,8 +4,8 @@
  * (loạn biển, ma sói, bài thú...) mà không làm lẫn style giữa các game.
  */
 
-import { ASSET_VERSION } from '../assets-registry.js';
-import { applyGameSkins, clearActiveSkins } from './skin-engine.js';
+import { ASSET_VERSION } from '../assets-registry.js?v=20270127a';
+import { applyGameSkins, clearActiveSkins } from './skin-engine.js?v=20270127a';
 
 export const GAME_THEMES = {
   'loan-bien': {
