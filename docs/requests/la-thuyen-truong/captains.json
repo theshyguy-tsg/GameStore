@@ -1,0 +1,306 @@
+{
+ "version": 1,
+ "note": "Dữ liệu cho bộ lá thuyền trưởng. Tên, máu, kỹ năng, giới tính luôn đọc từ characters.json, không chép vào đây.",
+ "backgrounds": {
+  "fortress": {
+   "classic": "stone sea fortress with a tall square tower, broken clouds",
+   "gothic": "ruined black castle spires under scratched storm clouds, no banners"
+  },
+  "harbor": {
+   "classic": "old wooden harbor, masts and rope, low houses",
+   "gothic": "dead harbor with black masts and red lanterns in fog"
+  },
+  "rampart": {
+   "classic": "misty coastal rampart with worn battlements",
+   "gothic": "battlements swallowed by dark mist, ravens, ragged red pennant"
+  },
+  "ship_deck": {
+   "classic": "quarterdeck of a wooden ship, rigging and folded sails",
+   "gothic": "black ship deck, shredded sails, crimson sky gap"
+  },
+  "tavern": {
+   "classic": "dim sailor tavern, beams, barrels, candle glow",
+   "gothic": "candlelit crypt tavern, iron chandeliers, red drapes"
+  },
+  "lighthouse": {
+   "classic": "stone lighthouse on a cliff, distant sea",
+   "gothic": "broken lighthouse with a red beam in black clouds"
+  },
+  "shipyard": {
+   "classic": "timber shipyard, ribs of a hull, stacked cannonballs",
+   "gothic": "skeletal hull like a ribcage, forge embers, black smoke"
+  },
+  "sea_cave": {
+   "classic": "sea cave opening with soft light on wet rock",
+   "gothic": "cavern of black crystal and silver water, thin red light"
+  },
+  "wreck_beach": {
+   "classic": "beach with half buried shipwreck and driftwood",
+   "gothic": "graveyard of ships, crooked anchors as crosses, red dusk line"
+  },
+  "stormy_sea": {
+   "classic": "rolling sea under heavy sepia storm clouds",
+   "gothic": "black waves, silver lightning, blood-red moon behind clouds"
+  }
+ },
+ "captains": [
+  {
+   "id": "base_iron_bart",
+   "background": "fortress",
+   "classic": "Rugged bearded medieval pirate ironclad bruiser (mid 40s), dark bandana headscarf, scarred weathered face, thick trimmed dark beard, steadfast stoic grit, heavy riveted bronze-iron pauldron over dark slate naval coat, thick leather cross-belt, wooden shield rim slung behind shoulder.",
+   "gothic": "blackened cracked plate pauldron, soot-dark coat, scarred pale face, torn crimson sash"
+  },
+  {
+   "id": "base_ace_jack",
+   "background": "harbor",
+   "classic": "Charismatic pirate card-sharper captain (early 30s), weathered leather tricorn hat, warm knowing half-smile, crinkled crow's feet, dusty slate-blue coat over brown leather vest and brass buckle strap, gloved hand holding a single antique parchment playing card near his chest.",
+   "gothic": "black tricorn with a silver spade pin, ash-grey coat, the held playing card burning at one corner with a dull red ember"
+  },
+  {
+   "id": "base_twin_janet",
+   "background": "ship_deck",
+   "classic": "Fierce, agile female twin-gunner captain (late 20s), chestnut hair tied back with a worn ribbon, stray windblown locks, focused razor-sharp eyes, worn leather captain coat with double bandolier straps, holding a pair of antique flintlock pistols crossed lightly at chest height.",
+   "gothic": "twin black-iron flintlocks with silver engraving, crimson ribbon in her hair, thorn-stitched leather coat"
+  },
+  {
+   "id": "base_dust_stranger",
+   "background": "rampart",
+   "classic": "Mysterious alluring sea-mist rogue captain (late 20s), dark wavy hair under a frayed dark-teal hooded cloak with antique bronze clasp, embroidered navy-and-brown leather corset coat, subtle enigmatic half-smile, swirling sea fog along harbor ramparts.",
+   "gothic": "shredded black hood, pale skin, silver spider-shaped clasp, dark red mist curling around her shoulders"
+  },
+  {
+   "id": "base_pickpocket_jesse",
+   "background": "tavern",
+   "classic": "Rakish charismatic young street-pickpocket pirate (mid 20s), messy dark hair, light cheekbone scar, crooked genuine half-grin, watchful witty eyes, worn layered leather coat with fingerless gloves casually turning an antique coin between his fingers.",
+   "gothic": "black leather coat with many hidden silver hooks, a blood-red gem in place of the coin, sly half-shadowed face"
+  },
+  {
+   "id": "base_ironclad_jules",
+   "background": "fortress",
+   "classic": "Veteran armored ship-defender captain (late 40s), iron-gray short beard and temples, deep determined eyes, battered steel-and-bronze breastplate with riveted shoulder plates over thick naval gambeson, resting hand on a heavy iron ship shield emblem.",
+   "gothic": "full black gothic breastplate with scratched silver ridges, dented tower shield, crimson cloth under the plates"
+  },
+  {
+   "id": "base_sharp_carl",
+   "background": "lighthouse",
+   "classic": "Keen-eyed seasoned navigator and tactician (late 30s), swept-back dark hair, thoughtful calculating gaze, fine beard stubble, weathered officer coat with brass buttons and leather satchel strap, holding an antique brass compass/sextant and rolled nautical chart.",
+   "gothic": "black officer coat, compass with a red glass needle, chart inked in blood red, silver monocle"
+  },
+  {
+   "id": "base_lucky_earl",
+   "background": "tavern",
+   "classic": "Charming bold female fortune-hunter captain (mid 20s), warm curly auburn hair under a jaunty tilted bicorne/beret with brass pin, bright lively eyes, playful confident smile, velvet-trimmed brown leather coat with gold-coin pendant and holding aged bone dice or lucky coin.",
+   "gothic": "black velvet coat, silver skull coin pendant, carved bone dice with red pips, daring smile"
+  },
+  {
+   "id": "base_ghost_paul",
+   "background": "stormy_sea",
+   "classic": "Eerie spectral veteran admiral (50s), gaunt aristocratic weathered face, pale haunting hollow-eyed gaze, silver-white mustache and hair beneath a battered antique admiral hat, salt-stained tattered long coat draped in drifting fog.",
+   "gothic": "skeletal silver epaulettes, hollow eyes with a faint cold glint, coat dissolving into black smoke at the edges"
+  },
+  {
+   "id": "base_vulture_pedro",
+   "background": "wreck_beach",
+   "classic": "Cunning weathered sea-scavenger (late 30s), angular sharp features, sly observant eyes, patchy dark beard, layered tattered hooded coat draped with scavenged rope, brass trinkets, hooked satchel pouches, and salvaged iron clasps.",
+   "gothic": "collar of black vulture feathers, silver beak-shaped clasp, crimson rag bandages on both hands"
+  },
+  {
+   "id": "base_hawk_rose",
+   "background": "lighthouse",
+   "classic": "Sharp-eyed female marksman captain (late 20s), dark braided hair resting over one shoulder, calm steady sniper gaze with slight squint, weathered green-slate leather jerkin, brass spyglass or long antique flintlock rifle resting against her shoulder.",
+   "gothic": "black long rifle with a silver hawk head, feathered shoulder mantle, one crimson hawk feather in her braid"
+  },
+  {
+   "id": "base_doc_sid",
+   "background": "ship_deck",
+   "classic": "Compassionate exhausted ship surgeon (early 40s), gentle weary eyes behind subtle antique brass spectacles, tousled graying brown hair, rolled-sleeve linen shirt beneath worn dark leather apron coat strapped with glass tonic vials and rolled bandages.",
+   "gothic": "dark plague-doctor cape with the mask hanging at the neck, silver syringe case, vials of red tonic"
+  },
+  {
+   "id": "base_heavy_slab",
+   "background": "shipyard",
+   "classic": "Massive broad-shouldered master gunner (late 30s), soot-smudged weathered face, shaved head or knotted headscarf, intense fierce grit, heavy scorched leather artillery vest over bare forearms, brass powder horn slung across chest beside a cannonball/matchcord.",
+   "gothic": "scorched black iron gorget, chains across the chest, glowing red match cord, ash on bare arms"
+  },
+  {
+   "id": "base_empty_suzy",
+   "background": "rampart",
+   "classic": "Swift graceful female duelist courier (mid 20s), windblown dark shoulder-length hair, alert fearless eyes, warm natural expression, tailored weathered leather vest over loose ivory shirt, dark scarf fluttering slightly behind her neck, slim belt dagger.",
+   "gothic": "black duelist jacket with silver piping, crimson scarf, thin blackened rapier"
+  },
+  {
+   "id": "base_crow_sam",
+   "background": "fortress",
+   "classic": "Commanding cold raven-captain (late 20s), long dark hair under a weathered spiked leather hood, sleepless haunting determined eyes, dark crow feathers layered over wrought-iron reinforced armor with crimson wax-seal ribbon.",
+   "gothic": "raven-feather mantle, spiked iron hood, crimson wax seal and ribbon, frayed black wings of cloth"
+  },
+  {
+   "id": "base_wild_willy",
+   "background": "stormy_sea",
+   "classic": "Wild unhinged gunpowder buccaneer (early 30s), chaotic windblown dark hair, intense wide-awake eyes with fierce manic grin, soot streaks on cheek, tattered dark coat overflowing with crossed leather bandoliers and flintlock pistols.",
+   "gothic": "bandoliers of black powder flasks, singed coat, red sparks near his hands, wide feverish eyes"
+  },
+  {
+   "id": "dc_canyon_kid",
+   "background": "sea_cave",
+   "classic": "Nimble female reef diver captain (early 20s), sun-bleached wavy brown hair with small coral beads, freckled tanned face, bright curious eyes, faded teal neckerchief, light canvas vest over a rolled linen shirt, forearm guard made of polished red coral and bronze.",
+   "gothic": "black coral crown pieces in her hair, silver scale vest, deep red coral growing over one shoulder plate"
+  },
+  {
+   "id": "dc_bella_dusk",
+   "background": "harbor",
+   "classic": "Poised commanding female captain (mid 30s), deep auburn hair pinned under a wide-brimmed plum felt hat, heavy-lidded confident eyes, dusk-purple waistcoat with bronze buttons, raised gloved hand holding a shuttered brass lantern that throws low sunset light.",
+   "gothic": "black wide-brimmed hat with a torn veil, dead silver lantern leaking red light, obsidian brooch"
+  },
+  {
+   "id": "dc_blank_bill",
+   "background": "wreck_beach",
+   "classic": "Hard-bitten male survivor captain (early 50s), long scar crossing brow and cheek, crooked broken nose, grey-streaked stubble, patched faded sailcloth coat, bandaged forearm, calm stubborn smile of someone who refuses to die.",
+   "gothic": "silver stitches along the scar, black sailcloth coat held by iron staples, crimson-stained bandages"
+  },
+  {
+   "id": "dc_gambler_chuck",
+   "background": "tavern",
+   "classic": "Reckless male gambler captain (late 30s), curled moustache, wide feathered hat pushed back, burgundy brocade vest worn thin at the seams, one hand pushing a stack of old coins forward, cocky grin with worried eyes.",
+   "gothic": "black brocade vest, silver revolver-shaped tie pin, coins stamped with skulls, a red thread wound around his fingers"
+  },
+  {
+   "id": "dc_doc_holiday",
+   "background": "ship_deck",
+   "classic": "Lean elegant male duelist-doctor captain (late 40s), hollow cheeks, trimmed grey goatee, high-collared cream coat faded to bone, polished iron hook replacing the left hand, small green medicine bottle in the right.",
+   "gothic": "barbed silver hook, black high-collared coat, bottle of dark red liquid, pale feverish skin"
+  },
+  {
+   "id": "dc_mirage_elena",
+   "background": "sea_cave",
+   "classic": "Enigmatic female illusionist captain (late 20s), black hair in a loose crown braid, half of her face behind a sheer indigo veil, layered violet travelling coat, fan of old playing cards spread in one hand, a second faint outline of her silhouette in the mist.",
+   "gothic": "black lace veil, silver half mask, cards edged in blood red, broken mirror shards floating close to her"
+  },
+  {
+   "id": "dc_gravedigger_greg",
+   "background": "wreck_beach",
+   "classic": "Quiet male salvage captain (late 50s), long grey beard tied with cord, deep-set kind eyes, moss-green oilskin coat, coil of thick rope over one shoulder and a rusted grappling hook in his hands.",
+   "gothic": "blackened grappling hook with silver chains, hooded oilskin like a gravedigger, small red lantern at the belt"
+  },
+  {
+   "id": "dc_tracker_herb",
+   "background": "rampart",
+   "classic": "Broad silent male wreck-hunter captain (mid 40s), shaved sides and a short grey topknot, tattooed neck, fur-trimmed brown leather mantle, small blank brass plates taken from sunken ships hung on his chest strap, narrowed tracking gaze.",
+   "gothic": "black wolf-fur mantle, tarnished blank silver plates, war paint of dark red across the eyes"
+  },
+  {
+   "id": "dc_merchant_jose",
+   "background": "harbor",
+   "classic": "Cheerful well-fed male merchant captain (mid 40s), round face, neat short beard, small embroidered cap, mustard and brown brocade coat, abacus tucked under one arm and a green silk ribbon parcel in his hand.",
+   "gothic": "black brocade coat with silver thread, scales of tarnished silver, sealed contracts with red wax"
+  },
+  {
+   "id": "dc_steady_molly",
+   "background": "ship_deck",
+   "classic": "Sturdy calm female helmswoman captain (mid 30s), short copper-red hair under a faded blue bandana, weathered freckled face, rolled sleeves over strong forearms, both hands resting on a worn wooden ship wheel.",
+   "gothic": "black iron wheel with silver spikes, bandana in dark crimson, storm-soaked black coat"
+  },
+  {
+   "id": "dc_scout_pat",
+   "background": "lighthouse",
+   "classic": "Alert female scout captain (late 20s), chin-length sandy hair under a dull green tricorn, sharp profile, olive field coat with many pockets, hooded storm lantern in one hand, small grappling line at the belt.",
+   "gothic": "black tricorn and mask-like scarf, silver thief hooks, lantern with a narrow red beam"
+  },
+  {
+   "id": "dc_nimble_pete",
+   "background": "ship_deck",
+   "classic": "Lively female rigging-runner captain (about 21), messy short dark hair, wide mischievous grin, ochre scarf, maroon vest, rope looped around one arm as if she just landed, three old playing cards tucked in her belt.",
+   "gothic": "black wrapped climbing gloves, ragged red scarf, silver throwing hooks, grin half hidden in shadow"
+  },
+  {
+   "id": "dc_hoarder_sean",
+   "background": "shipyard",
+   "classic": "Large careful male quartermaster captain (early 50s), bald with thick brown side whiskers, round spectacles pushed up on the forehead, heavy sea-green work apron, arms wrapped around a chest overflowing with charts and scrolls.",
+   "gothic": "iron-banded black chest with red light in the lock, ring of silver keys, chained ledger"
+  },
+  {
+   "id": "dc_brawler_joe",
+   "background": "tavern",
+   "classic": "Boisterous male brawler captain (late 30s), broken front tooth, thick red-brown beard, flushed cheeks, rolled sleeves showing faded anchor tattoos, rust-red vest, clay rum jug raised in one big fist.",
+   "gothic": "black tankard with a silver skull, knuckles wrapped in crimson cloth, ash-dark fur collar"
+  },
+  {
+   "id": "dc_mirror_vera",
+   "background": "sea_cave",
+   "classic": "Regal mysterious female captain (mid 30s), silver-streaked black hair combed smooth, pale grey eyes, slate-teal gown coat with antique silver embroidery, holding an oval bronze hand mirror whose glass shows a slightly different expression.",
+   "gothic": "cracked black mirror bleeding red mist, silver thorn crown, high black collar"
+  },
+  {
+   "id": "hc_mai_chart",
+   "background": "sea_cave",
+   "classic": "Clever young female Vietnamese cartographer captain (mid 20s), long black hair tied low, ink stains on her fingers, brown cross-collared tunic under a leather travelling coat, bamboo chart tube on her back, unrolled torn treasure map in hand.",
+   "gothic": "black silk tunic with silver wave embroidery, map drawn in glowing dark red lines, ink-black fingertips"
+  },
+  {
+   "id": "hc_cook_shovel",
+   "background": "wreck_beach",
+   "classic": "Hearty male ship cook captain (late 40s), round nose, thick grey moustache, stained apron over a mustard shirt, headscarf, a worn shovel with a gilded blade resting on his shoulder like a prized tool.",
+   "gothic": "black butcher apron, shovel of blackened iron with silver edge, crimson headscarf, grim smile"
+  },
+  {
+   "id": "hc_dice_rolls",
+   "background": "tavern",
+   "classic": "Quick-witted female dice player captain (mid 20s), honey-blond hair in a high messy bun, playful raised eyebrow, violet and brown corset vest, sleeves rolled, three carved ivory dice held between her fingers.",
+   "gothic": "black corset vest, dice carved from obsidian with red pips, silver chain gloves"
+  },
+  {
+   "id": "hc_stella_widow",
+   "background": "lighthouse",
+   "classic": "Dignified grieving female captain (early 40s), dark hair streaked with grey under a black lace shawl, steady cold eyes, charcoal mourning coat with a bronze locket, slim flintlock lowered at her side.",
+   "gothic": "long torn mourning veil, silver tear-shaped jewels, one crimson rose turned black at the tips"
+  },
+  {
+   "id": "hc_finn_hands",
+   "background": "harbor",
+   "classic": "Wiry fast male trickster captain (early 20s), curly ginger hair, brass goggles on the forehead, patched teal waistcoat, one hand blurred with speed as it snatches a card out of the air.",
+   "gothic": "black fingerless gauntlets with silver claws, red-lensed goggles, smoke trailing from the fingers"
+  },
+  {
+   "id": "hc_barrow_keeper",
+   "background": "shipyard",
+   "classic": "Stern orderly male storekeeper captain (late 50s), white cropped hair, square jaw, russet long coat, heavy ring of brass keys on the chest, thick bound ledger held against his side.",
+   "gothic": "black coat with iron padlocks as buttons, chained ledger with a red wax seal, single silver eye patch"
+  },
+  {
+   "id": "sm_nam_diver",
+   "background": "sea_cave",
+   "classic": "Patient muscular male Vietnamese pearl diver captain (mid 30s), short wet black hair, sun-dark skin, rope harness over a simple brown vest, antique bronze diving helmet held under one arm, small net of shells at the hip.",
+   "gothic": "blackened diving helmet with a red-glowing porthole, silver chains, barnacle-crusted shoulder plate"
+  },
+  {
+   "id": "sm_lorelei",
+   "background": "stormy_sea",
+   "classic": "Haunting beautiful female singer captain (late 20s), long wet sea-green-tinted dark hair, pearl drops along the hairline, layered seafoam and brown coat like folded fins, lips slightly parted in song, small shell harp in her arms.",
+   "gothic": "black fin-like collar, harp of silver bone with red strings, dark tears under the eyes"
+  },
+  {
+   "id": "sm_ahab",
+   "background": "stormy_sea",
+   "classic": "Obsessed old male whaler captain (early 60s), deep furrowed face, long white-grey beard blown by wind, heavy navy storm coat, battered hat, long iron harpoon gripped upright in both hands.",
+   "gothic": "barbed black harpoon with crimson rope, whale-bone shoulder armour, one blind silver eye"
+  },
+  {
+   "id": "sm_otto",
+   "background": "wreck_beach",
+   "classic": "Composed brilliant female captain (mid 30s), dark hair shaped in heavy sculpted curls like tentacles, sharp plum lipstick muted by age, deep violet leather coat with bronze suction-ring studs, holding several small tools at once across both hands and belt straps.",
+   "gothic": "black coat whose hem turns into shadowy tentacles, silver ring studs, wet dark red highlights"
+  },
+  {
+   "id": "sm_dong_tide",
+   "background": "stormy_sea",
+   "classic": "Serene strong female Vietnamese tide-caller captain (late 20s), long black hair moving with the wind, conical leaf hat hanging on her back, indigo cross-collared tunic with woven belt, bronze drum-pattern bracelet, one open hand guiding a curl of sea water.",
+   "gothic": "black silk tunic with silver drum patterns, blood-moon reflection in the water, dark red cord braided in her hair"
+  },
+  {
+   "id": "sm_jonah",
+   "background": "wreck_beach",
+   "classic": "Pale resurrected male captain (mid 40s), wet grey-green skin tone still human, barnacles on the shoulder of a rotten moss-green coat, seaweed in the beard, broken cutlass hilt, tired eyes that have seen the inside of a whale.",
+   "gothic": "ribcage-like silver breastplate, black seaweed, faint red glow under cracked skin at the collarbone"
+  }
+ ]
+}
