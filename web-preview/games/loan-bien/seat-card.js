@@ -3,9 +3,9 @@
  * Bấm thẻ tên thì mở hồ sơ (features/player-card.js) để kết bạn, thích, tắt tiếng, báo cáo. Bấm ra ngoài lá bài là đóng.
  * Kiểu dáng: themes/games/loan-bien/seat-card.css
  */
-import { esc } from '../../features/page-kit.js?v=20270127a';
-import { cardName } from './card/card-content.js?v=20270127a';
-import { renderCaptainCard, renderPlayCard } from './card/card-template.js?v=20270127a';
+import { esc } from '../../features/page-kit.js?v=20270128a';
+import { cardName } from './card/card-content.js?v=20270128a';
+import { renderCaptainCard, renderPlayCard } from './card/card-template.js?v=20270128a';
 
 /** `player`: người trong ván. `face`: HTML chân dung. `seat`: người đó trong phòng (để biết avatar). `role`: chữ về vai. */
 export function renderSeatCard({ player, seat, face, role, hpArt, watch = false }) {

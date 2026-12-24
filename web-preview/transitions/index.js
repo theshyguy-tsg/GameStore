@@ -10,9 +10,9 @@
  *
  * Chạm vào màn hình lúc đang chạy thì cảnh đi nhanh gấp ba. Máy bật giảm chuyển động hoặc không có WebGL thì chỉ mờ dần.
  */
-import { isCalm } from '../motion/level.js?v=20270127a';
-import { sceneOf } from './catalog.js?v=20270127a';
-import { draw, mount, ready } from './stage.js?v=20270127a';
+import { isCalm } from '../motion/level.js?v=20270128a';
+import { sceneOf } from './catalog.js?v=20270128a';
+import { draw, mount, ready } from './stage.js?v=20270128a';
 
 const FADE = { cover: 170, hold: 0, reveal: 220 };
 const START_WAIT = 380; // cảnh chưa dựng xong thì chờ tối đa chừng này rồi dùng mờ dần

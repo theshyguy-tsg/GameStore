@@ -2,8 +2,8 @@
  * Màn Xếp hạng: mỗi trò một bảng, chọn trò bằng kệ hộp chung với sảnh (features/games.js).
  * Bậc hạng dùng chung cho mọi trò; tên, mốc điểm, màu và biểu tượng lấy từ máy chủ (shared/data/hub/ranks.json).
  */
-import { levelIn, playTime, toNext } from './play-level.js?v=20270127a';
-import { avatar, button, cabinet, delegate, empty, esc, icon, num, panel, progress, row, tabs } from './page-kit.js?v=20270127a';
+import { levelIn, playTime, toNext } from './play-level.js?v=20270128a';
+import { avatar, button, cabinet, delegate, empty, esc, icon, num, panel, progress, row, tabs } from './page-kit.js?v=20270128a';
 
 const SCOPES = [['all', 'Tất cả'], ['friends', 'Bạn bè']];
 

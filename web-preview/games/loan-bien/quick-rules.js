@@ -2,8 +2,8 @@
  * Loạn Biển — Luật xem nhanh: số vai trong bàn, các bước chính, và phần riêng của từng bản mở rộng đang bật.
  * Dùng chung cho phòng chờ và bảng kéo trong trận. Lời văn nằm ở `howTo` trong shared/data/expansions.json.
  */
-import { esc } from '../../features/page-kit.js?v=20270127a';
-import { roleName } from './card/card-content.js?v=20270127a';
+import { esc } from '../../features/page-kit.js?v=20270128a';
+import { roleName } from './card/card-content.js?v=20270128a';
 
 const ORDER = ['marshal', 'deputy', 'bandit', 'drifter'];
 const GOAL = {

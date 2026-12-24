@@ -5,7 +5,7 @@
  * Đổi mục thì bảng đứng yên, chỉ nội dung thay. Thêm một mục chỉ cần thêm một dòng vào `sections`:
  *   { id, title, icon, badge(), body(), open?() }
  */
-import { delegate, esc, icon, sheet } from './page-kit.js?v=20270127a';
+import { delegate, esc, icon, sheet } from './page-kit.js?v=20270128a';
 
 export function createDesk({ state, render, sections }) {
   const close = () => { state.dockPanel = null; render(); };

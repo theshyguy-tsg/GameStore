@@ -6,8 +6,8 @@
  * Vân nước và bọt là hình liền mạch (tools/fx/voice_sea.py). Mỗi khung giữ một <canvas class="vw">; phòng chờ vẽ lại thì gắn cái mới,
  * nhịp sóng và hạt nằm ngoài canvas nên không giật.
  */
-import { sure } from '../components/image-guard.js?v=20270127a';
-import { isCalm, isEco } from '../motion/level.js?v=20270127a';
+import { sure } from '../components/image-guard.js?v=20270128a';
+import { isCalm, isEco } from '../motion/level.js?v=20270128a';
 
 const TONE = { talk: null, wait: '#e2a93c', mute: '#8d97a5' }; // null: giữ màu gốc của nước
 const GLOW = { talk: '92,255,186', wait: '255,212,120', mute: '190,198,210' };

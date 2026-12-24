@@ -9,7 +9,7 @@
  *    ZERO corner bleed, and pixel-flush alignment across all sizes (44px → 140px).
  */
 
-import { ASSET_VERSION } from '../assets-registry.js?v=20270127a';
+import { ASSET_VERSION } from '../assets-registry.js?v=20270128a';
 
 const withVer = (p) => `${p}?v=${ASSET_VERSION}`;
 

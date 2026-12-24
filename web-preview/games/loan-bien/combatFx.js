@@ -4,16 +4,16 @@
  * Mỗi việc diễn đúng `e.ms` mili giây (server/src/rules/pace.js) và xếp hàng qua nhiều tin liên tiếp, nên không việc nào bị bỏ qua.
  * Máu, trạng thái chìm trên ghế được giữ như cũ tới lúc đạn chạm tới nơi. Hình vẽ: fx/fx-stage.js · thông số: fx/fx-config.js
  */
-import { renderCardBack, renderPlayCard } from './card/card-template.js?v=20270127a';
-import { drawToSeat } from './draw-fx.js?v=20270127a';
-import { liftTop, riffle } from './deck.js?v=20270127a';
-import { FLIGHT_MS, FREEZE_MS, HEAVY_RANGE, SHOTS, WEAPON_SHOTS, WINDUP_MS } from './fx/fx-config.js?v=20270127a';
-import { REVEAL, luckDraw, luckOf } from './luck.js?v=20270127a';
-import { captainCall, mend, mineDrift, mineFuse, seaBurst, shipSink, stake } from './fx/fx-sea.js?v=20270127a';
-import { quip } from './quips.js?v=20270127a';
-import { bleed, cage, hookPull, krakenAt, krakenClear, krakenHurt, krakenLeave, krakenRise, krakenUp, slashCut, slashWave, textDrops, whip } from './fx/fx-props.js?v=20270127a';
-import { activeFxRemainingMs, burst, clearFx, embers, extraImage, flash, freeze, fxHome, gather, isCalm, isEco, motes, play, preloadFx, ring, shoot, sparks, splinters, stamp, streaks } from './fx/fx-stage.js?v=20270127a';
-import { statusIcon } from './status-icons.js?v=20270127a';
+import { renderCardBack, renderPlayCard } from './card/card-template.js?v=20270128a';
+import { drawToSeat } from './draw-fx.js?v=20270128a';
+import { liftTop, riffle } from './deck.js?v=20270128a';
+import { FLIGHT_MS, FREEZE_MS, HEAVY_RANGE, SHOTS, WEAPON_SHOTS, WINDUP_MS } from './fx/fx-config.js?v=20270128a';
+import { REVEAL, luckDraw, luckOf } from './luck.js?v=20270128a';
+import { captainCall, mend, mineDrift, mineFuse, seaBurst, shipSink, stake } from './fx/fx-sea.js?v=20270128a';
+import { quip } from './quips.js?v=20270128a';
+import { bleed, cage, hookPull, krakenAt, krakenClear, krakenHurt, krakenLeave, krakenRise, krakenUp, slashCut, slashWave, textDrops, whip } from './fx/fx-props.js?v=20270128a';
+import { activeFxRemainingMs, burst, clearFx, embers, extraImage, flash, freeze, fxHome, gather, isCalm, isEco, motes, play, preloadFx, ring, shoot, sparks, splinters, stamp, streaks } from './fx/fx-stage.js?v=20270128a';
+import { statusIcon } from './status-icons.js?v=20270128a';
 
 const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const seatOf = (id) => (id ? document.querySelector(`.cap-seat[data-seat="${CSS.escape(id)}"]`) : null);

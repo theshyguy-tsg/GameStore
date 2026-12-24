@@ -6,8 +6,8 @@
  * đồng thời tải trước ảnh & phông chữ trong nền để bảng hiện ra mượt, đủ họa tiết ngay khung hình đầu tiên.
  * Kiểu dáng: themes/games/loan-bien/summary.css
  */
-import { patch } from '../../motion/patch.js?v=20270127a';
-import { roleName } from './card/card-content.js?v=20270127a';
+import { patch } from '../../motion/patch.js?v=20270128a';
+import { roleName } from './card/card-content.js?v=20270128a';
 
 const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const TEAM = { marshal: 'law', deputy: 'law', bandit: 'bandit', drifter: 'drifter' };

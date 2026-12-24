@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi" data-fx="full"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Xem thử cảnh chuyển</title>
-<link rel="stylesheet" href="/themes/platform.tokens.css?v=20270127a" /><link rel="stylesheet" href="/themes/typography.tokens.css?v=20270127a" /><link rel="stylesheet" href="/themes/transitions.css?v=20270127a" />
+<link rel="stylesheet" href="/themes/platform.tokens.css?v=20270128a" /><link rel="stylesheet" href="/themes/typography.tokens.css?v=20270128a" /><link rel="stylesheet" href="/themes/transitions.css?v=20270128a" />
 <style>
   body { margin: 0; min-height: 100vh; background: #1b2430 url('/assets/platform/hub/hub_bg_desktop.webp') center / cover; color: #f4ead2; font: 500 16px/1.4 var(--font-body, sans-serif); }
   #tools { position: fixed; inset: auto 0 0; z-index: 960; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 16px; background: #0f151e; }
@@ -10,9 +10,9 @@
 <div id="tools"><label>Cảnh <select id="scene"></select></label><button id="play" type="button">Chạy</button><label>Thời gian <input id="at" type="range" min="0" max="2" step="0.005" value="1" /></label><output id="say"></output></div>
 <script type="module">
 /* Trang thợ: chạy từng cảnh hoặc dừng ở một khung hình bất kỳ. 0 tới 1 là lúc che, 1 tới 2 là lúc mở. */
-import { SCENE_FILES } from './catalog.js?v=20270127a';
-import { play } from './index.js?v=20270127a';
-import { draw, mount, ready } from './stage.js?v=20270127a';
+import { SCENE_FILES } from './catalog.js?v=20270128a';
+import { play } from './index.js?v=20270128a';
+import { draw, mount, ready } from './stage.js?v=20270128a';
 const TINT = { 'loan-bien': '#d99a3c', 'ma-soi': '#6f86c9', 'mac-dinh': '#3f9d8f' };
 const pick = document.getElementById('scene'); const at = document.getElementById('at'); const say = document.getElementById('say');
 for (const slug of Object.keys(SCENE_FILES)) for (const [moment, s] of Object.entries(await SCENE_FILES[slug]())) pick.add(new Option(`${slug}: ${s.nameVi}`, `${slug}/${moment}`));

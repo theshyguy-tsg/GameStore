@@ -5,9 +5,9 @@
  * có những ô nào; thêm kỹ năng mới thì thêm một dòng. Chỉ cần rút từ chồng bài thì không mở bảng: nút Rút ở khay và chồng bài sáng lên
  * (luck.js `luckCall`). Kiểu dáng: themes/games/loan-bien/draw.css. Lá bay về tay: draw-fx.js.
  */
-import { renderCardBack, renderPlayCard } from './card/card-template.js?v=20270127a';
-import { goodFlip, luckOf } from './luck.js?v=20270127a';
-import { captainName, cardName } from './card/card-content.js?v=20270127a';
+import { renderCardBack, renderPlayCard } from './card/card-template.js?v=20270128a';
+import { goodFlip, luckOf } from './luck.js?v=20270128a';
+import { captainName, cardName } from './card/card-content.js?v=20270128a';
 
 const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const json = (v) => esc(JSON.stringify(v));

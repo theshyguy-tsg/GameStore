@@ -6,7 +6,7 @@
  *   data-call="start|leave|open|accept|decline"  data-channel="dm:<người> | group:<id> | clan:<id>"
  * Máy chủ: server/src/social/calls.js. Kiểu dáng: themes/social.css
  */
-import { attrs, delegate, esc, icon } from './page-kit.js?v=20270127a';
+import { attrs, delegate, esc, icon } from './page-kit.js?v=20270128a';
 
 const RING_MS = 40_000;
 const WHY = { missed: 'Chưa ai bắt máy.', declined: 'Người kia đang bận.', moved: 'Cuộc gọi đã chuyển sang máy khác của bạn.', left: '' };

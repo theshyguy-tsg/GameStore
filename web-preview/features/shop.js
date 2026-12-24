@@ -5,8 +5,8 @@
  * Studio đổi danh mục thì máy chủ báo `shop_updated` và trang này tự tải lại.
  * Skin đang mặc nằm ở `state.shopLoadout.equipped[game]`; skin nhân vật có một ô riêng cho mỗi thuyền trưởng.
  */
-import { boxItem, cabinet, panel } from './page-kit.js?v=20270127a';
-import { applyGameSkins, clearActiveSkins } from '../themes/skin-engine.js?v=20270127a';
+import { boxItem, cabinet, panel } from './page-kit.js?v=20270128a';
+import { applyGameSkins, clearActiveSkins } from '../themes/skin-engine.js?v=20270128a';
 
 const vnd = (n) => Number(n || 0).toLocaleString('vi-VN');
 const slugOf = (gameId) => String(gameId || '').replace(/_/g, '-');

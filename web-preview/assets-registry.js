@@ -4,11 +4,11 @@
  * tối ưu định dạng (.webp/.png/.gif) và cập nhật cache-bust tại 1 chỗ duy nhất.
  */
 
-import { resolveSkinnedAsset } from './themes/skin-engine.js?v=20270127a';
-import { artPath } from './games/loan-bien/card/card-content.js?v=20270127a';
-import { themeImage } from './games/loan-bien/theme/theme-tokens.js?v=20270127a';
+import { resolveSkinnedAsset } from './themes/skin-engine.js?v=20270128a';
+import { artPath } from './games/loan-bien/card/card-content.js?v=20270128a';
+import { themeImage } from './games/loan-bien/theme/theme-tokens.js?v=20270128a';
 
-export const ASSET_VERSION = '20270127a';
+export const ASSET_VERSION = '20270128a';
 
 let ecoPaths = new Set();
 let ecoPromise = null;

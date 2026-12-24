@@ -2,8 +2,8 @@
  * Phòng chờ — mời ai ra khỏi phòng thì chiếc ủng hải tặc quét vào, ảnh người đó xoay tít bay khỏi ghế, để lại khói và tia lửa.
  * Cùng máy vẽ và cách xếp lớp với hiệu ứng Sẵn sàng (ready-fx.js). Máy chủ báo trước bằng tin `room_kick` nên còn kịp ghi lại chỗ ngồi.
  */
-import { add, easeOut, embers, extraImage, flash, frame, freeze, imageOf, isCalm, isEco, play, preloadFx, ring, sparks, streaks } from '../games/loan-bien/fx/fx-stage.js?v=20270127a';
-import { quip } from '../games/loan-bien/quips.js?v=20270127a';
+import { add, easeOut, embers, extraImage, flash, frame, freeze, imageOf, isCalm, isEco, play, preloadFx, ring, sparks, streaks } from '../games/loan-bien/fx/fx-stage.js?v=20270128a';
+import { quip } from '../games/loan-bien/quips.js?v=20270128a';
 
 const HIT_MS = 330;
 

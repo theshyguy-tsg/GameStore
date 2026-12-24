@@ -1,5 +1,5 @@
 /** Loạn Biển. `open`: sóng lớn cuộn lên nuốt màn hình, nước rút xuống để lộ trang game. `room`: cửa khoang tàu đóng sập, bánh lái xoay chốt, cửa mở vào phòng. */
-import { Assets } from '../../assets-registry.js?v=20270127a';
+import { Assets } from '../../assets-registry.js?v=20270128a';
 
 export const open = {
   nameVi: 'Sóng cuộn', cover: 1000, hold: 260, reveal: 1000,

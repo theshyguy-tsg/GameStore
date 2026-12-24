@@ -8,9 +8,9 @@
  * Từ trên xuống: dải màu có số bạn và lượt thích, chân dung, lời giới thiệu, cấp và giờ chơi, Kết bạn và Thích, hàng ô việc phụ, thống kê bấm mới mở.
  * Kiểu dáng ở themes/profile.css (.pc-*).
  */
-import { POKES } from './poke-fx.js?v=20270127a';
-import { attrs, button, delegate, esc, facts, icon, num, sheet } from './page-kit.js?v=20270127a';
-import { playTime } from './play-level.js?v=20270127a';
+import { POKES } from './poke-fx.js?v=20270128a';
+import { attrs, button, delegate, esc, facts, icon, num, sheet } from './page-kit.js?v=20270128a';
+import { playTime } from './play-level.js?v=20270128a';
 
 const FRESH_MS = 30_000;
 const REPORT_REASONS = [

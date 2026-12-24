@@ -2,8 +2,8 @@
  * Loạn Biển — Các màn diễn trên ghế: vá tàu (hồi máu), mìn trôi, tàu chìm, thuyền trưởng ra lệnh.
  * Chỉ vẽ, không biết luật. Hình dựng bằng tools/render3d/fx.mjs. Kịch bản gọi từ combatFx.js.
  */
-import { add, easeOut, embers, flash, frame, isEco, play, ring, sparks, splinters, streaks } from './fx-stage.js?v=20270127a';
-import { foam } from './fx-props.js?v=20270127a';
+import { add, easeOut, embers, flash, frame, isEco, play, ring, sparks, splinters, streaks } from './fx-stage.js?v=20270128a';
+import { foam } from './fx-props.js?v=20270128a';
 
 const TAU = Math.PI * 2;
 const clamp = (t) => Math.max(0, Math.min(1, t));

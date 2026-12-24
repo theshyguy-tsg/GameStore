@@ -10,17 +10,17 @@
  * Xem thử: mở /transitions/xem-thu.html trên máy chủ thử, chọn cảnh, kéo thanh thời gian.
  */
 export const SCENE_FILES = {
-  'loan-bien': () => import('./scenes/loan-bien.js?v=20270127a'),
-  'ma-soi': () => import('./scenes/ma-soi.js?v=20270127a'),
-  'bai-thu': () => import('./scenes/bai-thu.js?v=20270127a'),
-  'ban-tau': () => import('./scenes/ban-tau.js?v=20270127a'),
-  'co-ty-phu': () => import('./scenes/co-ty-phu.js?v=20270127a'),
-  'dao-chinh': () => import('./scenes/dao-chinh.js?v=20270127a'),
-  'meo-no': () => import('./scenes/meo-no.js?v=20270127a'),
-  'co-caro': () => import('./scenes/co-caro.js?v=20270127a'),
-  'hoa-thanh': () => import('./scenes/hoa-thanh.js?v=20270127a'),
-  'noi-tu': () => import('./scenes/noi-tu.js?v=20270127a'),
-  'mac-dinh': () => import('./scenes/mac-dinh.js?v=20270127a'),
+  'loan-bien': () => import('./scenes/loan-bien.js?v=20270128a'),
+  'ma-soi': () => import('./scenes/ma-soi.js?v=20270128a'),
+  'bai-thu': () => import('./scenes/bai-thu.js?v=20270128a'),
+  'ban-tau': () => import('./scenes/ban-tau.js?v=20270128a'),
+  'co-ty-phu': () => import('./scenes/co-ty-phu.js?v=20270128a'),
+  'dao-chinh': () => import('./scenes/dao-chinh.js?v=20270128a'),
+  'meo-no': () => import('./scenes/meo-no.js?v=20270128a'),
+  'co-caro': () => import('./scenes/co-caro.js?v=20270128a'),
+  'hoa-thanh': () => import('./scenes/hoa-thanh.js?v=20270128a'),
+  'noi-tu': () => import('./scenes/noi-tu.js?v=20270128a'),
+  'mac-dinh': () => import('./scenes/mac-dinh.js?v=20270128a'),
 };
 
 /** Lấy cảnh của một trò. Trò chưa có file riêng thì dùng cảnh mặc định (chỉ cho `open`). */

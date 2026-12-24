@@ -11,8 +11,8 @@
  *  - Mạng đổi (Wi-Fi sang 4G) hay micro bị rút ra thì tự nối lại.
  *  - Không nối thẳng được trong hơn một giây (WARP, 4G, mạng công ty) thì nghe qua máy chủ (voice-relay.js), nối thẳng được lại thì về đường thẳng.
  */
-import { addWorklet, createEar, createListener, createTalker, relaySkill, rmsOf } from './voice-relay.js?v=20270127a';
-import { createVoiceWave } from './voice-wave.js?v=20270127a';
+import { addWorklet, createEar, createListener, createTalker, relaySkill, rmsOf } from './voice-relay.js?v=20270128a';
+import { createVoiceWave } from './voice-wave.js?v=20270128a';
 
 const PREF = 'tb_voice_on';
 const CHECK_MS = 140;

@@ -2,7 +2,7 @@
  * Phòng chờ — ai bấm Sẵn sàng thì quầng khí xanh bốc quanh ảnh, chữ V dập xuống rồi thu về góc ảnh. Hủy thì chữ V nứt đôi rơi xuống.
  * Vẽ trên tấm canvas chung của hiệu ứng trận, nằm ngoài hàng ghế: khung tên là chỗ của giao diện mua trong cửa hàng, không đụng tới.
  */
-import { add, easeOut, embers, extraImage, flash, frame, isCalm, play, preloadFx, ring, sparks, streaks } from '../games/loan-bien/fx/fx-stage.js?v=20270127a';
+import { add, easeOut, embers, extraImage, flash, frame, isCalm, play, preloadFx, ring, sparks, streaks } from '../games/loan-bien/fx/fx-stage.js?v=20270128a';
 
 const SHOW_MS = 1250; // chữ V to đứng giữa ảnh rồi thu về góc
 const BREAK_MS = 900;

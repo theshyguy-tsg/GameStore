@@ -4,7 +4,7 @@
  * Tối ưu pin & 60/90/120 FPS: tự tạm dừng khi lá bài khuất khỏi màn hình hoặc tab ẩn,
  * và tự giữ chân dung tĩnh trên máy yếu (`isEco()` / `isCalm()` / `saveData`).
  */
-import { isCalm, isEco } from '../../../motion/level.js?v=20270127a';
+import { isCalm, isEco } from '../../../motion/level.js?v=20270128a';
 
 const saveData = () => Boolean(navigator.connection?.saveData);
 const skipSprites = () => isCalm() || isEco() || saveData();

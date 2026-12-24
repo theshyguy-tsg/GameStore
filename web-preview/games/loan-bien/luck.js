@@ -5,8 +5,8 @@
  *  - `luckDraw` diễn: lá bay từ chồng rút tới cạnh tàu của người đó, rung hồi hộp, lật ngửa, đóng dấu kết quả rồi rơi vào chồng bỏ.
  * Thêm lá mới: thêm một dòng ở LUCK.
  */
-import { renderCardBack, renderPlayCard } from './card/card-template.js?v=20270127a';
-import { embers, flash, fxHome, play, ring, sparks, streaks } from './fx/fx-stage.js?v=20270127a';
+import { renderCardBack, renderPlayCard } from './card/card-template.js?v=20270128a';
+import { embers, flash, fxHome, play, ring, sparks, streaks } from './fx/fx-stage.js?v=20270128a';
 
 const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const SUIT = { hearts: '♥\uFE0E', diamonds: '♦\uFE0E', clubs: '♣\uFE0E', spades: '♠\uFE0E' };

@@ -6,8 +6,8 @@
  *   accentColor, kicker, title, desc, primaryCta, secondaryCta, durationMs, startAt, endAt, priority (cao hơn sân khấu thì đứng trước).
  * Đổi băng rôn chỉ đổi lớp CSS, không vẽ lại cả màn. Màn vẽ lại vì việc khác thì thanh sáng chạy tiếp từ chỗ cũ.
  */
-import { isCalm } from '../motion/level.js?v=20270127a';
-import { button, delegate, esc } from './page-kit.js?v=20270127a';
+import { isCalm } from '../motion/level.js?v=20270128a';
+import { button, delegate, esc } from './page-kit.js?v=20270128a';
 
 const STAGE = 'stage';
 const ALIGN = ['left', 'center', 'right'];

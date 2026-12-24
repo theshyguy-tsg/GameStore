@@ -6,7 +6,7 @@
  * rồi thêm một dòng ở đây với `facts(data)` (các hàng chi tiết) và `acts(data)` (nút bấm). Loại lạ vẫn đọc được bình thường.
  * Kiểu dáng: themes/social.css
  */
-import { attrs, button, coins, delegate, empty, esc, icon, num } from './page-kit.js?v=20270127a';
+import { attrs, button, coins, delegate, empty, esc, icon, num } from './page-kit.js?v=20270128a';
 
 const LOCAL = 'lb_read_mail';
 const TABS = [['all', 'Tất cả'], ['people', 'Bạn bè'], ['gift', 'Quà và đồ'], ['news', 'Tin chung'], ['account', 'Tài khoản']];

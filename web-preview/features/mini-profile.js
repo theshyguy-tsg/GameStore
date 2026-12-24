@@ -6,8 +6,8 @@
  * Nền thẻ là một món trong cửa hàng của sảnh (shared/data/shop/catalog.tu-ban.json, loại `mini_profile`).
  * Người khác thấy nền này khi mở thẻ của bạn trong phòng chờ. Kiểu dáng ở themes/me.css (.me-card).
  */
-import { attrs, button, esc, icon, num, sheet } from './page-kit.js?v=20270127a';
-import { playTime } from './play-level.js?v=20270127a';
+import { attrs, button, esc, icon, num, sheet } from './page-kit.js?v=20270128a';
+import { playTime } from './play-level.js?v=20270128a';
 
 export const HALL_SHOP = 'tu-ban';
 const ZONE = '.rail-avatar-corner, .me-card';
@@ -40,22 +40,23 @@ export function createMiniProfile({ state, games, isGuest, logout = null, render
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { clearTimeout(timer); show(false); } });
   // Bấm vào ảnh hoặc một nút trên thẻ là đi nơi khác, thẻ đóng lại
   document.addEventListener('click', (e) => {
+    if (e.target.closest?.('[data-me="logout-yes"]')) {
+      confirmOpen = false;
+      render();
+      void logout?.();
+      return;
+    }
+    const cancelEl = e.target.closest?.('[data-me="logout-cancel"]');
+    if (cancelEl && (!cancelEl.matches('[data-sheet-bg]') || e.target === cancelEl)) {
+      confirmOpen = false;
+      render();
+      return;
+    }
     if (e.target.closest?.('[data-me="logout-ask"]')) {
       clearTimeout(timer);
       show(false);
       confirmOpen = true;
       render();
-      return;
-    }
-    if (e.target.closest?.('[data-me="logout-cancel"]')) {
-      confirmOpen = false;
-      render();
-      return;
-    }
-    if (e.target.closest?.('[data-me="logout-yes"]')) {
-      confirmOpen = false;
-      render();
-      logout?.();
       return;
     }
     if (e.target.closest?.('.rail-avatar-corner, .me-card button')) { clearTimeout(timer); show(false); }

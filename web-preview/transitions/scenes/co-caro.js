@@ -1,5 +1,5 @@
 /** Cờ Caro: bàn gỗ kẻ ô lật lên từng ô theo đường chéo, quân X vàng và O ngọc hiện ra, rồi các ô lật đi. */
-import { Assets } from '../../assets-registry.js?v=20270127a';
+import { Assets } from '../../assets-registry.js?v=20270128a';
 
 export const open = {
   nameVi: 'Lật bàn cờ', cover: 950, hold: 300, reveal: 850,

@@ -4,7 +4,7 @@
  *  - Hình hạt vẽ sẵn một lần vào canvas nhỏ rồi chỉ dán lại, nên mỗi khung hình rất nhẹ.
  *  - Vào trận, sang tab khác hay chọn Tắt thì dừng hẳn và trả bộ nhớ. Điện thoại chạy 30 hình một giây cho đỡ pin.
  */
-import { isEco, systemCalm } from '../motion/level.js?v=20270127a';
+import { isEco, systemCalm } from '../motion/level.js?v=20270128a';
 
 export const HALL_SCENES = [['off', 'Tắt'], ['noel', 'Noel'], ['bubble', 'Bong bóng'], ['firefly', 'Đom đóm']];
 /** Chưa chọn gì thì theo mùa: tháng Chạp tới đầu tháng Giêng là Noel, còn lại là biển. */

@@ -2,9 +2,9 @@
  * Loạn Biển — Máy vẽ hiệu ứng: một tấm canvas phủ lên bàn, chỉ chạy khi còn hiệu ứng, vẽ theo độ nét thật của màn hình.
  * Không biết gì về luật chơi. Kịch bản nằm ở combatFx.js, hình và thông số ở fx-config.js.
  */
-import { sure } from '../../../components/image-guard.js?v=20270127a';
-import { isCalm, isEco } from '../../../motion/level.js?v=20270127a';
-import { FREEZE_MS, SHEETS, SLOW, TONES } from './fx-config.js?v=20270127a';
+import { sure } from '../../../components/image-guard.js?v=20270128a';
+import { isCalm, isEco } from '../../../motion/level.js?v=20270128a';
+import { FREEZE_MS, SHEETS, SLOW, TONES } from './fx-config.js?v=20270128a';
 
 const images = new Map();
 export const imageOf = (name) => { const i = images.get(name); return i?.complete && i.naturalWidth ? i : null; };

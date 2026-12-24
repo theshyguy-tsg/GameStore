@@ -51,7 +51,7 @@ const fromUlaw = (bytes, prev) => {
   return out;
 };
 
-const WORKLET = '/features/voice-worklet.js?v=20270127a';
+const WORKLET = '/features/voice-worklet.js?v=20270128a';
 export const addWorklet = (ctx) => (ctx.lbReady ??= ctx.audioWorklet.addModule(WORKLET));
 
 /** Máy này đi đường dự phòng được không, và nén kiểu gì. */

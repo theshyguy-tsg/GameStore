@@ -4,7 +4,7 @@
  * themes/games/loan-bien/card.css, thông số bố cục ở card-layout.js.
  */
 
-import { Assets } from '../../../assets-registry.js?v=20270127a';
+import { Assets } from '../../../assets-registry.js?v=20270128a';
 
 const esc = (v) => String(v ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')

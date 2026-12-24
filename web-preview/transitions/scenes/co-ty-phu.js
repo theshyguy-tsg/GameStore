@@ -1,5 +1,5 @@
 /** Cờ Tỷ Phú: mưa xu vàng xoay tít xếp kín màn hình trên nền nỉ xanh, rồi cả đống xu đổ xuống. */
-import { Assets } from '../../assets-registry.js?v=20270127a';
+import { Assets } from '../../assets-registry.js?v=20270128a';
 
 export const open = {
   nameVi: 'Mưa xu vàng', cover: 1000, hold: 240, reveal: 900,

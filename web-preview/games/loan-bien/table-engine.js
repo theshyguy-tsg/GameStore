@@ -9,7 +9,7 @@
  *  3. `ResizeObserver` đo mặt bàn thật rồi xếp ghế thành vòng quanh chồng bài, cỡ ghế lớn nhất mà không chạm nhau.
  */
 
-import { resolveSquareFrame } from '../../components/avatar-frame.js?v=20270127a';
+import { resolveSquareFrame } from '../../components/avatar-frame.js?v=20270128a';
 
 class EventBus {
   constructor() {

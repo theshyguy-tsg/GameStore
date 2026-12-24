@@ -2,10 +2,10 @@
  * Biển Loạn Biển ở đầu bàn: kéo xuống (hoặc chạm) để mở bảng thông tin trận, kéo lên để cất.
  * Mọi nút ít dùng nằm trong bảng, mặt bàn chỉ còn tấm biển.
  */
-import { esc } from '../../features/page-kit.js?v=20270127a';
-import { linkLabel } from './arena.js?v=20270127a';
-import { markIcon, renderLogTurns } from './battle-log.js?v=20270127a';
-import { roleName } from './card/card-content.js?v=20270127a';
+import { esc } from '../../features/page-kit.js?v=20270128a';
+import { linkLabel } from './arena.js?v=20270128a';
+import { markIcon, renderLogTurns } from './battle-log.js?v=20270128a';
+import { roleName } from './card/card-content.js?v=20270128a';
 
 const SLOP = 7; // xê dịch dưới chừng này vẫn là chạm
 const tool = (id, mark, label, { cls = '', title = label, extra = '' } = {}) => `<button type="button" class="tb-tool ${cls}" id="${id}" title="${esc(title)}" ${extra}><img src="${esc(markIcon(mark))}" alt="" /><span>${esc(label)}</span></button>`;

@@ -2,8 +2,8 @@
  * Tin nhắn riêng giữa bạn bè (DM), một loại kênh của talk-hub.js, nằm trong mục Chat của Bảng cá nhân.
  * Dữ liệu đọc từ /api/dm/conversations, /api/dm/messages, gửi qua /api/dm/send, và đẩy trực tiếp qua WS `dm_received`.
  */
-import { avatar, button, delegate, empty, esc, icon } from './page-kit.js?v=20270127a';
-import { followTalk, renderTalkHead, stamp } from './talk.js?v=20270127a';
+import { avatar, button, delegate, empty, esc, icon } from './page-kit.js?v=20270128a';
+import { followTalk, renderTalkHead, stamp } from './talk.js?v=20270128a';
 
 const STATUS_LABEL = {
   in_lobby: 'Đang chờ ở bàn',

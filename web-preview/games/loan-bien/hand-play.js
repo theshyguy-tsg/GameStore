@@ -9,9 +9,9 @@
  *          tap(uid) → ngón tay vừa chạm một lá, drop(uid, seatId) → true nếu đã đánh, cancel(),
  *          targetRect?(uid, seatId) → khung đích thay cho chồng bỏ (trang bị bay vào ô trang bị) }
  */
-import { Assets } from '../../assets-registry.js?v=20270127a';
-import { drawToHand, takeFrom } from './draw-fx.js?v=20270127a';
-import { isCalm as calm } from '../../motion/level.js?v=20270127a';
+import { Assets } from '../../assets-registry.js?v=20270128a';
+import { drawToHand, takeFrom } from './draw-fx.js?v=20270128a';
+import { isCalm as calm } from '../../motion/level.js?v=20270128a';
 const HOLD_MOVE = 7;
 const TAP_MOVE = 22; // ngón tay run chừng này vẫn là chạm
 const TAP_MS = 600;

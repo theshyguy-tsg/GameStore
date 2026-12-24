@@ -3,8 +3,8 @@
  *  - Máy bật "Giảm chuyển động" thì hỏi một lần: xem đủ hiệu ứng hay giữ nhẹ.
  *  - Cài đặt, mục Kiểm tra đồ họa: đọc những gì ảnh hưởng tới hình và hiệu ứng, bấm Gửi thì mới gửi cho chủ game.
  */
-import { button, delegate, esc, sheet } from './page-kit.js?v=20270127a';
-import { isCalm, isEco, systemCalm } from '../motion/level.js?v=20270127a';
+import { button, delegate, esc, sheet } from './page-kit.js?v=20270128a';
+import { isCalm, isEco, systemCalm } from '../motion/level.js?v=20270128a';
 
 const ASKED = 'lb_calm_asked';
 const wait = (ms) => new Promise((r) => { setTimeout(r, ms); });

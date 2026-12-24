@@ -5,7 +5,7 @@
  * sắp có gì nhưng không bật được (máy chủ cũng từ chối). Đổi một bản sang `ready` là nó tự chuyển lên nhóm chơi được.
  * Lựa chọn nằm ở `state.createCfg` nên đóng bảng rồi mở lại vẫn còn. Kiểu dáng ở themes/new-table.css (.nt-*).
  */
-import { button, delegate, esc, facts, icon, sheet } from './page-kit.js?v=20270127a';
+import { button, delegate, esc, facts, icon, sheet } from './page-kit.js?v=20270128a';
 
 const BASE = 'base';
 const MODES = [

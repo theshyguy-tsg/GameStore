@@ -9,8 +9,8 @@
  *     history   tên kênh phía máy chủ (GET /api/chat/history), bỏ trống thì kênh không có tin cũ.
  * Rồi vẽ ở đâu cũng được bằng `view('clan:12', 'desk')`. Ảnh bấm mở hồ sơ mini, dải ngày, gửi, câu nhanh, cuộn, lịch sử đều có sẵn.
  */
-import { delegate } from './page-kit.js?v=20270127a';
-import { followTalk, holdTalk, renderTalk, toEnd } from './talk.js?v=20270127a';
+import { delegate } from './page-kit.js?v=20270128a';
+import { followTalk, holdTalk, renderTalk, toEnd } from './talk.js?v=20270128a';
 
 const KEEP = 600; // số tin tối đa giữ trên máy cho mỗi kênh
 

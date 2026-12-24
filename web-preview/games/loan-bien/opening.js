@@ -3,8 +3,8 @@
  * nên không ai đi trước được. Hết giờ hoặc mọi người đã bấm Sẵn sàng thì màn tự đóng.
  * Trong trận, bấm vào tàu của mình để xem lại; lúc đó không có đồng hồ.
  */
-import { roleName } from './card/card-content.js?v=20270127a';
-import { renderCaptainCard, renderRoleCard } from './card/card-template.js?v=20270127a';
+import { roleName } from './card/card-content.js?v=20270128a';
+import { renderCaptainCard, renderRoleCard } from './card/card-template.js?v=20270128a';
 
 const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const RING = 2 * Math.PI * 27;

@@ -10,8 +10,8 @@
  *   off        chưa có Client ID mà lại vào từ xa: chỉ còn lối khách
  * Đang là khách mà đăng nhập Google thì máy chủ nâng tài khoản khách lên, giữ nguyên giờ chơi, cấp và xu.
  */
-import { Assets } from '../assets-registry.js?v=20270127a';
-import { attrs, button, delegate, esc, icon, sheet } from './page-kit.js?v=20270127a';
+import { Assets } from '../assets-registry.js?v=20270128a';
+import { attrs, button, delegate, esc, icon, sheet } from './page-kit.js?v=20270128a';
 
 const PERKS = [
   ['rank', 'Có tên trên bảng xếp hạng'],

@@ -5,7 +5,7 @@
  * hay vai bằng {card:id}, {captain:id}, {role:id}: đổi tên trong Studio là hướng dẫn đổi theo.
  * Phần riêng của một game (cách vẽ lá, dữ liệu lá) được truyền vào qua `games[slug]`, nên game khác dùng lại được nguyên màn này.
  */
-import { attrs, boxItem, button, cabinet, delegate, empty, esc, icon, num, page, panel, sheet, tabs } from './page-kit.js?v=20270127a';
+import { attrs, boxItem, button, cabinet, delegate, empty, esc, icon, num, page, panel, sheet, tabs } from './page-kit.js?v=20270128a';
 
 const slugOf = (id) => String(id || '').replace(/_/g, '-');
 const EXP_CHAPTER = 'mo-rong';

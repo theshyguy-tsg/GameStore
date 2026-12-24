@@ -3,8 +3,8 @@
  * Bên trái là danh sách kênh, bên phải là khung chat, danh sách người, hoặc bảng lập nhóm, lập hội.
  * Dữ liệu ở `state.groups` do máy chủ đẩy (`sync`), tin mới tới bằng `group_message`. Kênh chat vẽ bằng talk-hub.js, gọi thoại ở calls.js.
  */
-import { avatar, button, delegate, empty, esc, icon } from './page-kit.js?v=20270127a';
-import { followTalk, stamp } from './talk.js?v=20270127a';
+import { avatar, button, delegate, empty, esc, icon } from './page-kit.js?v=20270128a';
+import { followTalk, stamp } from './talk.js?v=20270128a';
 
 const CLAN_MAX = 30;
 

@@ -1,5 +1,5 @@
 /** Kênh thế giới, Tin riêng, Nhóm và hội, nằm trong mục Chat của Bảng cá nhân (features/desk.js). Khung và cách gửi ở talk-hub.js. */
-import { followTalk } from './talk.js?v=20270127a';
+import { followTalk } from './talk.js?v=20270128a';
 
 export function createWorldChat({ state, api, render, notify, isGuest, openAuth, talk, dm, groups }) {
   async function send(text) {

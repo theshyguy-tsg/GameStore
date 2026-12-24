@@ -45,7 +45,7 @@ if WHICH == 'quan_ven_bien':
         if b >= 4 and not last:
             for k, v in ((2, .42), (5, .30), (6, .42)): [put('uke', t + k + j * .09, 1, m, v) for j, m in enumerate(u)]
         if b >= 8 and not last: [put('shaker', t + k, 1, 60, .5 if k % 4 == 2 else .26) for k in range(8)]; put('kick', t, 1, 36, .5); put('kick', t + 5, 1, 36, .28)
-    sing('kalimba', 0, T['A1'], .62); sing('sao', 8, T['B'], .5); sing('kalimba', 16, T['A2'], .62); sing('sao', 16, T['A2'], .30)
+    sing('kalimba', 0, T['A1'], .62); sing('sao', 8, T['B'], .6); sing('kalimba', 16, T['A2'], .62); sing('sao', 16, T['A2'], .20)
     # ---------- Lớp trận: trống hộp, lục lạc nhịp 2 và 4, dây búng đều, bè hòa âm thấp hơn giai điệu một nốt hợp âm ----------
     for b, c in enumerate(harm):
         t = b * 8; g = tones(c, 55); g += [g[0] + 12]
@@ -105,11 +105,20 @@ lb.PROG.update({'pluck': 45, 'mando': 25}); lb.DRUM.update({'cajon': 64, 'snap':
 lb.PLAY.clear(); lb.PLAY.update({'cajon': (lambda f, s, v: cajon(v), -.05, .50, .16, 2), 'snap': (lambda f, s, v: snap(), .28, .12, .22, 2), 'pluck': (lambda f, s, v: pluck(f, .8, 2400, .94, .2), .30, .34, .26, 2), 'mando': (lambda f, s, v: pluck(f, 1.4, 3400, .975, .16), -.32, .34, .30, 2),
   'guitar': (lambda f, s, v: pluck(f, 2.6, 2100, .986, .26), -.24, .62, .30, 1), 'bass': (lambda f, s, v: pluck(f, 2.2, 800, .975), .04, 1.0, .18, 1), 'uke': (lambda f, s, v: pluck(f, .7, 3000, .95, .30), .34, .17, .26, 1),
   'kalimba': (lambda f, s, v: kalimba(f, v), .08, .46, .38, 1), 'sao': (lambda f, s, v: sao(f, s * .95), -.06, .125 if WHICH == 'gio_ben_cang' else .22, .46, 1), 'tranh': (lambda f, s, v: tranh(f, s, v), .14, .62, .40, 1), 'shaker': (lambda f, s, v: shaker(s), .36, .16, .16, 1), 'kick': (lambda f, s, v: kick(), 0, .42, .10, 1)})
+if WHICH == 'quan_ven_bien':
+    # Bản êm: phần đệm (đàn gỗ, bass, ukulele) lùi xuống khoảng 4 dB và bớt tiếng lách cách. Kalimba và sáo gần như sóng thuần,
+    # chồng lên nhau nghe như organ chói, nên vào nốt mềm hơn, bớt hài, và nốt càng cao thì càng nhỏ lại.
+    def mellow(f, p): return min(1., (587 / f) ** p)
+    def kalimba_em(f): n = int(1.8 * SR); t = np.arange(n) / SR; return (np.sin(2 * np.pi * f * t) * np.exp(-t / .46) + .13 * np.sin(4 * np.pi * f * t) * np.exp(-t / .18) + .05 * np.sin(6 * np.pi * f * t) * np.exp(-t / .025)) * (1 - np.exp(-t / .004)) * mellow(f, .55)
+    def sao_em(f, s): return spec(sao(f, s), lp(1.25 * f, 1.5)) * (1 - np.exp(-np.arange(int((s + .35) * SR)) / SR / .06)) * mellow(f, .8)
+    lb.PLAY.update({'guitar': (lambda f, s, v: pluck(f, 2.6, 1300, .986, .26), -.24, .36, .30, 1), 'bass': (lambda f, s, v: pluck(f, 2.2, 380, .972), .04, .62, .16, 1), 'uke': (lambda f, s, v: pluck(f, .7, 1900, .95, .30), .34, .10, .28, 1),
+      'kalimba': (lambda f, s, v: kalimba_em(f), .08, .48, .42, 1), 'sao': (lambda f, s, v: sao_em(f, s * .95), -.06, .22, .52, 1)})
 os.makedirs(out, exist_ok=True); lb.write_midi(f'{out}/{WHICH}.mid'); lay = lb.render(); x = lay[1]
 if WHICH == 'quan_ven_bien':
     L = int(LOOP * SR); PAD = SR // 2
+    # k giữ cố định: hạ bè nào là bè đó nhỏ đi thật, không bị kéo to lại cho đầy
     def loop(y): z = y[:, :L].copy(); z[:, :y.shape[1] - L] += y[:, L:]; return z # đuôi vang chảy về đầu vòng
-    hall, add = loop(lay[1]), loop(lay[2]); add = np.repeat(add.mean(0, keepdims=True), 2, 0); add *= .68 * np.sqrt((hall ** 2).mean() / (add ** 2).mean()); k = .84 / np.percentile(np.abs(hall + add), 99.97); lim = lambda y: np.where(np.abs(y) > .8, np.sign(y) * (.8 + .15 * np.tanh((np.abs(y) - .8) / .15)), y)
+    hall, add = loop(lay[1]), loop(lay[2]); add = np.repeat(add.mean(0, keepdims=True), 2, 0); add *= .68 * np.sqrt((hall ** 2).mean() / (add ** 2).mean()); k = .97; lim = lambda y: np.where(np.abs(y) > .8, np.sign(y) * (.8 + .15 * np.tanh((np.abs(y) - .8) / .15)), y)
     for nm, y, rate, ac in (('sanh', hall, '72k', '2'), ('tran', add, '56k', '1')): # thừa nửa giây hai đầu: bộ nén có lệch vài mili giây thì vòng lặp vẫn khít
         y = lim(y * k); f = f'{out}/lop_{nm}'; lb.write(f'{f}.wav', np.concatenate([y[:, -PAD:], y, y[:, :PAD]], 1)); subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{f}.wav', '-ac', ac, '-c:a', 'aac', '-b:a', rate, '-movflags', '+faststart', f'{f}.m4a'], check=True)
     r = lambda y: round(float(20 * np.log10(np.sqrt((y * k) ** 2).mean() + 1e-9)), 1); print('sảnh', r(hall), 'dB · trận', r(hall + add), 'dB')

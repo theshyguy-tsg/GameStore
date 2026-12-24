@@ -5,7 +5,7 @@
  * (tin `sync`), nên thao tác xong không phải tải lại. Trang Bạn bè, mục Bạn bè của Bảng cá nhân và hộp mời trong
  * phòng chờ đều dựng từ cùng một hàng (`personRow`).
  */
-import { avatar, button, cabinet, empty, esc as escape, icon, page, panel, row, sheet } from './page-kit.js?v=20270127a';
+import { avatar, button, cabinet, empty, esc as escape, icon, page, panel, row, sheet } from './page-kit.js?v=20270128a';
 
 const STATUS = {
   in_lobby: { rank: 0, label: 'Đang chờ ở bàn' },

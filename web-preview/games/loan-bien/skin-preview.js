@@ -2,9 +2,9 @@
  * Loạn Biển — Hình xem thử của từng loại skin, dựng bằng đúng lá bài, ghế và ván máu của bàn chơi.
  * Cửa hàng (8080) và Studio (8081) dùng chung, nên người bán và người mua thấy một hình như nhau.
  */
-import { Assets } from '../../assets-registry.js?v=20270127a';
-import { captainName, cardName } from './card/card-content.js?v=20270127a';
-import { renderPlayCard } from './card/card-template.js?v=20270127a';
+import { Assets } from '../../assets-registry.js?v=20270128a';
+import { captainName, cardName } from './card/card-content.js?v=20270128a';
+import { renderPlayCard } from './card/card-template.js?v=20270128a';
 
 const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const cssOf = (item) => esc(Object.entries(item.cssVars || {}).map(([k, v]) => `${k}:${v}`).join(';'));

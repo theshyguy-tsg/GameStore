@@ -3,8 +3,8 @@
  * Hình ở assets/platform/pokes (dựng bằng tools/render3d/ui.mjs). Vẽ trên canvas chung của hiệu ứng trận nên dùng được cả ở phòng chờ lẫn trong trận.
  * Thêm một món: thêm hình `poke_<mã>`, một dòng ở POKES và một hàm ở SCENES.
  */
-import { add, burst, easeOut, embers, extraImage, flash, frame, isCalm, isEco, play, preloadFx, ring, sparks, streaks } from '../games/loan-bien/fx/fx-stage.js?v=20270127a';
-import { drip } from '../games/loan-bien/fx/fx-props.js?v=20270127a';
+import { add, burst, easeOut, embers, extraImage, flash, frame, isCalm, isEco, play, preloadFx, ring, sparks, streaks } from '../games/loan-bien/fx/fx-stage.js?v=20270128a';
+import { drip } from '../games/loan-bien/fx/fx-props.js?v=20270128a';
 
 export const POKES = [
   { id: 'tomato', label: 'Ném cà chua', line: 'ném cà chua vào' },

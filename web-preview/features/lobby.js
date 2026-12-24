@@ -4,8 +4,8 @@
  * Băng rôn chính (sân khấu của trò mở gần nhất và các sự kiện, xem hero.js), tủ trò chơi hai tầng, rồi bàn đang mở và việc hôm nay.
  * Nút trên từng thẻ bàn phân biệt rõ: Chơi tiếp / Vào lại (bàn có ghế của bạn), Vào bàn (còn chỗ), và Xem (đang đấu, chỉ xem).
  */
-import { createHero } from './hero.js?v=20270127a';
-import { button, cabinet, delegate, esc, facts, icon, panel, pill, row, tabs, tile } from './page-kit.js?v=20270127a';
+import { createHero } from './hero.js?v=20270128a';
+import { button, cabinet, delegate, esc, facts, icon, panel, pill, row, tabs, tile } from './page-kit.js?v=20270128a';
 
 const KIND_ICON = { hidden_role: 'eye', card: 'scroll', board: 'coin', party: 'smile', classic: 'swords' };
 

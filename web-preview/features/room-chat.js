@@ -1,6 +1,6 @@
 /** Chat của một bàn: cột bên phòng chờ và khung nổi trong trận dùng chung một nội dung. Khung và cách gửi ở talk-hub.js. */
-import { delegate, esc } from './page-kit.js?v=20270127a';
-import { followTalk, renderTalkHead } from './talk.js?v=20270127a';
+import { delegate, esc } from './page-kit.js?v=20270128a';
+import { followTalk, renderTalkHead } from './talk.js?v=20270128a';
 
 const QUICK = {
   wait: ['Nhổ neo thôi!', 'Chờ mình chút', 'Rủ thêm người đi'],

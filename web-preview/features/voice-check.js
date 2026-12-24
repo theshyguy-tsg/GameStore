@@ -2,8 +2,8 @@
  * Kiểm tra loa và mic trong Cài đặt: thử loa, nói rồi nghe lại, xem mạng có nối thẳng được không và đang nghe từng người bằng đường nào.
  * Tiếng thu thử chỉ nằm trong bộ nhớ của trang vài giây rồi bỏ, không gửi đi đâu.
  */
-import { button, delegate, esc } from './page-kit.js?v=20270127a';
-import { addWorklet, rmsOf } from './voice-relay.js?v=20270127a';
+import { button, delegate, esc } from './page-kit.js?v=20270128a';
+import { addWorklet, rmsOf } from './voice-relay.js?v=20270128a';
 
 const SAY_MS = 4000;
 const wait = (ms) => new Promise((r) => { setTimeout(r, ms); });

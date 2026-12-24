@@ -4,7 +4,7 @@
  * Sang ngày khác thì có dải ghi thứ, ngày, tháng, năm. Ảnh và tên người gửi bấm vào là mở hồ sơ mini (`data-peek`, xem player-card.js).
  * Màu sắc do biến --tk-* quyết định, mỗi nơi đặt một bộ (themes/talk.css).
  */
-import { attrs, esc } from './page-kit.js?v=20270127a';
+import { attrs, esc } from './page-kit.js?v=20270128a';
 
 const GAP = 5 * 60_000;
 const hour = (at) => (at ? new Date(at).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : '');

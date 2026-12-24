@@ -4,9 +4,9 @@
  * Trò mới tự lên kệ khi có games/<slug>/game.config.json (tên, câu giới thiệu, số người, `accentColor`) và ảnh hộp.
  * Tranh sân khấu lấy từ băng rôn `game_spotlight` của trò trong banners.json; chưa có thì dùng màu của trò.
  */
-import { Assets } from '../assets-registry.js?v=20270127a';
-import { getLocale } from '../i18n/i18n.js?v=20270127a';
-import { delegate, esc, pill } from './page-kit.js?v=20270127a';
+import { Assets } from '../assets-registry.js?v=20270128a';
+import { getLocale } from '../i18n/i18n.js?v=20270128a';
+import { delegate, esc, pill } from './page-kit.js?v=20270128a';
 
 const LOCAL = 'tb_hub_game';
 

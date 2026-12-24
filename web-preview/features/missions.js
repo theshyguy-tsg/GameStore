@@ -1,5 +1,5 @@
 /** Màn Nhiệm vụ: điểm danh, việc trong ngày, thành tựu, mã quà. Dữ liệu là `state.missions`, máy chủ tự đẩy khi đổi. */
-import { button, cabinet, coins, delegate, esc, icon, num, page, panel, progress, until } from './page-kit.js?v=20270127a';
+import { button, cabinet, coins, delegate, esc, icon, num, page, panel, progress, until } from './page-kit.js?v=20270128a';
 
 const KIND_ICON = { play: 'swords', win: 'rank', daily: 'daily', captains: 'profile', streak: 'fire', coins: 'chest', level: 'crown', friends: 'friends', google: 'check' };
 const BADGES_FIRST = 6; // số thành tựu hiện trước khi bấm xem thêm

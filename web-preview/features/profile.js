@@ -5,11 +5,11 @@
  * Sửa hồ sơ làm trên bản nháp: chọn tới đâu xem trước tới đó, bấm Lưu mới gửi. Luật tên, mã @, lời giới thiệu, ảnh
  * nằm ở server/src/profile/identity.js; ở đây chỉ chặn sớm độ dài và báo lỗi máy chủ trả về ngay dưới ô sai.
  */
-import { renderSquareAvatar } from '../components/avatar-frame.js?v=20270127a';
-import { NAMEPLATE_CATALOG } from '../components/nameplate-catalog.js?v=20270127a';
-import { playTime, toNext } from './play-level.js?v=20270127a';
-import { avatar, button, cabinet, coins, delegate, empty, esc, facts, icon, num, panel, progress, row, sheet, tabs } from './page-kit.js?v=20270127a';
-import { googleButton } from './sign-in.js?v=20270127a';
+import { renderSquareAvatar } from '../components/avatar-frame.js?v=20270128a';
+import { NAMEPLATE_CATALOG } from '../components/nameplate-catalog.js?v=20270128a';
+import { playTime, toNext } from './play-level.js?v=20270128a';
+import { avatar, button, cabinet, coins, delegate, empty, esc, facts, icon, num, panel, progress, row, sheet, tabs } from './page-kit.js?v=20270128a';
+import { googleButton } from './sign-in.js?v=20270128a';
 
 const NAME = { min: 2, max: 20 };
 const HANDLE_MAX = 20;

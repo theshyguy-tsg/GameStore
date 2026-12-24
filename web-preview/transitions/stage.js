@@ -4,8 +4,8 @@
  *   draw(scene, { t, r, time, tint })  vẽ một khung hình
  * Máy không có WebGL 2 thì `ready` trả về false, index.js tự chuyển sang mờ dần đơn giản.
  */
-import { LIB, TAIL, VERT } from './glsl.js?v=20270127a';
-import { isEco } from '../motion/level.js?v=20270127a';
+import { LIB, TAIL, VERT } from './glsl.js?v=20270128a';
+import { isEco } from '../motion/level.js?v=20270128a';
 
 const programs = new Map(); // cảnh -> Promise<{ prog, at, textures } | null>
 let gl = null;

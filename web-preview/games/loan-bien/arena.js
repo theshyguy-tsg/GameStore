@@ -2,8 +2,8 @@
  * Loạn Biển — Các khối hiển thị của bàn chơi: ghế quanh bàn, dòng hướng dẫn, lúc bị loại, màn kết thúc.
  * Chỉ nhận dữ liệu và trả về HTML, không giữ trạng thái. Kiểu dáng: themes/games/loan-bien/arena.css
  */
-import { luckOf } from './luck.js?v=20270127a';
-import { captainName, cardName, roleName, roleShortName } from './card/card-content.js?v=20270127a';
+import { luckOf } from './luck.js?v=20270128a';
+import { captainName, cardName, roleName, roleShortName } from './card/card-content.js?v=20270128a';
 
 const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 /** Tên lá có sẵn dấu than (Khai Hỏa!, Bẻ Lái!), nên bỏ dấu câu dư ngay sau nó. */

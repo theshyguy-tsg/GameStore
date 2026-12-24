@@ -4,8 +4,8 @@
  * Giá trị nằm trong tài khoản; khách chưa đăng nhập thì lưu trên máy này.
  * Kiểu dáng: themes/settings.css
  */
-import { HALL_SCENES, seasonScene } from './hall-fx.js?v=20270127a';
-import { attrs, button, delegate, esc, icon, sheet, tabs } from './page-kit.js?v=20270127a';
+import { HALL_SCENES, seasonScene } from './hall-fx.js?v=20270128a';
+import { attrs, button, delegate, esc, icon, sheet, tabs } from './page-kit.js?v=20270128a';
 
 const LOCAL = 'tb_settings';
 export const GROUPS = [

@@ -2,8 +2,8 @@
  * Loạn Biển — Các màn diễn lớn: móc câu cướp bài, lồng sắt nhốt tù, Kraken quất xúc tu, luồng khí katana.
  * Chỉ vẽ, không biết luật. Hình vẽ bằng `python tools/fx/sheets.py`. Kịch bản gọi từ combatFx.js.
  */
-import { add, blend, burst, easeOut, flash, frame, freeze, imageOf, isEco, play, ring, sparks, streaks } from './fx-stage.js?v=20270127a';
-import { FREEZE_MS, SHEETS } from './fx-config.js?v=20270127a';
+import { add, blend, burst, easeOut, flash, frame, freeze, imageOf, isEco, play, ring, sparks, streaks } from './fx-stage.js?v=20270128a';
+import { FREEZE_MS, SHEETS } from './fx-config.js?v=20270128a';
 
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (t) => Math.max(0, Math.min(1, t));
