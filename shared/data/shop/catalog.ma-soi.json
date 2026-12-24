@@ -1,32 +1,35 @@
 {
   "gameId": "ma-soi",
   "gameNameVi": "Ma Sói",
-  "version": 1,
-  "slots": ["table", "card_back", "seat_frame", "fx"],
+  "version": 2,
   "items": [
     {
       "id": "ms_table_default",
-      "gameId": "ma-soi",
       "slot": "table",
       "nameVi": "Làng Đêm Trăng Bạc",
       "descriptionVi": "Bàn Ma Sói mặc định tự chuyển sáng giữa Đêm Trăng Xanh Đen và Ngày Bình Minh.",
       "rarity": "common",
       "isDefault": true,
-      "price": { "gold": 0, "gem": 0 },
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
       "previewImage": "/assets/platform/guides/guide_bg_ma_soi.webp",
       "cssVars": {},
-      "assetOverrides": {}
+      "assetOverrides": {},
+      "status": "live"
     },
     {
       "id": "ms_table_blood_moon",
-      "gameId": "ma-soi",
       "slot": "table",
       "nameVi": "Huyết Nguyệt Rừng Sâu",
       "descriptionVi": "Ánh trăng đỏ rực phủ sương đen huyền bí cho những đêm sói săn mồi.",
       "rarity": "legendary",
       "isDefault": false,
-      "available": false,
-      "price": { "gold": 0, "gem": 250 },
+      "price": {
+        "gold": 0,
+        "gem": 250
+      },
       "previewImage": "/assets/platform/guides/guide_bg_ma_soi.webp",
       "cssVars": {
         "--game-bg": "#14070b",
@@ -35,20 +38,24 @@
         "--game-accent": "#ff7a8a",
         "--ms-moon-glow": "rgba(220, 46, 68, 0.32)"
       },
-      "assetOverrides": {}
+      "assetOverrides": {},
+      "status": "soon"
     },
     {
       "id": "ms_back_default",
-      "gameId": "ma-soi",
       "slot": "card_back",
       "nameVi": "Thẻ Vai Trò Bạc Khắc",
       "descriptionVi": "Mặt lưng thẻ vai trò mặc định của Ma Sói.",
       "rarity": "common",
       "isDefault": true,
-      "price": { "gold": 0, "gem": 0 },
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
       "previewImage": "/assets/platform/hub/games/ma_soi.png",
       "cssVars": {},
-      "assetOverrides": {}
+      "assetOverrides": {},
+      "status": "live"
     }
   ]
 }

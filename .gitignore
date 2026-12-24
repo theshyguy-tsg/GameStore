@@ -3,6 +3,8 @@ node_modules/
 server/logs/*.jsonl
 server/data/*.json
 server/data/*.tmp
+server/data/*.sqlite
+server/data/*.sqlite-*
 server/data/backups/
 web-preview/assets/uploads/
 *.log
@@ -33,3 +35,6 @@ app/android/.gradle/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Studio: bản nháp thiết kế lá, chưa duyệt
+studio/drafts/

@@ -1,14 +1,16 @@
+import { optionsFor, takeCard, useCard } from './rules/effects.js';
+import { abilityOptions, useAbility } from './rules/captains.js';
+import { ON_REVEAL, ON_TURN, LUCK_EVENTS } from './rules/turnEvents.js';
+import { showMs } from './rules/pace.js';
+import { openingHand, shuffle, shuffleDeck } from './rules/deal.js';
+
+/** Các bước đầu lượt, chạy lần lượt. Bước nào phải chờ người chơi chọn thì sau đó chạy tiếp từ bước kế. */
+const TURN_STEPS = ['reveal', 'weather', 'monster', 'bait', 'keg', 'jail', 'copy', 'treasure', 'compass', 'draw'];
+/** Kỹ năng Vera Gương Biển không sao chép được chính nó. */
+const COPYCAT = 'dc_mirror_vera';
+
 const SUITS = ['hearts', 'diamonds', 'clubs', 'spades'];
 const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
-
-function shuffle(arr) {
-  const copy = [...arr];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
 
 export class GameEngine {
   constructor(catalog, players, enabledExpansions = ['base']) {
@@ -20,10 +22,14 @@ export class GameEngine {
     this.pending = null;
     this.winner = null;
     this.roundNumber = 1;
-    this.activeEvent = null;
+    this.activeEvent = null; // lá thời tiết đang hiệu lực
+    this.activeMonster = null;
+    this.turnSeq = 0;
+    this.askLuck = false; // true: đầu lượt phải xin quẻ thì dừng lại chờ người chơi tự rút (`drawLuck`)
     this.activeStation = null;
     this.activeRailcars = [];
     this.eventDeck = [];
+    this.monsterDeck = [];
     this.discardPile = [];
     this.lastCheck = null;
     this.checkHistory = [];
@@ -36,15 +42,53 @@ export class GameEngine {
 
     const marshalIndex = this.players.findIndex((p) => p.role === 'marshal');
     if (marshalIndex < 0) {
-      throw new Error('Lỗi chia vai: không tìm thấy Đô Đốc (marshal).');
+      throw new Error(`Lỗi chia vai: không tìm thấy ${this._rn('marshal')} (marshal).`);
     }
     this.turnIndex = marshalIndex;
     this.turnDirection = 1; // +1 = clockwise (default)
     this.roundAnchorSeat = marshalIndex;
     this.firstPlayerId = this.players[marshalIndex].id;
     this.isFirstTurn = true;
-    this._log(`Ván đấu bắt đầu! (${this.players.length} người chơi, ${this.enabledExpansions.size} gói nội dung). Đô Đốc ${this.players[marshalIndex].name} đi trước!`);
+    this._log(`Ván đấu bắt đầu! (${this.players.length} người chơi, ${this.enabledExpansions.size} gói nội dung). ${this._rn('marshal')} ${this.players[marshalIndex].name} đi trước!`);
     this.startTurn();
+  }
+
+  /** Ảnh chụp trận dạng JSON để lưu vào dữ liệu; `restore` dựng lại đúng trận đó sau khi máy chủ khởi động lại. */
+  snapshot() {
+    const { catalog, ...state } = this;
+    return JSON.parse(JSON.stringify({ ...state, enabledExpansions: [...this.enabledExpansions] }));
+  }
+
+  static restore(catalog, snap) {
+    const engine = Object.assign(Object.create(GameEngine.prototype), structuredClone(snap), { catalog });
+    engine.enabledExpansions = new Set(snap.enabledExpansions);
+    return engine;
+  }
+
+  /** Tên lá, thuyền trưởng, vai trò theo dữ liệu đang duyệt (không viết cứng trong luật). */
+  _cn(id) {
+    return this.catalog.cards.find((c) => c.id === id)?.nameVi || id;
+  }
+
+  _capn(id) {
+    return this.catalog.characters.find((c) => c.id === id)?.name || id;
+  }
+
+  _rn(id) {
+    return this.catalog.roleCards?.[id]?.name || this.catalog.roles.roles.find((r) => r.id === id)?.nameVi || id;
+  }
+
+  /** Cập nhật tên và mô tả của những lá đã chia khi Studio duyệt bản mới giữa ván. */
+  refreshCardText() {
+    const defs = new Map(this.catalog.cards.map((c) => [c.id, c]));
+    const piles = [this.deck, this.discardPile, this.lastDiscard, this.pending?.pool, this.pending?.cards, [this.pending?.topDiscard]];
+    for (const p of this.players) piles.push(p.hand, p.inPlay);
+    for (const card of piles.flat()) {
+      const def = card && defs.get(card.id);
+      if (!def) continue;
+      card.nameVi = def.nameVi;
+      if ('descriptionVi' in card) card.descriptionVi = def.descriptionVi;
+    }
   }
 
   _nextUid(prefix) {
@@ -52,7 +96,7 @@ export class GameEngine {
   }
 
   _log(message) {
-    this.log.push({ ts: Date.now(), text: message });
+    this.log.push({ ts: Date.now(), text: message, by: this.currentPlayer?.id || null });
     if (this.log.length > 60) this.log.shift();
   }
 
@@ -80,12 +124,14 @@ export class GameEngine {
           descriptionVi: cardDef.descriptionVi,
           suit: inst?.suit || SUITS[suitIdx % SUITS.length],
           rank: inst?.rank || RANKS[(suitIdx * 3 + Math.floor(suitIdx / 4)) % RANKS.length],
+          effect: cardDef.effect || null,
+          onHit: cardDef.onHit || null,
           loads: 0,
         });
         suitIdx++;
       }
     }
-    return shuffle(deck);
+    return shuffleDeck(deck);
   }
 
   _setupPlayers(rawPlayers) {
@@ -121,25 +167,16 @@ export class GameEngine {
         fame: this.enabledExpansions.has('legends') ? 1 : 0,
         isLegend: false,
       };
-      for (let i = 0; i < maxHp; i++) {
-        const card = this._drawOne();
-        if (card) player.hand.push(card);
-      }
+      player.hand = openingHand(this.deck, maxHp);
       return player;
     });
   }
 
   _setupExpansionModules() {
-    if (this.enabledExpansions.has('high_noon')) {
-      this.eventDeck.push(...this.catalog.events.high_noon);
-    }
-    if (this.enabledExpansions.has('a_fistful_of_cards')) {
-      this.eventDeck.push(...this.catalog.events.a_fistful_of_cards);
-    }
-    if (this.enabledExpansions.has('wild_west_show')) {
-      this.eventDeck.push(...this.catalog.events.wild_west_show);
-    }
-    this.eventDeck = shuffle(this.eventDeck);
+    // Lá "cuối cùng" luôn nằm dưới đáy và ở lại tới hết trận
+    const pile = (list) => [...list.filter((ev) => ev.final), ...shuffle(list.filter((ev) => !ev.final))];
+    if (this.enabledExpansions.has('high_noon')) this.eventDeck = pile(this.catalog.events.high_noon);
+    if (this.enabledExpansions.has('sea_monsters')) this.monsterDeck = pile(this.catalog.events.sea_monsters);
 
     if (this.enabledExpansions.has('great_train_robbery')) {
       const stations = shuffle(this.catalog.train.stations);
@@ -150,19 +187,154 @@ export class GameEngine {
     }
   }
 
-  _drawCheck(player, isGood, sourceLabel = 'Xin quẻ') {
+  /** Người chơi này có đang dùng được kỹ năng `id` không (Say Sóng làm mọi người mất kỹ năng). */
+  _is(player, id) {
+    return player?.character?.id === id && !this._weather('hn_hangover');
+  }
+
+  _weather(id) {
+    return this.activeEvent?.id === id;
+  }
+
+  _monster(id) {
+    return this.activeMonster?.id === id;
+  }
+
+  /** Miễn tác hại của thời tiết và thủy quái. */
+  _shielded(player) {
+    return this._is(player, 'sm_dong_tide');
+  }
+
+  /** Lá bài với chất đang có hiệu lực (Biển Lặng: toàn Cơ, Thủy Triều Đen: toàn Bích). */
+  _suited(card) {
+    const suit = this._weather('hn_blessings') ? 'hearts' : this._weather('hn_curse') ? 'spades' : null;
+    return card && suit ? { ...card, suit } : card;
+  }
+
+  _give(player, count) {
+    const cards = this._drawMany(count);
+    player.hand.push(...cards);
+    return cards.length;
+  }
+
+  _heal(player, amount) {
+    const before = player.hp;
+    player.hp = Math.min(player.maxHp, player.hp + amount);
+    if (player.hp > before) this._fx('heal', { to: player.id, amount: player.hp - before });
+    return player.hp - before;
+  }
+
+  _clean(card) {
+    delete card.placedTurn;
+    return card;
+  }
+
+  /**
+   * Ghi lại một việc vừa xảy ra để mọi máy diễn đúng hình và để cộng bảng tổng kết. Chỉ ghi điều cả bàn được biết.
+   * play: đánh một lá · toss: bỏ một lá từ tay · take: lấy bài của người khác · hit: trúng đòn · dodge: né hoặc đỡ được
+   * clash: đáp trả khi đấu tay đôi · boom: nổ tại chỗ · heal: hồi máu · sink: chìm
+   * Việc tự động đầu lượt: check: lật lá kiểm tra · jail: hết hạn giam (ok: thoát) · pass: mìn trôi sang tàu khác
+   * reveal: thời tiết, thủy quái mới · grab: quái cuốn mất một lá · omen: một câu báo trên tàu
+   * `ms`: diễn trong bao lâu, xem rules/pace.js
+   */
+  _fx(k, data) {
+    this.fxSeq = (this.fxSeq || 0) + 1;
+    this.fx = [...(this.fx || []), { n: this.fxSeq, k, ms: showMs(k, data), ...data }].slice(-40);
+    this.tally ||= {};
+    const add = (id, key, n = 1) => {
+      if (!id) return;
+      const row = (this.tally[id] ||= { played: 0, fired: 0, dealt: 0, taken: 0, dodged: 0, healed: 0, sunk: 0 });
+      row[key] += n;
+    };
+    const foe = data.from !== data.to ? data.from : null;
+    if (k === 'play') add(data.from, 'played');
+    if (k === 'hit') { add(data.to, 'taken', data.amount); add(foe, 'dealt', data.amount); add(foe, 'fired'); }
+    if (k === 'dodge') { add(data.to, 'dodged'); add(foe, 'fired'); }
+    if (k === 'heal') add(data.to, 'healed', data.amount);
+    if (k === 'sink') add(foe, 'sunk');
+  }
+
+  _dropRandom(player) {
+    if (player.hand.length) this._discardFromHand(player, Math.floor(Math.random() * player.hand.length));
+  }
+
+  handLimit(player) {
+    if (this._is(player, 'dc_hoarder_sean')) return 10;
+    const bonus = this._is(player, 'hc_barrow_keeper') ? 2 : 0;
+    return Math.max(0, player.hp + bonus - (this._monster('mo_jelly') && !this._shielded(player) ? 1 : 0));
+  }
+
+  _rumAllowed() {
+    return this.livingPlayers().length > 2 && !this._weather('hn_reverend');
+  }
+
+  /** Trong lượt của Bella Hoàng Hôn, lá trước mặt tàu khác mất tác dụng. */
+  _gearWorks(owner) {
+    const cur = this.currentPlayer;
+    return !(cur && cur.id !== owner.id && this._is(cur, 'dc_bella_dusk'));
+  }
+
+  _startAttack(attacker, target, { card = null, dodges = 1, onHit = null } = {}) {
+    this._recordHostility(attacker, target);
+    attacker.fired = true;
+    this.pending = {
+      type: 'attack',
+      attackerId: attacker.id,
+      targetId: target.id,
+      dodgesNeeded: dodges,
+      barrelsLeft: this._barrelCount(target),
+      cardId: card?.id || 'quickdraw',
+      onHit,
+    };
+    this.phase = 'awaiting_response';
+  }
+
+  _startQueue(attacker, card, type) {
+    const targets = this._clockwiseOtherLiving(attacker.id).filter((t) => !(card.suit === 'diamonds' && this._is(t, 'dc_canyon_kid')));
+    this.pending = { type, attackerId: attacker.id, targetId: null, queue: targets.map((t) => t.id), dodgesNeeded: 1, barrelsLeft: 0, cardId: card.id };
+    this._advancePendingQueue();
+  }
+
+  /** Mục tiêu đã đỡ xong đòn hiện tại. */
+  _attackDodged(target, by = 'card') {
+    const attacker = this.players.find((p) => p.id === this.pending.attackerId);
+    this._fx('dodge', { from: this.pending.attackerId, to: target.id, card: this.pending.cardId, by });
+    this._log(`${target.name} đã né thành công!`);
+    if (this._is(target, 'sm_lorelei') && attacker?.hand.length) {
+      this._dropRandom(attacker);
+      this._emitSkillTrigger(target, 'Giọng ru', `${attacker.name} đánh rơi 1 lá`, 'steal');
+    }
+    if (this.pending.type === 'aoe_dodge') this._advancePendingQueue();
+    else {
+      this.pending = null;
+      this.phase = 'play';
+    }
+  }
+
+  _drawCheck(player, isGood, sourceLabel = 'Xin quẻ', cardId = null) {
     // Original BANG! Lucky Duke (Earl May Mắn): flip 2 cards and choose the preferred outcome
-    const c1 = this._drawOne();
+    const suitSym = { hearts: '♥', diamonds: '♦', clubs: '♣', spades: '♠' };
+    const weatherForced = this._weather('hn_blessings') || this._weather('hn_curse') ? this.activeEvent.nameVi : null;
+    const raw1 = this._drawOne();
+    const c1 = this._suited(raw1);
     let chosen = c1;
-    if (player?.character?.id === 'base_lucky_earl') {
-      const c2 = this._drawOne();
-      if (c1) this._recordDiscard(c1);
-      if (c2) this._recordDiscard(c2);
-      chosen = isGood(c1) ? c1 : (isGood(c2) ? c2 : c1);
-      this._log(`🍀 ${player.name} (May Mắn) lật 2 lá và chọn ${chosen?.rank || ''}${chosen?.suit || ''}.`);
-      this._emitSkillTrigger(player, 'Lật 2 lá vận mệnh', `Chọn ${chosen?.rank || ''}${chosen?.suit || ''}`, 'luck');
-    } else if (c1) {
-      this._recordDiscard(c1);
+    let rawChosen = raw1;
+    let alt = null;
+    if (this._is(player, 'base_lucky_earl')) {
+      const raw2 = this._drawOne();
+      const c2 = this._suited(raw2);
+      if (raw1) this._recordDiscard(raw1);
+      if (raw2) this._recordDiscard(raw2);
+      const pickFirst = isGood(c1) || !isGood(c2);
+      chosen = pickFirst ? c1 : c2;
+      rawChosen = pickFirst ? raw1 : raw2;
+      const other = pickFirst ? c2 : c1;
+      if (other) alt = { id: other.id, rank: other.rank, suit: other.suit };
+      const pair = [c1, c2].filter(Boolean).map((c) => `${c.rank}${suitSym[c.suit] || c.suit}`).join(' / ');
+      this._log(`🍀 ${player.name} (${this._capn('base_lucky_earl')}) lật 2 lá (${pair}), chọn ${chosen?.rank || ''}${suitSym[chosen?.suit] || chosen?.suit || ''}.`);
+      this._emitSkillTrigger(player, 'Lật 2 lá vận mệnh', `${pair} → ${chosen?.rank || ''}${suitSym[chosen?.suit] || ''}`, 'luck');
+    } else if (raw1) {
+      this._recordDiscard(raw1);
     }
     if (chosen) {
       const entry = {
@@ -172,9 +344,17 @@ export class GameEngine {
         source: sourceLabel,
         rank: chosen.rank,
         suit: chosen.suit,
+        origSuit: weatherForced && rawChosen?.suit && rawChosen.suit !== chosen.suit ? rawChosen.suit : null,
+        weatherNote: weatherForced,
+        alt,
         ok: Boolean(isGood(chosen)),
       };
       this.lastCheck = entry;
+      this._fx('check', {
+        to: entry.playerId, card: cardId, drawn: chosen.id, source: sourceLabel, rank: chosen.rank, suit: chosen.suit, ok: entry.ok,
+        good: SUITS.filter((suit) => isGood({ suit, rank: '5' })),
+        alt: entry.alt, origSuit: entry.origSuit, weather: entry.weatherNote,
+      });
       this.checkHistory = [entry, ...(this.checkHistory || [])].slice(0, 5);
     }
     return chosen;
@@ -186,7 +366,7 @@ export class GameEngine {
         this._log('⚠️ Cả chồng bài rút và chồng bỏ đều đã cạn.');
         return null;
       }
-      this.deck = shuffle(this.discardPile);
+      this.deck = shuffleDeck(this.discardPile);
       this.discardPile = [];
       this.lastShuffleAt = Date.now();
       this._log('🔄 Chồng bài hết — đã xáo lại chồng bài bỏ.');
@@ -196,7 +376,7 @@ export class GameEngine {
 
   _recordDiscard(card) {
     if (!card) return;
-    this.discardPile.push(card);
+    this.discardPile.push(this._clean(card));
     this.lastDiscard = [
       {
         id: card.id,
@@ -215,22 +395,24 @@ export class GameEngine {
 
   _barrelCount(player) {
     let n = 0;
-    if (player.character.id === 'base_ironclad_jules') n += 1;
-    if (player.inPlay.some((c) => c.id === 'iron_plate' || c.id === 'dc_iron_plate')) n += 1;
+    if (this._is(player, 'base_ironclad_jules')) n += 1;
+    if (this._gearWorks(player) && player.inPlay.some((c) => c.id === 'iron_plate')) n += 1;
+    if (this._monster('mo_crab')) n += 1;
     return n;
   }
 
   _isQuickdrawCardFor(player, card) {
     if (!card) return false;
     if (card.id === 'quickdraw' || card.id === 'dc_quickdraw') return true;
-    return player?.character?.id === 'base_twin_janet' && card.category === 'defense';
+    return this._is(player, 'base_twin_janet') && card.category === 'defense' && card.border === 'brown';
   }
 
   _isDefenseCardFor(player, card) {
     if (!card) return false;
-    if (card.category === 'defense') return true;
+    if (this._is(player, 'dc_mirage_elena')) return true;
+    if (card.category === 'defense') return card.border === 'brown';
     // Original BANG! Calamity Janet (Janet Hai Nòng): swaps ONLY Khai Hỏa! <-> Bẻ Lái! (never Đơn Đấu!)
-    if (player?.character?.id === 'base_twin_janet' && (card.id === 'quickdraw' || card.id === 'dc_quickdraw')) return true;
+    if (this._is(player, 'base_twin_janet') && (card.id === 'quickdraw' || card.id === 'dc_quickdraw')) return true;
     return false;
   }
 
@@ -263,12 +445,18 @@ export class GameEngine {
     }
   }
 
+  /** Giúp Đô Đốc công khai thì trông giống phe Hải Quân. */
+  _recordFavor(player) {
+    if (!this.hostilityToMarshal) this.hostilityToMarshal = {};
+    this.hostilityToMarshal[player.id] = Math.max(-6, (this.hostilityToMarshal[player.id] || 0) - 1);
+  }
+
   _checkSuzyEmpty(player) {
-    if (player && player.alive && player.hand.length === 0 && player.character?.id === 'base_empty_suzy') {
+    if (player && player.alive && player.hand.length === 0 && this._is(player, 'base_empty_suzy')) {
       const drawn = this._drawOne();
       if (drawn) {
         player.hand.push(drawn);
-        this._log(`⚡ Suzy Nhanh Tay (${player.name}) hết bài — rút ngay 1 lá!`);
+        this._log(`⚡ ${this._capn('base_empty_suzy')} (${player.name}) hết bài — rút ngay 1 lá!`);
         this._emitSkillTrigger(player, 'Hết bài +1 lá', 'Rút ngay 1 lá từ chồng bài', 'draw');
       }
     }
@@ -302,9 +490,10 @@ export class GameEngine {
     const target = alive[bIdx];
 
     for (const c of attacker.inPlay) dist += c.rangeMod || 0;
-    for (const c of target.inPlay) dist += c.defenseMod || 0;
-    if (attacker.character.id === 'base_hawk_rose') dist -= 1;
-    if (target.character.id === 'base_ghost_paul') dist += 1;
+    if (this._gearWorks(target)) for (const c of target.inPlay) dist += c.defenseMod || 0;
+    if (this._monster('mo_serpent')) dist += 1;
+    if (this._is(attacker, 'base_hawk_rose')) dist -= 1;
+    if (this._is(target, 'base_ghost_paul')) dist += 1;
     return Math.max(1, dist);
   }
 
@@ -314,94 +503,230 @@ export class GameEngine {
   }
 
   canPlayUnlimitedQuickdraw(player) {
-    if (player.character.id === 'base_wild_willy') return true;
+    if (this._is(player, 'base_wild_willy')) return true;
     return player.inPlay.some((c) => c.unlimitedQuickdraw);
   }
 
-  startTurn(drawChoice = null) {
+  startTurn() {
     if (this.phase === 'finished') return;
     const player = this.currentPlayer;
     if (!player.alive) {
       this._advanceTurnIndex();
       return this.startTurn();
     }
-
-    if (player.role === 'marshal' && this.eventDeck.length > 0 && this.roundNumber >= 2) {
-      this.activeEvent = this.eventDeck.pop();
-      this._log(`Sự kiện vòng ${this.roundNumber}: ${this.activeEvent.nameVi} — ${this.activeEvent.descriptionVi}`);
-    }
-
+    this.turnSeq += 1;
     player.quickdrawUsed = 0;
-
-    // Delay check: Powder Keg (Mìn Biển) — always BEFORE Stockade per BANG! rules
-    const kegIdx = player.inPlay.findIndex((c) => c.id === 'powder_keg');
-    if (kegIdx >= 0) {
-      const isBoom = (ck) => ck && ck.suit === 'spades' && ['2', '3', '4', '5', '6', '7', '8', '9'].includes(ck.rank);
-      const check = this._drawCheck(player, (ck) => !isBoom(ck), 'Mìn Biển');
-      const exploded = isBoom(check);
-      const [keg] = player.inPlay.splice(kegIdx, 1);
-      if (exploded) {
-        this._recordDiscard(keg);
-        this._log(`💥 Mìn Biển phát nổ trước mặt ${player.name}! (-3 máu)`);
-        const dmgRes = this._applyDamage(player, 3, null, { resumeAfter: 'post_keg' });
-        if (dmgRes?.savedPending) return;
-        if (!player.alive) {
-          this._checkWin();
-          if (this.phase !== 'finished') {
-            this._advanceTurnIndex();
-            this.startTurn();
-          }
-          return;
-        }
-      } else {
-        // Original BANG! Dynamite: pass to next living player who does NOT already have Dynamite
-        let passTo = null;
-        for (let step = 1; step < this.players.length; step++) {
-          const cand = this.players[(this.turnIndex + step) % this.players.length];
-          if (cand.alive && !cand.inPlay.some((c) => c.id === 'powder_keg')) {
-            passTo = cand;
-            break;
-          }
-        }
-        if (passTo) passTo.inPlay.push(keg);
-        else player.inPlay.push(keg);
-      }
+    player.fired = false; // đã bắn bằng bất cứ cách nào trong lượt này
+    player.abilityUses = 0;
+    player.noShot = false;
+    player.keepUids = [];
+    if (player.trueCharacter) {
+      player.character = player.trueCharacter;
+      player.trueCharacter = null;
     }
-
-    this._continueTurnAfterKeg(player, drawChoice);
+    this._runTurn(0);
   }
 
-  _continueTurnAfterKeg(player, drawChoice = null) {
-    if (this.phase === 'finished') return;
-    if (!player.alive) {
-      this._checkWin();
-      if (this.phase !== 'finished') {
-        this._advanceTurnIndex();
-        this.startTurn();
-      }
-      return;
-    }
-
-    // Delay check: Stockade (Hầm Giam)
-    const jailIdx = player.inPlay.findIndex((c) => c.id === 'stockade');
-    if (jailIdx >= 0) {
-      const [jail] = player.inPlay.splice(jailIdx, 1);
-      this._recordDiscard(jail);
-      const check = this._drawCheck(player, (ck) => ck?.suit === 'hearts', 'Hầm Giam');
-      if (check?.suit !== 'hearts') {
-        this._log(`🔒 ${player.name} bị giam dưới Hầm Giam (lật ${check?.suit || '?'}) và mất lượt!`);
+  _runTurn(from) {
+    const player = this.currentPlayer;
+    for (let i = from; i < TURN_STEPS.length; i += 1) {
+      this.turnStep = i;
+      const res = this[`_step_${TURN_STEPS[i]}`](player);
+      if (res === 'wait' || this.phase === 'finished') return;
+      if (!player.alive) this._checkWin();
+      if (this.phase === 'finished') return;
+      if (res === 'skip' || !player.alive) {
         this._advanceTurnIndex();
         return this.startTurn();
       }
-      this._log(`🔓 ${player.name} thoát khỏi Hầm Giam nhờ lá Cơ!`);
     }
+  }
 
-    // Draw phase with ALL base captain draw abilities (even on Đô Đốc's Turn 1!)
+  /** Mất máu ở đầu lượt. Trả về 'wait' nếu phải chờ người chơi tự cứu. */
+  _turnDamage(player, amount) {
+    return this._applyDamage(player, amount, null, { resumeAfter: 'turn', resumeStep: this.turnStep + 1 }).savedPending ? 'wait' : undefined;
+  }
+
+  _step_reveal(player) {
+    if (player.role !== 'marshal' || this.roundNumber < 2) return;
+    for (const [deck, slot] of [[this.eventDeck, 'activeEvent'], [this.monsterDeck, 'activeMonster']]) {
+      if (!deck.length) continue;
+      this[slot] = deck.pop();
+      this._log(`${this[slot].nameVi}: ${this[slot].descriptionVi}`);
+      this._fx('reveal', { kind: slot === 'activeEvent' ? 'weather' : 'monster', card: this[slot].id, title: this[slot].nameVi, text: this[slot].descriptionVi });
+      ON_REVEAL[this[slot].id]?.(this);
+    }
+    this.turnDirection = this._weather('hn_gold_rush_ev') ? -1 : 1;
+  }
+
+  _step_weather(player) {
+    return this._turnEvent(player, this.activeEvent);
+  }
+
+  _step_monster(player) {
+    return this._turnEvent(player, this.activeMonster);
+  }
+
+  /**
+   * Lá bắt xin quẻ ở đầu lượt: dừng lại cho người chơi tự bấm rút. Trả về true nếu phải chờ.
+   * Bấm rồi thì bước này chạy lại từ đầu và đi tiếp. Máy đánh, người vắng và hết giờ thì rút ngay.
+   */
+  _askLuck(player, cardId, source, isGood) {
+    if (!this.askLuck || player.isBot || this._luckAsked) {
+      this._luckAsked = false;
+      return false;
+    }
+    this.pending = { type: 'luck', targetId: player.id, luckCard: cardId, source, good: SUITS.filter((suit) => isGood({ suit, rank: '5' })) };
+    this.phase = 'awaiting_response';
+    return true;
+  }
+
+  /** Người chơi rút lá xin quẻ đang chờ. */
+  drawLuck(playerId) {
+    if (this.phase !== 'awaiting_response' || this.pending?.type !== 'luck' || this.pending.targetId !== playerId) return { ok: false, error: 'Không có lá nào cần rút lúc này.' };
+    this.pending = null;
+    this.phase = 'play';
+    this._luckAsked = true;
+    this._runTurn(this.turnStep);
+    return { ok: true };
+  }
+
+  _turnEvent(player, event) {
+    if (!event || this._shielded(player)) return undefined;
+    if (LUCK_EVENTS[event.id] && this._askLuck(player, event.id, event.nameVi, LUCK_EVENTS[event.id])) return 'wait';
+    const lost = ON_TURN[event.id]?.(this, player, event.nameVi);
+    if (!lost) return undefined;
+    this._log(`${event.nameVi} đánh vào tàu ${player.name}!`);
+    this._fx('omen', { to: player.id, text: event.nameVi });
+    return this._turnDamage(player, lost);
+  }
+
+  _step_bait(player) {
+    const idx = player.inPlay.findIndex((c) => c.id === 'sm_bait');
+    if (idx < 0) return undefined;
+    const safe = (c) => c?.suit === 'hearts';
+    if (this._askLuck(player, 'sm_bait', player.inPlay[idx].nameVi, safe)) return 'wait';
+    const [bait] = player.inPlay.splice(idx, 1);
+    this._recordDiscard(bait);
+    if (safe(this._drawCheck(player, safe, bait.nameVi, bait.id))) return undefined;
+    this._log(`🦈 ${bait.nameVi} dụ cá mập tới tàu ${player.name}!`);
+    return this._turnDamage(player, 1);
+  }
+
+  /** Mìn Biển luôn xét trước Hầm Giam, đúng luật BANG! */
+  _step_keg(player) {
+    const kegIdx = player.inPlay.findIndex((c) => c.id === 'powder_keg');
+    if (kegIdx < 0) return undefined;
+    const isBoom = (ck) => ck && ck.suit === 'spades' && ['2', '3', '4', '5', '6', '7', '8', '9'].includes(ck.rank);
+    if (this._askLuck(player, 'powder_keg', this._cn('powder_keg'), (ck) => !isBoom(ck))) return 'wait';
+    const check = this._drawCheck(player, (ck) => !isBoom(ck), this._cn('powder_keg'), 'powder_keg');
+    const [keg] = player.inPlay.splice(kegIdx, 1);
+    if (isBoom(check)) {
+      this._recordDiscard(keg);
+      this._fx('boom', { to: player.id, card: 'powder_keg' });
+      this._log(`💥 ${this._cn('powder_keg')} phát nổ trước mặt ${player.name}! (-3 máu)`);
+      return this._turnDamage(player, 3);
+    }
+    // Chuyển cho tàu kế tiếp chưa có mìn
+    const passTo = this._clockwiseOtherLiving(player.id).find((p) => !p.inPlay.some((c) => c.id === 'powder_keg'));
+    (passTo || player).inPlay.push(keg);
+    if (passTo) {
+      this._fx('pass', { from: player.id, to: passTo.id, card: 'powder_keg' });
+      this._log(`${this._cn('powder_keg')} trôi sang tàu ${passTo.name}.`);
+    }
+    return undefined;
+  }
+
+  _step_jail(player) {
+    const jailIdx = player.inPlay.findIndex((c) => c.id === 'stockade');
+    if (jailIdx < 0) return undefined;
+    if (this._askLuck(player, 'stockade', this._cn('stockade'), (ck) => ck?.suit === 'hearts')) return 'wait';
+    const [jail] = player.inPlay.splice(jailIdx, 1);
+    this._recordDiscard(jail);
+    const check = this._drawCheck(player, (ck) => ck?.suit === 'hearts', this._cn('stockade'), 'stockade');
+    this._fx('jail', { to: player.id, ok: check?.suit === 'hearts' });
+    if (check?.suit !== 'hearts') {
+      this._log(`🔒 ${player.name} bị giam dưới ${this._cn('stockade')} và mất lượt!`);
+      return 'skip';
+    }
+    this._log(`🔓 ${player.name} thoát khỏi ${this._cn('stockade')} nhờ lá Cơ!`);
+    return undefined;
+  }
+
+  _step_copy(player) {
+    if (!this._is(player, COPYCAT)) return undefined;
+    const others = this.livingPlayers().filter((p) => p.id !== player.id);
+    if (player.isBot) {
+      this._copyCaptain(player, others[Math.floor(Math.random() * others.length)]);
+      return undefined;
+    }
+    this.pending = {
+      type: 'copy_captain',
+      targetId: player.id,
+      candidates: others.map((p) => ({ id: p.id, name: p.name, captain: p.character.name, captainId: p.character.id, abilityVi: p.character.abilityVi })),
+    };
+    this.phase = 'awaiting_response';
+    return 'wait';
+  }
+
+  _copyCaptain(player, target) {
+    player.trueCharacter = player.character;
+    player.character = target.character;
+    this._log(`🪞 ${player.name} sao chép kỹ năng của ${target.character.name} tới lượt sau.`);
+  }
+
+  _step_treasure(player) {
+    const pieces = player.inPlay.filter((c) => c.category === 'treasure');
+    const need = this._is(player, 'hc_mai_chart') ? 1 : 2;
+    if (pieces.length < need) return undefined;
+    for (const piece of pieces.slice(0, need)) {
+      player.inPlay.splice(player.inPlay.indexOf(piece), 1);
+      this._recordDiscard(piece);
+    }
+    this._heal(player, 1);
+    this._give(player, 3);
+    this._log(`💎 ${player.name} đào được kho báu: hồi 1 máu, rút 3 lá!`);
+    this._emitSkillTrigger(player, 'Đào kho báu!', 'Hồi 1 máu, rút 3 lá', 'draw');
+    for (const p of this.livingPlayers()) {
+      if (p.id !== player.id && this._is(p, 'hc_cook_shovel')) {
+        this._give(p, 1);
+        this._log(`${p.name} hưởng ké kho báu, rút 1 lá.`);
+      }
+    }
+    return undefined;
+  }
+
+  /** La Bàn Vàng: lật trước khi rút, ra đỏ thì lần rút này được thêm 1 lá. */
+  _step_compass(player) {
+    player.compassHit = false;
+    if (!player.inPlay.some((c) => c.id === 'hc_compass')) return undefined;
+    const red = (c) => ['hearts', 'diamonds'].includes(c?.suit);
+    if (this._askLuck(player, 'hc_compass', this._cn('hc_compass'), red)) return 'wait';
+    player.compassHit = red(this._drawCheck(player, red, this._cn('hc_compass'), 'hc_compass'));
+    return undefined;
+  }
+
+  /** Các nguồn rút thêm cộng sau khi đã rút theo cách riêng của thuyền trưởng. */
+  _finishDraw(player, text) {
+    let extra = 0;
+    if (this._weather('hn_train_arrival')) extra += 1;
+    if (this._monster('mo_jelly')) extra += 1;
+    if (this._is(player, 'sm_otto') && player.inPlay.length >= 2) extra += 1;
+    if (player.compassHit) extra += 1;
+    player.compassHit = false;
+    if (extra) this._give(player, extra);
+    this.pending = null;
+    this.phase = 'play';
+    this._log(`Lượt của ${player.name} (${text}${extra ? `, thêm ${extra} lá` : ''}).`);
+  }
+
+  _step_draw(player) {
     this.isFirstTurn = false;
-    const cid = player.character.id;
+    this.phase = 'play';
+    const cid = this._weather('hn_hangover') ? '' : player.character.id;
 
     // Interactive draw choices for human players (Carl Hoa Tiêu, Pedro Nhặt Xác, Jesse Móc Túi)
-    if (!player.isBot && !drawChoice) {
+    if (!player.isBot) {
       if (cid === 'base_sharp_carl') {
         const peek = this._drawMany(3);
         if (peek.length === 3) {
@@ -411,24 +736,30 @@ export class GameEngine {
             cards: peek,
           };
           this.phase = 'awaiting_response';
-          this._log(`🧭 Carl Hoa Tiêu (${player.name}) đang xem 3 lá đầu để chọn trả 1 lá lên đỉnh...`);
-          return;
+          this._log(`🧭 ${this._capn('base_sharp_carl')} (${player.name}) đang xem 3 lá đầu để chọn trả 1 lá lên đỉnh...`);
+          return 'wait';
         }
         player.hand.push(...peek);
-        this.phase = 'play';
-        this._log(`Lượt của ${player.name} (rút ${peek.length} lá).`);
-        return;
+        return this._finishDraw(player, `rút ${peek.length} lá`);
       }
       if (cid === 'base_vulture_pedro' && this.discardPile.length > 0) {
         const top = this.discardPile[this.discardPile.length - 1];
         this.pending = {
           type: 'draw_pedro',
           targetId: player.id,
-          topDiscard: { uid: top.uid, id: top.id, nameVi: top.nameVi, suit: top.suit, rank: top.rank },
+          topDiscard: { uid: top.uid, id: top.id, nameVi: top.nameVi, suit: top.suit, rank: top.rank, category: top.category, border: top.border, range: top.range },
         };
         this.phase = 'awaiting_response';
-        this._log(`🪝 Pedro Nhặt Xác (${player.name}) đang chọn nhặt chồng bỏ hay rút chồng bài...`);
-        return;
+        this._log(`🪝 ${this._capn('base_vulture_pedro')} (${player.name}) đang chọn nhặt chồng bỏ hay rút chồng bài...`);
+        return 'wait';
+      }
+      if (cid === 'dc_scout_pat') {
+        const candidates = this._gearCandidates(player);
+        if (candidates.length) {
+          this.pending = { type: 'draw_pat', targetId: player.id, candidates };
+          this.phase = 'awaiting_response';
+          return 'wait';
+        }
       }
       if (cid === 'base_pickpocket_jesse') {
         const victims = this.livingPlayers().filter((p) => p.id !== player.id && p.hand.length > 0);
@@ -439,8 +770,8 @@ export class GameEngine {
             candidates: victims.map((v) => ({ id: v.id, name: v.name, handCount: v.hand.length })),
           };
           this.phase = 'awaiting_response';
-          this._log(`🎭 Jesse Móc Túi (${player.name}) đang chọn mục tiêu rút lá đầu tiên...`);
-          return;
+          this._log(`🎭 ${this._capn('base_pickpocket_jesse')} (${player.name}) đang chọn mục tiêu rút lá đầu tiên...`);
+          return 'wait';
         }
       }
     }
@@ -450,18 +781,15 @@ export class GameEngine {
       // Carl Hoa Tiêu (Kit Carlson): look at top 3, keep 2, put 1 chosen back on top
       const peek = this._drawMany(3);
       if (peek.length === 3) {
-        const retIdx = Number.isInteger(drawChoice?.carlReturnIdx)
-          ? Math.max(0, Math.min(2, drawChoice.carlReturnIdx))
-          : 2;
-        const [putBack] = peek.splice(retIdx, 1);
+        const [putBack] = peek.splice(2, 1);
         this.deck.push(putBack);
         player.hand.push(...peek);
-        drawnLog = `${peek.length} lá (xem 3 trả 1)`;
+        drawnLog = `${peek.length} lá, xem 3 trả 1`;
       } else {
         player.hand.push(...peek);
         drawnLog = `${peek.length} lá`;
       }
-    } else if (cid === 'base_vulture_pedro' && this.discardPile.length > 0 && drawChoice?.pedroFromDiscard !== false) {
+    } else if (cid === 'base_vulture_pedro' && this.discardPile.length > 0) {
       // Pedro Nhặt Xác (Pedro Ramirez): 1st card from top of discard pile, 2nd from deck (opt-out supported)
       player.hand.push(this.discardPile.pop());
       this._syncLastDiscardFromPile();
@@ -471,15 +799,10 @@ export class GameEngine {
     } else if (cid === 'base_pickpocket_jesse') {
       // Jesse Móc Túi (Jesse Jones): 1st card from chosen (or random) living player's hand
       const victims = this.livingPlayers().filter((p) => p.id !== player.id && p.hand.length > 0);
-      const chosenVictim = drawChoice?.jesseTargetId
-        ? victims.find((p) => p.id === drawChoice.jesseTargetId)
-        : null;
-      if (victims.length > 0 && drawChoice?.jesseFromDeck !== true) {
-        const victim = chosenVictim || victims[Math.floor(Math.random() * victims.length)];
-        const stealIdx = Math.floor(Math.random() * victim.hand.length);
-        const [stolen] = victim.hand.splice(stealIdx, 1);
-        player.hand.push(stolen);
-        this._checkSuzyEmpty(victim);
+      if (victims.length > 0) {
+        const victim = victims[Math.floor(Math.random() * victims.length)];
+        player.hand.push(takeCard(this, victim, { zone: 'hand' }));
+        this._fx('take', { from: victim.id, to: player.id });
         const second = this._drawOne();
         if (second) player.hand.push(second);
         drawnLog = second ? `1 lá móc túi từ ${victim.name} + 1 lá rút` : `1 lá móc túi từ ${victim.name}`;
@@ -492,7 +815,7 @@ export class GameEngine {
       // Jack Bài Át (Black Jack): flip 2nd card; if Hearts or Diamonds, draw +1 extra
       const drawn = this._drawMany(2);
       player.hand.push(...drawn);
-      const c2 = drawn[1];
+      const c2 = this._suited(drawn[1]);
       if (c2 && (c2.suit === 'hearts' || c2.suit === 'diamonds')) {
         const bonus = this._drawOne();
         if (bonus) player.hand.push(bonus);
@@ -501,14 +824,27 @@ export class GameEngine {
       } else {
         drawnLog = `${drawn.length} lá`;
       }
+    } else if (cid === 'dc_scout_pat' && this._gearCandidates(player).length && Math.random() < 0.4) {
+      return this._takeGear(player, this._gearCandidates(player)[0]);
     } else {
-      const drawCount = cid === 'dc_nimble_pete' ? 3 : 2;
-      const drawn = this._drawMany(drawCount);
-      player.hand.push(...drawn);
-      drawnLog = `${drawn.length} lá`;
+      const drawCount = cid === 'dc_nimble_pete' ? 3 : cid === 'dc_blank_bill' ? 1 + player.maxHp - player.hp : 2;
+      drawnLog = `${this._give(player, drawCount)} lá`;
     }
-    this.phase = 'play';
-    this._log(`Lượt của ${player.name} (rút ${drawnLog}).`);
+    return this._finishDraw(player, `rút ${drawnLog}`);
+  }
+
+  /** Các lá đang nằm trước mặt tàu khác mà Pat Trinh Sát lấy được. */
+  _gearCandidates(player) {
+    return this.livingPlayers()
+      .filter((p) => p.id !== player.id && p.inPlay.length)
+      .flatMap((p) => p.inPlay.map((c) => ({ id: p.id, name: p.name, cardUid: c.uid, card: c })));
+  }
+
+  _takeGear(player, cand) {
+    const owner = this.players.find((p) => p.id === cand.id);
+    const got = takeCard(this, owner, { zone: 'inPlay', choice: { zone: 'inPlay', cardUid: cand.cardUid } });
+    if (got) player.hand.push(this._clean(got));
+    this._finishDraw(player, `lấy ${got?.nameVi || '1 lá'} của ${owner.name}`);
   }
 
   _syncLastDiscardFromPile() {
@@ -523,11 +859,28 @@ export class GameEngine {
       return { ok: false, error: 'Không có lựa chọn rút bài đang chờ.' };
     }
     const pType = this.pending.type;
-    if (!['draw_carl', 'draw_pedro', 'draw_jesse'].includes(pType)) {
+    if (!['draw_carl', 'draw_pedro', 'draw_jesse', 'draw_pat', 'copy_captain'].includes(pType)) {
       return { ok: false, error: 'Hành động rút bài không hợp lệ.' };
     }
     const player = this.players.find((p) => p.id === playerId && p.alive);
     if (!player) return { ok: false, error: 'Không tìm thấy người chơi.' };
+
+    if (pType === 'copy_captain') {
+      const other = this.livingPlayers().find((p) => p.id === choice.targetId && p.id !== player.id);
+      if (!other) return { ok: false, error: 'Chọn một thuyền trưởng còn sống.' };
+      this.pending = null;
+      this.phase = 'play';
+      this._copyCaptain(player, other);
+      this._runTurn(this.turnStep + 1);
+      return { ok: true };
+    }
+
+    if (pType === 'draw_pat') {
+      const cand = this._gearCandidates(player).find((c) => c.cardUid === choice.cardUid);
+      if (cand) this._takeGear(player, cand);
+      else this._finishDraw(player, `rút ${this._give(player, 2)} lá`);
+      return { ok: true };
+    }
 
     if (pType === 'draw_carl') {
       const peek = this.pending.cards || [];
@@ -539,9 +892,7 @@ export class GameEngine {
       const [putBack] = peek.splice(retIdx, 1);
       if (putBack) this.deck.push(putBack);
       player.hand.push(...peek);
-      this.pending = null;
-      this.phase = 'play';
-      this._log(`Lượt của ${player.name} (Carl Hoa Tiêu giữ ${peek.length} lá, trả 1 lá lên đỉnh).`);
+      this._finishDraw(player, `${this._capn('base_sharp_carl')} giữ ${peek.length} lá, trả 1 lá lên đỉnh`);
       return { ok: true };
     }
 
@@ -553,14 +904,12 @@ export class GameEngine {
         if (picked) player.hand.push(picked);
         const second = this._drawOne();
         if (second) player.hand.push(second);
-        this._log(`Lượt của ${player.name} (Pedro nhặt ${picked?.nameVi || '1 lá'} từ chồng bỏ + rút 1 lá).`);
+        this._finishDraw(player, `Pedro nhặt ${picked?.nameVi || '1 lá'} từ chồng bỏ + rút 1 lá`);
       } else {
         const drawn = this._drawMany(2);
         player.hand.push(...drawn);
-        this._log(`Lượt của ${player.name} (Pedro chọn rút ${drawn.length} lá từ chồng bài).`);
+        this._finishDraw(player, `Pedro chọn rút ${drawn.length} lá từ chồng bài`);
       }
-      this.pending = null;
-      this.phase = 'play';
       return { ok: true };
     }
 
@@ -569,20 +918,16 @@ export class GameEngine {
         ? null
         : this.livingPlayers().find((p) => p.id === choice.targetId && p.id !== player.id && p.hand.length > 0);
       if (victim) {
-        const stealIdx = Math.floor(Math.random() * victim.hand.length);
-        const [stolen] = victim.hand.splice(stealIdx, 1);
-        player.hand.push(stolen);
-        this._checkSuzyEmpty(victim);
+        player.hand.push(takeCard(this, victim, { zone: 'hand' }));
+        this._fx('take', { from: victim.id, to: player.id });
         const second = this._drawOne();
         if (second) player.hand.push(second);
-        this._log(`Lượt của ${player.name} (Jesse móc 1 lá từ ${victim.name} + rút 1 lá).`);
+        this._finishDraw(player, `Jesse móc 1 lá từ ${victim.name} + rút 1 lá`);
       } else {
         const drawn = this._drawMany(2);
         player.hand.push(...drawn);
-        this._log(`Lượt của ${player.name} (Jesse chọn rút ${drawn.length} lá từ chồng bài).`);
+        this._finishDraw(player, `Jesse chọn rút ${drawn.length} lá từ chồng bài`);
       }
-      this.pending = null;
-      this.phase = 'play';
       return { ok: true };
     }
     return { ok: false, error: 'Loại rút bài không xác định.' };
@@ -591,8 +936,8 @@ export class GameEngine {
   useSidHeal(playerId, uid1, uid2) {
     if (this.phase === 'finished') return { ok: false, error: 'Ván đấu đã kết thúc.' };
     const player = this.players.find((p) => p.id === playerId && p.alive);
-    if (!player || player.character.id !== 'base_doc_sid') {
-      return { ok: false, error: 'Chỉ Bác Sĩ Sid mới dùng kỹ năng này.' };
+    if (!player || !this._is(player, 'base_doc_sid')) {
+      return { ok: false, error: `Chỉ ${this._capn('base_doc_sid')} mới dùng kỹ năng này.` };
     }
     // Original BANG! Sid Ketchum: may discard 2 cards to regain 1 HP AT ANY TIME (including out-of-turn or at 0 HP!)
     if (player.hp >= player.maxHp) return { ok: false, error: 'Máu đang đầy.' };
@@ -603,8 +948,8 @@ export class GameEngine {
     const [hi, lo] = i1 > i2 ? [i1, i2] : [i2, i1];
     this._discardFromHand(player, hi);
     this._discardFromHand(player, lo);
-    player.hp = Math.min(player.maxHp, player.hp + 1);
-    this._log(`💊 Bác Sĩ Sid (${player.name}) bỏ 2 lá hồi 1 máu! (${player.hp}/${player.maxHp})`);
+    this._heal(player, 1);
+    this._log(`💊 ${this._capn('base_doc_sid')} (${player.name}) bỏ 2 lá hồi 1 máu! (${player.hp}/${player.maxHp})`);
     this._emitSkillTrigger(player, 'Vá tàu +1 máu', 'Bỏ 2 lá hồi 1 máu', 'heal');
 
     // If Sid just saved themselves during a lethal save_death window and reached >= 1 HP, resolve survival!
@@ -613,8 +958,8 @@ export class GameEngine {
         this._completeSaveDeathWindow(player);
       } else {
         this.pending.needed = 1 - player.hp;
-        this.pending.canRum = this.livingPlayers().length > 2 && player.hand.some((c) => c.id === 'whiskey');
-        this.pending.canSid = player.character.id === 'base_doc_sid' && player.hand.length >= 2;
+        this.pending.canRum = this._rumAllowed() && player.hand.some((c) => c.id === 'whiskey');
+        this.pending.canSid = this._is(player, 'base_doc_sid') && player.hand.length >= 2;
         if (!this._canPlayerSelfSave(player)) {
           this._completeSaveDeathWindow(player);
         }
@@ -623,260 +968,56 @@ export class GameEngine {
     return { ok: true };
   }
 
+  _actor(playerId) {
+    if (this.phase !== 'play') return { error: 'Không phải pha đánh bài.' };
+    if (this.currentPlayer.id !== playerId) return { error: 'Chưa tới lượt của bạn.' };
+    return { player: this.currentPlayer };
+  }
+
   playCard(playerId, cardUid, targetId = null, choice = null) {
-    if (this.phase !== 'play') return { ok: false, error: 'Không phải pha đánh bài.' };
-    const player = this.currentPlayer;
-    if (player.id !== playerId) return { ok: false, error: 'Chưa tới lượt của bạn.' };
+    const { player, error } = this._actor(playerId);
+    return error ? { ok: false, error } : useCard(this, player, cardUid, targetId, choice);
+  }
 
-    const idx = player.hand.findIndex((c) => c.uid === cardUid);
-    if (idx === -1) return { ok: false, error: 'Không tìm thấy lá bài trên tay.' };
-    const card = player.hand[idx];
+  /** Kích hoạt lá viền xanh lá đang nằm trước mặt mình. */
+  useInPlay(playerId, cardUid, targetId = null, choice = null) {
+    const { player, error } = this._actor(playerId);
+    return error ? { ok: false, error } : useCard(this, player, cardUid, targetId, choice, true);
+  }
 
-    if (card.border === 'blue' || card.border === 'green') {
-      if (card.id === 'stockade') {
-        const target = this.players.find((p) => p.id === targetId && p.alive);
-        if (!target || target.role === 'marshal') {
-          return { ok: false, error: 'Không thể giam mục tiêu này.' };
-        }
-        if (target.inPlay.some((c) => c.id === 'stockade')) {
-          return { ok: false, error: 'Tàu này đã bị nhốt Hầm Giam rồi.' };
-        }
-        player.hand.splice(idx, 1);
-        target.inPlay.push(card);
-        this._checkSuzyEmpty(player);
-        this._log(`${player.name} nhốt ${target.name} vào Hầm Giam.`);
-        return { ok: true };
-      }
-      if (card.border === 'blue' && card.category !== 'weapon' && player.inPlay.some((c) => c.id === card.id)) {
-        return { ok: false, error: 'Không thể lắp 2 lá trang bị trùng tên.' };
-      }
-      player.hand.splice(idx, 1);
-      if (card.category === 'weapon') {
-        const oldIdx = player.inPlay.findIndex((c) => c.category === 'weapon');
-        if (oldIdx >= 0) {
-          const [oldW] = player.inPlay.splice(oldIdx, 1);
-          this._recordDiscard(oldW);
-        }
-      }
-      player.inPlay.push(card);
-      this._checkSuzyEmpty(player);
-      this._log(`${player.name} trang bị ${card.nameVi}.`);
-      return { ok: true };
-    }
+  useAbility(playerId, payload) {
+    const player = this.players.find((p) => p.id === playerId && p.alive);
+    if (!player || this.phase === 'finished') return { ok: false, error: 'Không dùng được kỹ năng lúc này.' };
+    return useAbility(this, player, payload);
+  }
 
-    if (card.id === 'mail_coach' || card.id === 'express_line') {
-      const n = card.id === 'express_line' ? 3 : 2;
-      this._discardFromHand(player, idx);
-      for (let i = 0; i < n; i++) {
-        const drawn = this._drawOne();
-        if (drawn) player.hand.push(drawn);
-      }
-      this._log(`${player.name} dùng ${card.nameVi}, rút ${n} lá.`);
-      return { ok: true };
-    }
+  /** Lá này có đỡ được đòn đang nhắm vào `player` không. */
+  canRespondWith(player, card, fromPlay = false) {
+    const type = this.pending?.type;
+    if (type === 'duel' || type === 'aoe_quickdraw') return !fromPlay && this._isQuickdrawCardFor(player, card);
+    if (type !== 'attack' && type !== 'aoe_dodge') return false;
+    if (!fromPlay) return this._isDefenseCardFor(player, card);
+    return card.border === 'green' && card.effect?.kind === 'dodge' && card.placedTurn !== this.turnSeq && this._gearWorks(player);
+  }
 
-    if (card.id === 'whiskey') {
-      if (this.livingPlayers().length <= 2) {
-        return { ok: false, error: 'Rượu Rum vô tác dụng khi chỉ còn 2 tàu.' };
-      }
-      if (player.hp >= player.maxHp) {
-        return { ok: false, error: 'Máu đang đầy.' };
-      }
-      this._discardFromHand(player, idx);
-      const heal = player.character.id === 'dc_brawler_joe' ? 2 : 1;
-      player.hp = Math.min(player.maxHp, player.hp + heal);
-      this._log(`${player.name} uống Rượu Rum (+${heal} máu).`);
-      return { ok: true };
+  /** Những gì người đang xem được làm ngay lúc này. Giao diện chỉ hiển thị lại, không tự đoán luật. */
+  getOptions(viewerId) {
+    const me = this.players.find((p) => p.id === viewerId && p.alive);
+    if (!me || this.phase === 'finished') return null;
+    const map = (list, fn) => Object.fromEntries(list.map((c) => [c.uid, fn(c)]));
+    const abilities = abilityOptions(this, me);
+    if (this.phase === 'awaiting_response') {
+      if (this.pending?.targetId !== me.id) return { mode: 'wait', abilities };
+      const can = (fromPlay) => (c) => ({ ok: this.canRespondWith(me, c, fromPlay) });
+      return { mode: 'respond', cards: map(me.hand, can(false)), inPlay: map(me.inPlay, can(true)), abilities };
     }
-
-    if (card.id === 'watering_hole') {
-      this._discardFromHand(player, idx);
-      for (const p of this.livingPlayers()) {
-        p.hp = Math.min(p.maxHp, p.hp + 1);
-      }
-      this._log(`${player.name} cập Cảng Nghỉ: tất cả tàu hồi 1 máu.`);
-      return { ok: true };
-    }
-
-    const isJanetBang = player.character.id === 'base_twin_janet' && card.category === 'defense';
-    if (card.id === 'quickdraw' || card.id === 'dc_quickdraw' || isJanetBang) {
-      if (!this.canPlayUnlimitedQuickdraw(player) && player.quickdrawUsed >= 1) {
-        return { ok: false, error: 'Mỗi lượt chỉ được bắn 1 lần.' };
-      }
-      const target = this.players.find((p) => p.id === targetId && p.alive && p.id !== player.id);
-      if (!target) return { ok: false, error: 'Cần chọn mục tiêu hợp lệ.' };
-      const dist = this.getDistance(player.id, target.id);
-      const range = this.getAttackRange(player);
-      if (dist > range) {
-        return { ok: false, error: `Mục tiêu ngoài tầm bắn (khoảng cách ${dist}, tầm ${range}).` };
-      }
-      this._discardFromHand(player, idx);
-      player.quickdrawUsed += 1;
-      this.pending = {
-        type: 'attack',
-        attackerId: player.id,
-        targetId: target.id,
-        dodgesNeeded: player.character.id === 'base_heavy_slab' ? 2 : 1,
-        barrelsLeft: this._barrelCount(target),
-      };
-      this.phase = 'awaiting_response';
-      this._log(`${player.name} Khai Hỏa! vào ${target.name}.`);
-      return { ok: true };
-    }
-
-    if (card.id === 'volley_fire') {
-      this._discardFromHand(player, idx);
-      this._log(`${player.name} phóng Loạt Pháo Mạn!`);
-      const targets = this._clockwiseOtherLiving(player.id);
-      if (targets.length > 0) {
-        const first = targets[0];
-        this.pending = {
-          type: 'aoe_dodge',
-          attackerId: player.id,
-          targetId: first.id,
-          queue: targets.slice(1).map((p) => p.id),
-          dodgesNeeded: 1,
-          barrelsLeft: this._barrelCount(first),
-        };
-        this.phase = 'awaiting_response';
-      }
-      return { ok: true };
-    }
-
-    if (card.id === 'stampede') {
-      this._discardFromHand(player, idx);
-      this._log(`${player.name} gọi Kraken Khuấy Động!`);
-      const targets = this._clockwiseOtherLiving(player.id);
-      if (targets.length > 0) {
-        const first = targets[0];
-        this.pending = {
-          type: 'aoe_quickdraw',
-          attackerId: player.id,
-          targetId: first.id,
-          queue: targets.slice(1).map((p) => p.id),
-          dodgesNeeded: 1,
-          barrelsLeft: 0,
-        };
-        this.phase = 'awaiting_response';
-      }
-      return { ok: true };
-    }
-
-    if (card.id === 'duel') {
-      const target = this.players.find((p) => p.id === targetId && p.alive && p.id !== player.id);
-      if (!target) return { ok: false, error: 'Cần chọn mục tiêu hợp lệ để Đơn Đấu.' };
-      this._discardFromHand(player, idx);
-      this._log(`${player.name} thách Đơn Đấu Mạn Tàu với ${target.name}!`);
-      // Interactive BANG! Duel: target must discard Khai Hỏa! first, alternating back and forth
-      this.pending = {
-        type: 'duel',
-        attackerId: player.id,
-        challengerId: player.id,
-        targetId: target.id,
-        otherId: player.id,
-        dodgesNeeded: 1,
-        barrelsLeft: 0,
-      };
-      this.phase = 'awaiting_response';
-      return { ok: true };
-    }
-
-    if (card.id === 'trading_post') {
-      this._discardFromHand(player, idx);
-      const living = this.livingPlayers();
-      const startPos = living.findIndex((p) => p.id === player.id);
-      const order = living.map((_, offset) => living[(startPos + offset) % living.length]);
-      const pool = this._drawMany(order.length);
-      if (pool.length > 0 && order.length > 0) {
-        this.pending = {
-          type: 'trading_post',
-          attackerId: player.id,
-          targetId: order[0].id,
-          queue: order.slice(1).map((p) => p.id),
-          pool,
-          dodgesNeeded: 0,
-          barrelsLeft: 0,
-        };
-        this.phase = 'awaiting_response';
-        this._log(`⚓ Chợ Nổi mở cửa (${pool.length} lá) — ${order[0].name} chọn trước!`);
-      }
-      return { ok: true };
-    }
-
-    if (card.id === 'rustle' || card.id === 'snatch') {
-      const target = this.players.find((p) => p.id === targetId && p.alive && p.id !== player.id);
-      if (!target) return { ok: false, error: 'Cần chọn mục tiêu hợp lệ.' };
-      if (card.id === 'snatch' && this.getDistance(player.id, target.id) > 1) {
-        return { ok: false, error: 'Móc Câu Cướp chỉ dùng được ở khoảng cách 1 hải lý.' };
-      }
-      if (target.hand.length === 0 && target.inPlay.length === 0) {
-        return { ok: false, error: 'Mục tiêu không có lá bài nào.' };
-      }
-      this._discardFromHand(player, idx);
-      let stolen = null;
-      let fromHand = false;
-      if (choice?.zone === 'inPlay' && choice.cardUid) {
-        const eqIdx = target.inPlay.findIndex((c) => c.uid === choice.cardUid);
-        if (eqIdx >= 0) [stolen] = target.inPlay.splice(eqIdx, 1);
-      } else if (choice?.zone === 'hand' && target.hand.length > 0) {
-        const rIdx = Math.floor(Math.random() * target.hand.length);
-        [stolen] = target.hand.splice(rIdx, 1);
-        fromHand = true;
-      }
-      if (!stolen) {
-        if (target.inPlay.length > 0 && target.hand.length === 0) {
-          stolen = target.inPlay.pop();
-        } else if (target.hand.length > 0) {
-          stolen = target.hand.pop();
-          fromHand = true;
-        }
-      }
-      if (fromHand) this._checkSuzyEmpty(target);
-      if (card.id === 'snatch') {
-        player.hand.push(stolen);
-        this._log(`${player.name} giật 1 lá từ ${target.name}.`);
-      } else {
-        this._recordDiscard(stolen);
-        this._log(`${player.name} buộc ${target.name} bỏ ${stolen.nameVi}.`);
-      }
-      return { ok: true };
-    }
-
-    // Core expansion cards (dodge_city / valley_of_shadows)
-    if (card.id === 'dc_punch') {
-      const target = this.players.find((p) => p.id === targetId && p.alive && p.id !== player.id);
-      if (!target || this.getDistance(player.id, target.id) > 1) {
-        return { ok: false, error: 'Húc Mũi Tàu chỉ dùng ở khoảng cách 1 hải lý.' };
-      }
-      this._discardFromHand(player, idx);
-      this.pending = { type: 'attack', attackerId: player.id, targetId: target.id, dodgesNeeded: 1, barrelsLeft: this._barrelCount(target) };
-      this.phase = 'awaiting_response';
-      this._log(`${player.name} Húc Mũi Tàu vào ${target.name}!`);
-      return { ok: true };
-    }
-    if (card.id === 'vos_last_call') {
-      if (player.hp >= player.maxHp) return { ok: false, error: 'Máu đang đầy.' };
-      this._discardFromHand(player, idx);
-      player.hp = Math.min(player.maxHp, player.hp + 1);
-      this._log(`${player.name} uống Thùng Rum Cuối (+1 máu).`);
-      return { ok: true };
-    }
-    if (card.id === 'dc_canteen') {
-      if (player.hp >= player.maxHp) return { ok: false, error: 'Máu đang đầy.' };
-      this._discardFromHand(player, idx);
-      player.hp = Math.min(player.maxHp, player.hp + 1);
-      this._log(`${player.name} dùng Thùng Nước Ngọt (+1 máu).`);
-      return { ok: true };
-    }
-    if (card.id === 'dc_pony_express') {
-      this._discardFromHand(player, idx);
-      for (let i = 0; i < 3; i++) { const d = this._drawOne(); if (d) player.hand.push(d); }
-      this._log(`${player.name} nhận Thuyền Đưa Thư (+3 lá).`);
-      return { ok: true };
-    }
-
-    // Reject unsupported expansion cards cleanly instead of silently discarding them!
-    return { ok: false, error: `Lá "${card.nameVi || card.id}" chưa được hỗ trợ trong luật hiện tại.` };
+    if (this.currentPlayer.id !== me.id) return { mode: 'wait', abilities };
+    return {
+      mode: 'turn',
+      cards: map(me.hand, (c) => optionsFor(this, me, c)),
+      inPlay: map(me.inPlay.filter((c) => c.border === 'green'), (c) => optionsFor(this, me, c, true)),
+      abilities,
+    };
   }
 
   _clockwiseOtherLiving(fromPlayerId) {
@@ -922,42 +1063,43 @@ export class GameEngine {
       return { ok: false, error: 'Không có đòn tấn công cần lật khiên.' };
     }
     if (this.pending.type !== 'attack' && this.pending.type !== 'aoe_dodge') {
-      return { ok: false, error: 'Không thể lật Vỏ Tàu Bọc Thép cho hiệu ứng này.' };
+      return { ok: false, error: `Không thể lật ${this._cn('iron_plate')} cho hiệu ứng này.` };
     }
     const target = this.players.find((p) => p.id === playerId);
     const left = this.pending.barrelsLeft ?? 0;
-    if (left <= 0) return { ok: false, error: 'Đã dùng hết lượt lật Vỏ Tàu Bọc Thép.' };
+    if (left <= 0) return { ok: false, error: `Đã dùng hết lượt lật ${this._cn('iron_plate')}.` };
     this.pending.barrelsLeft = left - 1;
-    const check = this._drawCheck(target, (ck) => ck?.suit === 'hearts', 'Vỏ Tàu Bọc Thép');
+    const hasPlate = this._gearWorks(target) && target.inPlay.some((c) => c.id === 'iron_plate');
+    const srcLabel = hasPlate ? this._cn('iron_plate') : this._is(target, 'base_ironclad_jules') ? this._capn('base_ironclad_jules') : this._cn('iron_plate');
+    const check = this._drawCheck(target, (ck) => ck?.suit === 'hearts', srcLabel, 'iron_plate');
     if (check?.suit === 'hearts') {
+      const note = this._weather('hn_blessings') ? ` (${this.activeEvent.nameVi})` : '';
       this.pending.dodgesNeeded -= 1;
-      this._log(`🛡️ ${target.name} lật ${check.rank}♥ — Vỏ Tàu Bọc Thép đỡ 1 đòn!`);
-      if (this.pending.dodgesNeeded <= 0) {
-        if (this.pending.type === 'aoe_dodge') this._advancePendingQueue();
-        else {
-          this.pending = null;
-          this.phase = 'play';
-        }
-      }
+      this._log(`🛡️ ${target.name} lật ${check.rank}♥${note} — ${srcLabel} đỡ 1 đòn!`);
+      if (this.pending.dodgesNeeded <= 0) this._attackDodged(target, 'plate');
       return { ok: true, blocked: true };
     }
-    this._log(`${target.name} lật trượt (${check?.rank || '?'}${check?.suit || '?'}) — cần đánh Bẻ Lái!.`);
+    const sym = { hearts: '♥', diamonds: '♦', clubs: '♣', spades: '♠' }[check?.suit] || check?.suit || '?';
+    this._log(`${target.name} lật trượt (${check?.rank || '?'}${sym}) — cần đánh ${this._cn('dodge')}.`);
     return { ok: true, blocked: false };
   }
 
   forceResolvePendingTimeout() {
     if (this.phase !== 'awaiting_response' || !this.pending) return { ok: false };
     const pType = this.pending.type;
+    if (pType === 'luck') return this.drawLuck(this.pending.targetId);
     if (pType === 'draw_carl') return this.resolveDrawChoice(this.pending.targetId, { returnIndex: 2 });
     if (pType === 'draw_pedro') return this.resolveDrawChoice(this.pending.targetId, { fromDiscard: true });
     if (pType === 'draw_jesse') {
       const firstCand = this.pending.candidates?.[0];
       return this.resolveDrawChoice(this.pending.targetId, firstCand ? { targetId: firstCand.id } : { fromDeck: true });
     }
+    if (pType === 'draw_pat') return this.resolveDrawChoice(this.pending.targetId, { fromDeck: true });
+    if (pType === 'copy_captain') return this.resolveDrawChoice(this.pending.targetId, { targetId: this.pending.candidates[0].id });
     if (pType === 'save_death') {
       // On timeout during death-save, auto-drink Rum if legally able, otherwise accept defeat
       const target = this.players.find((p) => p.id === this.pending.targetId);
-      if (target && this.livingPlayers().length > 2) {
+      if (target && this._rumAllowed()) {
         const rum = target.hand.find((c) => c.id === 'whiskey');
         if (rum) {
           const r = this.respondSaveDeath(target.id, 'use_rum', { cardUid: rum.uid });
@@ -971,9 +1113,23 @@ export class GameEngine {
   }
 
   respondAttack(playerId, useCardUid = null, skipBarrel = false) {
+    const res = this._respondAttack(playerId, useCardUid, skipBarrel);
+    this._leaveSunkTurn();
+    return res;
+  }
+
+  /** Người đang đi có thể chìm ngay trong lượt mình (thua Đơn Đấu): chuyển sang tàu kế tiếp để trận không kẹt. */
+  _leaveSunkTurn() {
+    if (this.phase !== 'play' || this.currentPlayer.alive) return;
+    this._advanceTurnIndex();
+    this.startTurn();
+  }
+
+  _respondAttack(playerId, useCardUid, skipBarrel) {
     if (this.phase !== 'awaiting_response' || !this.pending) {
       return { ok: false, error: 'Không có hành động nào cần phản hồi.' };
     }
+    if (this.pending.type === 'luck') return this.drawLuck(playerId); // trang bản cũ chưa có nút rút: bấm gì cũng là rút
     if (this.pending.targetId !== playerId) {
       return { ok: false, error: 'Bạn không phải mục tiêu hiện tại.' };
     }
@@ -989,7 +1145,7 @@ export class GameEngine {
       if (pool.length > 0) {
         const [picked] = pool.splice(pIdx, 1);
         target.hand.push(picked);
-        this._log(`⚓ Chợ Nổi: ${target.name} chọn ${picked.nameVi}.`);
+        this._log(`⚓ ${this._cn('trading_post')}: ${target.name} chọn ${picked.nameVi}.`);
       }
       this._advancePendingQueue();
       return { ok: true };
@@ -1002,10 +1158,11 @@ export class GameEngine {
         const idx = target.hand.findIndex((c) => c.uid === useCardUid);
         const card = target.hand[idx];
         if (!card || !this._isQuickdrawCardFor(target, card)) {
-          return { ok: false, error: 'Cần dùng lá Khai Hỏa! để đáp trả Đơn Đấu.' };
+          return { ok: false, error: `Cần dùng lá ${this._cn('quickdraw')} để đáp trả ${this._cn('duel')}.` };
         }
         this._discardFromHand(target, idx);
-        this._log(`⚔️ ${target.name} đáp trả Đơn Đấu bằng ${card.nameVi}!`);
+        this._log(`⚔️ ${target.name} đáp trả ${this._cn('duel')} bằng ${card.nameVi}!`);
+        this._fx('clash', { from: target.id, to: other.id });
         this.pending.targetId = other.id;
         this.pending.otherId = target.id;
         return { ok: true };
@@ -1014,7 +1171,7 @@ export class GameEngine {
       const duelKiller = (target.role === 'deputy' && other?.role === 'marshal' && target.id === this.pending.challengerId)
         ? null
         : other;
-      this._log(`⚔️ ${target.name} thua Đơn Đấu (-1 máu)!`);
+      this._log(`⚔️ ${target.name} thua ${this._cn('duel')} (-1 máu)!`);
       const dmgRes = this._applyDamage(target, 1, duelKiller, { resumeAfter: 'clear' });
       if (dmgRes?.savedPending) return { ok: true };
       this.pending = null;
@@ -1029,10 +1186,11 @@ export class GameEngine {
         const idx = target.hand.findIndex((c) => c.uid === useCardUid);
         const card = target.hand[idx];
         if (!card || !this._isQuickdrawCardFor(target, card)) {
-          return { ok: false, error: 'Cần đánh lá Khai Hỏa! để đẩy lùi Kraken.' };
+          return { ok: false, error: `Cần đánh lá ${this._cn('quickdraw')} để chống lại ${this._cn('stampede')}.` };
         }
         this._discardFromHand(target, idx);
-        this._log(`🐙 ${target.name} dùng ${card.nameVi} đẩy lùi Kraken!`);
+        this._log(`🐙 ${target.name} dùng ${card.nameVi} chống lại ${this._cn('stampede')}`);
+        this._fx('dodge', { from: this.pending.attackerId, to: target.id, card: this.pending.cardId, by: 'shot' });
       } else {
         const savedQueuePending = { ...this.pending };
         const dmgRes = this._applyDamage(target, 1, attacker, { resumeAfter: 'advance_queue', resumePending: savedQueuePending });
@@ -1046,27 +1204,21 @@ export class GameEngine {
 
     // 4. Direct Attack or Loạt Pháo Mạn (aoe_dodge): dodge with Bẻ Lái! (or Elena/Janet) or take 1 damage
     if (useCardUid) {
-      const idx = target.hand.findIndex((c) => c.uid === useCardUid);
-      const card = target.hand[idx];
-      const valid =
-        card &&
-        (this._isDefenseCardFor(target, card) || target.character.id === 'dc_mirage_elena');
-      if (!valid) return { ok: false, error: 'Lá bài này không dùng để né được.' };
-      this._discardFromHand(target, idx);
-      if (card.id === 'dc_sidestep') {
-        const bonus = this._drawOne();
-        if (bonus) target.hand.push(bonus);
-        this._log(`${target.name} Bẻ Lái Gắt — rút thêm 1 lá!`);
-      }
+      const fromPlay = target.inPlay.some((c) => c.uid === useCardUid);
+      const pile = fromPlay ? target.inPlay : target.hand;
+      const idx = pile.findIndex((c) => c.uid === useCardUid);
+      const card = pile[idx];
+      if (!card || !this.canRespondWith(target, card, fromPlay)) return { ok: false, error: 'Lá bài này không dùng để né được.' };
+      if (fromPlay) this._recordDiscard(pile.splice(idx, 1)[0]);
+      else this._discardFromHand(target, idx);
+      // Elena bỏ lá viền xanh lá từ tay thì chỉ là Bẻ Lái!, không có phần thưởng của lá
+      const eff = card.effect?.kind === 'dodge' && (fromPlay || card.border === 'brown') ? card.effect : {};
+      this._log(`${target.name} dùng ${card.nameVi}${eff.draw ? ` và rút ${eff.draw} lá` : ''}.`);
+      if (eff.draw) this._give(target, eff.draw);
+      if (eff.punish === 'discard' && attacker?.hand.length) this._dropRandom(attacker);
+      if (eff.punish === 'no_shot' && attacker) attacker.noShot = true;
       this.pending.dodgesNeeded -= 1;
-      if (this.pending.dodgesNeeded <= 0) {
-        this._log(`${target.name} đã né thành công!`);
-        if (pType === 'aoe_dodge') this._advancePendingQueue();
-        else {
-          this.pending = null;
-          this.phase = 'play';
-        }
-      }
+      if (this.pending.dodgesNeeded <= 0) this._attackDodged(target);
       return { ok: true };
     }
 
@@ -1074,16 +1226,12 @@ export class GameEngine {
     let left = skipBarrel ? 0 : (this.pending.barrelsLeft ?? this._barrelCount(target));
     while (left > 0 && this.pending.dodgesNeeded > 0) {
       left -= 1;
-      const check = this._drawCheck(target, (ck) => ck?.suit === 'hearts', 'Vỏ Tàu Bọc Thép');
+      const check = this._drawCheck(target, (ck) => ck?.suit === 'hearts', this._cn('iron_plate'), 'iron_plate');
       if (check?.suit === 'hearts') {
         this.pending.dodgesNeeded -= 1;
-        this._log(`🛡️ ${target.name} kích hoạt Vỏ Tàu Bọc Thép (lật ${check.rank}♥) né được 1 đòn!`);
+        this._log(`🛡️ ${target.name} kích hoạt ${this._cn('iron_plate')} (lật ${check.rank}♥) né được 1 đòn!`);
         if (this.pending.dodgesNeeded <= 0) {
-          if (pType === 'aoe_dodge') this._advancePendingQueue();
-          else {
-            this.pending = null;
-            this.phase = 'play';
-          }
+          this._attackDodged(target, 'plate');
           return { ok: true };
         }
       }
@@ -1093,6 +1241,7 @@ export class GameEngine {
     const dmgRes = this._applyDamage(target, 1, attacker, {
       resumeAfter: pType === 'aoe_dodge' ? 'advance_queue' : 'clear',
       resumePending: savedQueuePending,
+      onHit: this.pending.onHit || null,
     });
     if (dmgRes?.savedPending) return { ok: true };
     this._checkWin();
@@ -1115,23 +1264,22 @@ export class GameEngine {
     if (!target) return { ok: false, error: 'Không tìm thấy người chơi.' };
 
     if (action === 'use_rum') {
-      if (this.livingPlayers().length <= 2) {
-        return { ok: false, error: 'Rượu Rum vô tác dụng khi chỉ còn 2 tàu.' };
+      if (!this._rumAllowed()) {
+        return { ok: false, error: `${this._cn('whiskey')} vô tác dụng khi chỉ còn 2 tàu.` };
       }
       const idx = payload.cardUid
         ? target.hand.findIndex((c) => c.uid === payload.cardUid && c.id === 'whiskey')
         : target.hand.findIndex((c) => c.id === 'whiskey');
-      if (idx === -1) return { ok: false, error: 'Bạn không có lá Rượu Rum nào trên tay.' };
+      if (idx === -1) return { ok: false, error: `Bạn không có lá ${this._cn('whiskey')} nào trên tay.` };
       this._discardFromHand(target, idx);
-      const heal = target.character.id === 'dc_brawler_joe' ? 2 : 1;
-      target.hp = Math.min(target.maxHp, target.hp + heal);
-      this._log(`🍺 ${target.name} kịp uống Rượu Rum tự cứu (+${heal} máu -> ${target.hp}/${target.maxHp})!`);
+      const heal = this._heal(target, this._is(target, 'dc_brawler_joe') ? 2 : 1);
+      this._log(`🍺 ${target.name} kịp uống ${this._cn('whiskey')} tự cứu (+${heal} máu -> ${target.hp}/${target.maxHp})!`);
       if (target.hp >= 1) {
         this._completeSaveDeathWindow(target);
       } else {
         this.pending.needed = 1 - target.hp;
-        this.pending.canRum = this.livingPlayers().length > 2 && target.hand.some((c) => c.id === 'whiskey');
-        this.pending.canSid = target.character.id === 'base_doc_sid' && target.hand.length >= 2;
+        this.pending.canRum = this._rumAllowed() && target.hand.some((c) => c.id === 'whiskey');
+        this.pending.canSid = this._is(target, 'base_doc_sid') && target.hand.length >= 2;
         if (!this._canPlayerSelfSave(target)) {
           this._completeSaveDeathWindow(target);
         }
@@ -1154,17 +1302,24 @@ export class GameEngine {
     const amount = p?.amount || 1;
     const resumeAfter = p?.resumeAfter || 'clear';
     const resumePending = p?.resumePending || null;
+    const resumeStep = p?.resumeStep;
+    const onHit = p?.onHit || null;
     this.pending = null;
 
-    this._finalizeDamageOutcome(target, amount, attacker);
+    this._finalizeDamageOutcome(target, amount, attacker, onHit);
     this._checkWin();
 
     if (this.phase === 'finished') {
       this.pending = null;
       return;
     }
-    if (resumeAfter === 'post_keg') {
-      this._continueTurnAfterKeg(target, null);
+    if (resumeAfter === 'turn') {
+      this.phase = 'play';
+      if (target.alive) this._runTurn(resumeStep);
+      else {
+        this._advanceTurnIndex();
+        this.startTurn();
+      }
       return;
     }
     if (resumeAfter === 'advance_queue' && resumePending) {
@@ -1173,6 +1328,7 @@ export class GameEngine {
       return;
     }
     this.phase = 'play';
+    this._leaveSunkTurn();
   }
 
   endTurn(playerId, discardUids = []) {
@@ -1180,7 +1336,7 @@ export class GameEngine {
     const player = this.currentPlayer;
     if (player.id !== playerId) return { ok: false, error: 'Chưa tới lượt của bạn.' };
 
-    const handLimit = player.character.id === 'dc_hoarder_sean' ? 10 : player.hp;
+    const handLimit = this.handLimit(player);
     // Discard explicitly selected cards first (BANG! rule: player chooses excess discards)
     if (Array.isArray(discardUids) && discardUids.length > 0) {
       for (const uid of discardUids) {
@@ -1190,16 +1346,25 @@ export class GameEngine {
       }
     }
     while (player.hand.length > handLimit) {
-      this._recordDiscard(player.hand.pop());
+      const card = player.hand.pop();
+      this._fx('toss', { from: player.id, card: card.id });
+      this._recordDiscard(card);
     }
     this._checkSuzyEmpty(player);
-    const prevIdx = this.turnIndex;
-    this._advanceTurnIndex();
-    // Always advance roundNumber on full wrap even if Đô Đốc has been eliminated!
-    if (this.turnIndex <= prevIdx) {
-      this.roundNumber += 1;
+    if (!player.fired && this._is(player, 'sm_nam_diver')) {
+      this._give(player, 1);
+      this._emitSkillTrigger(player, 'Lặn yên +1 lá', 'Không bắn phát nào nên rút 1 lá', 'draw');
     }
+    this._advanceTurnIndex();
     this.startTurn();
+    return { ok: true };
+  }
+
+  /** Người đang đi vừa bấm lá muốn giữ cuối lượt. Chỉ để dành cho lúc hết giờ; bấm nút hết lượt thì theo danh sách gửi kèm. */
+  markKeep(playerId, uids) {
+    const player = this.currentPlayer;
+    if (this.phase !== 'play' || player?.id !== playerId || !Array.isArray(uids)) return { ok: false };
+    player.keepUids = player.hand.map((c) => c.uid).filter((uid) => uids.includes(uid)).slice(0, this.handLimit(player));
     return { ok: true };
   }
 
@@ -1207,11 +1372,12 @@ export class GameEngine {
     if (this.phase !== 'play') return { ok: false, error: 'Không ở pha đánh bài.' };
     const player = this.currentPlayer;
     if (!player || !player.alive) return { ok: false, error: 'Không có người chơi hợp lệ.' };
-    const handLimit = player.character.id === 'dc_hoarder_sean' ? 10 : player.hp;
+    const handLimit = this.handLimit(player);
     const excess = Math.max(0, player.hand.length - handLimit);
     const autoDiscardUids = [];
     if (excess > 0) {
-      const pool = player.hand.map((c) => c.uid);
+      const keep = new Set((player.keepUids || []).slice(0, handLimit));
+      const pool = player.hand.map((c) => c.uid).filter((uid) => !keep.has(uid)); // lá đã bấm giữ thì không đụng tới
       for (let i = 0; i < excess && pool.length > 0; i += 1) {
         const pickIdx = Math.floor(Math.random() * pool.length);
         autoDiscardUids.push(pool.splice(pickIdx, 1)[0]);
@@ -1220,45 +1386,18 @@ export class GameEngine {
     } else {
       this._log(`⏱️ Hết giờ lượt! ${player.name} tự động kết thúc lượt.`);
     }
+    this._fx('omen', { to: player.id, text: excess ? `Hết giờ, bỏ ${excess} lá` : 'Hết giờ lượt' });
     return this.endTurn(player.id, autoDiscardUids);
-  }
-
-  _autoResolveAoE(target, attacker, neededCategory) {
-    // Original BANG!: Gatling (dodge AoE) allows Barrel (Iron Plate) check before spending Missed!
-    if (neededCategory === 'dodge') {
-      const hasBarrel =
-        target.character.id === 'base_ironclad_jules' ||
-        target.inPlay.some((c) => c.id === 'iron_plate');
-      if (hasBarrel) {
-        const check = this._drawCheck(target, (ck) => ck?.suit === 'hearts');
-        if (check?.suit === 'hearts') {
-          this._log(`${target.name} kích hoạt Vỏ Tàu Bọc Thép (lật Cơ) né Loạt Pháo Mạn!`);
-          return;
-        }
-      }
-    }
-    const idx = target.hand.findIndex(
-      (c) =>
-        (neededCategory === 'dodge' && this._isDefenseCardFor(target, c)) ||
-        (neededCategory === 'quickdraw' && this._isQuickdrawCardFor(target, c))
-    );
-    if (idx >= 0) {
-      const [c] = target.hand.splice(idx, 1);
-      this._recordDiscard(c);
-      this._log(`${target.name} dùng ${c.nameVi} để chống đỡ.`);
-    } else {
-      this._applyDamage(target, 1, attacker);
-    }
   }
 
   _canPlayerSelfSave(target) {
     const needed = 1 - target.hp;
     if (needed <= 0) return false;
-    const rumAllowed = this.livingPlayers().length > 2;
+    const rumAllowed = this._rumAllowed();
     const rumCount = rumAllowed ? target.hand.filter((c) => c.id === 'whiskey').length : 0;
-    const rumHealEach = target.character.id === 'dc_brawler_joe' ? 2 : 1;
+    const rumHealEach = this._is(target, 'dc_brawler_joe') ? 2 : 1;
     let maxHeal = rumCount * rumHealEach;
-    if (target.character.id === 'base_doc_sid') {
+    if (this._is(target, 'base_doc_sid')) {
       const nonRum = target.hand.length - rumCount;
       maxHeal += Math.floor(nonRum / 2);
     }
@@ -1266,10 +1405,25 @@ export class GameEngine {
   }
 
   _applyDamage(target, amount, attacker, opts = {}) {
-    if (attacker) this._recordHostility(attacker, target);
     target.hp -= amount;
+    const p = this.pending;
+    const from = (p?.type === 'duel' ? p.otherId : p?.attackerId) || attacker?.id || null;
+    this._fx('hit', { from, to: target.id, amount, card: p?.cardId || null });
     this._log(`${target.name} mất ${amount} máu (còn ${Math.max(0, target.hp)}/${target.maxHp}).`);
 
+    if (target.hp <= 0) {
+      const pearl = this._gearWorks(target) ? target.inPlay.findIndex((c) => c.id === 'sm_black_pearl') : -1;
+      if (this._is(target, 'sm_jonah') && !target.savedOnce) {
+        target.savedOnce = true;
+        this._heal(target, 2 - target.hp);
+        this._log(`🐋 ${target.name} chui ra từ bụng cá, nổi lại với 2 máu!`);
+        this._emitSkillTrigger(target, 'Nổi lại!', 'Còn 2 máu', 'heal');
+      } else if (pearl >= 0) {
+        this._recordDiscard(target.inPlay.splice(pearl, 1)[0]);
+        this._heal(target, 1 - target.hp);
+        this._log(`${this._cn('sm_black_pearl')} vỡ ra, ${target.name} còn 1 máu!`);
+      }
+    }
     if (target.hp <= 0) {
       // Interactive self-save window for HUMAN players who can legally survive with Rum or Bác Sĩ Sid
       if (!target.isBot && !opts.skipInteractiveSave && this._canPlayerSelfSave(target)) {
@@ -1279,10 +1433,12 @@ export class GameEngine {
           attackerId: attacker?.id || null,
           amount,
           needed: 1 - target.hp,
-          canRum: this.livingPlayers().length > 2 && target.hand.some((c) => c.id === 'whiskey'),
-          canSid: target.character.id === 'base_doc_sid' && target.hand.length >= 2,
+          canRum: this._rumAllowed() && target.hand.some((c) => c.id === 'whiskey'),
+          canSid: this._is(target, 'base_doc_sid') && target.hand.length >= 2,
           resumeAfter: opts.resumeAfter || 'clear',
           resumePending: opts.resumePending || null,
+          resumeStep: opts.resumeStep,
+          onHit: opts.onHit || null,
         };
         this.phase = 'awaiting_response';
         this._log(`⚠️ ${target.name} sắp chìm! Đang chờ tự cứu (cần hồi ${1 - target.hp} máu)...`);
@@ -1291,72 +1447,94 @@ export class GameEngine {
 
       // Auto-save for Bots: drink minimum Rượu Rum (or Sid 2-card heal) ONLY if holding enough to survive!
       if (this._canPlayerSelfSave(target)) {
-        if (this.livingPlayers().length > 2) {
-          const rumHealEach = target.character.id === 'dc_brawler_joe' ? 2 : 1;
+        if (this._rumAllowed()) {
+          const rumHealEach = this._is(target, 'dc_brawler_joe') ? 2 : 1;
           while (target.hp <= 0) {
             const rIdx = target.hand.findIndex((c) => c.id === 'whiskey');
             if (rIdx === -1) break;
             this._discardFromHand(target, rIdx);
-            target.hp += rumHealEach;
-            this._log(`🍺 ${target.name} kịp uống Rượu Rum tự cứu!`);
+            this._heal(target, rumHealEach);
+            this._log(`🍺 ${target.name} kịp uống ${this._cn('whiskey')} tự cứu!`);
           }
         }
-        while (target.hp <= 0 && target.character.id === 'base_doc_sid' && target.hand.length >= 2) {
+        while (target.hp <= 0 && this._is(target, 'base_doc_sid') && target.hand.length >= 2) {
           this._discardFromHand(target, target.hand.length - 1);
           this._discardFromHand(target, target.hand.length - 1);
-          target.hp += 1;
-          this._log(`💊 Bác Sĩ Sid (${target.name}) kịp bỏ 2 lá tự cứu!`);
+          this._heal(target, 1);
+          this._log(`💊 ${this._capn('base_doc_sid')} (${target.name}) kịp bỏ 2 lá tự cứu!`);
         }
       }
     }
 
-    this._finalizeDamageOutcome(target, amount, attacker);
+    this._finalizeDamageOutcome(target, amount, attacker, opts.onHit);
     return { savedPending: false };
   }
 
-  _finalizeDamageOutcome(target, amount, attacker) {
+  _finalizeDamageOutcome(target, amount, attacker, onHit = null) {
+    if (attacker && attacker.id !== target.id) {
+      if (onHit === 'draw') {
+        this._give(attacker, 1);
+        this._log(`${attacker.name} bắn trúng, rút 1 lá.`);
+      }
+      if (onHit === 'steal_gear' && target.inPlay.length) {
+        const got = takeCard(this, target, { zone: 'inPlay' });
+        attacker.hand.push(this._clean(got));
+        this._fx('take', { from: target.id, to: attacker.id, card: got.id });
+        this._log(`${attacker.name} giật ${got.nameVi} của ${target.name}.`);
+      }
+      if (target.hp > 0 && attacker.inPlay.length && this._is(target, 'hc_stella_widow')) {
+        const got = takeCard(this, attacker, { zone: 'inPlay' });
+        target.hand.push(this._clean(got));
+        this._fx('take', { from: attacker.id, to: target.id, card: got.id });
+        this._emitSkillTrigger(target, 'Đòi nợ', `Lấy ${got.nameVi} của ${attacker.name}`, 'steal');
+      }
+    }
+    if (target.hp > 0 && this._monster('mo_sharks') && !this._shielded(target)) this._dropRandom(target);
     // Original BANG! order: Bart Vỏ Sắt & Kẻ Sương Mù trigger AFTER Rum/Sid self-save if target survived (hp > 0)!
-    if (target.hp > 0 && target.character.id === 'base_iron_bart') {
+    if (target.hp > 0 && this._is(target, 'base_iron_bart')) {
       for (let i = 0; i < amount; i++) {
         const c = this._drawOne();
         if (c) target.hand.push(c);
       }
-      this._log(`🛡️ Bart Vỏ Sắt (${target.name}) rút ${amount} lá sau khi trúng đòn!`);
+      this._log(`🛡️ ${this._capn('base_iron_bart')} (${target.name}) rút ${amount} lá sau khi trúng đòn!`);
       this._emitSkillTrigger(target, `Trúng đòn +${amount} lá`, 'Rút bài phản công', 'draw');
     }
 
     // Kẻ Sương Mù (El Gringo): each time loses HP from another player's card, draw 1 random card from attacker
-    if (target.hp > 0 && target.character.id === 'base_dust_stranger' && attacker && attacker.id !== target.id) {
+    if (target.hp > 0 && this._is(target, 'base_dust_stranger') && attacker && attacker.id !== target.id) {
       for (let i = 0; i < amount && attacker.hand.length > 0; i++) {
-        const sIdx = Math.floor(Math.random() * attacker.hand.length);
-        const [stolen] = attacker.hand.splice(sIdx, 1);
-        target.hand.push(stolen);
-        this._log(`🌫️ Kẻ Sương Mù (${target.name}) rút trộm 1 lá từ ${attacker.name}!`);
+        target.hand.push(takeCard(this, attacker, { zone: 'hand' }));
+        this._fx('take', { from: attacker.id, to: target.id });
+        this._log(`🌫️ ${this._capn('base_dust_stranger')} (${target.name}) rút trộm 1 lá từ ${attacker.name}!`);
       }
       this._emitSkillTrigger(target, 'Rút trộm bài', `Lấy bài từ ${attacker.name}`, 'steal');
-      this._checkSuzyEmpty(attacker);
     }
 
     if (target.hp <= 0) {
       target.hp = 0;
       target.alive = false;
+      this._fx('sink', { from: attacker?.id || null, to: target.id });
       // Quạ Đen (Vulture Sam): takes ALL hand & inPlay cards of any eliminated ship!
-      const crowSam = this.livingPlayers().find((p) => p.character.id === 'base_crow_sam' && p.id !== target.id);
+      const crowSam = this.livingPlayers().find((p) => this._is(p, 'base_crow_sam') && p.id !== target.id);
       if (crowSam) {
         const loot = [...target.hand, ...target.inPlay];
         crowSam.hand.push(...loot);
-        this._log(`🐦 Quạ Đen (${crowSam.name}) thu gom toàn bộ ${loot.length} lá từ tàu chìm ${target.name}!`);
+        this._log(`🐦 ${this._capn('base_crow_sam')} (${crowSam.name}) thu gom toàn bộ ${loot.length} lá từ tàu chìm ${target.name}!`);
         this._emitSkillTrigger(crowSam, `Thu gom +${loot.length} lá`, `Từ tàu chìm ${target.name}`, 'steal');
       } else {
         for (const dc of [...target.hand, ...target.inPlay]) this._recordDiscard(dc);
       }
       target.hand = [];
       target.inPlay = [];
+      for (const p of this.livingPlayers()) {
+        if (this._is(p, 'dc_gravedigger_greg') && this._heal(p, 2)) this._emitSkillTrigger(p, 'Trục vớt', 'Hồi 2 máu', 'heal');
+        if (this._is(p, 'dc_tracker_herb') && this._give(p, 2)) this._emitSkillTrigger(p, 'Săn xác', 'Rút 2 lá', 'draw');
+      }
       const roleLabelVi = {
-        marshal: 'Đô Đốc',
-        deputy: 'Sĩ Quan',
-        bandit: 'Hải Tặc',
-        drifter: 'Lính Đánh Thuê',
+        marshal: this._rn('marshal'),
+        deputy: this._rn('deputy'),
+        bandit: this._rn('bandit'),
+        drifter: this._rn('drifter'),
       }[target.role] || target.role;
       this._log(`☠️ Chiến hạm ${target.name} đã bị đánh chìm! (Vai trò: ${roleLabelVi})`);
 
@@ -1366,43 +1544,40 @@ export class GameEngine {
             const c = this._drawOne();
             if (c) attacker.hand.push(c);
           }
-          this._log(`💰 ${attacker.name} nhận thưởng 3 lá vì đánh chìm Hải Tặc.`);
+          this._log(`💰 ${attacker.name} nhận thưởng 3 lá vì đánh chìm ${this._rn('bandit')}.`);
         } else if (target.role === 'deputy' && attacker.role === 'marshal') {
           const allLost = [...attacker.hand, ...attacker.inPlay];
           for (const lc of allLost) this._recordDiscard(lc);
           attacker.hand = [];
           attacker.inPlay = [];
-          this._log(`⚠️ Đô Đốc ${attacker.name} bắn nhầm Sĩ Quan — bỏ toàn bộ ${allLost.length} lá bài!`);
+          this._log(`⚠️ ${this._rn('marshal')} ${attacker.name} bắn nhầm ${this._rn('deputy')} — bỏ toàn bộ ${allLost.length} lá bài!`);
           this._checkSuzyEmpty(attacker);
         }
       } else if (!attacker && target.role === 'bandit') {
-        this._log(`ℹ️ ${target.name} (Hải Tặc) tự chìm — không ai nhận thưởng 3 lá.`);
+        this._log(`ℹ️ ${target.name} (${this._rn('bandit')}) tự chìm — không ai nhận thưởng 3 lá.`);
       }
     }
   }
 
   _discardFromHand(player, idx) {
     const [card] = player.hand.splice(idx, 1);
+    this._fx('toss', { from: player.id, card: card.id });
     this._recordDiscard(card);
+    if (this._is(player, 'dc_steady_molly') && this.currentPlayer?.id !== player.id) this._give(player, 1);
     this._checkSuzyEmpty(player);
   }
 
   _advanceTurnIndex() {
     for (let i = 1; i <= this.players.length; i++) {
-      const idx = (this.turnIndex + i) % this.players.length;
+      const n = this.players.length;
+      const idx = (this.turnIndex + i * this.turnDirection + n * n) % n;
       if (this.players[idx].alive) {
         this.turnIndex = idx;
+        // Đô Đốc còn sống tới hết trận, nên mỗi lần tới lượt Đô Đốc là một vòng mới
+        if (this.players[idx].role === 'marshal') this.roundNumber += 1;
         return;
       }
     }
-  }
-
-  _nextLivingPlayer(fromIdx) {
-    for (let i = 1; i <= this.players.length; i++) {
-      const idx = (fromIdx + i) % this.players.length;
-      if (this.players[idx].alive) return this.players[idx];
-    }
-    return null;
   }
 
   _checkWin() {
@@ -1414,14 +1589,14 @@ export class GameEngine {
     if (!marshalAlive) {
       this.phase = 'finished';
       if (alive.length === 1 && alive[0].role === 'drifter') {
-        this.winner = { team: 'drifter', labelVi: 'Lính Đánh Thuê (Corsair) chiến thắng!' };
+        this.winner = { team: 'drifter', labelVi: `${this._rn('drifter')} chiến thắng!` };
       } else {
-        this.winner = { team: 'bandit', labelVi: 'Hải Tặc (Pirate) chiến thắng!' };
+        this.winner = { team: 'bandit', labelVi: `${this._rn('bandit')} chiến thắng!` };
       }
       this._log(`🏆 ${this.winner.labelVi}`);
     } else if (!banditsAlive && !driftersAlive) {
       this.phase = 'finished';
-      this.winner = { team: 'law', labelVi: 'Đô Đốc & Sĩ Quan Hải Quân chiến thắng!' };
+      this.winner = { team: 'law', labelVi: `${this._rn('marshal')} & ${this._rn('deputy')} chiến thắng!` };
       this._log(`🏆 ${this.winner.labelVi}`);
     }
   }
@@ -1440,7 +1615,7 @@ export class GameEngine {
       if (publicPending.type === 'draw_carl' && viewerId !== publicPending.targetId) {
         publicPending = { ...publicPending, cards: [] };
       } else if (publicPending.type === 'save_death') {
-        const { resumePending, ...safePending } = publicPending;
+        const { resumePending, resumeStep, onHit, ...safePending } = publicPending;
         publicPending = safePending;
       }
     }
@@ -1454,16 +1629,25 @@ export class GameEngine {
       winner: this.winner,
       enabledExpansions: [...this.enabledExpansions],
       activeEvent: this.activeEvent,
+      nextEvent: this.eventDeck.at(-1) || null,
+      eventRemaining: this.eventDeck.length,
+      activeMonster: this.activeMonster,
+      nextMonster: this.monsterDeck.at(-1) || null,
+      monsterRemaining: this.monsterDeck.length,
+      options: viewerId ? this.getOptions(viewerId) : null,
       activeStation: this.activeStation,
       activeRailcars: this.activeRailcars,
       deckCount: this.deck.length,
       discardCount: this.discardPile.length,
       lastCheck: this.lastCheck,
+      turnSeq: this.turnSeq,
       checkHistory: this.checkHistory || [],
       lastSkillTrigger: this.lastSkillTrigger || null,
+      fx: this.fx || [],
+      tally: this.tally || {},
       lastDiscard: this.lastDiscard,
       lastShuffleAt: this.lastShuffleAt,
-      log: this.log.slice(-15),
+      log: this.log.slice(-60),
       players: this.players.map((p) => {
         const visible = this._isRoleVisible(p, viewerId);
         return {
@@ -1480,6 +1664,9 @@ export class GameEngine {
           handCount: p.hand.length,
           hand: p.id === viewerId ? p.hand : [],
           inPlay: p.inPlay,
+          handLimit: this.handLimit(p),
+          range: this.getAttackRange(p),
+          distance: viewerId && p.alive ? this.getDistance(viewerId, p.id) : null,
           gold: p.gold,
           fame: p.fame,
           isLegend: p.isLegend,

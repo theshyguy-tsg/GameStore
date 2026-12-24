@@ -1,15 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { fileURLToPath } from 'node:url';
+import { dayOf, isRankedMatch, levelOf, mergePlay, playOf, rewardMatch, streakOf, totalPlay, START_ELO, bestRank, splitRanks } from '../progression.js';
+import { canUseAvatar, checkBio, checkHandle, checkName, handleWaitUntil, isAdminUser, safeName } from '../profile/identity.js';
+import { DATA_ROOT, store } from './store.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DATA_DIR = path.resolve(__dirname, '../../data');
-const DB_FILE = path.join(DATA_DIR, 'hub_db.json');
-const BACKUP_DIR = path.join(DATA_DIR, 'backups');
-
-fs.mkdirSync(DATA_DIR, { recursive: true });
-fs.mkdirSync(BACKUP_DIR, { recursive: true });
+const BACKUP_DIR = path.join(DATA_ROOT, 'backups');
 
 const DEFAULT_AVATARS = [
   { id: 'av_navy_01', category: 'base_avatar', name: 'Thủy Thủ Hải Quân', icon: 'navy', color: '#1B4965', priceCoins: 0, isDefault: true },
@@ -21,6 +17,8 @@ const DEFAULT_AVATARS = [
   { id: 'fr_brass_helm', category: 'frame', name: 'Khung Bánh Lái Vàng', icon: 'frame_gold', color: '#E4B44B', priceCoins: 1200, isDefault: false },
   { id: 'fr_teal_wave', category: 'frame', name: 'Khung Sóng Ngọc', icon: 'frame_teal', color: '#2A9D8F', priceCoins: 600, isDefault: false },
 ];
+
+const FREE_NAMEPLATES = new Set(['np_default', 'np_captain_wood', 'np_admiral_gold', 'np_pirate_crimson', 'np_kraken_abyss']);
 
 const DEFAULT_SETTINGS = {
   masterVolume: 80,
@@ -39,82 +37,20 @@ const DEFAULT_SETTINGS = {
   readMailIds: [],
 };
 
-function createEmptyDb() {
-  return {
-    users: [],
-    sessions: [],
-    profiles: [],
-    settings: [],
-    friendships: [],   // { id, fromUserId, toUserId, status: pending|accepted|declined, createdAt }
-    chatMessages: [],  // { id, scope: world|room, roomCode, userId, displayName, text, createdAt }
-    matches: [],       // { id, roomCode, gameId, expansions, winnerTeam, winnerLabel, rounds, players, endedAt }
-    dailyClaims: [],   // { userId, dateKey, rewardCoins, claimedAt }
-    walletLedger: [],  // { id, userId, delta, balanceAfter, reason, refId, createdAt }
-    avatarUploads: [], // { id, userId, url, storageMode, bytes, ext, createdAt }
-    loginAuditLogs: [],// { id, userId, provider, ip, userAgent, createdAt }
-    notifications: [], // { id, userId, kind, title, body, read, createdAt }
-    usernameHistory: [], // { userId, oldUsername, newUsername, changedAt }
-    blockedUsers: [],    // { id, userId, targetUserId, createdAt }
-    reports: [],         // { id, reporterId, targetUserId, reason, detail, status, createdAt, resolvedAt }
-    questClaims: [],     // { userId, dateKey, questId, rewardCoins, claimedAt }
-    userAchievements: [],// { userId, achievementId, unlockedAt }
-    giftCodes: [],       // { code, rewardCoins, maxUses, usedBy: [], expiresAt, createdBy, createdAt }
-    directMessages: [],  // { id, fromUserId, toUserId, text, read, createdAt }
-    userInventory: [],   // { userId, itemId, purchasedAt }
-    clans: [],           // { id, name, tag, leaderId, memberIds: [], createdAt }
-    roomPresets: [],     // { id, userId, name, gameId, expansions, turnTimer, allowSpectators, createdAt }
-    avatarItems: DEFAULT_AVATARS,
-  };
-}
-
-function todayKey() {
-  // Vietnam timezone UTC+7 so daily reset happens at 00:00 VN
-  const vn = new Date(Date.now() + 7 * 3600 * 1000);
-  return vn.toISOString().slice(0, 10);
-}
-
-const DAILY_QUESTS = [
-  { id: 'q_play_1', title: 'Chơi 1 trận Loạn Biển', target: 1, rewardCoins: 80, kind: 'play' },
-  { id: 'q_play_3', title: 'Hoàn thành 3 trận trong ngày', target: 3, rewardCoins: 180, kind: 'play' },
-  { id: 'q_win_1', title: 'Thắng 1 trận bất kỳ', target: 1, rewardCoins: 150, kind: 'win' },
-  { id: 'q_daily', title: 'Điểm danh hôm nay', target: 1, rewardCoins: 60, kind: 'daily' },
-];
-
-const ACHIEVEMENTS = [
-  { id: 'ach_first_match', title: 'Ra Khơi', desc: 'Hoàn thành trận đấu đầu tiên', rewardCoins: 100 },
-  { id: 'ach_first_win', title: 'Chiến Công Đầu', desc: 'Giành chiến thắng đầu tiên', rewardCoins: 150 },
-  { id: 'ach_win_5', title: 'Thuyền Trưởng Lão Luyện', desc: 'Đạt mốc 5 trận thắng', rewardCoins: 300 },
-  { id: 'ach_streak_3', title: 'Bền Bỉ', desc: 'Chuỗi điểm danh 3 ngày', rewardCoins: 180 },
-  { id: 'ach_rich_1500', title: 'Kho Báu Hải Tặc', desc: 'Tích luỹ từ 1.500 vàng trở lên', rewardCoins: 120 },
-  { id: 'ach_gmail_verified', title: 'Thuyền Trưởng Chính Thức', desc: 'Liên kết tài khoản Gmail', rewardCoins: 200 },
-];
+const GUEST_COINS = 500;
 
 class HubStore {
-  constructor() {
-    this.db = this._load();
-  }
-
-  _load() {
-    try {
-      if (fs.existsSync(DB_FILE)) {
-        const parsed = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
-        return { ...createEmptyDb(), ...parsed, avatarItems: DEFAULT_AVATARS };
-      }
-    } catch {
-      // reset if corrupt
-    }
-    return createEmptyDb();
+  constructor(source = store) {
+    this.store = source;
+    this.db = source.db;
   }
 
   _save() {
-    const tmpFile = `${DB_FILE}.${process.pid}.tmp`;
-    const payload = JSON.stringify(this.db, null, 2);
-    fs.writeFileSync(tmpFile, payload, 'utf8');
-    fs.renameSync(tmpFile, DB_FILE);
+    this.store.save();
   }
 
   getAvatarItems() {
-    return this.db.avatarItems;
+    return DEFAULT_AVATARS;
   }
 
   findOrCreateGuest(displayName) {
@@ -129,20 +65,22 @@ class HubStore {
       email: null,
       authProvider: 'guest',
       role: 'player',
-      coins: 500,
+      coins: GUEST_COINS,
       gems: 20,
       level: 1,
       xp: 0,
       wins: 0,
       gamesPlayed: 0,
-      streak: 1,
+      ranks: {},
+      play: {},
+      streak: 0,
       createdAt: now,
       lastLoginAt: now,
     };
     this.db.users.push(user);
     this.db.profiles.push({
       userId: id,
-      displayName: displayName?.trim() || `Thuyền viên ${num}`,
+      displayName: safeName(displayName, `Người chơi ${num}`),
       bio: '',
       avatarId: 'av_navy_01',
       hatId: null,
@@ -154,23 +92,41 @@ class HubStore {
     return this.createSession(user.id);
   }
 
-  findOrCreateGoogleUser({ email, name, sub }) {
+  /** Tìm theo mã Google trước (người ta đổi được Gmail), rồi mới theo Gmail. */
+  _findGoogleUser({ email, sub }) {
+    return (sub && this.db.users.find((u) => u.googleSub === sub)) || this.db.users.find((u) => u.email === email && u.authProvider === 'google' && !(sub && u.googleSub)) || null;
+  }
+
+  /** Ghi danh tính Google đã xác minh. Tài khoản từng mở bằng cách gõ email thì mọi phiên cũ bị đóng. */
+  _confirmGoogle(user, { email, sub, verified }) {
+    if (!verified) return;
+    if (!user.verifiedAt) {
+      this.db.sessions = this.db.sessions.filter((s) => s.userId !== user.id);
+      user.verifiedAt = new Date().toISOString();
+    }
+    user.googleSub = sub;
+    user.email = email;
+    delete user.providerSub;
+  }
+
+  _freeUsername(email) {
+    const base = email.split('@')[0].replace(/[^a-z0-9_]/gi, '').slice(0, 18) || 'captain';
+    let name = base;
+    while (this.db.users.some((u) => u.username === name)) name = `${base}_${crypto.randomInt(100, 10000)}`;
+    return name;
+  }
+
+  findOrCreateGoogleUser({ email, name, sub = null, verified = false }) {
     const normalized = String(email).trim().toLowerCase();
     const now = new Date().toISOString();
-    let user = this.db.users.find((u) => u.email === normalized && u.authProvider === 'google');
+    let user = this._findGoogleUser({ email: normalized, sub });
 
     if (!user) {
       const id = crypto.randomUUID();
-      const base = normalized.split('@')[0].replace(/[^a-z0-9_]/gi, '').slice(0, 18) || 'captain';
-      let username = base;
-      if (this.db.users.some((u) => u.username === username)) {
-        username = `${base}_${Math.floor(100 + Math.random() * 899)}`;
-      }
       user = {
         id,
-        username,
+        username: this._freeUsername(normalized),
         email: normalized,
-        providerSub: sub || `google_${id}`,
         authProvider: 'google',
         role: 'player',
         coins: 1200,
@@ -179,14 +135,16 @@ class HubStore {
         xp: 0,
         wins: 0,
         gamesPlayed: 0,
-        streak: 1,
+        ranks: {},
+        play: {},
+        streak: 0,
         createdAt: now,
         lastLoginAt: now,
       };
       this.db.users.push(user);
       this.db.profiles.push({
         userId: id,
-        displayName: name?.trim() || username,
+        displayName: safeName(name, user.username.slice(0, 20)),
         bio: '',
         avatarId: 'av_admiral_01',
         hatId: 'hat_admiral',
@@ -194,12 +152,17 @@ class HubStore {
         updatedAt: now,
       });
       this.db.settings.push({ userId: id, ...DEFAULT_SETTINGS });
-    } else {
-      user.lastLoginAt = now;
     }
-
+    this._confirmGoogle(user, { email: normalized, sub, verified });
+    user.lastLoginAt = now;
     this._save();
     return this.createSession(user.id);
+  }
+
+  /** Mỗi lần mở app là gia hạn lại từ đầu, nên người chơi đều không phải đăng nhập lại. */
+  _sessionEnd(userId) {
+    const guest = this.db.users.find((u) => u.id === userId)?.authProvider === 'guest';
+    return new Date(Date.now() + (guest ? 30 : 90) * 24 * 3600 * 1000).toISOString();
   }
 
   createSession(userId, meta = {}) {
@@ -213,7 +176,7 @@ class HubStore {
       userAgent: String(meta.userAgent || 'Trình duyệt Web').slice(0, 140),
       lastSeenAt: now,
       createdAt: now,
-      expiresAt: new Date(Date.now() + 7 * 24 * 3600 * 1000).toISOString(),
+      expiresAt: this._sessionEnd(userId),
     };
     this.db.sessions.push(session);
     this._save();
@@ -291,6 +254,28 @@ class HubStore {
     return entry;
   }
 
+  /** Số Xu Vàng của người chơi. Đây là sổ xu duy nhất; cửa hàng skin cũng đọc và trừ ở đây. */
+  getCoins(userId) {
+    return this.db.users.find((u) => u.id === userId)?.coins || 0;
+  }
+
+  /** Cộng hoặc trừ xu, có ghi lịch sử. Không cho số dư xuống dưới 0. */
+  adjustCoins(userId, delta, reason, refId = null) {
+    const u = this.db.users.find((x) => x.id === userId);
+    if (!u) throw Object.assign(new Error('Không tìm thấy tài khoản.'), { status: 404 });
+    const next = (u.coins || 0) + delta;
+    if (!Number.isSafeInteger(next)) throw Object.assign(new Error('Số xu không hợp lệ.'), { status: 400 });
+    if (next < 0) throw Object.assign(new Error('Số dư không đủ.'), { status: 402 });
+    u.coins = next;
+    this.addLedgerEntry(userId, delta, next, reason, refId);
+    this._save();
+    return next;
+  }
+
+  hasLedgerRef(userId, refId) {
+    return this.db.walletLedger.some((e) => e.userId === userId && e.refId === refId);
+  }
+
   addNotification(userId, { kind = 'system', title, body = '' }) {
     const n = {
       id: crypto.randomUUID(),
@@ -307,6 +292,11 @@ class HubStore {
     }
     this._save();
     return n;
+  }
+
+  /** Thông báo riêng của một người, mới nhất trước. */
+  getNotifications(userId, limit = 30) {
+    return this.db.notifications.filter((n) => n.userId === userId).slice(-limit).reverse();
   }
 
   markAllNotificationsRead(userId) {
@@ -335,7 +325,7 @@ class HubStore {
     const session = this.db.sessions.find((s) => s.token === token);
     if (!session) return null;
     if (new Date(session.expiresAt).getTime() < Date.now()) return null;
-    session.expiresAt = new Date(Date.now() + 7 * 24 * 3600 * 1000).toISOString();
+    session.expiresAt = this._sessionEnd(session.userId);
     this._save();
     return { token: session.token, expiresAt: session.expiresAt, account: this.getAccountBundle(session.userId) };
   }
@@ -353,71 +343,70 @@ class HubStore {
     const wins = user.wins || 0;
     const gamesPlayed = user.gamesPlayed || 0;
     return {
-      user: { ...user, wins, gamesPlayed },
+      user: { ...user, wins, gamesPlayed, games: playOf(user) },
       profile,
       settings,
     };
   }
 
+  /**
+   * Sửa hồ sơ. Kiểm hết mọi ô rồi mới ghi, nên một ô sai thì không ô nào bị đổi.
+   * Lỗi có kèm `field` để giao diện báo ngay dưới ô đó. Khách chỉ đổi được tên và ảnh có sẵn.
+   */
   updateProfile(userId, patch) {
     const profile = this.db.profiles.find((p) => p.userId === userId);
     const user = this.db.users.find((u) => u.id === userId);
     if (!profile || !user) return null;
-    if (typeof patch.username === 'string') {
-      const clean = patch.username.trim().replace(/^@+/, '').toLowerCase();
-      if (!/^[a-z0-9_]{3,24}$/.test(clean)) {
-        return { error: 'ID (@handle) chỉ gồm chữ thường, số, dấu _ và dài 3–24 ký tự.' };
-      }
-      const taken = this.db.users.some((u) => u.id !== userId && String(u.username || '').toLowerCase() === clean);
-      if (taken) {
-        return { error: `ID @${clean} đã có người dùng. Hãy chọn tên khác.` };
-      }
-      // Prevent hijacking another user's recently released handle (14 days)
-      const reservedByOther = this.db.usernameHistory.some(
-        (h) => h.userId !== userId &&
-          String(h.oldUsername || '').toLowerCase() === clean &&
-          (Date.now() - new Date(h.changedAt).getTime()) < 14 * 24 * 3600 * 1000
-      );
-      if (reservedByOther) {
-        return { error: `ID @${clean} đang được giữ tạm 14 ngày để tránh mạo danh.` };
-      }
-      if (user.username !== clean) {
-        this.db.usernameHistory.push({
-          userId,
-          oldUsername: user.username,
-          newUsername: clean,
-          changedAt: new Date().toISOString(),
-        });
-        user.username = clean;
-      }
+    const member = user.authProvider === 'google';
+    const allowReserved = isAdminUser(user);
+    const next = {};
+    let handle = null;
+
+    if (typeof patch.displayName === 'string' && patch.displayName !== profile.displayName) {
+      const { value, error } = checkName(patch.displayName, { allowReserved });
+      if (error) return { error, field: 'displayName' };
+      next.displayName = value;
     }
-    if (typeof patch.displayName === 'string' && patch.displayName.trim()) {
-      profile.displayName = patch.displayName.trim().slice(0, 40);
+    if (typeof patch.bio === 'string' && patch.bio !== (profile.bio || '')) {
+      if (!member) return { error: 'Đăng nhập Google để viết lời giới thiệu.', field: 'bio' };
+      const { value, error } = checkBio(patch.bio);
+      if (error) return { error, field: 'bio' };
+      next.bio = value;
     }
-    if (typeof patch.bio === 'string') profile.bio = patch.bio.trim().slice(0, 200);
-    if (typeof patch.avatarId === 'string') profile.avatarId = patch.avatarId;
-    if (patch.customAvatarUrl === null || (typeof patch.customAvatarUrl === 'string' && (patch.customAvatarUrl.startsWith('/assets/uploads/avatars/') || /^https:\/\/.+\.(png|jpg|jpeg|gif|webp)(\?.*)?$/i.test(patch.customAvatarUrl)))) {
-      profile.customAvatarUrl = patch.customAvatarUrl;
+    if (typeof patch.username === 'string' && patch.username.trim().replace(/^@+/, '').toLowerCase() !== user.username.toLowerCase()) {
+      const bad = (error) => ({ error, field: 'username' });
+      if (!member) return bad('Đăng nhập Google để đổi tên đăng ký.');
+      const { value, error } = checkHandle(patch.username, { allowReserved });
+      if (error) return bad(error);
+      const wait = handleWaitUntil(this.db.usernameHistory, userId);
+      if (!allowReserved && wait) return bad(`Bạn đổi được tên đăng ký từ ngày ${new Date(wait).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })}.`);
+      if (this.db.users.some((u) => u.id !== userId && String(u.username || '').toLowerCase() === value)) return bad(`@${value} đã có người dùng.`);
+      // Tên người khác vừa bỏ được giữ 14 ngày để không ai mạo danh
+      const held = this.db.usernameHistory.some((h) => h.userId !== userId && String(h.oldUsername || '').toLowerCase() === value && Date.now() - new Date(h.changedAt).getTime() < 14 * 24 * 3600 * 1000);
+      if (held) return bad(`@${value} đang được giữ 14 ngày để tránh mạo danh.`);
+      handle = value;
     }
-    if (patch.hatId === null || typeof patch.hatId === 'string') {
-      if (patch.hatId && !this.ownsItem(userId, patch.hatId)) {
-        return { error: 'Bạn chưa sở hữu mũ này. Hãy mua trong Cửa hàng.' };
-      }
-      profile.hatId = patch.hatId;
+    if (patch.customAvatarUrl === null || (typeof patch.customAvatarUrl === 'string' && member)) next.customAvatarUrl = patch.customAvatarUrl;
+    if (typeof patch.avatarId === 'string' && patch.avatarId !== profile.avatarId) {
+      const own = next.customAvatarUrl === undefined ? profile.customAvatarUrl : next.customAvatarUrl;
+      if (!canUseAvatar(patch.avatarId, own)) return { error: 'Ảnh đại diện này không dùng được.', field: 'avatarId' };
+      next.avatarId = patch.avatarId;
     }
-    if (patch.frameId === null || typeof patch.frameId === 'string') {
-      if (patch.frameId && !this.ownsItem(userId, patch.frameId)) {
-        return { error: 'Bạn chưa sở hữu khung này. Hãy mua trong Cửa hàng.' };
-      }
-      profile.frameId = patch.frameId;
+    for (const [key, error] of [['hatId', 'Bạn chưa sở hữu mũ này.'], ['frameId', 'Bạn chưa sở hữu khung này.']]) {
+      if (patch[key] !== null && typeof patch[key] !== 'string') continue;
+      if (patch[key] && !this.ownsItem(userId, patch[key])) return { error, field: key };
+      next[key] = patch[key];
     }
     if (patch.nameplateId === null || typeof patch.nameplateId === 'string') {
-      const FREE_NAMEPLATES = new Set(['np_default', 'np_captain_wood', 'np_admiral_gold', 'np_pirate_crimson', 'np_kraken_abyss']);
-      if (patch.nameplateId && !FREE_NAMEPLATES.has(patch.nameplateId) && !this.ownsItem(userId, patch.nameplateId)) {
-        return { error: 'Bạn chưa sở hữu khung biển tên này.' };
-      }
-      profile.nameplateId = patch.nameplateId || 'np_default';
+      if (patch.nameplateId && !FREE_NAMEPLATES.has(patch.nameplateId) && !this.ownsItem(userId, patch.nameplateId)) return { error: 'Bạn chưa sở hữu biển tên này.', field: 'nameplateId' };
+      next.nameplateId = patch.nameplateId || 'np_default';
     }
+
+    if (handle) {
+      this.db.usernameHistory.push({ userId, oldUsername: user.username, newUsername: handle, changedAt: new Date().toISOString() });
+      user.username = handle;
+    }
+    Object.assign(profile, next);
     profile.updatedAt = new Date().toISOString();
     this._save();
     return this.getAccountBundle(userId);
@@ -438,11 +427,15 @@ class HubStore {
     for (const k of ['sfxEnabled', 'uiSoundEnabled', 'bgmEnabled', 'hapticsEnabled', 'allowSpectators', 'spectatorsHearVoice', 'snowEnabled', 'sidebarExpanded']) {
       if (typeof patch[k] === 'boolean') settings[k] = patch[k];
     }
+    if ([60, 90, 120].includes(patch.targetFps)) settings.targetFps = patch.targetFps;
     if (['everyone', 'friends', 'none'].includes(patch.invitePref)) {
       settings.invitePref = patch.invitePref;
     }
     if (Array.isArray(patch.readMailIds)) {
       settings.readMailIds = patch.readMailIds.filter((id) => typeof id === 'string').slice(0, 100);
+    }
+    if (Array.isArray(patch.followGames)) {
+      settings.followGames = [...new Set(patch.followGames.filter((id) => /^[a-z0-9_]{2,40}$/.test(id)))].slice(0, 40);
     }
     if (['off', 'light', 'strong'].includes(patch.noiseSuppression)) {
       settings.noiseSuppression = patch.noiseSuppression;
@@ -460,7 +453,8 @@ class HubStore {
       : null;
     return this.db.chatMessages
       .filter((m) => m.scope === scope && (scope === 'world' || m.roomCode === roomCode) && (!blockedSet || !blockedSet.has(m.userId)))
-      .slice(-safeLimit);
+      .slice(-safeLimit)
+      .map((m) => ({ ...m, avatarId: this.db.profiles.find((p) => p.userId === m.userId)?.avatarId || null }));
   }
 
   addChatMessage({ scope, roomCode = null, userId, displayName, text }) {
@@ -487,7 +481,7 @@ class HubStore {
     const enrich = (uid) => {
       const u = this.db.users.find((x) => x.id === uid);
       const p = this.db.profiles.find((x) => x.userId === uid);
-      return u ? { id: u.id, username: u.username, displayName: p?.displayName || u.username, level: u.level, streak: u.streak || 1, avatarId: p?.avatarId || 'av_navy_01' } : null;
+      return u ? { id: u.id, username: u.username, displayName: p?.displayName || u.username, top: playOf(u)[0] || null, avatarId: p?.avatarId || 'av_navy_01' } : null;
     };
     const friends = related
       .filter((f) => f.status === 'accepted')
@@ -501,7 +495,21 @@ class HubStore {
       .filter((f) => f.status === 'pending' && f.fromUserId === userId)
       .map((f) => ({ id: f.id, to: enrich(f.toUserId), createdAt: f.createdAt }))
       .filter((x) => x.to);
-    return { friends, incoming, outgoing };
+    const blocked = this.db.blockedUsers.filter((b) => b.userId === userId).map((b) => enrich(b.targetUserId)).filter(Boolean);
+    return { friends, incoming, outgoing, blocked, recent: this._recentPeople(userId, related).map(({ id, ...at }) => ({ ...enrich(id), ...at })) };
+  }
+
+  /** Người vừa ngồi cùng bàn mà chưa có liên hệ gì, mới nhất trước. */
+  _recentPeople(userId, related, limit = 6) {
+    const known = new Set([userId, ...related.filter((f) => f.status !== 'declined').flatMap((f) => [f.fromUserId, f.toUserId])]);
+    const found = new Map();
+    for (const m of this.getRecentMatches(userId, 15)) {
+      for (const p of m.players) {
+        if (!p.userId || p.isBot || known.has(p.userId) || found.has(p.userId) || this.isBlocked(userId, p.userId)) continue;
+        if (this.db.users.some((u) => u.id === p.userId)) found.set(p.userId, { id: p.userId, playedAt: m.endedAt });
+      }
+    }
+    return [...found.values()].slice(0, limit);
   }
 
   searchUsers(query, excludeUserId) {
@@ -509,7 +517,7 @@ class HubStore {
     const related = this.db.friendships.filter((f) => f.fromUserId === excludeUserId || f.toUserId === excludeUserId);
     const results = [];
     for (const u of this.db.users) {
-      if (u.id === excludeUserId) continue;
+      if (u.id === excludeUserId || this.isBlocked(u.id, excludeUserId)) continue;
       const p = this.db.profiles.find((x) => x.userId === u.id);
       const displayName = p?.displayName || u.username;
       if (q && !u.username.toLowerCase().includes(q) && !displayName.toLowerCase().includes(q)) continue;
@@ -522,7 +530,7 @@ class HubStore {
         id: u.id,
         username: u.username,
         displayName,
-        level: u.level || 1,
+        top: playOf(u)[0] || null,
         avatarId: p?.avatarId || 'av_navy_01',
         relation,
       });
@@ -543,11 +551,35 @@ class HubStore {
     const exists = this.db.friendships.find(
       (f) => (f.fromUserId === fromUserId && f.toUserId === target.id) || (f.fromUserId === target.id && f.toUserId === fromUserId)
     );
-    if (exists) return { error: 'Đã tồn tại lời mời hoặc đã là bạn bè.' };
+    if (exists?.status === 'accepted') return { error: 'Hai người đã là bạn bè.' };
+    if (exists?.status === 'pending') {
+      // Cả hai cùng gửi lời mời cho nhau thì thành bạn luôn
+      if (exists.toUserId === fromUserId) return { ...this.respondFriendRequest(fromUserId, exists.id, true), accepted: true };
+      return { error: 'Bạn đã gửi lời mời cho người này rồi.' };
+    }
+    if (exists) this.db.friendships = this.db.friendships.filter((f) => f !== exists); // lần trước bị từ chối: cho gửi lại
     const rec = { id: crypto.randomUUID(), fromUserId, toUserId: target.id, status: 'pending', createdAt: new Date().toISOString() };
     this.db.friendships.push(rec);
     this._save();
     return { ok: true, request: rec };
+  }
+
+  /** Hủy kết bạn hoặc rút lời mời đã gửi: xóa mọi liên hệ giữa hai người, để sau này vẫn kết bạn lại được. */
+  removeFriend(userId, otherUserId) {
+    const between = (f) => (f.fromUserId === userId && f.toUserId === otherUserId) || (f.fromUserId === otherUserId && f.toUserId === userId);
+    if (!this.db.friendships.some(between)) return { error: 'Hai người chưa kết nối với nhau.' };
+    this.db.friendships = this.db.friendships.filter((f) => !between(f));
+    this._save();
+    return { ok: true };
+  }
+
+  areFriends(a, b) {
+    return this.db.friendships.some((f) => f.status === 'accepted'
+      && ((f.fromUserId === a && f.toUserId === b) || (f.fromUserId === b && f.toUserId === a)));
+  }
+
+  isBlocked(a, b) {
+    return this.db.blockedUsers.some((x) => (x.userId === a && x.targetUserId === b) || (x.userId === b && x.targetUserId === a));
   }
 
   respondFriendRequest(userId, requestId, accept) {
@@ -559,7 +591,11 @@ class HubStore {
   }
 
   // ---- Matches & Leaderboard (100% computed from real DB records) ----
-  recordMatch({ roomCode, gameId, expansions, winnerTeam, winnerLabel, rounds, players, events = [] }) {
+  recordMatch(info) {
+    return this.store.batch(() => this._recordMatch(info));
+  }
+
+  _recordMatch({ roomCode, gameId, expansions, winnerTeam, winnerLabel, rounds, players, events = [], startedAt = null }) {
     const mappedPlayers = players.map((p) => {
       const won =
         (winnerTeam === 'law' && (p.role === 'marshal' || p.role === 'deputy')) ||
@@ -591,53 +627,22 @@ class HubStore {
       mvp: mvpCandidate ? { name: mvpCandidate.name, role: mvpCandidate.role, characterName: mvpCandidate.characterName } : null,
       events: Array.isArray(events) ? events.slice(-120) : [],
       players: mappedPlayers,
+      startedAt,
       endedAt: new Date().toISOString(),
+      ranked: isRankedMatch(this, mappedPlayers),
     };
+    match.seconds = startedAt ? Math.max(0, Math.round((Date.parse(match.endedAt) - Date.parse(startedAt)) / 1000)) : null;
     this.db.matches.push(match);
 
     for (const mp of match.players) {
       if (!mp.userId || mp.isBot) continue;
       const u = this.db.users.find((x) => x.id === mp.userId);
       if (!u) continue;
-      u.gamesPlayed = (u.gamesPlayed || 0) + 1;
-      if (mp.won) {
-        u.wins = (u.wins || 0) + 1;
-        u.coins += 120;
-        u.xp += 100;
-        u.elo = Math.max(800, (u.elo || 1000) + 24);
-        this.addLedgerEntry(u.id, 120, u.coins, 'Thắng trận Loạn Biển (+24 ELO)', match.id);
-      } else {
-        u.coins += 40;
-        u.xp += 35;
-        u.elo = Math.max(800, (u.elo || 1000) - 12);
-        this.addLedgerEntry(u.id, 40, u.coins, 'Hoàn thành trận Loạn Biển (-12 ELO)', match.id);
-      }
-      u.level = 1 + Math.floor(u.xp / 250);
-      this.evaluateAchievements(u.id);
+      mp.reward = rewardMatch(this, u, mp.won, match);
     }
 
     this._save();
     return match;
-  }
-
-  getLeaderboard(limit = 20) {
-    return this.db.users
-      .map((u) => {
-        const p = this.db.profiles.find((x) => x.userId === u.id);
-        return {
-          userId: u.id,
-          username: u.username,
-          displayName: p?.displayName || u.username,
-          avatarId: p?.avatarId || 'av_navy_01',
-          level: u.level || 1,
-          xp: u.xp || 0,
-          elo: u.elo || 1000,
-          wins: u.wins || 0,
-          gamesPlayed: u.gamesPlayed || 0,
-        };
-      })
-      .sort((a, b) => b.elo - a.elo || b.wins - a.wins || b.xp - a.xp)
-      .slice(0, limit);
   }
 
   getRecentMatches(userId, limit = 10) {
@@ -647,92 +652,16 @@ class HubStore {
       .reverse();
   }
 
-  getDailyStatus(userId) {
-    const dk = todayKey();
-    const claimed = this.db.dailyClaims.some((c) => c.userId === userId && c.dateKey === dk);
-    const matchesToday = this.db.matches.filter(
-      (m) => m.endedAt.startsWith(dk) && m.players.some((p) => p.userId === userId)
-    ).length;
-    return {
-      dateKey: dk,
-      claimed,
-      matchesToday,
-      rewardCoins: 150,
-    };
-  }
-
-  getDailyQuests(userId) {
-    const dk = todayKey();
-    const toVnDate = (iso) => {
-      if (!iso) return '';
-      return new Date(new Date(iso).getTime() + 7 * 3600 * 1000).toISOString().slice(0, 10);
-    };
-    const todayMatches = this.db.matches.filter(
-      (m) => toVnDate(m.endedAt) === dk && Array.isArray(m.players) && m.players.some((p) => p.userId === userId)
-    );
-    const playedToday = todayMatches.length;
-    const winsToday = todayMatches.filter((m) => m.players.some((p) => p.userId === userId && p.won)).length;
-    const dailyClaimed = this.db.dailyClaims.some((c) => c.userId === userId && c.dateKey === dk);
-
-    return DAILY_QUESTS.map((q) => {
-      const progress = q.kind === 'play' ? playedToday : (q.kind === 'win' ? winsToday : (dailyClaimed ? 1 : 0));
-      const claimed = this.db.questClaims.some((c) => c.userId === userId && c.dateKey === dk && c.questId === q.id);
-      return {
-        ...q,
-        progress: Math.min(progress, q.target),
-        completed: progress >= q.target,
-        claimed,
-      };
-    });
-  }
-
-  claimQuest(userId, questId) {
-    const dk = todayKey();
-    const quests = this.getDailyQuests(userId);
-    const q = quests.find((x) => x.id === questId);
-    if (!q) return { error: 'Không tìm thấy nhiệm vụ.' };
-    if (!q.completed) return { error: 'Bạn chưa hoàn thành nhiệm vụ này.' };
-    if (q.claimed) return { error: 'Bạn đã nhận thưởng nhiệm vụ này hôm nay.' };
-    const u = this.db.users.find((x) => x.id === userId);
-    if (!u) return { error: 'Không tìm thấy tài khoản.' };
-    u.coins = (u.coins || 0) + q.rewardCoins;
-    this.db.questClaims.push({ userId, dateKey: dk, questId: q.id, rewardCoins: q.rewardCoins, claimedAt: new Date().toISOString() });
-    this.addLedgerEntry(userId, q.rewardCoins, u.coins, `Nhiệm vụ: ${q.title}`, `${dk}:${q.id}`);
-    this.evaluateAchievements(userId);
+  /** Máy chủ vừa khởi động: ai đã hẹn "Báo tôi khi ra mắt" một trò nay chơi được thì nhận một thư, rồi thôi hẹn. */
+  announceLaunches(games) {
+    const open = new Map(games.filter((g) => g.isPlayable).map((g) => [g.id, g.name]));
+    for (const s of this.db.settings) {
+      const ready = (s.followGames || []).filter((id) => open.has(id));
+      if (!ready.length) continue;
+      for (const id of ready) this.addNotification(s.userId, { kind: 'launch', title: `${open.get(id)} đã ra mắt`, body: 'Trò bạn hẹn đã chơi được. Mở Sảnh để vào bàn đầu tiên.' });
+      s.followGames = s.followGames.filter((id) => !open.has(id));
+    }
     this._save();
-    return { ok: true, coins: u.coins, rewardCoins: q.rewardCoins, quests: this.getDailyQuests(userId) };
-  }
-
-  evaluateAchievements(userId) {
-    const u = this.db.users.find((x) => x.id === userId);
-    if (!u) return [];
-    const unlocked = [];
-    const check = (id, cond) => {
-      if (!cond) return;
-      if (this.db.userAchievements.some((a) => a.userId === userId && a.achievementId === id)) return;
-      const meta = ACHIEVEMENTS.find((x) => x.id === id);
-      if (!meta) return;
-      this.db.userAchievements.push({ userId, achievementId: id, unlockedAt: new Date().toISOString() });
-      u.coins = (u.coins || 0) + meta.rewardCoins;
-      this.addLedgerEntry(userId, meta.rewardCoins, u.coins, `Thành tựu: ${meta.title}`, id);
-      this.addNotification(userId, { kind: 'achievement', title: `Mở khóa thành tựu: ${meta.title}`, body: `+${meta.rewardCoins} vàng` });
-      unlocked.push(meta);
-    };
-    check('ach_first_match', (u.gamesPlayed || 0) >= 1);
-    check('ach_first_win', (u.wins || 0) >= 1);
-    check('ach_win_5', (u.wins || 0) >= 5);
-    check('ach_streak_3', (u.streak || 0) >= 3);
-    check('ach_rich_1500', (u.coins || 0) >= 1500);
-    check('ach_gmail_verified', u.authProvider === 'google');
-    return unlocked;
-  }
-
-  getAchievements(userId) {
-    this.evaluateAchievements(userId);
-    return ACHIEVEMENTS.map((a) => {
-      const rec = this.db.userAchievements.find((x) => x.userId === userId && x.achievementId === a.id);
-      return { ...a, unlocked: Boolean(rec), unlockedAt: rec?.unlockedAt || null };
-    });
   }
 
   createGiftCode({ code, rewardCoins, maxUses = 50, expiresAt = null, createdBy = null }) {
@@ -842,7 +771,7 @@ class HubStore {
 
   ownsItem(userId, itemId) {
     if (['frame_default', 'frame_admiral', 'frame_pirate', 'frame_kraken'].includes(itemId)) return true;
-    const item = this.db.avatarItems.find((i) => i.id === itemId);
+    const item = DEFAULT_AVATARS.find((i) => i.id === itemId);
     if (!item) return false;
     if (item.isDefault || item.priceCoins <= 0) return true;
     return this.db.userInventory.some((x) => x.userId === userId && x.itemId === itemId);
@@ -850,7 +779,7 @@ class HubStore {
 
   getShopCatalog(userId) {
     const profile = this.db.profiles.find((p) => p.userId === userId);
-    return this.db.avatarItems
+    return DEFAULT_AVATARS
       .filter((i) => i.category === 'hat' || i.category === 'frame')
       .map((i) => ({
         ...i,
@@ -860,7 +789,7 @@ class HubStore {
   }
 
   purchaseShopItem(userId, itemId) {
-    const item = this.db.avatarItems.find((i) => i.id === itemId && (i.category === 'hat' || i.category === 'frame'));
+    const item = DEFAULT_AVATARS.find((i) => i.id === itemId && (i.category === 'hat' || i.category === 'frame'));
     if (!item) return { error: 'Không tìm thấy vật phẩm trong Cửa hàng.' };
     if (this.ownsItem(userId, itemId)) return { error: 'Bạn đã sở hữu vật phẩm này rồi.' };
     const u = this.db.users.find((x) => x.id === userId);
@@ -884,7 +813,7 @@ class HubStore {
           id: c.id,
           name: c.name,
           tag: c.tag,
-          leaderName: leader?.displayName || 'Thuyền trưởng',
+          leaderName: leader?.displayName || 'Người chơi',
           memberCount: c.memberIds.length,
           createdAt: c.createdAt,
         };
@@ -898,7 +827,7 @@ class HubStore {
     const members = c.memberIds.map((uid) => {
       const u = this.db.users.find((x) => x.id === uid);
       const p = this.db.profiles.find((x) => x.userId === uid);
-      return { userId: uid, displayName: p?.displayName || u?.username || 'Thuyền viên', username: u?.username || '', isLeader: uid === c.leaderId, elo: u?.elo || 1000 };
+      return { userId: uid, displayName: p?.displayName || u?.username || 'Người chơi', username: u?.username || '', isLeader: uid === c.leaderId, elo: bestRank(u)?.elo || START_ELO };
     });
     return { id: c.id, name: c.name, tag: c.tag, leaderId: c.leaderId, members, createdAt: c.createdAt };
   }
@@ -908,7 +837,7 @@ class HubStore {
     const cleanTag = String(tag || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
     if (cleanName.length < 3) return { error: 'Tên băng phải từ 3–32 ký tự.' };
     if (cleanTag.length < 2) return { error: 'Tag băng phải từ 2–5 ký tự chữ/số.' };
-    if (this.db.clans.some((c) => c.memberIds.includes(userId))) return { error: 'Bạn đã ở trong một băng hải tặc.' };
+    if (this.db.clans.some((c) => c.memberIds.includes(userId))) return { error: 'Bạn đã ở trong một hội chơi.' };
     if (this.db.clans.some((c) => c.tag === cleanTag)) return { error: `Tag [${cleanTag}] đã tồn tại.` };
     const clan = { id: crypto.randomUUID(), name: cleanName, tag: cleanTag, leaderId: userId, memberIds: [userId], createdAt: new Date().toISOString() };
     this.db.clans.push(clan);
@@ -992,22 +921,6 @@ class HubStore {
     return this.db.giftCodes.slice().reverse();
   }
 
-  claimDaily(userId) {
-    const dk = todayKey();
-    if (this.db.dailyClaims.some((c) => c.userId === userId && c.dateKey === dk)) {
-      return { error: 'Bạn đã nhận thưởng hôm nay rồi.' };
-    }
-    const u = this.db.users.find((x) => x.id === userId);
-    if (!u) return { error: 'Không tìm thấy tài khoản.' };
-    u.coins += 150;
-    u.streak = (u.streak || 0) + 1;
-    this.db.dailyClaims.push({ userId, dateKey: dk, rewardCoins: 150, claimedAt: new Date().toISOString() });
-    this.addLedgerEntry(userId, 150, u.coins, `Điểm danh ngày ${dk}`, dk);
-    this.evaluateAchievements(userId);
-    this._save();
-    return { ok: true, coins: u.coins, streak: u.streak };
-  }
-
   getPlayerDashboard(userId, currentToken = null) {
     const user = this.db.users.find((u) => u.id === userId);
     if (!user) return null;
@@ -1073,76 +986,129 @@ class HubStore {
         winRate: gamesPlayed > 0 ? Math.round((wins / gamesPlayed) * 100) : 0,
         level: user.level || 1,
         xp: user.xp || 0,
-        elo: user.elo || 1000,
+        best: user.authProvider === 'google' ? bestRank(user) : null,
+        games: playOf(user),
+        playSeconds: Math.round(totalPlay(user)),
         coins: user.coins || 0,
-        streak: user.streak || 0,
+        streak: streakOf(this, userId),
       },
       byRole: Object.values(byRole).sort((a, b) => b.played - a.played),
       byCaptain: Object.values(byCaptain).sort((a, b) => b.played - a.played).slice(0, 8),
       recentMatches,
       ledger,
-      quests: this.getDailyQuests(userId),
-      achievements: this.getAchievements(userId),
       sessions,
+      handleWaitUntil: handleWaitUntil(this.db.usernameHistory, userId),
+      createdAt: user.createdAt,
       notifications,
       unreadCount: notifications.filter((n) => !n.read).length,
     };
   }
 
-  upgradeGuestToGoogle(guestUserId, { email, name, sub }) {
+  /**
+   * Khách đăng nhập Google. Gmail mới thì chính tài khoản khách được nâng lên, mọi mã giữ nguyên.
+   * Gmail đã có tài khoản thì dồn mọi thứ của khách sang đó rồi bỏ tài khoản khách.
+   */
+  upgradeGuestToGoogle(guestUserId, { email, name, sub = null, verified = false }) {
     const guest = this.db.users.find((u) => u.id === guestUserId);
     if (!guest) return { error: 'Không tìm thấy tài khoản Khách.' };
     if (guest.authProvider === 'google') return { error: 'Tài khoản này đã liên kết Gmail rồi.' };
     const normalized = String(email || '').trim().toLowerCase();
-    if (!normalized || !normalized.includes('@')) return { error: 'Gmail không hợp lệ.' };
-    const existingGoogle = this.db.users.find((u) => u.email === normalized || (sub && u.googleSub === sub));
+    if (!normalized.includes('@')) return { error: 'Gmail không hợp lệ.' };
     const now = new Date().toISOString();
+    const owner = this._findGoogleUser({ email: normalized, sub });
 
-    if (existingGoogle) {
-      // Merge guest progress into existing Google account
-      existingGoogle.coins = (existingGoogle.coins || 0) + (guest.coins || 0);
-      existingGoogle.xp = (existingGoogle.xp || 0) + (guest.xp || 0);
-      existingGoogle.wins = (existingGoogle.wins || 0) + (guest.wins || 0);
-      existingGoogle.gamesPlayed = (existingGoogle.gamesPlayed || 0) + (guest.gamesPlayed || 0);
-      existingGoogle.level = 1 + Math.floor(existingGoogle.xp / 250);
-      existingGoogle.lastLoginAt = now;
-      for (const f of this.db.friendships) {
-        if (f.fromUserId === guestUserId) f.fromUserId = existingGoogle.id;
-        if (f.toUserId === guestUserId) f.toUserId = existingGoogle.id;
+    return this.store.batch(() => {
+      if (owner) {
+        this._confirmGoogle(owner, { email: normalized, sub, verified });
+        this._mergeGuest(guest, owner);
+        owner.lastLoginAt = now;
+        return this.createSession(owner.id);
       }
-      this.addLedgerEntry(existingGoogle.id, guest.coins || 0, existingGoogle.coins, 'Gộp tài khoản Khách → Gmail', guestUserId);
-      this.addNotification(existingGoogle.id, { kind: 'security', title: 'Đã gộp tài khoản Khách', body: `Đã chuyển ${guest.coins || 0} vàng và ${guest.gamesPlayed || 0} trận vào Gmail.` });
+      guest.email = normalized;
+      guest.authProvider = 'google';
+      guest.ranks = {}; // hạng chỉ tính từ khi có tài khoản thật
+      guest.lastLoginAt = now;
+      guest.username = this._freeUsername(normalized);
+      if (verified) Object.assign(guest, { googleSub: sub, verifiedAt: now });
+      const prof = this.db.profiles.find((p) => p.userId === guestUserId);
+      if (prof && name && /^(Thuyền viên|Người chơi) /.test(prof.displayName || '')) {
+        prof.displayName = safeName(name, prof.displayName);
+        prof.updatedAt = now;
+      }
+      dayOf(this, guest);
+      this.addNotification(guestUserId, { kind: 'security', title: 'Đã liên kết Gmail', body: 'Từ giờ các trận với người thật được tính hạng, và bạn vào lại được trên mọi máy.' });
+      // Phiên mới thay phiên khách cũ
       this.db.sessions = this.db.sessions.filter((s) => s.userId !== guestUserId);
-      this.db.users = this.db.users.filter((u) => u.id !== guestUserId);
-      this.db.profiles = this.db.profiles.filter((p) => p.userId !== guestUserId);
-      this.db.settings = this.db.settings.filter((s) => s.userId !== guestUserId);
-      this._save();
-      return this.createSession(existingGoogle.id);
-    }
+      return this.createSession(guestUserId);
+    });
+  }
 
-    // Upgrade guest in-place so all IDs, matches, friends, and ledger stay intact
-    guest.email = normalized;
-    guest.authProvider = 'google';
-    guest.googleSub = sub || null;
-    guest.lastLoginAt = now;
-    const baseUser = normalized.split('@')[0].replace(/[^a-z0-9_]/g, '').slice(0, 18) || 'captain';
-    let candidate = baseUser;
-    if (this.db.users.some((u) => u.id !== guestUserId && u.username === candidate)) {
-      candidate = `${baseUser}_${Math.floor(100 + Math.random() * 899)}`;
+  _mergeGuest(guest, owner) {
+    const { db } = this;
+    const [from, to] = [guest.id, owner.id];
+    // Xu tặng lúc mở tài khoản khách không chuyển sang, để không ai mở nhiều tài khoản khách rồi gom xu
+    const coins = Math.max(0, (guest.coins || 0) - GUEST_COINS);
+    owner.coins = (owner.coins || 0) + coins;
+    for (const k of ['xp', 'wins', 'gamesPlayed']) owner[k] = (owner[k] || 0) + (guest[k] || 0);
+    owner.level = levelOf(owner.xp);
+    mergePlay(owner, guest);
+
+    // Mỗi lượt nhận thưởng chỉ giữ một bản cho mỗi người; dòng sổ của bản bị bỏ được đổi mã để không thành trả hai lần
+    const dropped = new Set();
+    const moveClaims = (name, ref) => {
+      const have = new Set(db[name].filter((x) => x.userId === to).map(ref));
+      db[name] = db[name].filter((x) => x.userId !== from || !have.has(ref(x)) || (dropped.add(ref(x)), false));
+      for (const x of db[name]) if (x.userId === from) x.userId = to;
+    };
+    moveClaims('dailyClaims', (c) => c.dateKey);
+    moveClaims('questClaims', (c) => `${c.dateKey}:${c.questId}`);
+    moveClaims('userAchievements', (c) => c.achievementId);
+    for (const l of db.walletLedger) if (l.userId === from) { l.userId = to; if (dropped.has(l.refId)) l.refId = `khach:${l.refId}`; }
+
+    const owned = new Set(db.userInventory.filter((x) => x.userId === to).map((x) => x.itemId));
+    db.userInventory = db.userInventory.filter((x) => x.userId !== from || !owned.has(x.itemId));
+    for (const name of ['userInventory', 'notifications', 'roomPresets', 'avatarUploads', 'loginAuditLogs', 'chatMessages']) {
+      for (const x of db[name]) if (x.userId === from) x.userId = to;
     }
-    guest.username = candidate;
-    const prof = this.db.profiles.find((p) => p.userId === guestUserId);
-    if (prof && name && String(prof.displayName || '').startsWith('Thuyền viên ')) {
-      prof.displayName = String(name).trim().slice(0, 40);
-      prof.updatedAt = now;
+    for (const m of db.matches) for (const p of m.players) if (p.userId === from) p.userId = to;
+    for (const x of db.directMessages) { if (x.fromUserId === from) x.fromUserId = to; if (x.toUserId === from) x.toUserId = to; }
+
+    for (const f of db.friendships) { if (f.fromUserId === from) f.fromUserId = to; if (f.toUserId === from) f.toUserId = to; }
+    for (const b of db.blockedUsers) { if (b.userId === from) b.userId = to; if (b.targetUserId === from) b.targetUserId = to; }
+    db.blockedUsers = db.blockedUsers.filter((b) => b.userId !== b.targetUserId);
+    const pairs = new Set();
+    db.friendships = db.friendships.filter((f) => {
+      const pair = [f.fromUserId, f.toUserId].sort().join('|');
+      return f.fromUserId !== f.toUserId && !pairs.has(pair) && pairs.add(pair);
+    });
+    for (const c of db.clans) {
+      if (!c.memberIds.includes(from)) continue;
+      const elsewhere = db.clans.some((x) => x.memberIds.includes(to));
+      c.memberIds = elsewhere ? c.memberIds.filter((id) => id !== from) : c.memberIds.map((id) => (id === from ? to : id));
+      if (c.leaderId === from) c.leaderId = c.memberIds.includes(to) ? to : c.memberIds[0];
     }
-    this.addNotification(guestUserId, { kind: 'security', title: 'Đã liên kết Gmail thành công', body: `Tài khoản đã mở khóa tải ảnh riêng và đổi @handle.` });
-    this._save();
-    return { token: null, upgraded: true, account: this.getAccountBundle(guestUserId) };
+    db.clans = db.clans.filter((c) => c.memberIds.length);
+
+    for (const d of db.userDays.filter((x) => x.userId === from)) {
+      const same = db.userDays.find((x) => x.userId === to && x.day === d.day);
+      if (!same) { d.userId = to; continue; }
+      same.online += d.online;
+      same.hours = [...new Set([...same.hours, ...d.hours])];
+      for (const [gameId, g] of Object.entries(d.games)) {
+        const s = (same.games[gameId] ||= { seconds: 0, matches: 0, wins: 0 });
+        for (const k of Object.keys(g)) s[k] += g[k];
+      }
+    }
+    db.userDays = db.userDays.filter((x) => x.userId !== from);
+    for (const name of ['sessions', 'profiles', 'settings', 'usernameHistory']) db[name] = db[name].filter((x) => x.userId !== from);
+    db.users = db.users.filter((u) => u.id !== from);
+    this.addLedgerEntry(to, coins, owner.coins, 'Gộp tài khoản khách', from);
+    this.addNotification(to, { kind: 'security', title: 'Đã gộp tài khoản khách', body: `Chuyển sang ${coins} xu, ${guest.gamesPlayed || 0} trận và ${Math.floor(totalPlay(guest) / 60)} phút chơi.` });
   }
 
   blockUser(userId, targetUserId) {
     if (!targetUserId || userId === targetUserId) return { error: 'Không thể tự chặn chính mình.' };
+    if (!this.db.users.some((u) => u.id === targetUserId)) return { error: 'Không tìm thấy người chơi này.' };
     if (this.db.blockedUsers.some((b) => b.userId === userId && b.targetUserId === targetUserId)) {
       return { ok: true, already: true };
     }
@@ -1262,12 +1228,9 @@ class HubStore {
   createBackupSnapshot(reason = 'manual') {
     fs.mkdirSync(BACKUP_DIR, { recursive: true });
     const stamp = new Date().toISOString().replace(/[:.]/g, '-');
-    const filename = `hub_db_${stamp}_${reason}.json`;
-    const fullPath = path.join(BACKUP_DIR, filename);
-    fs.writeFileSync(fullPath, JSON.stringify(this.db, null, 2), 'utf8');
-    const files = fs.readdirSync(BACKUP_DIR)
-      .filter((f) => f.startsWith('hub_db_') && f.endsWith('.json'))
-      .sort();
+    const filename = `tuban_${stamp}_${reason}.sqlite`;
+    this.store.backupTo(path.join(BACKUP_DIR, filename));
+    const files = this._backupFiles();
     while (files.length > 14) {
       const old = files.shift();
       try { fs.unlinkSync(path.join(BACKUP_DIR, old)); } catch {}
@@ -1275,11 +1238,13 @@ class HubStore {
     return { filename, totalBackups: files.length, createdAt: new Date().toISOString() };
   }
 
+  _backupFiles() {
+    return fs.readdirSync(BACKUP_DIR).filter((f) => f.startsWith('tuban_') && f.endsWith('.sqlite')).sort();
+  }
+
   getBackupInfo() {
     try {
-      const files = fs.readdirSync(BACKUP_DIR)
-        .filter((f) => f.startsWith('hub_db_') && f.endsWith('.json'))
-        .sort();
+      const files = this._backupFiles();
       return { count: files.length, latest: files[files.length - 1] || null };
     } catch {
       return { count: 0, latest: null };
@@ -1288,3 +1253,4 @@ class HubStore {
 }
 
 export const hubStore = new HubStore();
+if (splitRanks(hubStore.db.users)) hubStore._save();

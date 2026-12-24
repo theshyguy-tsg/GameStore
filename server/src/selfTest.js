@@ -1,8 +1,9 @@
-import { loadCatalog } from './dataLoader.js';
+import { loadCardContent, loadCatalog } from './dataLoader.js';
 import { GameEngine } from './gameEngine.js';
 import { runBotStep } from './botAI.js';
 
 const catalog = loadCatalog();
+loadCardContent(catalog);
 console.log('Loaded catalog:', {
   expansions: catalog.expansions.length,
   characters: catalog.characters.length,

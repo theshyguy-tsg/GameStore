@@ -6,9 +6,7 @@
  * driving pure GPU-composited transforms (`translate3d`, `rotateX/Y`, `scale`) and opacity.
  */
 
-const prefersReducedMotion = () =>
-  typeof window !== 'undefined' &&
-  window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+import { isCalm as prefersReducedMotion } from './level.js?v=20270119m';
 
 const boxStates = new WeakMap();
 let activeBoxes = new Set();

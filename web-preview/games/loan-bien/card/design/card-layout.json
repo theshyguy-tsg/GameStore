@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-23T01:00:57.455Z",
+  "layout": {
+    "play": {
+      "small": {
+        "nameTop": 74.8,
+        "nameTopLenh": 73,
+        "nameHeight": 13.8,
+        "nameInset": 13,
+        "nameSize": 9,
+        "nameTrack": -0.01,
+        "nameFont": "bevietnam",
+        "namePlate": true,
+        "rankTop": 8.2,
+        "rankLeft": 10.4,
+        "rankSize": 12.4,
+        "suitSize": 9.6,
+        "artTop": 17.6,
+        "artBottom": 26.6,
+        "artInset": 23,
+        "artZoom": 100,
+        "artMultiply": true,
+        "stampTop": 7.6,
+        "stampSize": 8.4
+      },
+      "large": {
+        "nameTop": 77.6,
+        "nameTopLenh": 74.9,
+        "nameHeight": 8.6,
+        "nameInset": 20,
+        "nameSize": 6,
+        "nameTrack": 0.03,
+        "nameFont": "playfair",
+        "namePlate": false,
+        "rankTop": 9.2,
+        "rankLeft": 12.2,
+        "rankSize": 7.6,
+        "suitSize": 5.6,
+        "artTop": 17.6,
+        "artBottom": 26.6,
+        "artInset": 23,
+        "artZoom": 100,
+        "artMultiply": true,
+        "stampShow": true,
+        "stampStyle": "notched",
+        "stampTop": 8.4,
+        "stampSize": 3.7
+      }
+    },
+    "captain": {
+      "large": {
+        "portraitTop": 17.4,
+        "portraitHeight": 44,
+        "portraitInset": 22.4,
+        "nameTop": 62.6,
+        "nameHeight": 7.8,
+        "nameSize": 5.6,
+        "nameFont": "philosopher",
+        "textTop": 76.6,
+        "textBottom": 9.6,
+        "textInset": 16,
+        "textSize": 4.35,
+        "tagTop": 7.4,
+        "tagSize": 4.2
+      }
+    },
+    "role": {
+      "large": {
+        "portraitTop": 14.5,
+        "portraitHeight": 45.4,
+        "portraitInset": 22.8,
+        "nameTop": 65,
+        "nameHeight": 7.8,
+        "nameSize": 6,
+        "nameFont": "philosopher",
+        "textTop": 78.4,
+        "textBottom": 9.8,
+        "textInset": 17,
+        "textSize": 3.75,
+        "tagTop": 6.4,
+        "tagSize": 3.5
+      }
+    }
+  }
+}

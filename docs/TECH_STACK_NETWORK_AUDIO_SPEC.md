@@ -50,6 +50,8 @@ flowchart TB
 
 > Mục tiêu: **Ổn định trên cả Web Desktop, Safari iOS, Chrome Android, iOS App & Android App**, đầy đủ **Lọc ồn, Chọn micro, Thử micro, Tăng âm lượng người chơi** như trong ảnh cài đặt.
 
+> **Bản đang chạy (12/2026):** thoại nối thẳng giữa các máy bằng WebRTC, chưa dùng LiveKit. Xem `server/src/voice.js` và `web-preview/features/voice.js`. Khi một bàn cần hơn 16 người nghe thì chuyển sang LiveKit như thiết kế dưới đây.
+
 ### 3.1 Phân quyền Voice theo vai trò trong phòng
 | Vai trò | `canPublish` (Nói) | `canSubscribe` (Nghe) | Ghi chú |
 | :--- | :-: | :-: | :--- |

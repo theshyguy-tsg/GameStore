@@ -5,10 +5,10 @@ import { runBotStep } from './botAI.js';
  * Runs headless automated BANG! / Loạn Biển matches to stress-test logic & invariants.
  * Returns detailed pass/fail metrics and any discovered edge-case anomalies.
  */
-export function runSimulation(catalog, { matches = 20, playerCount = 6, maxSteps = 260 } = {}) {
+export function runSimulation(catalog, { matches = 20, playerCount = 6, maxSteps = 1500, expansions = [] } = {}) {
   const nMatches = Math.max(1, Math.min(200, Number(matches) || 20));
-  const nPlayers = Math.max(4, Math.min(8, Number(playerCount) || 6));
-  const expList = nPlayers >= 8 ? ['base', 'dodge_city'] : ['base'];
+  const nPlayers = Math.max(3, Math.min(8, Number(playerCount) || 6));
+  const expList = ['base', ...new Set([...(nPlayers >= 8 ? ['dodge_city'] : []), ...expansions])];
 
   const stats = {
     matchesRun: nMatches,

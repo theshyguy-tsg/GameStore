@@ -1,8 +1,8 @@
 {
   "brand": "Tụ Bàn",
-  "generatedAt": "2026-12-22T23:40:06.486Z",
-  "totalFiles": 233,
-  "totalKB": 6370.3,
+  "generatedAt": "2026-12-24T01:47:32.325Z",
+  "totalFiles": 533,
+  "totalKB": 17618.7,
   "groups": {
     "games/bai-thu": [
       {
@@ -33,6 +33,81 @@
         "sizeKB": 52.6
       },
       {
+        "file": "dc_bible.webp",
+        "url": "/assets/games/loan-bien/cards/art/dc_bible.webp",
+        "sizeKB": 46.7
+      },
+      {
+        "file": "dc_buffalo_bill.webp",
+        "url": "/assets/games/loan-bien/cards/art/dc_buffalo_bill.webp",
+        "sizeKB": 46
+      },
+      {
+        "file": "dc_can_can.webp",
+        "url": "/assets/games/loan-bien/cards/art/dc_can_can.webp",
+        "sizeKB": 23.2
+      },
+      {
+        "file": "dc_canteen.webp",
+        "url": "/assets/games/loan-bien/cards/art/dc_canteen.webp",
+        "sizeKB": 23.5
+      },
+      {
+        "file": "dc_conestoga.webp",
+        "url": "/assets/games/loan-bien/cards/art/dc_conestoga.webp",
+        "sizeKB": 36.2
+      },
+      {
+        "file": "dc_derringer.webp",
+        "url": "/assets/games/loan-bien/cards/art/dc_derringer.webp",
+        "sizeKB": 21.5
+      },
+      {
+        "file": "dc_hideout.webp",
+        "url": "/assets/games/loan-bien/cards/art/dc_hideout.webp",
+        "sizeKB": 31.8
+      },
+      {
+        "file": "dc_howitzer.webp",
+        "url": "/assets/games/loan-bien/cards/art/dc_howitzer.webp",
+        "sizeKB": 15.1
+      },
+      {
+        "file": "dc_iron_shield.webp",
+        "url": "/assets/games/loan-bien/cards/art/dc_iron_shield.webp",
+        "sizeKB": 36.6
+      },
+      {
+        "file": "dc_knife.webp",
+        "url": "/assets/games/loan-bien/cards/art/dc_knife.webp",
+        "sizeKB": 17
+      },
+      {
+        "file": "dc_pepperbox.webp",
+        "url": "/assets/games/loan-bien/cards/art/dc_pepperbox.webp",
+        "sizeKB": 22.9
+      },
+      {
+        "file": "dc_pony_express.webp",
+        "url": "/assets/games/loan-bien/cards/art/dc_pony_express.webp",
+        "sizeKB": 35.4
+      },
+      {
+        "file": "dc_silver_plate.webp",
+        "url": "/assets/games/loan-bien/cards/art/dc_silver_plate.webp",
+        "sizeKB": 36
+      },
+      {
+        "file": "dc_sombrero.webp",
+        "url": "/assets/games/loan-bien/cards/art/dc_sombrero.webp",
+        "sizeKB": 14.7
+      },
+      {
+        "file": "dc_ten_gallon.webp",
+        "url": "/assets/games/loan-bien/cards/art/dc_ten_gallon.webp",
+        "sizeKB": 31.5
+      },
+      {
         "file": "deck_back.webp",
         "url": "/assets/games/loan-bien/cards/art/deck_back.webp",
         "sizeKB": 208.4
@@ -58,6 +133,46 @@
         "sizeKB": 47
       },
       {
+        "file": "hc_chest.webp",
+        "url": "/assets/games/loan-bien/cards/art/hc_chest.webp",
+        "sizeKB": 50.9
+      },
+      {
+        "file": "hc_compass.webp",
+        "url": "/assets/games/loan-bien/cards/art/hc_compass.webp",
+        "sizeKB": 38.8
+      },
+      {
+        "file": "hc_fake_chart.webp",
+        "url": "/assets/games/loan-bien/cards/art/hc_fake_chart.webp",
+        "sizeKB": 38.3
+      },
+      {
+        "file": "hc_hunter_gun.webp",
+        "url": "/assets/games/loan-bien/cards/art/hc_hunter_gun.webp",
+        "sizeKB": 37.3
+      },
+      {
+        "file": "hc_map_piece.webp",
+        "url": "/assets/games/loan-bien/cards/art/hc_map_piece.webp",
+        "sizeKB": 21.9
+      },
+      {
+        "file": "hc_swap.webp",
+        "url": "/assets/games/loan-bien/cards/art/hc_swap.webp",
+        "sizeKB": 50
+      },
+      {
+        "file": "hc_tomb_trap.webp",
+        "url": "/assets/games/loan-bien/cards/art/hc_tomb_trap.webp",
+        "sizeKB": 46
+      },
+      {
+        "file": "hc_vault_raid.webp",
+        "url": "/assets/games/loan-bien/cards/art/hc_vault_raid.webp",
+        "sizeKB": 62.1
+      },
+      {
         "file": "iron_plate.webp",
         "url": "/assets/games/loan-bien/cards/art/iron_plate.webp",
         "sizeKB": 48.1
@@ -78,6 +193,11 @@
         "sizeKB": 48.2
       },
       {
+        "file": "quickdraw_katana.webp",
+        "url": "/assets/games/loan-bien/cards/art/quickdraw_katana.webp",
+        "sizeKB": 31.4
+      },
+      {
         "file": "quickdraw.webp",
         "url": "/assets/games/loan-bien/cards/art/quickdraw.webp",
         "sizeKB": 37.7
@@ -91,6 +211,46 @@
         "file": "saddle_horse.webp",
         "url": "/assets/games/loan-bien/cards/art/saddle_horse.webp",
         "sizeKB": 44.2
+      },
+      {
+        "file": "sm_bait.webp",
+        "url": "/assets/games/loan-bien/cards/art/sm_bait.webp",
+        "sizeKB": 52.1
+      },
+      {
+        "file": "sm_black_pearl.webp",
+        "url": "/assets/games/loan-bien/cards/art/sm_black_pearl.webp",
+        "sizeKB": 20
+      },
+      {
+        "file": "sm_diving_bell.webp",
+        "url": "/assets/games/loan-bien/cards/art/sm_diving_bell.webp",
+        "sizeKB": 55.7
+      },
+      {
+        "file": "sm_dodge.webp",
+        "url": "/assets/games/loan-bien/cards/art/sm_dodge.webp",
+        "sizeKB": 61.6
+      },
+      {
+        "file": "sm_harpoon.webp",
+        "url": "/assets/games/loan-bien/cards/art/sm_harpoon.webp",
+        "sizeKB": 34
+      },
+      {
+        "file": "sm_ink.webp",
+        "url": "/assets/games/loan-bien/cards/art/sm_ink.webp",
+        "sizeKB": 56
+      },
+      {
+        "file": "sm_net.webp",
+        "url": "/assets/games/loan-bien/cards/art/sm_net.webp",
+        "sizeKB": 43.1
+      },
+      {
+        "file": "sm_tidal_wave.webp",
+        "url": "/assets/games/loan-bien/cards/art/sm_tidal_wave.webp",
+        "sizeKB": 58.2
       },
       {
         "file": "snatch.webp",
@@ -121,6 +281,31 @@
         "file": "volley_fire.webp",
         "url": "/assets/games/loan-bien/cards/art/volley_fire.webp",
         "sizeKB": 55.2
+      },
+      {
+        "file": "vos_bounty.webp",
+        "url": "/assets/games/loan-bien/cards/art/vos_bounty.webp",
+        "sizeKB": 39.6
+      },
+      {
+        "file": "vos_ghost.webp",
+        "url": "/assets/games/loan-bien/cards/art/vos_ghost.webp",
+        "sizeKB": 43.1
+      },
+      {
+        "file": "vos_lemat.webp",
+        "url": "/assets/games/loan-bien/cards/art/vos_lemat.webp",
+        "sizeKB": 21.6
+      },
+      {
+        "file": "vos_rattlesnake.webp",
+        "url": "/assets/games/loan-bien/cards/art/vos_rattlesnake.webp",
+        "sizeKB": 41.6
+      },
+      {
+        "file": "vos_shotgun.webp",
+        "url": "/assets/games/loan-bien/cards/art/vos_shotgun.webp",
+        "sizeKB": 20.9
       },
       {
         "file": "watering_hole.webp",
@@ -172,84 +357,556 @@
     ],
     "games/loan-bien/characters": [
       {
+        "file": "aad_al_p.webp",
+        "url": "/assets/games/loan-bien/characters/aad_al_p.webp",
+        "sizeKB": 23
+      },
+      {
+        "file": "aad_bass_g.webp",
+        "url": "/assets/games/loan-bien/characters/aad_bass_g.webp",
+        "sizeKB": 22.9
+      },
+      {
+        "file": "aad_crimson_mary.webp",
+        "url": "/assets/games/loan-bien/characters/aad_crimson_mary.webp",
+        "sizeKB": 27.1
+      },
+      {
+        "file": "aad_frankie_c.webp",
+        "url": "/assets/games/loan-bien/characters/aad_frankie_c.webp",
+        "sizeKB": 26.1
+      },
+      {
+        "file": "aad_julie_c.webp",
+        "url": "/assets/games/loan-bien/characters/aad_julie_c.webp",
+        "sizeKB": 26
+      },
+      {
+        "file": "aad_mex_kid.webp",
+        "url": "/assets/games/loan-bien/characters/aad_mex_kid.webp",
+        "sizeKB": 23.9
+      },
+      {
+        "file": "aad_ms_abigail.webp",
+        "url": "/assets/games/loan-bien/characters/aad_ms_abigail.webp",
+        "sizeKB": 24.3
+      },
+      {
+        "file": "aad_red_ringo.webp",
+        "url": "/assets/games/loan-bien/characters/aad_red_ringo.webp",
+        "sizeKB": 23.7
+      },
+      {
         "file": "base_ace_jack.webp",
         "url": "/assets/games/loan-bien/characters/base_ace_jack.webp",
-        "sizeKB": 24.5
+        "sizeKB": 36.5
       },
       {
         "file": "base_crow_sam.webp",
         "url": "/assets/games/loan-bien/characters/base_crow_sam.webp",
-        "sizeKB": 20
+        "sizeKB": 32.3
       },
       {
         "file": "base_doc_sid.webp",
         "url": "/assets/games/loan-bien/characters/base_doc_sid.webp",
-        "sizeKB": 25.6
+        "sizeKB": 26.2
       },
       {
         "file": "base_dust_stranger.webp",
         "url": "/assets/games/loan-bien/characters/base_dust_stranger.webp",
-        "sizeKB": 20.5
+        "sizeKB": 32.2
       },
       {
         "file": "base_empty_suzy.webp",
         "url": "/assets/games/loan-bien/characters/base_empty_suzy.webp",
-        "sizeKB": 25.2
+        "sizeKB": 31.5
       },
       {
         "file": "base_ghost_paul.webp",
         "url": "/assets/games/loan-bien/characters/base_ghost_paul.webp",
-        "sizeKB": 25.7
+        "sizeKB": 36.4
       },
       {
         "file": "base_hawk_rose.webp",
         "url": "/assets/games/loan-bien/characters/base_hawk_rose.webp",
-        "sizeKB": 26.3
+        "sizeKB": 29.6
       },
       {
         "file": "base_heavy_slab.webp",
         "url": "/assets/games/loan-bien/characters/base_heavy_slab.webp",
-        "sizeKB": 23.2
+        "sizeKB": 29
       },
       {
         "file": "base_iron_bart.webp",
         "url": "/assets/games/loan-bien/characters/base_iron_bart.webp",
-        "sizeKB": 26.4
+        "sizeKB": 28.5
       },
       {
         "file": "base_ironclad_jules.webp",
         "url": "/assets/games/loan-bien/characters/base_ironclad_jules.webp",
-        "sizeKB": 23.6
+        "sizeKB": 35.5
       },
       {
         "file": "base_lucky_earl.webp",
         "url": "/assets/games/loan-bien/characters/base_lucky_earl.webp",
-        "sizeKB": 33.7
+        "sizeKB": 40.4
       },
       {
         "file": "base_pickpocket_jesse.webp",
         "url": "/assets/games/loan-bien/characters/base_pickpocket_jesse.webp",
-        "sizeKB": 24.4
+        "sizeKB": 33.6
       },
       {
         "file": "base_sharp_carl.webp",
         "url": "/assets/games/loan-bien/characters/base_sharp_carl.webp",
-        "sizeKB": 26.4
+        "sizeKB": 25.7
       },
       {
         "file": "base_twin_janet.webp",
         "url": "/assets/games/loan-bien/characters/base_twin_janet.webp",
-        "sizeKB": 27.7
+        "sizeKB": 32.1
       },
       {
         "file": "base_vulture_pedro.webp",
         "url": "/assets/games/loan-bien/characters/base_vulture_pedro.webp",
-        "sizeKB": 30.3
+        "sizeKB": 33.3
       },
       {
         "file": "base_wild_willy.webp",
         "url": "/assets/games/loan-bien/characters/base_wild_willy.webp",
+        "sizeKB": 31.6
+      },
+      {
+        "file": "dc_bella_dusk.webp",
+        "url": "/assets/games/loan-bien/characters/dc_bella_dusk.webp",
         "sizeKB": 26.6
+      },
+      {
+        "file": "dc_blank_bill.webp",
+        "url": "/assets/games/loan-bien/characters/dc_blank_bill.webp",
+        "sizeKB": 29
+      },
+      {
+        "file": "dc_brawler_joe.webp",
+        "url": "/assets/games/loan-bien/characters/dc_brawler_joe.webp",
+        "sizeKB": 24.8
+      },
+      {
+        "file": "dc_canyon_kid.webp",
+        "url": "/assets/games/loan-bien/characters/dc_canyon_kid.webp",
+        "sizeKB": 24.9
+      },
+      {
+        "file": "dc_doc_holiday.webp",
+        "url": "/assets/games/loan-bien/characters/dc_doc_holiday.webp",
+        "sizeKB": 24.4
+      },
+      {
+        "file": "dc_gambler_chuck.webp",
+        "url": "/assets/games/loan-bien/characters/dc_gambler_chuck.webp",
+        "sizeKB": 23.4
+      },
+      {
+        "file": "dc_gravedigger_greg.webp",
+        "url": "/assets/games/loan-bien/characters/dc_gravedigger_greg.webp",
+        "sizeKB": 24.9
+      },
+      {
+        "file": "dc_hoarder_sean.webp",
+        "url": "/assets/games/loan-bien/characters/dc_hoarder_sean.webp",
+        "sizeKB": 22.6
+      },
+      {
+        "file": "dc_merchant_jose.webp",
+        "url": "/assets/games/loan-bien/characters/dc_merchant_jose.webp",
+        "sizeKB": 33.5
+      },
+      {
+        "file": "dc_mirage_elena.webp",
+        "url": "/assets/games/loan-bien/characters/dc_mirage_elena.webp",
+        "sizeKB": 25.8
+      },
+      {
+        "file": "dc_mirror_vera.webp",
+        "url": "/assets/games/loan-bien/characters/dc_mirror_vera.webp",
+        "sizeKB": 26.8
+      },
+      {
+        "file": "dc_nimble_pete.webp",
+        "url": "/assets/games/loan-bien/characters/dc_nimble_pete.webp",
+        "sizeKB": 23.8
+      },
+      {
+        "file": "dc_scout_pat.webp",
+        "url": "/assets/games/loan-bien/characters/dc_scout_pat.webp",
+        "sizeKB": 27.4
+      },
+      {
+        "file": "dc_steady_molly.webp",
+        "url": "/assets/games/loan-bien/characters/dc_steady_molly.webp",
+        "sizeKB": 25
+      },
+      {
+        "file": "dc_tracker_herb.webp",
+        "url": "/assets/games/loan-bien/characters/dc_tracker_herb.webp",
+        "sizeKB": 24.8
+      },
+      {
+        "file": "gr_dutch_gold.webp",
+        "url": "/assets/games/loan-bien/characters/gr_dutch_gold.webp",
+        "sizeKB": 24.9
+      },
+      {
+        "file": "gr_jacky_gold.webp",
+        "url": "/assets/games/loan-bien/characters/gr_jacky_gold.webp",
+        "sizeKB": 23.7
+      },
+      {
+        "file": "gr_josh_shop.webp",
+        "url": "/assets/games/loan-bien/characters/gr_josh_shop.webp",
+        "sizeKB": 32.7
+      },
+      {
+        "file": "gr_lucky_bell.webp",
+        "url": "/assets/games/loan-bien/characters/gr_lucky_bell.webp",
+        "sizeKB": 24.3
+      },
+      {
+        "file": "gr_luzena.webp",
+        "url": "/assets/games/loan-bien/characters/gr_luzena.webp",
+        "sizeKB": 26.5
+      },
+      {
+        "file": "gr_madam_y.webp",
+        "url": "/assets/games/loan-bien/characters/gr_madam_y.webp",
+        "sizeKB": 27.4
+      },
+      {
+        "file": "gr_raddie_s.webp",
+        "url": "/assets/games/loan-bien/characters/gr_raddie_s.webp",
+        "sizeKB": 22.1
+      },
+      {
+        "file": "gr_simeon_p.webp",
+        "url": "/assets/games/loan-bien/characters/gr_simeon_p.webp",
+        "sizeKB": 28.5
+      },
+      {
+        "file": "gtr_benny_b.webp",
+        "url": "/assets/games/loan-bien/characters/gtr_benny_b.webp",
+        "sizeKB": 25.2
+      },
+      {
+        "file": "gtr_evan_b.webp",
+        "url": "/assets/games/loan-bien/characters/gtr_evan_b.webp",
+        "sizeKB": 26.8
+      },
+      {
+        "file": "gtr_jimmy_t.webp",
+        "url": "/assets/games/loan-bien/characters/gtr_jimmy_t.webp",
+        "sizeKB": 22.4
+      },
+      {
+        "file": "gtr_manuelita.webp",
+        "url": "/assets/games/loan-bien/characters/gtr_manuelita.webp",
+        "sizeKB": 24.2
+      },
+      {
+        "file": "gtr_sancho.webp",
+        "url": "/assets/games/loan-bien/characters/gtr_sancho.webp",
+        "sizeKB": 26.1
+      },
+      {
+        "file": "gtr_sgt_blaze.webp",
+        "url": "/assets/games/loan-bien/characters/gtr_sgt_blaze.webp",
+        "sizeKB": 23.3
+      },
+      {
+        "file": "gtr_shade_o.webp",
+        "url": "/assets/games/loan-bien/characters/gtr_shade_o.webp",
+        "sizeKB": 19.3
+      },
+      {
+        "file": "gtr_zippy_roy.webp",
+        "url": "/assets/games/loan-bien/characters/gtr_zippy_roy.webp",
+        "sizeKB": 27
+      },
+      {
+        "file": "hc_barrow_keeper.webp",
+        "url": "/assets/games/loan-bien/characters/hc_barrow_keeper.webp",
+        "sizeKB": 24.8
+      },
+      {
+        "file": "hc_cook_shovel.webp",
+        "url": "/assets/games/loan-bien/characters/hc_cook_shovel.webp",
+        "sizeKB": 23.5
+      },
+      {
+        "file": "hc_dice_rolls.webp",
+        "url": "/assets/games/loan-bien/characters/hc_dice_rolls.webp",
+        "sizeKB": 32.4
+      },
+      {
+        "file": "hc_finn_hands.webp",
+        "url": "/assets/games/loan-bien/characters/hc_finn_hands.webp",
+        "sizeKB": 26.2
+      },
+      {
+        "file": "hc_mai_chart.webp",
+        "url": "/assets/games/loan-bien/characters/hc_mai_chart.webp",
+        "sizeKB": 26.6
+      },
+      {
+        "file": "hc_stella_widow.webp",
+        "url": "/assets/games/loan-bien/characters/hc_stella_widow.webp",
+        "sizeKB": 24.7
+      },
+      {
+        "file": "pro_annie_v.webp",
+        "url": "/assets/games/loan-bien/characters/pro_annie_v.webp",
+        "sizeKB": 26.1
+      },
+      {
+        "file": "pro_claus.webp",
+        "url": "/assets/games/loan-bien/characters/pro_claus.webp",
+        "sizeKB": 25.7
+      },
+      {
+        "file": "pro_emiliano.webp",
+        "url": "/assets/games/loan-bien/characters/pro_emiliano.webp",
+        "sizeKB": 25.1
+      },
+      {
+        "file": "pro_johnny_k.webp",
+        "url": "/assets/games/loan-bien/characters/pro_johnny_k.webp",
+        "sizeKB": 23.1
+      },
+      {
+        "file": "pro_uncle_will.webp",
+        "url": "/assets/games/loan-bien/characters/pro_uncle_will.webp",
+        "sizeKB": 32.7
+      },
+      {
+        "file": "sm_ahab.webp",
+        "url": "/assets/games/loan-bien/characters/sm_ahab.webp",
+        "sizeKB": 26.3
+      },
+      {
+        "file": "sm_dong_tide.webp",
+        "url": "/assets/games/loan-bien/characters/sm_dong_tide.webp",
+        "sizeKB": 24.4
+      },
+      {
+        "file": "sm_jonah.webp",
+        "url": "/assets/games/loan-bien/characters/sm_jonah.webp",
+        "sizeKB": 24.8
+      },
+      {
+        "file": "sm_lorelei.webp",
+        "url": "/assets/games/loan-bien/characters/sm_lorelei.webp",
+        "sizeKB": 28.3
+      },
+      {
+        "file": "sm_nam_diver.webp",
+        "url": "/assets/games/loan-bien/characters/sm_nam_diver.webp",
+        "sizeKB": 24
+      },
+      {
+        "file": "sm_otto.webp",
+        "url": "/assets/games/loan-bien/characters/sm_otto.webp",
+        "sizeKB": 21.1
+      },
+      {
+        "file": "vos_black_rose.webp",
+        "url": "/assets/games/loan-bien/characters/vos_black_rose.webp",
+        "sizeKB": 24.9
+      },
+      {
+        "file": "vos_burst_spot.webp",
+        "url": "/assets/games/loan-bien/characters/vos_burst_spot.webp",
+        "sizeKB": 25.9
+      },
+      {
+        "file": "vos_colorado_b.webp",
+        "url": "/assets/games/loan-bien/characters/vos_colorado_b.webp",
+        "sizeKB": 21
+      },
+      {
+        "file": "vos_evelyn_s.webp",
+        "url": "/assets/games/loan-bien/characters/vos_evelyn_s.webp",
+        "sizeKB": 27.2
+      },
+      {
+        "file": "vos_henry_b.webp",
+        "url": "/assets/games/loan-bien/characters/vos_henry_b.webp",
+        "sizeKB": 24.7
+      },
+      {
+        "file": "vos_lemon_jim.webp",
+        "url": "/assets/games/loan-bien/characters/vos_lemon_jim.webp",
+        "sizeKB": 23.8
+      },
+      {
+        "file": "vos_mick_d.webp",
+        "url": "/assets/games/loan-bien/characters/vos_mick_d.webp",
+        "sizeKB": 23
+      },
+      {
+        "file": "vos_tuco_f.webp",
+        "url": "/assets/games/loan-bien/characters/vos_tuco_f.webp",
+        "sizeKB": 20.9
+      },
+      {
+        "file": "wws_barber_youl.webp",
+        "url": "/assets/games/loan-bien/characters/wws_barber_youl.webp",
+        "sizeKB": 25.7
+      },
+      {
+        "file": "wws_colossus.webp",
+        "url": "/assets/games/loan-bien/characters/wws_colossus.webp",
+        "sizeKB": 22.7
+      },
+      {
+        "file": "wws_flint_west.webp",
+        "url": "/assets/games/loan-bien/characters/wws_flint_west.webp",
+        "sizeKB": 22
+      },
+      {
+        "file": "wws_iron_pain.webp",
+        "url": "/assets/games/loan-bien/characters/wws_iron_pain.webp",
+        "sizeKB": 25.7
+      },
+      {
+        "file": "wws_lee_swift.webp",
+        "url": "/assets/games/loan-bien/characters/wws_lee_swift.webp",
+        "sizeKB": 24.6
+      },
+      {
+        "file": "wws_looter_gary.webp",
+        "url": "/assets/games/loan-bien/characters/wws_looter_gary.webp",
+        "sizeKB": 29.2
+      },
+      {
+        "file": "wws_mask_greg.webp",
+        "url": "/assets/games/loan-bien/characters/wws_mask_greg.webp",
+        "sizeKB": 19.4
+      },
+      {
+        "file": "wws_undying_terry.webp",
+        "url": "/assets/games/loan-bien/characters/wws_undying_terry.webp",
+        "sizeKB": 24.6
+      }
+    ],
+    "games/loan-bien/characters/sprites/base_ace_jack": [
+      {
+        "file": "sheet_idle.webp",
+        "url": "/assets/games/loan-bien/characters/sprites/base_ace_jack/sheet_idle.webp",
+        "sizeKB": 135.9
+      }
+    ],
+    "games/loan-bien/characters/sprites/base_crow_sam": [
+      {
+        "file": "sheet_idle.webp",
+        "url": "/assets/games/loan-bien/characters/sprites/base_crow_sam/sheet_idle.webp",
+        "sizeKB": 117.5
+      }
+    ],
+    "games/loan-bien/characters/sprites/base_doc_sid": [
+      {
+        "file": "sheet_idle.webp",
+        "url": "/assets/games/loan-bien/characters/sprites/base_doc_sid/sheet_idle.webp",
+        "sizeKB": 104.5
+      }
+    ],
+    "games/loan-bien/characters/sprites/base_dust_stranger": [
+      {
+        "file": "sheet_idle.webp",
+        "url": "/assets/games/loan-bien/characters/sprites/base_dust_stranger/sheet_idle.webp",
+        "sizeKB": 119.7
+      }
+    ],
+    "games/loan-bien/characters/sprites/base_empty_suzy": [
+      {
+        "file": "sheet_idle.webp",
+        "url": "/assets/games/loan-bien/characters/sprites/base_empty_suzy/sheet_idle.webp",
+        "sizeKB": 117.5
+      }
+    ],
+    "games/loan-bien/characters/sprites/base_ghost_paul": [
+      {
+        "file": "sheet_idle.webp",
+        "url": "/assets/games/loan-bien/characters/sprites/base_ghost_paul/sheet_idle.webp",
+        "sizeKB": 134.7
+      }
+    ],
+    "games/loan-bien/characters/sprites/base_hawk_rose": [
+      {
+        "file": "sheet_idle.webp",
+        "url": "/assets/games/loan-bien/characters/sprites/base_hawk_rose/sheet_idle.webp",
+        "sizeKB": 107.3
+      }
+    ],
+    "games/loan-bien/characters/sprites/base_heavy_slab": [
+      {
+        "file": "sheet_idle.webp",
+        "url": "/assets/games/loan-bien/characters/sprites/base_heavy_slab/sheet_idle.webp",
+        "sizeKB": 115.1
+      }
+    ],
+    "games/loan-bien/characters/sprites/base_iron_bart": [
+      {
+        "file": "sheet_idle.webp",
+        "url": "/assets/games/loan-bien/characters/sprites/base_iron_bart/sheet_idle.webp",
+        "sizeKB": 119.4
+      }
+    ],
+    "games/loan-bien/characters/sprites/base_ironclad_jules": [
+      {
+        "file": "sheet_idle.webp",
+        "url": "/assets/games/loan-bien/characters/sprites/base_ironclad_jules/sheet_idle.webp",
+        "sizeKB": 127.2
+      }
+    ],
+    "games/loan-bien/characters/sprites/base_lucky_earl": [
+      {
+        "file": "sheet_idle.webp",
+        "url": "/assets/games/loan-bien/characters/sprites/base_lucky_earl/sheet_idle.webp",
+        "sizeKB": 143.8
+      }
+    ],
+    "games/loan-bien/characters/sprites/base_pickpocket_jesse": [
+      {
+        "file": "sheet_idle.webp",
+        "url": "/assets/games/loan-bien/characters/sprites/base_pickpocket_jesse/sheet_idle.webp",
+        "sizeKB": 120.1
+      }
+    ],
+    "games/loan-bien/characters/sprites/base_sharp_carl": [
+      {
+        "file": "sheet_idle.webp",
+        "url": "/assets/games/loan-bien/characters/sprites/base_sharp_carl/sheet_idle.webp",
+        "sizeKB": 101.8
+      }
+    ],
+    "games/loan-bien/characters/sprites/base_twin_janet": [
+      {
+        "file": "sheet_idle.webp",
+        "url": "/assets/games/loan-bien/characters/sprites/base_twin_janet/sheet_idle.webp",
+        "sizeKB": 111
+      }
+    ],
+    "games/loan-bien/characters/sprites/base_vulture_pedro": [
+      {
+        "file": "sheet_idle.webp",
+        "url": "/assets/games/loan-bien/characters/sprites/base_vulture_pedro/sheet_idle.webp",
+        "sizeKB": 117.9
+      }
+    ],
+    "games/loan-bien/characters/sprites/base_wild_willy": [
+      {
+        "file": "sheet_idle.webp",
+        "url": "/assets/games/loan-bien/characters/sprites/base_wild_willy/sheet_idle.webp",
+        "sizeKB": 114.6
       }
     ],
     "games/loan-bien/expansions": [
@@ -279,6 +936,11 @@
         "sizeKB": 29.1
       },
       {
+        "file": "box_hidden_chart.webp",
+        "url": "/assets/games/loan-bien/expansions/box_hidden_chart.webp",
+        "sizeKB": 33.6
+      },
+      {
         "file": "box_high_noon.webp",
         "url": "/assets/games/loan-bien/expansions/box_high_noon.webp",
         "sizeKB": 28
@@ -294,6 +956,11 @@
         "sizeKB": 28.5
       },
       {
+        "file": "box_sea_monsters.webp",
+        "url": "/assets/games/loan-bien/expansions/box_sea_monsters.webp",
+        "sizeKB": 33.5
+      },
+      {
         "file": "box_valley_of_shadows.webp",
         "url": "/assets/games/loan-bien/expansions/box_valley_of_shadows.webp",
         "sizeKB": 23.4
@@ -305,6 +972,111 @@
       }
     ],
     "games/loan-bien/fx": [
+      {
+        "file": "fx_aura.webp",
+        "url": "/assets/games/loan-bien/fx/fx_aura.webp",
+        "sizeKB": 190.1
+      },
+      {
+        "file": "fx_blast_tide.webp",
+        "url": "/assets/games/loan-bien/fx/fx_blast_tide.webp",
+        "sizeKB": 220.3
+      },
+      {
+        "file": "fx_blast.webp",
+        "url": "/assets/games/loan-bien/fx/fx_blast.webp",
+        "sizeKB": 221.5
+      },
+      {
+        "file": "fx_bullet.webp",
+        "url": "/assets/games/loan-bien/fx/fx_bullet.webp",
+        "sizeKB": 5.5
+      },
+      {
+        "file": "fx_cage.webp",
+        "url": "/assets/games/loan-bien/fx/fx_cage.webp",
+        "sizeKB": 35.9
+      },
+      {
+        "file": "fx_cannonball.webp",
+        "url": "/assets/games/loan-bien/fx/fx_cannonball.webp",
+        "sizeKB": 7.3
+      },
+      {
+        "file": "fx_cut.webp",
+        "url": "/assets/games/loan-bien/fx/fx_cut.webp",
+        "sizeKB": 72.7
+      },
+      {
+        "file": "fx_helm.webp",
+        "url": "/assets/games/loan-bien/fx/fx_helm.webp",
+        "sizeKB": 45.3
+      },
+      {
+        "file": "fx_hook.webp",
+        "url": "/assets/games/loan-bien/fx/fx_hook.webp",
+        "sizeKB": 12.7
+      },
+      {
+        "file": "fx_hurt_edge.webp",
+        "url": "/assets/games/loan-bien/fx/fx_hurt_edge.webp",
+        "sizeKB": 31.5
+      },
+      {
+        "file": "fx_kraken.webp",
+        "url": "/assets/games/loan-bien/fx/fx_kraken.webp",
+        "sizeKB": 93.9
+      },
+      {
+        "file": "fx_mine.webp",
+        "url": "/assets/games/loan-bien/fx/fx_mine.webp",
+        "sizeKB": 28.5
+      },
+      {
+        "file": "fx_mist.webp",
+        "url": "/assets/games/loan-bien/fx/fx_mist.webp",
+        "sizeKB": 85.7
+      },
+      {
+        "file": "fx_muzzle.webp",
+        "url": "/assets/games/loan-bien/fx/fx_muzzle.webp",
+        "sizeKB": 42.7
+      },
+      {
+        "file": "fx_plank.webp",
+        "url": "/assets/games/loan-bien/fx/fx_plank.webp",
+        "sizeKB": 3.2
+      },
+      {
+        "file": "fx_slash.webp",
+        "url": "/assets/games/loan-bien/fx/fx_slash.webp",
+        "sizeKB": 76.8
+      },
+      {
+        "file": "fx_smoke.webp",
+        "url": "/assets/games/loan-bien/fx/fx_smoke.webp",
+        "sizeKB": 89.2
+      },
+      {
+        "file": "fx_splash.webp",
+        "url": "/assets/games/loan-bien/fx/fx_splash.webp",
+        "sizeKB": 207.7
+      },
+      {
+        "file": "fx_splinter.webp",
+        "url": "/assets/games/loan-bien/fx/fx_splinter.webp",
+        "sizeKB": 11.8
+      },
+      {
+        "file": "fx_tentacle.webp",
+        "url": "/assets/games/loan-bien/fx/fx_tentacle.webp",
+        "sizeKB": 43.3
+      },
+      {
+        "file": "fx_wreck.webp",
+        "url": "/assets/games/loan-bien/fx/fx_wreck.webp",
+        "sizeKB": 52.8
+      },
       {
         "file": "loan_bien_factions_animated.gif",
         "url": "/assets/games/loan-bien/fx/loan_bien_factions_animated.gif",
@@ -353,31 +1125,657 @@
         "sizeKB": 33.3
       },
       {
+        "file": "lb_hand_tray_wood.webp",
+        "url": "/assets/games/loan-bien/hud/lb_hand_tray_wood.webp",
+        "sizeKB": 46.6
+      },
+      {
+        "file": "lb_summary_crest_lose.webp",
+        "url": "/assets/games/loan-bien/hud/lb_summary_crest_lose.webp",
+        "sizeKB": 21.5
+      },
+      {
+        "file": "lb_summary_hero_win.webp",
+        "url": "/assets/games/loan-bien/hud/lb_summary_hero_win.webp",
+        "sizeKB": 42.8
+      },
+      {
+        "file": "turn_hand.webp",
+        "url": "/assets/games/loan-bien/hud/turn_hand.webp",
+        "sizeKB": 6.6
+      },
+      {
         "file": "wordmark_loan_bien_vi.webp",
         "url": "/assets/games/loan-bien/hud/wordmark_loan_bien_vi.webp",
         "sizeKB": 27.8
+      }
+    ],
+    "games/loan-bien/log": [
+      {
+        "file": "cards.webp",
+        "url": "/assets/games/loan-bien/log/cards.webp",
+        "sizeKB": 6
+      },
+      {
+        "file": "coins.webp",
+        "url": "/assets/games/loan-bien/log/coins.webp",
+        "sizeKB": 5.5
+      },
+      {
+        "file": "dodge.webp",
+        "url": "/assets/games/loan-bien/log/dodge.webp",
+        "sizeKB": 8.4
+      },
+      {
+        "file": "duel.webp",
+        "url": "/assets/games/loan-bien/log/duel.webp",
+        "sizeKB": 4.5
+      },
+      {
+        "file": "expand.webp",
+        "url": "/assets/games/loan-bien/log/expand.webp",
+        "sizeKB": 6.4
+      },
+      {
+        "file": "eye.webp",
+        "url": "/assets/games/loan-bien/log/eye.webp",
+        "sizeKB": 5.9
+      },
+      {
+        "file": "heal.webp",
+        "url": "/assets/games/loan-bien/log/heal.webp",
+        "sizeKB": 6.2
+      },
+      {
+        "file": "horn.webp",
+        "url": "/assets/games/loan-bien/log/horn.webp",
+        "sizeKB": 4.8
+      },
+      {
+        "file": "hurt.webp",
+        "url": "/assets/games/loan-bien/log/hurt.webp",
+        "sizeKB": 5.9
+      },
+      {
+        "file": "kraken.webp",
+        "url": "/assets/games/loan-bien/log/kraken.webp",
+        "sizeKB": 5
+      },
+      {
+        "file": "leave.webp",
+        "url": "/assets/games/loan-bien/log/leave.webp",
+        "sizeKB": 5.9
+      },
+      {
+        "file": "link.webp",
+        "url": "/assets/games/loan-bien/log/link.webp",
+        "sizeKB": 5.3
+      },
+      {
+        "file": "shield.webp",
+        "url": "/assets/games/loan-bien/log/shield.webp",
+        "sizeKB": 6.6
+      },
+      {
+        "file": "shot.webp",
+        "url": "/assets/games/loan-bien/log/shot.webp",
+        "sizeKB": 7.5
+      },
+      {
+        "file": "sink.webp",
+        "url": "/assets/games/loan-bien/log/sink.webp",
+        "sizeKB": 9.8
+      },
+      {
+        "file": "steal.webp",
+        "url": "/assets/games/loan-bien/log/steal.webp",
+        "sizeKB": 5.8
+      },
+      {
+        "file": "storm.webp",
+        "url": "/assets/games/loan-bien/log/storm.webp",
+        "sizeKB": 8.3
+      },
+      {
+        "file": "time.webp",
+        "url": "/assets/games/loan-bien/log/time.webp",
+        "sizeKB": 5.6
       }
     ],
     "games/loan-bien/roles": [
       {
         "file": "role_bandit.webp",
         "url": "/assets/games/loan-bien/roles/role_bandit.webp",
-        "sizeKB": 27.2
+        "sizeKB": 27.4
       },
       {
         "file": "role_deputy.webp",
         "url": "/assets/games/loan-bien/roles/role_deputy.webp",
-        "sizeKB": 27.8
+        "sizeKB": 28.3
       },
       {
         "file": "role_drifter.webp",
         "url": "/assets/games/loan-bien/roles/role_drifter.webp",
-        "sizeKB": 21.4
+        "sizeKB": 21.9
       },
       {
         "file": "role_marshal.webp",
         "url": "/assets/games/loan-bien/roles/role_marshal.webp",
+        "sizeKB": 23.5
+      }
+    ],
+    "games/loan-bien/skins": [
+      {
+        "file": "back_crimson.webp",
+        "url": "/assets/games/loan-bien/skins/back_crimson.webp",
+        "sizeKB": 191.6
+      },
+      {
+        "file": "back_emerald.webp",
+        "url": "/assets/games/loan-bien/skins/back_emerald.webp",
+        "sizeKB": 193
+      },
+      {
+        "file": "back_violet.webp",
+        "url": "/assets/games/loan-bien/skins/back_violet.webp",
+        "sizeKB": 191.8
+      },
+      {
+        "file": "frame_seaweed_captain.webp",
+        "url": "/assets/games/loan-bien/skins/frame_seaweed_captain.webp",
+        "sizeKB": 73.4
+      },
+      {
+        "file": "frame_seaweed_lenh.webp",
+        "url": "/assets/games/loan-bien/skins/frame_seaweed_lenh.webp",
+        "sizeKB": 77.3
+      },
+      {
+        "file": "frame_seaweed_muu.webp",
+        "url": "/assets/games/loan-bien/skins/frame_seaweed_muu.webp",
+        "sizeKB": 74.9
+      },
+      {
+        "file": "frame_seaweed_phao.webp",
+        "url": "/assets/games/loan-bien/skins/frame_seaweed_phao.webp",
+        "sizeKB": 71.2
+      },
+      {
+        "file": "frame_seaweed_role.webp",
+        "url": "/assets/games/loan-bien/skins/frame_seaweed_role.webp",
+        "sizeKB": 74.9
+      },
+      {
+        "file": "frame_seaweed_trangbi.webp",
+        "url": "/assets/games/loan-bien/skins/frame_seaweed_trangbi.webp",
+        "sizeKB": 70.4
+      },
+      {
+        "file": "frame_sunburnt_captain.webp",
+        "url": "/assets/games/loan-bien/skins/frame_sunburnt_captain.webp",
+        "sizeKB": 71.6
+      },
+      {
+        "file": "frame_sunburnt_lenh.webp",
+        "url": "/assets/games/loan-bien/skins/frame_sunburnt_lenh.webp",
+        "sizeKB": 75.4
+      },
+      {
+        "file": "frame_sunburnt_muu.webp",
+        "url": "/assets/games/loan-bien/skins/frame_sunburnt_muu.webp",
+        "sizeKB": 72.5
+      },
+      {
+        "file": "frame_sunburnt_phao.webp",
+        "url": "/assets/games/loan-bien/skins/frame_sunburnt_phao.webp",
+        "sizeKB": 70.9
+      },
+      {
+        "file": "frame_sunburnt_role.webp",
+        "url": "/assets/games/loan-bien/skins/frame_sunburnt_role.webp",
+        "sizeKB": 72
+      },
+      {
+        "file": "frame_sunburnt_trangbi.webp",
+        "url": "/assets/games/loan-bien/skins/frame_sunburnt_trangbi.webp",
+        "sizeKB": 69.9
+      },
+      {
+        "file": "hp_coral_on.png",
+        "url": "/assets/games/loan-bien/skins/hp_coral_on.png",
+        "sizeKB": 3.5
+      },
+      {
+        "file": "hp_jade_on.png",
+        "url": "/assets/games/loan-bien/skins/hp_jade_on.png",
+        "sizeKB": 3.4
+      },
+      {
+        "file": "skin_jack_spade.webp",
+        "url": "/assets/games/loan-bien/skins/skin_jack_spade.webp",
+        "sizeKB": 21.5
+      },
+      {
+        "file": "skin_janet_golden.webp",
+        "url": "/assets/games/loan-bien/skins/skin_janet_golden.webp",
+        "sizeKB": 26.1
+      },
+      {
+        "file": "skin_jules_gilded.webp",
+        "url": "/assets/games/loan-bien/skins/skin_jules_gilded.webp",
+        "sizeKB": 21.9
+      },
+      {
+        "file": "skin_paul_wisp.webp",
+        "url": "/assets/games/loan-bien/skins/skin_paul_wisp.webp",
+        "sizeKB": 23.7
+      },
+      {
+        "file": "skin_rose_frost.webp",
+        "url": "/assets/games/loan-bien/skins/skin_rose_frost.webp",
+        "sizeKB": 25.2
+      },
+      {
+        "file": "skin_sam_blood.webp",
+        "url": "/assets/games/loan-bien/skins/skin_sam_blood.webp",
+        "sizeKB": 20.6
+      },
+      {
+        "file": "skin_slab_navy.webp",
+        "url": "/assets/games/loan-bien/skins/skin_slab_navy.webp",
+        "sizeKB": 21.9
+      },
+      {
+        "file": "skin_suzy_jade.webp",
+        "url": "/assets/games/loan-bien/skins/skin_suzy_jade.webp",
         "sizeKB": 23.1
+      },
+      {
+        "file": "table_abyss.webp",
+        "url": "/assets/games/loan-bien/skins/table_abyss.webp",
+        "sizeKB": 124.4
+      },
+      {
+        "file": "table_midnight.webp",
+        "url": "/assets/games/loan-bien/skins/table_midnight.webp",
+        "sizeKB": 121.1
+      },
+      {
+        "file": "table_royal.webp",
+        "url": "/assets/games/loan-bien/skins/table_royal.webp",
+        "sizeKB": 123.9
+      }
+    ],
+    "games/loan-bien/status": [
+      {
+        "file": "brass_spyglass.png",
+        "url": "/assets/games/loan-bien/status/brass_spyglass.png",
+        "sizeKB": 10
+      },
+      {
+        "file": "brass_spyglass.webp",
+        "url": "/assets/games/loan-bien/status/brass_spyglass.webp",
+        "sizeKB": 22.1
+      },
+      {
+        "file": "buffalo_rifle.png",
+        "url": "/assets/games/loan-bien/status/buffalo_rifle.png",
+        "sizeKB": 10.9
+      },
+      {
+        "file": "buffalo_rifle.webp",
+        "url": "/assets/games/loan-bien/status/buffalo_rifle.webp",
+        "sizeKB": 22.4
+      },
+      {
+        "file": "cavalry_carbine.png",
+        "url": "/assets/games/loan-bien/status/cavalry_carbine.png",
+        "sizeKB": 12.1
+      },
+      {
+        "file": "cavalry_carbine.webp",
+        "url": "/assets/games/loan-bien/status/cavalry_carbine.webp",
+        "sizeKB": 23.6
+      },
+      {
+        "file": "dc_bible.png",
+        "url": "/assets/games/loan-bien/status/dc_bible.png",
+        "sizeKB": 5.2
+      },
+      {
+        "file": "dc_bible.webp",
+        "url": "/assets/games/loan-bien/status/dc_bible.webp",
+        "sizeKB": 23.1
+      },
+      {
+        "file": "dc_buffalo_bill.png",
+        "url": "/assets/games/loan-bien/status/dc_buffalo_bill.png",
+        "sizeKB": 6.5
+      },
+      {
+        "file": "dc_buffalo_bill.webp",
+        "url": "/assets/games/loan-bien/status/dc_buffalo_bill.webp",
+        "sizeKB": 25.2
+      },
+      {
+        "file": "dc_can_can.png",
+        "url": "/assets/games/loan-bien/status/dc_can_can.png",
+        "sizeKB": 9.1
+      },
+      {
+        "file": "dc_can_can.webp",
+        "url": "/assets/games/loan-bien/status/dc_can_can.webp",
+        "sizeKB": 21.3
+      },
+      {
+        "file": "dc_canteen.png",
+        "url": "/assets/games/loan-bien/status/dc_canteen.png",
+        "sizeKB": 6.9
+      },
+      {
+        "file": "dc_canteen.webp",
+        "url": "/assets/games/loan-bien/status/dc_canteen.webp",
+        "sizeKB": 24.4
+      },
+      {
+        "file": "dc_conestoga.png",
+        "url": "/assets/games/loan-bien/status/dc_conestoga.png",
+        "sizeKB": 5.4
+      },
+      {
+        "file": "dc_conestoga.webp",
+        "url": "/assets/games/loan-bien/status/dc_conestoga.webp",
+        "sizeKB": 23.9
+      },
+      {
+        "file": "dc_derringer.png",
+        "url": "/assets/games/loan-bien/status/dc_derringer.png",
+        "sizeKB": 5.2
+      },
+      {
+        "file": "dc_derringer.webp",
+        "url": "/assets/games/loan-bien/status/dc_derringer.webp",
+        "sizeKB": 25.1
+      },
+      {
+        "file": "dc_hideout.png",
+        "url": "/assets/games/loan-bien/status/dc_hideout.png",
+        "sizeKB": 8.6
+      },
+      {
+        "file": "dc_hideout.webp",
+        "url": "/assets/games/loan-bien/status/dc_hideout.webp",
+        "sizeKB": 15.5
+      },
+      {
+        "file": "dc_howitzer.png",
+        "url": "/assets/games/loan-bien/status/dc_howitzer.png",
+        "sizeKB": 7.6
+      },
+      {
+        "file": "dc_howitzer.webp",
+        "url": "/assets/games/loan-bien/status/dc_howitzer.webp",
+        "sizeKB": 23.4
+      },
+      {
+        "file": "dc_iron_shield.png",
+        "url": "/assets/games/loan-bien/status/dc_iron_shield.png",
+        "sizeKB": 9.3
+      },
+      {
+        "file": "dc_iron_shield.webp",
+        "url": "/assets/games/loan-bien/status/dc_iron_shield.webp",
+        "sizeKB": 22.7
+      },
+      {
+        "file": "dc_knife.png",
+        "url": "/assets/games/loan-bien/status/dc_knife.png",
+        "sizeKB": 7.7
+      },
+      {
+        "file": "dc_knife.webp",
+        "url": "/assets/games/loan-bien/status/dc_knife.webp",
+        "sizeKB": 25.4
+      },
+      {
+        "file": "dc_pepperbox.png",
+        "url": "/assets/games/loan-bien/status/dc_pepperbox.png",
+        "sizeKB": 5.3
+      },
+      {
+        "file": "dc_pepperbox.webp",
+        "url": "/assets/games/loan-bien/status/dc_pepperbox.webp",
+        "sizeKB": 24.5
+      },
+      {
+        "file": "dc_pony_express.png",
+        "url": "/assets/games/loan-bien/status/dc_pony_express.png",
+        "sizeKB": 7.3
+      },
+      {
+        "file": "dc_pony_express.webp",
+        "url": "/assets/games/loan-bien/status/dc_pony_express.webp",
+        "sizeKB": 22.2
+      },
+      {
+        "file": "dc_silver_plate.png",
+        "url": "/assets/games/loan-bien/status/dc_silver_plate.png",
+        "sizeKB": 11.8
+      },
+      {
+        "file": "dc_silver_plate.webp",
+        "url": "/assets/games/loan-bien/status/dc_silver_plate.webp",
+        "sizeKB": 23.3
+      },
+      {
+        "file": "dc_sombrero.png",
+        "url": "/assets/games/loan-bien/status/dc_sombrero.png",
+        "sizeKB": 8.2
+      },
+      {
+        "file": "dc_sombrero.webp",
+        "url": "/assets/games/loan-bien/status/dc_sombrero.webp",
+        "sizeKB": 20.8
+      },
+      {
+        "file": "dc_ten_gallon.png",
+        "url": "/assets/games/loan-bien/status/dc_ten_gallon.png",
+        "sizeKB": 6.5
+      },
+      {
+        "file": "dc_ten_gallon.webp",
+        "url": "/assets/games/loan-bien/status/dc_ten_gallon.webp",
+        "sizeKB": 25.8
+      },
+      {
+        "file": "frontier_six.png",
+        "url": "/assets/games/loan-bien/status/frontier_six.png",
+        "sizeKB": 12.2
+      },
+      {
+        "file": "frontier_six.webp",
+        "url": "/assets/games/loan-bien/status/frontier_six.webp",
+        "sizeKB": 23.3
+      },
+      {
+        "file": "hc_compass.png",
+        "url": "/assets/games/loan-bien/status/hc_compass.png",
+        "sizeKB": 12.3
+      },
+      {
+        "file": "hc_compass.webp",
+        "url": "/assets/games/loan-bien/status/hc_compass.webp",
+        "sizeKB": 21.7
+      },
+      {
+        "file": "hc_hunter_gun.png",
+        "url": "/assets/games/loan-bien/status/hc_hunter_gun.png",
+        "sizeKB": 10.9
+      },
+      {
+        "file": "hc_hunter_gun.webp",
+        "url": "/assets/games/loan-bien/status/hc_hunter_gun.webp",
+        "sizeKB": 21.4
+      },
+      {
+        "file": "hc_map_piece.png",
+        "url": "/assets/games/loan-bien/status/hc_map_piece.png",
+        "sizeKB": 7.4
+      },
+      {
+        "file": "hc_map_piece.webp",
+        "url": "/assets/games/loan-bien/status/hc_map_piece.webp",
+        "sizeKB": 21.9
+      },
+      {
+        "file": "hc_tomb_trap.png",
+        "url": "/assets/games/loan-bien/status/hc_tomb_trap.png",
+        "sizeKB": 8.1
+      },
+      {
+        "file": "hc_tomb_trap.webp",
+        "url": "/assets/games/loan-bien/status/hc_tomb_trap.webp",
+        "sizeKB": 23.7
+      },
+      {
+        "file": "iron_plate.png",
+        "url": "/assets/games/loan-bien/status/iron_plate.png",
+        "sizeKB": 8.5
+      },
+      {
+        "file": "iron_plate.webp",
+        "url": "/assets/games/loan-bien/status/iron_plate.webp",
+        "sizeKB": 21.9
+      },
+      {
+        "file": "long_repeater.png",
+        "url": "/assets/games/loan-bien/status/long_repeater.png",
+        "sizeKB": 10.5
+      },
+      {
+        "file": "long_repeater.webp",
+        "url": "/assets/games/loan-bien/status/long_repeater.webp",
+        "sizeKB": 23.3
+      },
+      {
+        "file": "powder_keg.png",
+        "url": "/assets/games/loan-bien/status/powder_keg.png",
+        "sizeKB": 7
+      },
+      {
+        "file": "powder_keg.webp",
+        "url": "/assets/games/loan-bien/status/powder_keg.webp",
+        "sizeKB": 18.9
+      },
+      {
+        "file": "saddle_horse.png",
+        "url": "/assets/games/loan-bien/status/saddle_horse.png",
+        "sizeKB": 8.4
+      },
+      {
+        "file": "saddle_horse.webp",
+        "url": "/assets/games/loan-bien/status/saddle_horse.webp",
+        "sizeKB": 21.6
+      },
+      {
+        "file": "sm_bait.png",
+        "url": "/assets/games/loan-bien/status/sm_bait.png",
+        "sizeKB": 6
+      },
+      {
+        "file": "sm_bait.webp",
+        "url": "/assets/games/loan-bien/status/sm_bait.webp",
+        "sizeKB": 18.2
+      },
+      {
+        "file": "sm_black_pearl.png",
+        "url": "/assets/games/loan-bien/status/sm_black_pearl.png",
+        "sizeKB": 11.2
+      },
+      {
+        "file": "sm_black_pearl.webp",
+        "url": "/assets/games/loan-bien/status/sm_black_pearl.webp",
+        "sizeKB": 19.5
+      },
+      {
+        "file": "sm_diving_bell.png",
+        "url": "/assets/games/loan-bien/status/sm_diving_bell.png",
+        "sizeKB": 7.2
+      },
+      {
+        "file": "sm_diving_bell.webp",
+        "url": "/assets/games/loan-bien/status/sm_diving_bell.webp",
+        "sizeKB": 24.1
+      },
+      {
+        "file": "stockade.png",
+        "url": "/assets/games/loan-bien/status/stockade.png",
+        "sizeKB": 4.6
+      },
+      {
+        "file": "stockade.webp",
+        "url": "/assets/games/loan-bien/status/stockade.webp",
+        "sizeKB": 17.8
+      },
+      {
+        "file": "twin_iron.png",
+        "url": "/assets/games/loan-bien/status/twin_iron.png",
+        "sizeKB": 13.1
+      },
+      {
+        "file": "twin_iron.webp",
+        "url": "/assets/games/loan-bien/status/twin_iron.webp",
+        "sizeKB": 21.8
+      },
+      {
+        "file": "vos_bounty.png",
+        "url": "/assets/games/loan-bien/status/vos_bounty.png",
+        "sizeKB": 4.9
+      },
+      {
+        "file": "vos_bounty.webp",
+        "url": "/assets/games/loan-bien/status/vos_bounty.webp",
+        "sizeKB": 18.6
+      },
+      {
+        "file": "vos_ghost.png",
+        "url": "/assets/games/loan-bien/status/vos_ghost.png",
+        "sizeKB": 9.1
+      },
+      {
+        "file": "vos_ghost.webp",
+        "url": "/assets/games/loan-bien/status/vos_ghost.webp",
+        "sizeKB": 17
+      },
+      {
+        "file": "vos_lemat.png",
+        "url": "/assets/games/loan-bien/status/vos_lemat.png",
+        "sizeKB": 8.7
+      },
+      {
+        "file": "vos_lemat.webp",
+        "url": "/assets/games/loan-bien/status/vos_lemat.webp",
+        "sizeKB": 23.3
+      },
+      {
+        "file": "vos_rattlesnake.png",
+        "url": "/assets/games/loan-bien/status/vos_rattlesnake.png",
+        "sizeKB": 5.3
+      },
+      {
+        "file": "vos_rattlesnake.webp",
+        "url": "/assets/games/loan-bien/status/vos_rattlesnake.webp",
+        "sizeKB": 18.8
+      },
+      {
+        "file": "vos_shotgun.png",
+        "url": "/assets/games/loan-bien/status/vos_shotgun.png",
+        "sizeKB": 11
+      },
+      {
+        "file": "vos_shotgun.webp",
+        "url": "/assets/games/loan-bien/status/vos_shotgun.webp",
+        "sizeKB": 22.5
       }
     ],
     "games/loan-bien/table": [
@@ -394,7 +1792,7 @@
       {
         "file": "inlaid_mascot_emblem.png",
         "url": "/assets/games/loan-bien/table/inlaid_mascot_emblem.png",
-        "sizeKB": 6.2
+        "sizeKB": 147.9
       },
       {
         "file": "moss_felt_tile.webp",
@@ -466,9 +1864,14 @@
         "sizeKB": 20.4
       },
       {
+        "file": "wordmark_dang_nhap_vi.webp",
+        "url": "/assets/platform/brand/wordmark_dang_nhap_vi.webp",
+        "sizeKB": 25.7
+      },
+      {
         "file": "wordmark_tu_ban_vi.webp",
         "url": "/assets/platform/brand/wordmark_tu_ban_vi.webp",
-        "sizeKB": 18.2
+        "sizeKB": 23.4
       }
     ],
     "platform/guides": [
@@ -536,6 +1939,23 @@
         "file": "guide_wordmark_camnang.webp",
         "url": "/assets/platform/guides/guide_wordmark_camnang.webp",
         "sizeKB": 81.3
+      }
+    ],
+    "platform/hub/banners": [
+      {
+        "file": "banner_hidden_chart.webp",
+        "url": "/assets/platform/hub/banners/banner_hidden_chart.webp",
+        "sizeKB": 137.8
+      },
+      {
+        "file": "banner_sea_monsters.webp",
+        "url": "/assets/platform/hub/banners/banner_sea_monsters.webp",
+        "sizeKB": 62.8
+      },
+      {
+        "file": "banner_silver_port.webp",
+        "url": "/assets/platform/hub/banners/banner_silver_port.webp",
+        "sizeKB": 202.1
       }
     ],
     "platform/hub/boxes/bai-thu": [
@@ -714,6 +2134,16 @@
         "file": "ui_btn_plus_invite.webp",
         "url": "/assets/platform/hub/buttons/ui_btn_plus_invite.webp",
         "sizeKB": 4.9
+      },
+      {
+        "file": "ui_btn_rail_collapse.webp",
+        "url": "/assets/platform/hub/buttons/ui_btn_rail_collapse.webp",
+        "sizeKB": 9.3
+      },
+      {
+        "file": "ui_btn_rail_expand.webp",
+        "url": "/assets/platform/hub/buttons/ui_btn_rail_expand.webp",
+        "sizeKB": 9
       },
       {
         "file": "ui_mascot_crest_frame.webp",
@@ -939,6 +2369,11 @@
         "sizeKB": 63.5
       },
       {
+        "file": "scene_game_table.webp",
+        "url": "/assets/platform/hub/scene_game_table.webp",
+        "sizeKB": 58.1
+      },
+      {
         "file": "ui_badge_coming_soon.webp",
         "url": "/assets/platform/hub/ui_badge_coming_soon.webp",
         "sizeKB": 17.2
@@ -1016,6 +2451,33 @@
         "sizeKB": 27.5
       }
     ],
+    "platform/hub/mini": [
+      {
+        "file": "mini_misty_hall.webp",
+        "url": "/assets/platform/hub/mini/mini_misty_hall.webp",
+        "sizeKB": 7.3
+      },
+      {
+        "file": "mini_moon_village.webp",
+        "url": "/assets/platform/hub/mini/mini_moon_village.webp",
+        "sizeKB": 37.6
+      },
+      {
+        "file": "mini_night_sea.webp",
+        "url": "/assets/platform/hub/mini/mini_night_sea.webp",
+        "sizeKB": 40.8
+      },
+      {
+        "file": "mini_plain.webp",
+        "url": "/assets/platform/hub/mini/mini_plain.webp",
+        "sizeKB": 2.6
+      },
+      {
+        "file": "mini_tavern.webp",
+        "url": "/assets/platform/hub/mini/mini_tavern.webp",
+        "sizeKB": 47.4
+      }
+    ],
     "platform/hub/plaques": [
       {
         "file": "plaque_co_caro.webp",
@@ -1072,7 +2534,7 @@
       {
         "file": "chevron.png",
         "url": "/assets/platform/icons/chevron.png",
-        "sizeKB": 0.2
+        "sizeKB": 4.5
       },
       {
         "file": "close.png",
@@ -1142,12 +2604,17 @@
       {
         "file": "hp_off.png",
         "url": "/assets/platform/icons/hp_off.png",
-        "sizeKB": 6.9
+        "sizeKB": 5.5
       },
       {
         "file": "hp_on.png",
         "url": "/assets/platform/icons/hp_on.png",
-        "sizeKB": 4.7
+        "sizeKB": 5.1
+      },
+      {
+        "file": "info_seal.webp",
+        "url": "/assets/platform/icons/info_seal.webp",
+        "sizeKB": 7.5
       },
       {
         "file": "info.png",
@@ -1173,6 +2640,16 @@
         "file": "menu.png",
         "url": "/assets/platform/icons/menu.png",
         "sizeKB": 5.9
+      },
+      {
+        "file": "mic_off.png",
+        "url": "/assets/platform/icons/mic_off.png",
+        "sizeKB": 6.1
+      },
+      {
+        "file": "mic_on.png",
+        "url": "/assets/platform/icons/mic_on.png",
+        "sizeKB": 5.8
       },
       {
         "file": "moon.png",
@@ -1210,6 +2687,11 @@
         "sizeKB": 6.7
       },
       {
+        "file": "scroll.png",
+        "url": "/assets/platform/icons/scroll.png",
+        "sizeKB": 1.6
+      },
+      {
         "file": "smile.png",
         "url": "/assets/platform/icons/smile.png",
         "sizeKB": 7.6
@@ -1222,7 +2704,71 @@
       {
         "file": "world_chat.png",
         "url": "/assets/platform/icons/world_chat.png",
-        "sizeKB": 0.3
+        "sizeKB": 5.9
+      }
+    ],
+    "platform/pokes": [
+      {
+        "file": "bit_petal.webp",
+        "url": "/assets/platform/pokes/bit_petal.webp",
+        "sizeKB": 1.8
+      },
+      {
+        "file": "bit_shell.webp",
+        "url": "/assets/platform/pokes/bit_shell.webp",
+        "sizeKB": 4.4
+      },
+      {
+        "file": "poke_cannon.webp",
+        "url": "/assets/platform/pokes/poke_cannon.webp",
+        "sizeKB": 7.7
+      },
+      {
+        "file": "poke_cheer.webp",
+        "url": "/assets/platform/pokes/poke_cheer.webp",
+        "sizeKB": 8.7
+      },
+      {
+        "file": "poke_egg.webp",
+        "url": "/assets/platform/pokes/poke_egg.webp",
+        "sizeKB": 7.4
+      },
+      {
+        "file": "poke_rose.webp",
+        "url": "/assets/platform/pokes/poke_rose.webp",
+        "sizeKB": 7.8
+      },
+      {
+        "file": "poke_rum.webp",
+        "url": "/assets/platform/pokes/poke_rum.webp",
+        "sizeKB": 10.7
+      },
+      {
+        "file": "poke_tomato.webp",
+        "url": "/assets/platform/pokes/poke_tomato.webp",
+        "sizeKB": 9.8
+      },
+      {
+        "file": "splat_egg.webp",
+        "url": "/assets/platform/pokes/splat_egg.webp",
+        "sizeKB": 9.4
+      },
+      {
+        "file": "splat_tomato.webp",
+        "url": "/assets/platform/pokes/splat_tomato.webp",
+        "sizeKB": 15.4
+      }
+    ],
+    "platform/voice": [
+      {
+        "file": "foam_tile.webp",
+        "url": "/assets/platform/voice/foam_tile.webp",
+        "sizeKB": 22.6
+      },
+      {
+        "file": "sea_tile.webp",
+        "url": "/assets/platform/voice/sea_tile.webp",
+        "sizeKB": 123.4
       }
     ]
   }

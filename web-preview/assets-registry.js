@@ -4,9 +4,11 @@
  * tối ưu định dạng (.webp/.png/.gif) và cập nhật cache-bust tại 1 chỗ duy nhất.
  */
 
-import { resolveSkinnedAsset } from './themes/skin-engine.js';
+import { resolveSkinnedAsset } from './themes/skin-engine.js?v=20270119m';
+import { artPath } from './games/loan-bien/card/card-content.js?v=20270119m';
+import { themeImage } from './games/loan-bien/theme/theme-tokens.js?v=20270119m';
 
-export const ASSET_VERSION = '20261224c';
+export const ASSET_VERSION = '20270119m';
 
 const withVer = (p) => `${p}${p.includes('?') ? '&' : '?'}v=${ASSET_VERSION}`;
 
@@ -16,6 +18,11 @@ export const Assets = {
   url(relPath) {
     const clean = String(relPath || '').replace(/^\/+/, '');
     return withVer(`/assets/${clean}`);
+  },
+
+  /** Đường dẫn đầy đủ lấy từ danh mục (skin trong cửa hàng), chỉ thêm số phiên bản. */
+  versioned(path) {
+    return withVer(path);
   },
 
   brand(file = 'platform_mascot_dice.gif') {
@@ -72,7 +79,7 @@ export const Assets = {
   wordmark(key, locale = 'vi') {
     if (locale !== 'vi') return null;
     if (key === 'tu-ban') return withVer('/assets/platform/brand/wordmark_tu_ban_vi.webp');
-    if (key === 'loan-bien' || key === 'loan_bien') return withVer('/assets/games/loan-bien/hud/wordmark_loan_bien_vi.webp');
+    if (key === 'loan-bien' || key === 'loan_bien') return withVer(themeImage('hud/wordmark_loan_bien_vi.webp'));
     if (key === 'ma-soi' || key === 'ma_soi') return withVer('/assets/games/ma-soi/hud/wordmark_ma_soi_vi.webp');
     if (key === 'kho-game') return withVer('/assets/platform/hub/header_kho_game_tu_ban_vi.webp');
     if (key === 'tu-hop') return withVer('/assets/platform/hub/header_tu_hop_board_game_vi.webp');
@@ -162,89 +169,34 @@ export const Assets = {
   // Loạn Biển (flagship game inside Tụ Bàn)
   lb: {
     table(file) {
-      return withVer(`/assets/games/loan-bien/table/${file}`);
+      return withVer(themeImage(`table/${file}`));
     },
     discardTray() {
-      return withVer('/assets/games/loan-bien/table/discard_tray_base.webp');
+      return withVer(themeImage('table/discard_tray_base.webp'));
     },
     counterMedallion() {
-      return withVer('/assets/games/loan-bien/table/deck_counter_medallion.webp');
+      return withVer(themeImage('table/deck_counter_medallion.webp'));
     },
     cardFrame(kind) {
-      return withVer(`/assets/games/loan-bien/cards/frames/card_frame_${kind}.webp`);
+      return withVer(themeImage(`cards/frames/card_frame_${kind}.webp`));
     },
+    /** Tranh lá, vai trò, thuyền trưởng lấy theo bản đã duyệt trong Card Studio (card-content.json). */
     cardArt(cardId) {
-      const clean = String(cardId || 'deck_back').replace(/\.(png|webp|gif)$/i, '').replace(/^dc_/, '');
-      if (clean === 'deck_back') {
-        return resolveSkinnedAsset('card_back', withVer('/assets/games/loan-bien/cards/art/deck_back.webp'));
-      }
-      const renderedCards = new Set([
-        'quickdraw', 'dodge', 'whiskey', 'rustle', 'snatch', 'duel', 'trading_post',
-        'stampede', 'mail_coach', 'volley_fire', 'watering_hole', 'express_line',
-        'stockade', 'frontier_six', 'iron_plate', 'twin_iron', 'brass_spyglass',
-        'powder_keg', 'saddle_horse', 'long_repeater', 'cavalry_carbine', 'buffalo_rifle',
-      ]);
-      if (renderedCards.has(clean)) {
-        return withVer(`/assets/games/loan-bien/cards/art/${clean}.webp`);
-      }
-      const expFallback = {
-        canteen: 'whiskey', tequila: 'whiskey', last_call: 'whiskey',
-        bible: 'dodge', iron_shield: 'iron_plate', silver_plate: 'iron_plate', sombrero: 'dodge', ten_gallon: 'dodge', sidestep: 'dodge', hideout: 'saddle_horse', escape: 'dodge', saved: 'dodge',
-        punch: 'quickdraw', springfield: 'long_repeater', buffalo_bill: 'buffalo_rifle', derringer: 'quickdraw', knife: 'duel', pepperbox: 'frontier_six', howitzer: 'volley_fire',
-        brawl: 'rustle', can_can: 'rustle', conestoga: 'snatch', rag_time: 'snatch', pony_express: 'express_line',
-        vos_aim: 'quickdraw', vos_backfire: 'dodge', vos_bandidos: 'stampede', vos_bounty: 'snatch', vos_escape: 'dodge',
-        vos_fanning: 'twin_iron', vos_ghost: 'powder_keg', vos_last_call: 'whiskey', vos_lemat: 'frontier_six',
-        vos_poker: 'trading_post', vos_rattlesnake: 'powder_keg', vos_saved: 'dodge', vos_shotgun: 'cavalry_carbine', vos_tornado: 'stampede',
-        aad_dangerous_orange: 'powder_keg', aad_new_brown: 'quickdraw', gr_shop_sample: 'trading_post', gtr_cards: 'express_line',
-      };
-      const mapped = expFallback[clean] || expFallback[String(cardId || '').replace(/\.(png|webp)$/i, '')] || 'quickdraw';
-      return withVer(`/assets/games/loan-bien/cards/art/${mapped}.webp`);
+      const id = String(cardId || 'deck_back');
+      if (id === 'deck_back') return resolveSkinnedAsset('card_back', withVer(artPath('back', 'deck_back')));
+      return withVer(artPath('play', id));
     },
     rolePortrait(roleKey) {
-      const map = {
-        marshal: 'role_marshal.webp',
-        admiral: 'role_marshal.webp',
-        deputy: 'role_deputy.webp',
-        officer: 'role_deputy.webp',
-        bandit: 'role_bandit.webp',
-        pirate: 'role_bandit.webp',
-        drifter: 'role_drifter.webp',
-        corsair: 'role_drifter.webp',
-        hidden: 'role_drifter.webp',
-      };
-      const file = map[String(roleKey || 'marshal')] || 'role_marshal.webp';
-      return withVer(`/assets/games/loan-bien/roles/${file}`);
+      const alias = { admiral: 'marshal', officer: 'deputy', pirate: 'bandit', corsair: 'drifter', hidden: 'drifter' };
+      return withVer(artPath('role', alias[roleKey] || roleKey || 'marshal'));
     },
     character(charId, opts = {}) {
-      const raw = String(charId || '').replace(/\.(gif|png|webp)$/i, '');
-      const renderedBase = new Set([
-        'base_iron_bart', 'base_ace_jack', 'base_twin_janet', 'base_dust_stranger',
-        'base_pickpocket_jesse', 'base_ironclad_jules', 'base_sharp_carl', 'base_lucky_earl',
-        'base_ghost_paul', 'base_vulture_pedro', 'base_hawk_rose', 'base_doc_sid',
-        'base_heavy_slab', 'base_empty_suzy', 'base_crow_sam', 'base_wild_willy',
-      ]);
-      let fallback;
-      if (renderedBase.has(raw)) {
-        fallback = withVer(`/assets/games/loan-bien/characters/${raw}.webp`);
-      } else {
-        const expFallbacks = {
-          dc_: 'role_deputy',
-          wws_: 'role_bandit',
-          gr_: 'role_marshal',
-          vos_: 'role_drifter',
-          aad_: 'role_bandit',
-          gtr_: 'role_marshal',
-          pro_: 'role_drifter',
-        };
-        const matchedPrefix = Object.keys(expFallbacks).find((pf) => raw.startsWith(pf));
-        fallback = Assets.lb.rolePortrait(matchedPrefix ? expFallbacks[matchedPrefix] : 'marshal');
-      }
-      const slotKey = opts.skinSlot || `character_skin:${raw}`;
-      return resolveSkinnedAsset(slotKey, fallback);
+      const id = String(charId || '').replace(/\.(gif|png|webp)$/i, '');
+      return resolveSkinnedAsset(opts.skinSlot || `character_skin:${id}`, withVer(artPath('captain', id)));
     },
     hpPlank(active = true) {
       const key = active ? 'hp_plank_on' : 'hp_plank_off';
-      const fallback = withVer(`/assets/games/loan-bien/hud/${key}.png`);
+      const fallback = withVer(themeImage(`hud/${key}.png`));
       return resolveSkinnedAsset(key, fallback);
     },
     fx(file) {
@@ -253,7 +205,7 @@ export const Assets = {
     expansionBox(expId) {
       const id = String(expId || 'base');
       if (id === 'base') return Assets.gameBox('loan_bien', 'base');
-      return withVer(`/assets/games/loan-bien/expansions/box_${id}.webp`);
+      return withVer(themeImage(`expansions/box_${id}.webp`));
     },
   },
 };

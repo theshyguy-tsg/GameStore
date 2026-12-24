@@ -1,0 +1,281 @@
+/**
+ * Hướng dẫn trò chơi. Chữ và thứ tự các chương nằm ở shared/data/hub/guide.<game>.json (Studio sửa được).
+ *
+ * Mỗi khối trong chương có một `type`; BLOCKS bên dưới là cách vẽ từng loại. Chữ có thể gọi tên lá, thuyền trưởng
+ * hay vai bằng {card:id}, {captain:id}, {role:id}: đổi tên trong Studio là hướng dẫn đổi theo.
+ * Phần riêng của một game (cách vẽ lá, dữ liệu lá) được truyền vào qua `games[slug]`, nên game khác dùng lại được nguyên màn này.
+ */
+import { attrs, boxItem, button, cabinet, delegate, empty, esc, icon, num, page, panel, sheet, tabs } from './page-kit.js?v=20270119m';
+
+const slugOf = (id) => String(id || '').replace(/_/g, '-');
+const EXP_CHAPTER = 'mo-rong';
+const fold = (v) => String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase();
+
+export function createGuide({ state, api, render, games, gameBox, expansionBox }) {
+  let book = null; // đang mở trong phòng chờ: { enabled: [mã bản mở rộng], back: game đang xem trước đó }
+  const ui = { chapter: '', people: 5, range: { gun: 1, scope: false, sail: false, sunk: new Set() }, card: { q: '', group: 'all', exp: 'base' }, captainExp: 'base', exp: null, zoom: null };
+  const docs = {};
+  const slug = () => slugOf(state.guideGameId);
+  const kit = () => games[slug()];
+
+  async function load(force = false) {
+    const id = slug();
+    if (!id || !state.guides?.includes(id) || (docs[id] && !force)) return;
+    const res = await api(`/api/guide?game=${id}`).catch(() => ({}));
+    if (res.ok) docs[id] = res.guide;
+  }
+  /** Mở thẳng một game từ sảnh, hoặc về thư viện khi bỏ trống. */
+  function open(gameId = null) {
+    state.nav = 'guide';
+    state.guideGameId = gameId;
+    Object.assign(ui, { chapter: '', exp: null, zoom: null });
+    load().then(render);
+  }
+
+  /* ---------- Chữ có gọi tên lá ---------- */
+  const REF = /\{(card|captain|role):([a-z0-9_]+)\}/g;
+  const plain = (text) => esc(text).replace(REF, (_, kind, id) => esc(kit().name(kind, id)));
+  const rich = (text) => esc(text).replace(REF, (_, kind, id) => `<button type="button" class="gd-ref" ${attrs({ 'data-gd': 'zoom', 'data-kind': kind, 'data-id': id })}>${esc(kit().name(kind, id))}</button>`);
+
+  /* ---------- Từng loại khối ---------- */
+  const heading = (b) => (b.title ? `<h3 class="gd-h">${plain(b.title)}</h3>` : '');
+  const tile = (kind, item) => `<button type="button" class="gd-tile" ${attrs({ 'data-gd': 'zoom', 'data-kind': kind, 'data-id': item.id, 'aria-label': kit().name(kind, item.id) })}>${kit().render(kind, item)}</button>`;
+  const expSelect = (id, value, kind, act) => {
+    const has = kit().expansions().filter((e) => kit().all(kind).some((x) => x.expansion === e.id));
+    return `<select class="pg-input" id="${id}" data-gd="${act}" aria-label="Bộ bài">${has.map((e) => `<option value="${esc(e.id)}" ${e.id === value ? 'selected' : ''}>${esc(e.nameVi)}</option>`).join('')}<option value="all" ${value === 'all' ? 'selected' : ''}>Tất cả các bộ</option></select>`;
+  };
+  const inExp = (list, exp) => list.filter((x) => exp === 'all' || x.expansion === exp);
+  /** Danh sách lá đang hiện, cũng là thứ tự khi bấm Trước / Sau ở hộp xem lá. */
+  const shownCards = () => {
+    const q = fold(ui.card.q.trim());
+    return inExp(kit().all('card'), ui.card.exp).filter((c) => (ui.card.group === 'all' || kit().groupOf(c) === ui.card.group) && (!q || fold(`${kit().name('card', c.id)} ${c.descriptionVi}`).includes(q)));
+  };
+  const shownList = (kind) => (kind === 'card' ? shownCards() : kind === 'captain' ? inExp(kit().all('captain'), ui.captainExp) : kit().all(kind));
+
+  const BLOCKS = {
+    facts: (b) => `${heading(b)}<ul class="gd-facts">${b.items.map((it) => `
+      <li>${it.card ? `<button type="button" class="gd-thumb" ${attrs({ 'data-gd': 'zoom', 'data-kind': 'card', 'data-id': it.card, 'aria-label': kit().name('card', it.card) })}>${kit().render('card', kit().find('card', it.card))}</button>` : ''}<div><b>${plain(it.title)}</b><p>${rich(it.text)}</p></div></li>`).join('')}</ul>`,
+
+    steps: (b) => `${heading(b)}<ol class="gd-steps">${b.items.map((it, i) => `<li><span>${i + 1}</span><div><b>${plain(it.title)}</b><p>${rich(it.text)}</p></div></li>`).join('')}</ol>`,
+
+    roles(b) {
+      const split = kit().roleSplit();
+      const counts = Object.keys(split).map(Number).filter((n) => n >= 4);
+      const seats = split[ui.people] || [];
+      return `${heading(b)}
+        <div class="gd-roles">${kit().all('role').map((r) => `<div>${tile('role', r)}<p>${esc(r.short)}</p></div>`).join('')}</div>
+        ${panel({
+          title: 'Chia vai theo số người',
+          body: `${tabs(counts.map((n) => [n, String(n)]), ui.people, (n) => ({ 'data-gd': 'people', 'data-id': n }), { label: 'Số người', cls: 'is-compact' })}
+            <ul class="gd-split">${kit().all('role').filter((r) => seats.includes(r.id)).map((r) => { const n = seats.filter((x) => x === r.id).length; return `<li><span>${`<img src="${esc(kit().portrait('role', r.id))}" alt="" />`.repeat(n)}</span><b>${n} ${esc(r.name)}</b></li>`; }).join('')}</ul>`,
+        })}`;
+    },
+
+    range(b) {
+      const r = ui.range;
+      const guns = [[1, 'Pháo thường'], ...kit().guns().filter((g) => g.range > 1).map((g) => [g.range, kit().shortName(g.id)])];
+      const captains = kit().all('captain').filter((c) => c.expansion === 'base').slice(0, 7);
+      const alive = captains.map((_, i) => i).filter((i) => !r.sunk.has(i));
+      const seats = captains.map((c, i) => {
+        const a = Math.PI / 2 + (i / captains.length) * Math.PI * 2;
+        const gap = Math.abs(alive.indexOf(i) - alive.indexOf(0));
+        const far = Math.max(1, Math.min(gap, alive.length - gap) - (r.scope ? 1 : 0) + (r.sail ? 1 : 0));
+        const cls = i === 0 ? 'is-you' : r.sunk.has(i) ? 'is-sunk' : far <= r.gun ? 'is-in' : 'is-out';
+        const text = i === 0 ? 'Bạn' : r.sunk.has(i) ? 'Chìm' : `Cách ${far}`;
+        return `<button type="button" class="${cls}" style="left:${50 + Math.cos(a) * 40}%;top:${50 + Math.sin(a) * 38}%" ${attrs({ 'data-gd': 'sink', 'data-id': i, disabled: i === 0, 'aria-label': i === 0 ? 'Bạn' : `Tàu ${i}: ${text}${cls === 'is-in' ? ', trong tầm' : ''}` })}><img src="${esc(kit().portrait('captain', c.id))}" alt="" /><b>${text}</b></button>`;
+      });
+      const hit = seats.filter((s) => s.includes('class="is-in"')).length;
+      const toggle = (key, label) => `<label class="gd-toggle"><span>${esc(label)}</span><input type="checkbox" role="switch" class="pg-switch" id="gd-${key}" ${attrs({ 'data-gd': 'toggle', 'data-id': key, checked: r[key] })} /></label>`;
+      return `${heading(b)}
+        <div class="gd-range">
+          <div class="gd-table"><p><b>${hit}</b>tàu trong tầm</p>${seats.join('')}</div>
+          <div class="gd-controls">
+            <small>Pháo của bạn</small>
+            <div class="gd-guns">${guns.map(([n, label]) => `<button type="button" aria-pressed="${r.gun === n}" ${attrs({ 'data-gd': 'gun', 'data-id': n })}><b>${n}</b><span>${esc(label)}</span></button>`).join('')}</div>
+            ${toggle('scope', `Bạn có ${kit().name('card', 'brass_spyglass')}`)}
+            ${toggle('sail', `Các tàu kia có ${kit().name('card', 'saddle_horse')}`)}
+            <p class="pg-hint">Chạm vào một tàu để đánh chìm, xem bàn hẹp lại thế nào.</p>
+          </div>
+        </div>`;
+    },
+
+    cards(b) {
+      const list = shownCards();
+      return `${heading(b)}
+        <div class="gd-tools">
+          <input type="search" id="gd-search" class="pg-input" data-gd="search" placeholder="Tìm tên lá hoặc công dụng" value="${esc(ui.card.q)}" autocomplete="off" aria-label="Tìm lá bài" />
+          ${expSelect('gd-card-exp', ui.card.exp, 'card', 'cardExp')}
+          ${tabs([['all', 'Tất cả'], ...kit().groups()], ui.card.group, (id) => ({ 'data-gd': 'group', 'data-id': id }), { label: 'Loại lá' })}
+        </div>
+        ${list.length ? `<div class="gd-grid">${list.map((c) => tile('card', c)).join('')}</div>` : empty({ ico: 'eye', title: 'Không có lá nào khớp', text: 'Thử từ khác hoặc chọn tất cả các bộ.' })}`;
+    },
+
+    captains: (b) => `${heading(b)}
+      <div class="gd-tools">${expSelect('gd-cap-exp', ui.captainExp, 'captain', 'captainExp')}</div>
+      <div class="gd-grid">${shownList('captain').map((c) => tile('captain', c)).join('')}</div>`,
+
+    expansions(b) {
+      const list = kit().expansions().filter((e) => e.id !== 'base');
+      const cur = list.find((e) => e.id === ui.exp);
+      const box = (e) => `<img src="${esc(expansionBox(e.id))}" alt="" loading="lazy" />`;
+      const tag = (e) => (book?.enabled.includes(e.id)
+        ? '<em class="gd-on">Đang bật ở bàn này</em>'
+        : e.status === 'ready' ? '<em class="gd-ready">Đang mở</em>' : '<em class="gd-soon">Sắp ra mắt</em>');
+      if (!cur) {
+        return `${heading(b)}<div class="gd-boxes">${list.map((e) => `<button type="button" class="${e.status === 'ready' ? 'is-ready' : 'is-soon'}" ${attrs({ 'data-gd': 'exp', 'data-id': e.id })}>${box(e)}<span><b>${esc(e.nameVi)}</b>${tag(e)}<small>${esc(kit().contents(e.id).map((g) => `${g.items.length} ${g.unit}`).join(' · '))}</small></span></button>`).join('')}</div>`;
+      }
+      return `
+        <div class="gd-exp">
+          <button type="button" class="pg-back" data-gd="exp" data-id="">Các bản mở rộng</button>
+          <div class="gd-exp-hero">
+            ${box(cur)}
+            <span>
+              <div class="gd-exp-badges">${tag(cur)}<small>${esc(cur.minPlayers || 4)}–${esc(cur.maxPlayers || 8)} người</small>${cur.year ? `<small>Bản ${esc(cur.year)}</small>` : ''}</div>
+              <h3>${esc(cur.nameVi)}</h3>
+              <p>${esc(cur.descriptionVi)}</p>
+            </span>
+          </div>
+        </div>
+        ${cur.howTo?.length ? `<h3 class="gd-h">Luật chơi mở rộng</h3><ol class="gd-steps is-exp">${cur.howTo.map((t, i) => `<li><span>${i + 1}</span><div><p>${esc(t)}</p></div></li>`).join('')}</ol>` : ''}
+        ${kit().contents(cur.id).map((g) => `<h3 class="gd-h">${esc(g.title)} <span>${g.items.length}</span></h3>${g.kind
+          ? `<div class="gd-grid${g.kind === 'event' ? ' is-events' : ''}">${g.items.map((x) => tile(g.kind, x)).join('')}</div>`
+          : `<ul class="gd-facts is-text">${g.items.map((x) => `<li><div><b>${esc(x.title)}</b><p>${esc(x.text)}</p></div></li>`).join('')}</ul>`}`).join('')}`;
+    },
+  };
+
+  /* ---------- Hộp xem một lá ---------- */
+  function siblings({ kind, id }) {
+    const exp = ui.chapter === 'mo-rong' && ui.exp;
+    const list = exp ? kit().all(kind).filter((x) => x.expansion === exp) : shownList(kind);
+    const at = list.findIndex((x) => x.id === id);
+    return at < 0 ? [] : [list[at - 1], list[at + 1]];
+  }
+  function renderSheet() {
+    if (state.nav !== 'guide' || !ui.zoom || !kit()) return '';
+    const { kind, id } = ui.zoom;
+    const item = kit().find(kind, id);
+    if (!item) return '';
+    const [prev, next] = siblings(ui.zoom);
+    const step = (x, label) => button(label, { on: { 'data-gd': 'zoom', 'data-kind': kind, 'data-id': x?.id, disabled: !x } });
+    const { text, facts } = kit().describe(kind, item);
+    return sheet({
+      title: kit().name(kind, id),
+      close: { 'data-gd': 'close' },
+      cls: 'gd-zoom',
+      body: `<div class="gd-zoom-card">${kit().render(kind, item)}</div><div class="gd-zoom-text"><p>${esc(text)}</p>${facts.length ? `<ul>${facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}${prev || next ? `<div class="gd-zoom-nav">${step(prev, 'Lá trước')}${step(next, 'Lá sau')}</div>` : ''}</div>`,
+    });
+  }
+
+  /* ---------- Trang ---------- */
+  const shelf = (title, list, more) => (list.length ? panel({ title, count: list.length, unit: 'trò chơi', body: `<div class="pg-shelf">${list.map((g) => boxItem({ img: gameBox(g.id), name: g.name, on: { 'data-gd': 'game', 'data-id': g.id }, ...more(g) })).join('')}</div>` }) : '');
+  function renderLibrary() {
+    const ready = (g) => state.guides?.includes(slugOf(g.id)) && games[slugOf(g.id)];
+    const list = [...(state.games || [])].sort((a, b) => Number(Boolean(ready(b))) - Number(Boolean(ready(a))));
+    return page({
+      name: 'Hướng dẫn trò chơi',
+      art: 'guide',
+      lead: 'Chọn một trò để xem luật, lá bài và nhân vật.',
+      body: cabinet([
+        shelf('Đọc được ngay', list.filter(ready), (g) => ({ big: true, sub: g.tagline || '', cta: 'Đọc hướng dẫn →' })),
+        shelf('Đang soạn', list.filter((g) => !ready(g)), () => ({ off: true })),
+      ]),
+    });
+  }
+
+  function renderPage() {
+    if (!state.guideGameId || !kit()) return renderLibrary();
+    const doc = docs[slug()];
+    const back = { label: 'Tất cả trò chơi', on: { 'data-gd': 'library' } };
+    if (!doc || !kit().all('card').length) return page({ name: 'Hướng dẫn', art: 'guide', back, body: '<p class="pg-wait">Đang mở hướng dẫn…</p>' });
+    return page({
+      name: doc.title,
+      art: 'guide',
+      back,
+      lead: esc(doc.summary),
+      aside: `<span class="pg-stat"><small>Người chơi</small><b>${esc(doc.players)}</b></span><span class="pg-stat"><small>Thời gian</small><b>${esc(doc.minutes)}</b></span>`,
+      body: renderChapters(doc),
+    });
+  }
+
+  /** Mục lục và chương đang đọc: dùng chung cho màn Hướng dẫn và cuốn sách mở trong phòng chờ. */
+  function renderChapters(doc) {
+    const chapter = doc.chapters.find((c) => c.id === ui.chapter) || doc.chapters[0];
+    return `
+        <div class="gd-layout">
+          <nav class="gd-nav" aria-label="Các chương">${doc.chapters.map((c) => `<button type="button" ${attrs({ 'data-gd': 'chapter', 'data-id': c.id, 'aria-current': c === chapter ? 'page' : null })}>${plain(c.title)}</button>`).join('')}</nav>
+          <article class="gd-article pg-cab" id="gd-article">
+            <h2 class="pg-carve">${plain(chapter.title)}</h2>
+            ${chapter.lead ? `<p class="gd-lead">${rich(chapter.lead)}</p>` : ''}
+            ${chapter.blocks.map((b) => BLOCKS[b.type]?.(b) || '').join('')}
+          </article>
+        </div>`;
+  }
+
+  /* ---------- Cuốn sách mở ngay trong phòng chờ và trong trận ---------- */
+  function openBook({ gameId, enabled, people }) {
+    book = { enabled: enabled.filter((id) => id !== 'base'), back: state.guideGameId };
+    state.guideGameId = gameId;
+    Object.assign(ui, { chapter: '', exp: null, zoom: null, people });
+    load().then(render);
+    render();
+  }
+  function closeBook() {
+    if (!book) return;
+    state.guideGameId = book.back;
+    book = null;
+    ui.zoom = null;
+  }
+  /** `alert`: việc đang chờ người đọc trong trận (tới lượt, bị bắn), bấm vào là đóng sách. */
+  function renderBook(alert = '') {
+    if (!book) return '';
+    const doc = docs[slug()];
+    const on = book.enabled.map((id) => kit().expansions().find((e) => e.id === id)).filter(Boolean);
+    return `
+      <div class="pg-sheet-bg gd-book-bg" data-gd="bookClose" data-sheet-bg>
+        <section class="pg-sheet gd-book" role="dialog" aria-modal="true" aria-label="Hướng dẫn">
+          <header class="gd-book-head">
+            <img src="${esc(gameBox(state.guideGameId))}" alt="" />
+            <div><h2>${esc(doc?.title || 'Hướng dẫn')}</h2><p>${on.length ? 'Bàn này đang bật:' : 'Bàn này chơi bộ gốc, chưa bật bản mở rộng.'}</p></div>
+            ${on.length ? `<div class="gd-book-exps">${on.map((e) => `<button type="button" ${attrs({ 'data-gd': 'bookExp', 'data-id': e.id, 'aria-pressed': String(ui.exp === e.id) })}><img src="${esc(expansionBox(e.id))}" alt="" />${esc(e.nameVi.replace(/\s*\(.*\)$/, ''))}</button>`).join('')}</div>` : ''}
+            <button type="button" class="pg-x" data-gd="bookClose" aria-label="Đóng">×</button>
+          </header>
+          ${alert ? `<button type="button" class="gd-book-alert" data-gd="bookQuit">${esc(alert)}<span>Đóng sách</span></button>` : ''}
+          <div class="gd-book-body" data-keep-scroll="gd-book">${doc && kit().all('card').length ? renderChapters(doc) : '<p class="pg-wait">Đang mở hướng dẫn…</p>'}</div>
+        </section>
+      </div>`;
+  }
+
+  /** Đổi chương khi đã cuộn sâu thì đưa về đầu chương mới. */
+  function toTop() {
+    const inner = document.querySelector('.gd-book-body');
+    if (inner) inner.scrollTop = 0;
+    const nav = document.querySelector('.gd-layout');
+    const edge = innerWidth <= 760 ? 68 : 8; // điện thoại có thanh gỗ dính ở trên
+    const top = nav?.getBoundingClientRect().top;
+    if (!inner && top < edge) window.scrollTo({ top: top + window.scrollY - edge });
+    const cur = document.querySelector('.gd-nav [aria-current]');
+    cur?.parentElement.scrollTo({ left: cur.offsetLeft - 60 });
+  }
+
+  delegate('gd', {
+    game: (el) => { open(el.dataset.id); render(); window.scrollTo(0, 0); },
+    library: () => { state.guideGameId = null; render(); window.scrollTo(0, 0); },
+    chapter: (el) => { ui.chapter = el.dataset.id; ui.exp = null; render(); toTop(); },
+    people: (el) => { ui.people = Number(el.dataset.id); render(); },
+    gun: (el) => { ui.range.gun = Number(el.dataset.id); render(); },
+    toggle: (el) => { ui.range[el.dataset.id] = el.checked; render(); },
+    sink: (el) => { const i = Number(el.dataset.id); if (!ui.range.sunk.delete(i)) ui.range.sunk.add(i); render(); },
+    search: (el) => { ui.card.q = el.value; render(); },
+    group: (el) => { ui.card.group = el.dataset.id; render(); },
+    cardExp: (el) => { ui.card.exp = el.value; render(); },
+    captainExp: (el) => { ui.captainExp = el.value; render(); },
+    exp: (el) => { ui.exp = el.dataset.id || null; render(); toTop(); },
+    zoom: (el) => { ui.zoom = { kind: el.dataset.kind, id: el.dataset.id }; render(); },
+    bookExp: (el) => { ui.chapter = EXP_CHAPTER; ui.exp = el.dataset.id; render(); toTop(); },
+    bookClose: () => { if (ui.zoom) ui.zoom = null; else closeBook(); render(); },
+    bookQuit: () => { closeBook(); render(); },
+    close: () => { ui.zoom = null; render(); },
+  });
+
+  return { load, open, openBook, closeBook, renderBook, isBookOpen: () => Boolean(book), renderPage, renderSheet, isZooming: () => Boolean(ui.zoom) };
+}

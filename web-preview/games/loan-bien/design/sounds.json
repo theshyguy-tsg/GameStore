@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-23T18:28:00.000Z",
+  "sounds": {
+    "captain:base_dust_stranger":    { "source": "preset", "preset": "splash",    "volume": 0.9,  "pitch": 1.35, "vibrate": false },
+    "captain:base_crow_sam":         { "source": "preset", "preset": "clang",     "volume": 0.85, "pitch": 1.45, "vibrate": false },
+    "captain:base_lucky_earl":       { "source": "preset", "preset": "chime",     "volume": 1.0,  "pitch": 1.35, "vibrate": false },
+    "captain:base_empty_suzy":       { "source": "preset", "preset": "slide",     "volume": 1.0,  "pitch": 1.45, "vibrate": false },
+    "captain:base_twin_janet":       { "source": "preset", "preset": "cannon",    "volume": 0.95, "pitch": 1.5,  "vibrate": true },
+    "captain:base_hawk_rose":        { "source": "preset", "preset": "clang",     "volume": 0.9,  "pitch": 1.75, "vibrate": false },
+    "captain:base_pickpocket_jesse": { "source": "preset", "preset": "card",      "volume": 1.05, "pitch": 1.55, "vibrate": false },
+    "captain:base_wild_willy":       { "source": "preset", "preset": "broadside", "volume": 0.95, "pitch": 1.35, "vibrate": true },
+    "captain:base_ghost_paul":       { "source": "preset", "preset": "bell",      "volume": 1.1,  "pitch": 0.65, "vibrate": false },
+    "captain:base_vulture_pedro":    { "source": "preset", "preset": "shuffle",   "volume": 1.0,  "pitch": 0.85, "vibrate": false },
+    "captain:base_iron_bart":        { "source": "preset", "preset": "hit",       "volume": 1.1,  "pitch": 0.72, "vibrate": true },
+    "captain:base_ace_jack":         { "source": "preset", "preset": "chime",     "volume": 0.95, "pitch": 1.15, "vibrate": false },
+    "captain:base_ironclad_jules":   { "source": "preset", "preset": "clang",     "volume": 1.05, "pitch": 0.78, "vibrate": true },
+    "captain:base_sharp_carl":       { "source": "preset", "preset": "chime",     "volume": 0.9,  "pitch": 0.92, "vibrate": false },
+    "captain:base_doc_sid":          { "source": "preset", "preset": "gulp",      "volume": 1.0,  "pitch": 1.18, "vibrate": false },
+    "captain:base_heavy_slab":       { "source": "preset", "preset": "broadside", "volume": 1.15, "pitch": 0.62, "vibrate": true }
+  }
+}

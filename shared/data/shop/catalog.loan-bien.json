@@ -1,34 +1,58 @@
 {
   "gameId": "loan-bien",
   "gameNameVi": "Loạn Biển",
-  "version": 1,
-  "slots": ["table", "card_frame", "card_back", "hp_icon", "seat_frame"],
+  "version": 6,
   "items": [
     {
       "id": "lb_table_default",
-      "gameId": "loan-bien",
       "slot": "table",
       "nameVi": "Bàn Gỗ Óc Chó Cổ Điển",
       "descriptionVi": "Bàn gỗ óc chó đánh dầu, 4 ke đồng thau tán đinh & mặt nỉ xanh rêu quán rượu.",
       "rarity": "common",
+      "status": "live",
       "isDefault": true,
-      "price": { "gold": 0, "gem": 0 },
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
       "previewImage": "/assets/games/loan-bien/table/table_arena_master.webp",
       "cssVars": {},
       "assetOverrides": {}
     },
     {
+      "id": "lb_table_midnight",
+      "slot": "table",
+      "nameVi": "Bàn Đêm Không Trăng",
+      "descriptionVi": "Mặt nỉ tím than cho những ván chơi khuya.",
+      "rarity": "rare",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 900,
+        "gem": 0
+      },
+      "previewImage": "/assets/games/loan-bien/skins/table_midnight.webp",
+      "cssVars": {
+        "--img-lb-table-arena": "url('/assets/games/loan-bien/skins/table_midnight.webp')",
+        "--game-accent": "#c9b8ff"
+      },
+      "assetOverrides": {}
+    },
+    {
       "id": "lb_table_abyss_kraken",
-      "gameId": "loan-bien",
       "slot": "table",
       "nameVi": "Bàn Đáy Biển Kraken",
-      "descriptionVi": "Ánh sáng xanh lam đáy đại dương, viền gỗ đắm tàu và ánh đồng lạnh.",
+      "descriptionVi": "Mặt nỉ xanh lam đáy đại dương, ánh đồng lạnh.",
       "rarity": "epic",
+      "status": "live",
       "isDefault": false,
-      "available": false,
-      "price": { "gold": 2500, "gem": 120 },
-      "previewImage": "/assets/games/loan-bien/table/table_arena_master.webp",
+      "price": {
+        "gold": 2500,
+        "gem": 120
+      },
+      "previewImage": "/assets/games/loan-bien/skins/table_abyss.webp",
       "cssVars": {
+        "--img-lb-table-arena": "url('/assets/games/loan-bien/skins/table_abyss.webp')",
         "--lb-felt-hi": "#16485c",
         "--lb-felt": "#0e2f3f",
         "--lb-felt-dk": "#071822",
@@ -39,16 +63,19 @@
     },
     {
       "id": "lb_table_royal_galleon",
-      "gameId": "loan-bien",
       "slot": "table",
       "nameVi": "Bàn Chiến Hạm Hoàng Gia",
-      "descriptionVi": "Nỉ đỏ nhung hoàng gia kết hợp viền vàng kim chạm khắc.",
+      "descriptionVi": "Nỉ đỏ nhung hoàng gia, viền vàng kim.",
       "rarity": "legendary",
+      "status": "live",
       "isDefault": false,
-      "available": false,
-      "price": { "gold": 0, "gem": 280 },
-      "previewImage": "/assets/games/loan-bien/table/table_arena_master.webp",
+      "price": {
+        "gold": 3200,
+        "gem": 280
+      },
+      "previewImage": "/assets/games/loan-bien/skins/table_royal.webp",
       "cssVars": {
+        "--img-lb-table-arena": "url('/assets/games/loan-bien/skins/table_royal.webp')",
         "--lb-felt-hi": "#5e1c24",
         "--lb-felt": "#3e1017",
         "--lb-felt-dk": "#21070b",
@@ -58,56 +85,419 @@
       "assetOverrides": {}
     },
     {
-      "id": "lb_card_default",
-      "gameId": "loan-bien",
-      "slot": "card_frame",
-      "nameVi": "Giấy Da Hải Tặc Cổ Điển",
-      "descriptionVi": "4 khung giấy da vẽ tay phân biệt Lệnh · Hải Pháo · Trang Bị · Mưu Mẹo.",
-      "rarity": "common",
-      "isDefault": true,
-      "price": { "gold": 0, "gem": 0 },
-      "previewImage": "/assets/games/loan-bien/cards/frames/card_frame_phao.webp",
+      "id": "lb_skin_suzy_jade",
+      "slot": "character",
+      "nameVi": "Suzy Khăn Ngọc",
+      "descriptionVi": "Khăn và áo ghi lê xanh ngọc.",
+      "rarity": "rare",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 450,
+        "gem": 0
+      },
+      "previewImage": "/assets/games/loan-bien/skins/skin_suzy_jade.webp",
+      "characterId": "base_empty_suzy",
       "cssVars": {},
-      "assetOverrides": {}
+      "assetOverrides": {
+        "character_skin:base_empty_suzy": "/assets/games/loan-bien/skins/skin_suzy_jade.webp"
+      }
+    },
+    {
+      "id": "lb_skin_slab_navy",
+      "slot": "character",
+      "nameVi": "Slab Hải Quân",
+      "descriptionVi": "Đồng phục pháo thủ xanh nước biển.",
+      "rarity": "rare",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 600,
+        "gem": 0
+      },
+      "previewImage": "/assets/games/loan-bien/skins/skin_slab_navy.webp",
+      "characterId": "base_heavy_slab",
+      "cssVars": {},
+      "assetOverrides": {
+        "character_skin:base_heavy_slab": "/assets/games/loan-bien/skins/skin_slab_navy.webp"
+      }
+    },
+    {
+      "id": "lb_skin_jack_spade",
+      "slot": "character",
+      "nameVi": "Jack Át Bích",
+      "descriptionVi": "Áo lụa tím của tay chơi bài về đêm.",
+      "rarity": "rare",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 600,
+        "gem": 0
+      },
+      "previewImage": "/assets/games/loan-bien/skins/skin_jack_spade.webp",
+      "characterId": "base_ace_jack",
+      "cssVars": {},
+      "assetOverrides": {
+        "character_skin:base_ace_jack": "/assets/games/loan-bien/skins/skin_jack_spade.webp"
+      }
+    },
+    {
+      "id": "lb_skin_rose_frost",
+      "slot": "character",
+      "nameVi": "Rose Biển Băng",
+      "descriptionVi": "Áo khoác xanh băng của vùng biển phía Bắc.",
+      "rarity": "epic",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 1200,
+        "gem": 0
+      },
+      "previewImage": "/assets/games/loan-bien/skins/skin_rose_frost.webp",
+      "characterId": "base_hawk_rose",
+      "cssVars": {},
+      "assetOverrides": {
+        "character_skin:base_hawk_rose": "/assets/games/loan-bien/skins/skin_rose_frost.webp"
+      }
+    },
+    {
+      "id": "lb_skin_janet_golden",
+      "slot": "character",
+      "nameVi": "Janet Tóc Vàng",
+      "descriptionVi": "Tóc vàng nắng, áo gấm vàng cổ.",
+      "rarity": "epic",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 1200,
+        "gem": 0
+      },
+      "previewImage": "/assets/games/loan-bien/skins/skin_janet_golden.webp",
+      "characterId": "base_twin_janet",
+      "cssVars": {},
+      "assetOverrides": {
+        "character_skin:base_twin_janet": "/assets/games/loan-bien/skins/skin_janet_golden.webp"
+      }
+    },
+    {
+      "id": "lb_skin_sam_blood",
+      "slot": "character",
+      "nameVi": "Sam Áo Choàng Máu",
+      "descriptionVi": "Áo choàng da đỏ sẫm, con quạ ánh đỏ.",
+      "rarity": "epic",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 1500,
+        "gem": 0
+      },
+      "previewImage": "/assets/games/loan-bien/skins/skin_sam_blood.webp",
+      "characterId": "base_crow_sam",
+      "cssVars": {},
+      "assetOverrides": {
+        "character_skin:base_crow_sam": "/assets/games/loan-bien/skins/skin_sam_blood.webp"
+      }
+    },
+    {
+      "id": "lb_skin_jules_gilded",
+      "slot": "character",
+      "nameVi": "Jules Giáp Vàng",
+      "descriptionVi": "Bộ giáp mạ vàng của đội cận vệ.",
+      "rarity": "legendary",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 2400,
+        "gem": 0
+      },
+      "previewImage": "/assets/games/loan-bien/skins/skin_jules_gilded.webp",
+      "characterId": "base_ironclad_jules",
+      "cssVars": {},
+      "assetOverrides": {
+        "character_skin:base_ironclad_jules": "/assets/games/loan-bien/skins/skin_jules_gilded.webp"
+      }
+    },
+    {
+      "id": "lb_skin_paul_wisp",
+      "slot": "character",
+      "nameVi": "Paul Ma Trơi",
+      "descriptionVi": "Quân phục phát ánh xanh ma trơi.",
+      "rarity": "legendary",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 2400,
+        "gem": 0
+      },
+      "previewImage": "/assets/games/loan-bien/skins/skin_paul_wisp.webp",
+      "characterId": "base_ghost_paul",
+      "cssVars": {},
+      "assetOverrides": {
+        "character_skin:base_ghost_paul": "/assets/games/loan-bien/skins/skin_paul_wisp.webp"
+      }
     },
     {
       "id": "lb_back_default",
-      "gameId": "loan-bien",
       "slot": "card_back",
       "nameVi": "Lưng Bài La Bàn Đồng",
       "descriptionVi": "Mặt lưng tiêu chuẩn của bộ 80 lá bài Loạn Biển.",
       "rarity": "common",
+      "status": "live",
       "isDefault": true,
-      "price": { "gold": 0, "gem": 0 },
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
       "previewImage": "/assets/games/loan-bien/cards/art/deck_back.webp",
       "cssVars": {},
       "assetOverrides": {}
     },
     {
+      "id": "lb_back_crimson",
+      "slot": "card_back",
+      "nameVi": "Lưng Bài Đỏ Rượu",
+      "descriptionVi": "La bàn đồng trên nền đỏ rượu vang.",
+      "rarity": "rare",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 300,
+        "gem": 0
+      },
+      "previewImage": "/assets/games/loan-bien/skins/back_crimson.webp",
+      "cssVars": {},
+      "assetOverrides": {
+        "card_back": "/assets/games/loan-bien/skins/back_crimson.webp"
+      }
+    },
+    {
+      "id": "lb_back_emerald",
+      "slot": "card_back",
+      "nameVi": "Lưng Bài Lục Bảo",
+      "descriptionVi": "La bàn đồng trên nền xanh lục bảo.",
+      "rarity": "rare",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 300,
+        "gem": 0
+      },
+      "previewImage": "/assets/games/loan-bien/skins/back_emerald.webp",
+      "cssVars": {},
+      "assetOverrides": {
+        "card_back": "/assets/games/loan-bien/skins/back_emerald.webp"
+      }
+    },
+    {
+      "id": "lb_back_violet",
+      "slot": "card_back",
+      "nameVi": "Lưng Bài Tím Hoàng Gia",
+      "descriptionVi": "La bàn đồng trên nền tím hoàng gia.",
+      "rarity": "epic",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 800,
+        "gem": 0
+      },
+      "previewImage": "/assets/games/loan-bien/skins/back_violet.webp",
+      "cssVars": {},
+      "assetOverrides": {
+        "card_back": "/assets/games/loan-bien/skins/back_violet.webp"
+      }
+    },
+    {
+      "id": "lb_card_default",
+      "slot": "card_frame",
+      "nameVi": "Giấy Da Hải Tặc Cổ Điển",
+      "descriptionVi": "4 khung giấy da vẽ tay phân biệt Lệnh · Hải Pháo · Trang Bị · Mưu Mẹo.",
+      "rarity": "common",
+      "status": "live",
+      "isDefault": true,
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
+      "previewImage": "/assets/games/loan-bien/cards/frames/card_frame_phao.webp",
+      "cssVars": {},
+      "assetOverrides": {}
+    },
+    {
+      "id": "lb_card_sunburnt",
+      "slot": "card_frame",
+      "nameVi": "Giấy Phơi Nắng",
+      "descriptionVi": "Giấy da ngả vàng sau nhiều năm trên boong.",
+      "rarity": "rare",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 700,
+        "gem": 0
+      },
+      "previewImage": "/assets/games/loan-bien/skins/frame_sunburnt_phao.webp",
+      "cssVars": {
+        "--img-lb-card-lenh": "url('/assets/games/loan-bien/skins/frame_sunburnt_lenh.webp')",
+        "--img-lb-card-phao": "url('/assets/games/loan-bien/skins/frame_sunburnt_phao.webp')",
+        "--img-lb-card-trangbi": "url('/assets/games/loan-bien/skins/frame_sunburnt_trangbi.webp')",
+        "--img-lb-card-muu": "url('/assets/games/loan-bien/skins/frame_sunburnt_muu.webp')",
+        "--img-lb-card-captain": "url('/assets/games/loan-bien/skins/frame_sunburnt_captain.webp')",
+        "--img-lb-card-role": "url('/assets/games/loan-bien/skins/frame_sunburnt_role.webp')"
+      },
+      "assetOverrides": {}
+    },
+    {
+      "id": "lb_card_seaweed",
+      "slot": "card_frame",
+      "nameVi": "Giấy Rong Biển",
+      "descriptionVi": "Giấy ánh xanh như vớt lên từ đáy biển.",
+      "rarity": "rare",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 700,
+        "gem": 0
+      },
+      "previewImage": "/assets/games/loan-bien/skins/frame_seaweed_phao.webp",
+      "cssVars": {
+        "--img-lb-card-lenh": "url('/assets/games/loan-bien/skins/frame_seaweed_lenh.webp')",
+        "--img-lb-card-phao": "url('/assets/games/loan-bien/skins/frame_seaweed_phao.webp')",
+        "--img-lb-card-trangbi": "url('/assets/games/loan-bien/skins/frame_seaweed_trangbi.webp')",
+        "--img-lb-card-muu": "url('/assets/games/loan-bien/skins/frame_seaweed_muu.webp')",
+        "--img-lb-card-captain": "url('/assets/games/loan-bien/skins/frame_seaweed_captain.webp')",
+        "--img-lb-card-role": "url('/assets/games/loan-bien/skins/frame_seaweed_role.webp')"
+      },
+      "assetOverrides": {}
+    },
+    {
+      "id": "lb_seat_default",
+      "slot": "seat_frame",
+      "nameVi": "Khung Ghế Gỗ Khắc Đồng",
+      "descriptionVi": "Khung thẻ thuyền trưởng mặc định của Loạn Biển.",
+      "rarity": "common",
+      "status": "live",
+      "isDefault": true,
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
+      "previewImage": "/assets/games/loan-bien/roles/role_marshal.webp",
+      "cssVars": {},
+      "assetOverrides": {}
+    },
+    {
+      "id": "lb_seat_silver",
+      "slot": "seat_frame",
+      "nameVi": "Khung Bạc Nguyệt",
+      "descriptionVi": "Viền bạc lạnh trên nền thép xanh.",
+      "rarity": "rare",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 500,
+        "gem": 0
+      },
+      "previewImage": "/assets/games/loan-bien/characters/base_hawk_rose.webp",
+      "cssVars": {
+        "--seat-line": "#a9bccd",
+        "--seat-top": "#2c3b4d",
+        "--seat-bottom": "#141c28",
+        "--seat-glow": "rgba(169, 188, 205, 0.28)"
+      },
+      "assetOverrides": {}
+    },
+    {
+      "id": "lb_seat_coral",
+      "slot": "seat_frame",
+      "nameVi": "Khung San Hô",
+      "descriptionVi": "Viền san hô đỏ trên nền gỗ mận.",
+      "rarity": "rare",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 500,
+        "gem": 0
+      },
+      "previewImage": "/assets/games/loan-bien/characters/base_hawk_rose.webp",
+      "cssVars": {
+        "--seat-line": "#ff8a70",
+        "--seat-top": "#4d1f28",
+        "--seat-bottom": "#230c12",
+        "--seat-glow": "rgba(255, 138, 112, 0.28)"
+      },
+      "assetOverrides": {}
+    },
+    {
+      "id": "lb_seat_royal",
+      "slot": "seat_frame",
+      "nameVi": "Khung Vàng Hoàng Gia",
+      "descriptionVi": "Viền vàng sáng trên nền nhung đỏ.",
+      "rarity": "legendary",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 2000,
+        "gem": 0
+      },
+      "previewImage": "/assets/games/loan-bien/characters/base_hawk_rose.webp",
+      "cssVars": {
+        "--seat-line": "#ffd873",
+        "--seat-top": "#6b1622",
+        "--seat-bottom": "#2c070d",
+        "--seat-glow": "rgba(255, 216, 115, 0.5)"
+      },
+      "assetOverrides": {}
+    },
+    {
       "id": "lb_hp_default",
-      "gameId": "loan-bien",
       "slot": "hp_icon",
       "nameVi": "Ván Tàu Gỗ Sồi",
       "descriptionVi": "Thanh máu chạm khắc mũi tàu gỗ sồi sáng/tối.",
       "rarity": "common",
+      "status": "live",
       "isDefault": true,
-      "price": { "gold": 0, "gem": 0 },
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
       "previewImage": "/assets/games/loan-bien/hud/hp_plank_on.png",
       "cssVars": {},
       "assetOverrides": {}
     },
     {
-      "id": "lb_seat_default",
-      "gameId": "loan-bien",
-      "slot": "seat_frame",
-      "nameVi": "Khung Ghế Gỗ Khắc Đồng",
-      "descriptionVi": "Khung thẻ thuyền trưởng mặc định của Loạn Biển.",
-      "rarity": "common",
-      "isDefault": true,
-      "price": { "gold": 0, "gem": 0 },
-      "previewImage": "/assets/games/loan-bien/roles/role_marshal.webp",
+      "id": "lb_hp_coral",
+      "slot": "hp_icon",
+      "nameVi": "Ván San Hô",
+      "descriptionVi": "Ván tàu đỏ san hô, dễ nhìn từ xa.",
+      "rarity": "rare",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 400,
+        "gem": 0
+      },
+      "previewImage": "/assets/games/loan-bien/skins/hp_coral_on.png",
       "cssVars": {},
-      "assetOverrides": {}
+      "assetOverrides": {
+        "hp_plank_on": "/assets/games/loan-bien/skins/hp_coral_on.png"
+      }
+    },
+    {
+      "id": "lb_hp_jade",
+      "slot": "hp_icon",
+      "nameVi": "Ván Ngọc Bích",
+      "descriptionVi": "Ván tàu xanh ngọc bích.",
+      "rarity": "rare",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 400,
+        "gem": 0
+      },
+      "previewImage": "/assets/games/loan-bien/skins/hp_jade_on.png",
+      "cssVars": {},
+      "assetOverrides": {
+        "hp_plank_on": "/assets/games/loan-bien/skins/hp_jade_on.png"
+      }
     }
   ]
 }

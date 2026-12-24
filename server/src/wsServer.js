@@ -4,6 +4,8 @@ import { EventEmitter } from 'node:events';
 const WS_MAGIC = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11';
 const MAX_FRAME_BYTES = 64 * 1024;   // 64 KB per WS frame
 const MAX_BUFFER_BYTES = 256 * 1024; // 256 KB max buffered/reassembled payload
+const MAX_VOICE_BACKLOG = 24 * 1024; // máy nhận đang nghẽn thì bỏ gói tiếng, tiếng tới trễ không còn ích gì
+const MAX_BACKLOG_BYTES = 2 * 1024 * 1024; // máy nhận quá chậm: cắt để nó nối lại, không để tin dồn đầy bộ nhớ
 
 class WsClient extends EventEmitter {
   constructor(socket) {
@@ -13,6 +15,8 @@ class WsClient extends EventEmitter {
     this.fragments = [];
     this.fragmentBytes = 0;
     this.closed = false;
+    this.lastSeen = Date.now(); // mọi gói tin tới, kể cả pong, đều là dấu hiệu còn sống
+    socket.setNoDelay(true);
 
     socket.on('data', (chunk) => this._onData(chunk));
     socket.on('close', () => this._handleClose());
@@ -43,6 +47,7 @@ class WsClient extends EventEmitter {
 
   _onData(chunk) {
     if (this.closed) return;
+    this.lastSeen = Date.now();
     if (this.buffer.length + chunk.length > MAX_BUFFER_BYTES) {
       this._abortTooLarge();
       return;
@@ -104,6 +109,11 @@ class WsClient extends EventEmitter {
         continue; // pong
       }
 
+      if (opcode === 0x2 && fin) { // gói tiếng nói
+        this.emit('binary', payload);
+        continue;
+      }
+
       if (opcode === 0x1 || opcode === 0x0) {
         if (!fin) {
           this.fragmentBytes += payload.length;
@@ -128,6 +138,7 @@ class WsClient extends EventEmitter {
 
   _sendFrame(opcode, data) {
     if (this.closed || this.socket.destroyed) return;
+    if (this.socket.writableLength > MAX_BACKLOG_BYTES) return this.terminate();
     const payload = Buffer.isBuffer(data) ? data : Buffer.from(data, 'utf8');
     let header;
     if (payload.length < 126) {
@@ -150,16 +161,31 @@ class WsClient extends EventEmitter {
     this._sendFrame(0x1, JSON.stringify(obj));
   }
 
+  /** Gói tiếng nói: đến trễ thì thà bỏ còn hơn xếp hàng. */
+  sendBinary(buf) {
+    if (this.socket.writableLength > MAX_VOICE_BACKLOG) return;
+    this._sendFrame(0x2, buf);
+  }
+
   close() {
     if (this.closed) return;
-    this.closed = true;
     try {
       this._sendFrame(0x8, Buffer.alloc(0));
       this.socket.end();
     } catch {
       // ignore
     }
-    this.emit('close');
+    this._handleClose();
+  }
+
+  ping() {
+    this._sendFrame(0x9, Buffer.alloc(0));
+  }
+
+  /** Bỏ hẳn một kết nối không còn trả lời. */
+  terminate() {
+    this.socket.destroy();
+    this._handleClose();
   }
 }
 
@@ -184,4 +210,19 @@ export function attachWebSocket(server, onConnection) {
     const client = new WsClient(socket);
     onConnection(client, req);
   });
+}
+
+/**
+ * Nhịp tim: cứ 20 giây hỏi một lần, 50 giây không thấy trả lời thì coi như đã mất.
+ * Điện thoại tắt màn hình hay ra khỏi vùng phủ sóng thường không báo đóng, thiếu bước này bàn chơi tưởng người đó vẫn còn.
+ */
+export function keepAlive(clients, { everyMs = 20_000, deadMs = 50_000 } = {}) {
+  const timer = setInterval(() => {
+    for (const c of [...clients()]) {
+      if (Date.now() - c.lastSeen > deadMs) c.terminate();
+      else c.ping();
+    }
+  }, everyMs);
+  timer.unref();
+  return timer;
 }

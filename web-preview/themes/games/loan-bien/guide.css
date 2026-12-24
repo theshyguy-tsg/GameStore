@@ -49,11 +49,11 @@
   line-height: 1.16;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  background: linear-gradient(180deg, #fff8dc 0%, #f5cb66 45%, #c28021 82%, #8c4d0e 100%);
+  background: linear-gradient(180deg, var(--c-fff8dc, #fff8dc) 0%, var(--c-f5cb66, #f5cb66) 45%, var(--c-c28021, #c28021) 82%, var(--c-8c4d0e, #8c4d0e) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 1.5px 0 #240f03) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.8));
+  filter: drop-shadow(0 1.5px 0 var(--c-240f03, #240f03)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.8));
 }
 
 /* 2. COMPACT FRAMED HERO BANNER (REAL RIVETED BRASS-WOOD FRAME OVERLAY) */
@@ -62,7 +62,7 @@
   border-radius: 14px;
   overflow: hidden;
   padding: 22px 22px 20px;
-  background-color: #16100b;
+  background-color: var(--c-16100b, #16100b);
   background-size: cover;
   background-position: right center;
   border: 12px solid transparent;
@@ -77,7 +77,7 @@
   inset: 0;
   background:
     var(--lbg-hero-bg, none) right center / cover no-repeat,
-    linear-gradient(95deg, rgba(16, 10, 6, 0.9) 0%, rgba(18, 12, 7, 0.72) 58%, rgba(20, 14, 8, 0.42) 100%);
+    linear-gradient(95deg, rgba(var(--r-100a06, 16, 10, 6), 0.9) 0%, rgba(var(--r-120c07, 18, 12, 7), 0.72) 58%, rgba(var(--r-140e08, 20, 14, 8), 0.42) 100%);
   background-blend-mode: multiply;
   opacity: 0.92;
   pointer-events: none;
@@ -101,12 +101,12 @@
   background-image: url('/assets/platform/guides/guide_tab_plate.webp?v=20261224f');
   background-size: 100% 100%;
   background-repeat: no-repeat;
-  color: #ffe8b0;
+  color: var(--c-ffe8b0, #ffe8b0);
   font-family: 'Philosopher', 'Playfair Display', Georgia, serif;
   font-size: 13.5px;
   font-weight: 800;
   letter-spacing: 0.03em;
-  text-shadow: 0 1.5px 2px #140802;
+  text-shadow: 0 1.5px 2px var(--c-140802, #140802);
   cursor: pointer;
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
 }
@@ -116,11 +116,11 @@
   font-family: 'Be Vietnam Pro', system-ui, sans-serif;
   font-size: 14.5px;
   line-height: 1.55;
-  color: #f3e6cb;
+  color: var(--c-f3e6cb, #f3e6cb);
   text-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.88);
   font-weight: 500;
 }
-.lbg-hero-sub b { color: #ffe194; }
+.lbg-hero-sub b { color: var(--c-ffe194, #ffe194); }
 
 /* 3. SINGLE-ROW HORIZONTAL SWIPEABLE TAB BAR (CUSTOM PAINTED ICONS — ZERO OS EMOJI) */
 .lbg-tabs-wrap {
@@ -159,7 +159,7 @@
   background-image: url('/assets/platform/guides/guide_tab_plate.webp?v=20261224f');
   background-size: 100% 100%;
   background-repeat: no-repeat;
-  color: #f2e1bc;
+  color: var(--c-f2e1bc, #f2e1bc);
   font-family: 'Philosopher', 'Playfair Display', Georgia, serif;
   font-size: 14.5px;
   font-weight: 800;
@@ -175,15 +175,15 @@
   height: 24px;
   border-radius: 5px;
   object-fit: cover;
-  border: 1px solid rgba(235, 190, 96, 0.72);
-  background: #23170d;
+  border: 1px solid rgba(var(--r-ebbe60, 235, 190, 96), 0.72);
+  background: var(--c-23170d, #23170d);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
   flex-shrink: 0;
 }
 .lbg-tab:hover { transform: translateY(-2px); filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.65)) brightness(1.06); }
 .lbg-tab.active {
-  color: #fff8d6;
-  filter: drop-shadow(0 0 8px rgba(247, 204, 98, 0.65)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.7)) brightness(1.2) saturate(1.18);
+  color: var(--c-fff8d6, #fff8d6);
+  filter: drop-shadow(0 0 8px rgba(var(--r-f7cc62, 247, 204, 98), 0.65)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.7)) brightness(1.2) saturate(1.18);
   transform: translateY(-2px);
 }
 
@@ -199,10 +199,7 @@
   position: relative;
   display: block;
   width: 280px;
-  height: 373px;
   max-width: 100%;
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
   cursor: pointer;
   border: none;
   padding: 0;
@@ -212,82 +209,6 @@
   transition: transform 180ms ease;
 }
 .lbg-linen-role-card:hover { transform: translateY(-4px) scale(1.015); }
-.lbg-role-tag {
-  position: absolute;
-  top: 7.4%;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 2.5px 11px;
-  border-radius: 4px;
-  font-family: 'Philosopher', Georgia, serif;
-  font-size: 10.5px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #fff6de;
-  background: #6c2119;
-  border: 1px solid #d9a752;
-  white-space: nowrap;
-  z-index: 4;
-}
-.lbg-role-tag.law { background: #1c446c; }
-.lbg-role-tag.bandit { background: #7f1e1b; }
-.lbg-role-tag.drifter { background: #542f69; }
-.lbg-role-portrait {
-  position: absolute;
-  top: 14.5%;
-  left: 22%;
-  right: 22%;
-  height: 44%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border-radius: 36% 36% 4px 4px / 14% 14% 4px 4px;
-}
-.lbg-role-portrait img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-.lbg-role-ribbon {
-  position: absolute;
-  top: 63%;
-  left: 16%;
-  right: 16%;
-  height: 8.8%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  font-family: 'Philosopher', 'Playfair Display', Georgia, serif;
-  font-weight: 900;
-  font-size: 17px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #241206;
-  -webkit-text-stroke: 0.3px #1a0c03;
-  text-shadow: 0 1px 0 rgba(255, 250, 236, 0.9);
-  z-index: 4;
-}
-.lbg-role-desc-box {
-  position: absolute;
-  top: 75.8%;
-  left: 14.5%;
-  right: 14.5%;
-  bottom: 11.2%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 2px 6px;
-  color: #2b1608;
-  font-size: 12px;
-  line-height: 1.3;
-  font-weight: 700;
-  overflow: hidden;
-}
 
 /* 5. PHYSICAL COTTON-LINEN CAPTAIN CARDS (16 THUYỀN TRƯỞNG) */
 .lbg-captains-grid {
@@ -301,10 +222,7 @@
   position: relative;
   display: block;
   width: 280px;
-  height: 373px;
   max-width: 100%;
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
   cursor: pointer;
   border: none;
   padding: 0;
@@ -314,71 +232,6 @@
   transition: transform 180ms ease;
 }
 .lbg-linen-cap-card:hover { transform: translateY(-4px) scale(1.015); }
-.lbg-cap-hp-bar {
-  position: absolute;
-  top: 7.4%;
-  left: 50%;
-  transform: translateX(-50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding: 2.5px 10px;
-  border-radius: 999px;
-  background: rgba(34, 20, 10, 0.9);
-  border: 1px solid #cfa04c;
-  z-index: 4;
-}
-.lbg-cap-hp-bar img { width: 17px; height: 13px; object-fit: contain; }
-.lbg-cap-hp-bar b { font-size: 11.5px; color: #ffe49f; margin-left: 3px; }
-.lbg-cap-portrait {
-  position: absolute;
-  top: 15.5%;
-  left: 23%;
-  right: 23%;
-  height: 43%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-.lbg-cap-portrait img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.lbg-cap-ribbon {
-  position: absolute;
-  top: 61.4%;
-  left: 16%;
-  right: 16%;
-  height: 8.8%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  font-family: 'Philosopher', 'Playfair Display', Georgia, serif;
-  font-weight: 900;
-  font-size: 15.5px;
-  line-height: 1.05;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #241206;
-  -webkit-text-stroke: 0.3px #1a0c03;
-  text-shadow: 0 1px 0 rgba(255, 250, 236, 0.9);
-}
-.lbg-cap-ability {
-  position: absolute;
-  top: 74.8%;
-  left: 14%;
-  right: 14%;
-  bottom: 10.6%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 2px 6px;
-  color: #261408;
-  font-size: 12.2px;
-  line-height: 1.3;
-  font-weight: 700;
-  overflow: hidden;
-}
 
 /* 6. PLAYING CARD GALLERY (80 LÁ — WEATHERED WOOD TYPOGRAPHY + HIGH CONTRAST) */
 .lbg-filter-row {
@@ -404,19 +257,19 @@
   background-image: url('/assets/platform/guides/guide_tab_plate.webp?v=20261224f');
   background-size: 100% 100%;
   background-repeat: no-repeat;
-  color: #f0dfc0;
+  color: var(--c-f0dfc0, #f0dfc0);
   font-family: 'Philosopher', 'Playfair Display', Georgia, serif;
   font-size: 13.5px;
   font-weight: 800;
   letter-spacing: 0.04em;
   white-space: nowrap;
-  text-shadow: 0 1px 2px #140802;
+  text-shadow: 0 1px 2px var(--c-140802, #140802);
   cursor: pointer;
   filter: brightness(0.84);
 }
 .lbg-filter-chip.active {
-  color: #fff8d4;
-  filter: drop-shadow(0 0 6px rgba(246, 200, 92, 0.65)) brightness(1.22);
+  color: var(--c-fff8d4, #fff8d4);
+  filter: drop-shadow(0 0 6px rgba(var(--r-f6c85c, 246, 200, 92), 0.65)) brightness(1.22);
 }
 
 .lbg-cards-grid {
@@ -430,7 +283,7 @@
   gap: 16px;
   padding: 20px 20px;
   border-radius: 12px;
-  background-color: #21160e;
+  background-color: var(--c-21160e, #21160e);
   background-image: url('/assets/platform/guides/guide_panel_wood_frame.webp?v=20261224f');
   background-size: 100% 100%;
   background-repeat: no-repeat;
@@ -444,59 +297,10 @@
 .lbg-card-row:hover { transform: translateY(-2px); filter: brightness(1.07); }
 
 .lbg-phys-card {
-  position: relative;
   width: 126px;
-  height: 168px;
   flex-shrink: 0;
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
   filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.68));
 }
-.lbg-phys-rs {
-  position: absolute;
-  top: 9%;
-  left: 11.8%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  line-height: 0.92;
-  font-family: 'Playfair Display', Georgia, serif;
-  font-weight: 900;
-  font-size: 13px;
-  color: #1f1208;
-  mix-blend-mode: multiply;
-}
-.lbg-phys-rs.red { color: #9e1b18; }
-.lbg-phys-rs small { font-size: 11px; }
-.lbg-phys-art {
-  position: absolute;
-  top: 18.2%;
-  left: 24%;
-  right: 24%;
-  bottom: 27.4%;
-  overflow: hidden;
-  mix-blend-mode: multiply;
-}
-.lbg-phys-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.lbg-phys-title {
-  position: absolute;
-  top: 76.8%;
-  left: 17%;
-  right: 17%;
-  height: 9%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  font-family: 'Playfair Display', Georgia, serif;
-  font-weight: 900;
-  font-size: 8.5px;
-  line-height: 1.02;
-  text-transform: uppercase;
-  color: #241307;
-  -webkit-text-stroke: 0.2px #1b0d04;
-}
-.lbg-phys-card.grp-lenh .lbg-phys-title { top: 74.6%; height: 9.8%; }
 
 .lbg-card-info {
   flex: 1;
@@ -517,11 +321,11 @@
   font-weight: 900;
   letter-spacing: 0.02em;
   line-height: 1.15;
-  background: linear-gradient(180deg, #fff8dc 0%, #f4cc6a 52%, #c98a2c 100%);
+  background: linear-gradient(180deg, var(--c-fff8dc, #fff8dc) 0%, var(--c-f4cc6a, #f4cc6a) 52%, var(--c-c98a2c, #c98a2c) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 1.5px 0 #1f0d03) drop-shadow(0 2px 5px rgba(0, 0, 0, 0.72));
+  filter: drop-shadow(0 1.5px 0 var(--c-1f0d03, #1f0d03)) drop-shadow(0 2px 5px rgba(0, 0, 0, 0.72));
 }
 /* Forged Antique Brass Quantity Seal (×25, ×12, ×6) */
 .lbg-qty-pill {
@@ -531,10 +335,10 @@
   min-width: 44px;
   padding: 3px 10px;
   border-radius: 6px;
-  background: linear-gradient(180deg, #523415 0%, #2a1808 100%);
-  border: 1.5px solid #dfb156;
-  box-shadow: inset 0 1px 0 rgba(255, 240, 190, 0.4), 0 3px 6px rgba(0, 0, 0, 0.55);
-  color: #ffeaad;
+  background: linear-gradient(180deg, var(--c-523415, #523415) 0%, var(--c-2a1808, #2a1808) 100%);
+  border: 1.5px solid var(--c-dfb156, #dfb156);
+  box-shadow: inset 0 1px 0 rgba(var(--r-fff0be, 255, 240, 190), 0.4), 0 3px 6px rgba(0, 0, 0, 0.55);
+  color: var(--c-ffeaad, #ffeaad);
   font-family: 'Philosopher', Georgia, serif;
   font-size: 14px;
   font-weight: 900;
@@ -551,21 +355,21 @@
   font-weight: 900;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #fff6e2;
-  background: linear-gradient(180deg, #a63226 0%, #731d15 100%);
-  border: 1px solid rgba(255, 206, 152, 0.5);
+  color: var(--c-fff6e2, #fff6e2);
+  background: linear-gradient(180deg, var(--c-a63226, #a63226) 0%, var(--c-731d15, #731d15) 100%);
+  border: 1px solid rgba(var(--r-ffce98, 255, 206, 152), 0.5);
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
 }
-.lbg-grp-tag.phao { background: linear-gradient(180deg, #285d8f 0%, #173859 100%); }
-.lbg-grp-tag.trang_bi { background: linear-gradient(180deg, #ad751e 0%, #754b0e 100%); }
-.lbg-grp-tag.muu { background: linear-gradient(180deg, #2b7363 0%, #18473d 100%); }
+.lbg-grp-tag.phao { background: linear-gradient(180deg, var(--c-285d8f, #285d8f) 0%, var(--c-173859, #173859) 100%); }
+.lbg-grp-tag.trang_bi { background: linear-gradient(180deg, var(--c-ad751e, #ad751e) 0%, var(--c-754b0e, #754b0e) 100%); }
+.lbg-grp-tag.muu { background: linear-gradient(180deg, var(--c-2b7363, #2b7363) 0%, var(--c-18473d, #18473d) 100%); }
 /* High-Contrast Sub-Category Pill (FIXES dark-brown-on-dark-wood invisibility!) */
 .lbg-cat-pill {
   padding: 2.5px 9px;
   border-radius: 4px;
-  background: rgba(247, 232, 196, 0.14);
-  border: 1px solid rgba(235, 192, 108, 0.5);
-  color: #ffe8b4;
+  background: rgba(var(--r-f7e8c4, 247, 232, 196), 0.14);
+  border: 1px solid rgba(var(--r-ebc06c, 235, 192, 108), 0.5);
+  color: var(--c-ffe8b4, #ffe8b4);
   font-family: 'Philosopher', Georgia, serif;
   font-size: 11.5px;
   font-weight: 800;
@@ -576,13 +380,13 @@
   margin: 0;
   font-size: 14.5px;
   line-height: 1.5;
-  color: #f4ead4;
+  color: var(--c-f4ead4, #f4ead4);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.72);
 }
 .lbg-zoom-hint {
   font-family: 'Philosopher', Georgia, serif;
   font-size: 12.5px;
-  color: #f0ca78;
+  color: var(--c-f0ca78, #f0ca78);
   font-weight: 800;
   letter-spacing: 0.03em;
 }
@@ -596,7 +400,7 @@
 .lbg-step-card {
   padding: 22px 22px 20px;
   border-radius: 12px;
-  background-color: #21160e;
+  background-color: var(--c-21160e, #21160e);
   background-image: url('/assets/platform/guides/guide_panel_wood_frame.webp?v=20261224f');
   background-size: 100% 100%;
   background-repeat: no-repeat;
@@ -615,31 +419,31 @@
   font-family: 'Philosopher', Georgia, serif;
   font-size: 22px;
   font-weight: 900;
-  color: #211004;
-  background: linear-gradient(180deg, #f8d57b 0%, #c68422 100%);
-  border: 1.5px solid #fff0bd;
+  color: var(--c-211004, #211004);
+  background: linear-gradient(180deg, var(--c-f8d57b, #f8d57b) 0%, var(--c-c68422, #c68422) 100%);
+  border: 1.5px solid var(--c-fff0bd, #fff0bd);
   flex-shrink: 0;
 }
 .lbg-step-head b {
   font-family: 'Philosopher', 'Playfair Display', Georgia, serif;
   font-size: 19px;
-  color: #ffe7a8;
+  color: var(--c-ffe7a8, #ffe7a8);
   display: block;
 }
-.lbg-step-head small { font-size: 12px; color: #e2bd78; font-weight: 800; letter-spacing: 0.05em; }
-.lbg-step-card p { margin: 0; font-size: 15px; line-height: 1.58; color: #f4ead6; }
+.lbg-step-head small { font-size: 12px; color: var(--c-e2bd78, #e2bd78); font-weight: 800; letter-spacing: 0.05em; }
+.lbg-step-card p { margin: 0; font-size: 15px; line-height: 1.58; color: var(--c-f4ead6, #f4ead6); }
 
 /* Aged Sea-Chart Parchment Table (generous inset so text NEVER touches corner compasses!) */
 .lbg-table-panel {
   padding: 36px 34px 34px;
   border-radius: 12px;
-  background-color: #efe2c4;
+  background-color: var(--c-efe2c4, #efe2c4);
   background-image: url('/assets/platform/guides/guide_panel_parchment.webp?v=20261224f');
   background-size: 100% 100%;
   background-repeat: no-repeat;
   border: none;
   box-shadow: 0 16px 34px rgba(0, 0, 0, 0.58);
-  color: #261408;
+  color: var(--c-261408, #261408);
   display: grid;
   gap: 10px;
 }
@@ -648,17 +452,17 @@
   font-family: 'Philosopher', 'Playfair Display', Georgia, serif;
   font-size: clamp(18px, 3.5vw, 23px);
   font-weight: 900;
-  color: #3d1806;
+  color: var(--c-3d1806, #3d1806);
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  text-shadow: 0 1px 0 rgba(255, 250, 236, 0.85);
+  text-shadow: 0 1px 0 rgba(var(--r-fffaec, 255, 250, 236), 0.85);
 }
 .lbg-parch-row {
   display: grid;
   grid-template-columns: 165px 1fr;
   gap: 10px;
   padding: 10px 0;
-  border-top: 1px solid rgba(112, 74, 28, 0.28);
+  border-top: 1px solid rgba(var(--r-704a1c, 112, 74, 28), 0.28);
   font-size: 15px;
   line-height: 1.5;
   font-weight: 600;
@@ -666,7 +470,7 @@
 .lbg-parch-row b {
   font-family: 'Philosopher', Georgia, serif;
   font-size: 16px;
-  color: #7c1f14;
+  color: var(--c-7c1f14, #7c1f14);
   font-weight: 900;
 }
 
@@ -675,7 +479,7 @@
   padding: 20px 22px !important;
   border: none !important;
   border-radius: 12px !important;
-  background-color: #21160e !important;
+  background-color: var(--c-21160e, #21160e) !important;
   background-image: url('/assets/platform/guides/guide_panel_wood_frame.webp?v=20261224f') !important;
   background-size: 100% 100% !important;
   background-repeat: no-repeat !important;
@@ -685,29 +489,29 @@
 .lbg-shell .guide-exp-card b {
   font-family: 'Philosopher', 'Playfair Display', Georgia, serif !important;
   font-size: 18.5px !important;
-  color: #ffe8aa !important;
-  text-shadow: 0 1.5px 2px #140802;
+  color: var(--c-ffe8aa, #ffe8aa) !important;
+  text-shadow: 0 1.5px 2px var(--c-140802, #140802);
 }
 .lbg-shell .guide-rule-card p,
 .lbg-shell .guide-rule-card .gr-split div,
 .lbg-shell .guide-exp-card p {
   font-size: 14.8px !important;
   line-height: 1.55 !important;
-  color: #f3e8d2 !important;
+  color: var(--c-f3e8d2, #f3e8d2) !important;
 }
 .lbg-shell .guide-exp-card .gci-cnt,
 .lbg-shell .gex-back-btn {
   padding: 5px 12px !important;
   border-radius: 6px !important;
-  background: linear-gradient(180deg, #5c3a16 0%, #2d1908 100%) !important;
-  border: 1.5px solid #e0b358 !important;
-  color: #ffeaad !important;
+  background: linear-gradient(180deg, var(--c-5c3a16, #5c3a16) 0%, var(--c-2d1908, #2d1908) 100%) !important;
+  border: 1.5px solid var(--c-e0b358, #e0b358) !important;
+  color: var(--c-ffeaad, #ffeaad) !important;
   font-family: 'Philosopher', Georgia, serif !important;
   font-size: 13px !important;
   font-weight: 900 !important;
 }
 .lbg-shell .guide-exp-card .gci-cat {
-  color: #e6c688 !important;
+  color: var(--c-e6c688, #e6c688) !important;
   font-family: 'Philosopher', Georgia, serif !important;
   font-size: 12.5px !important;
   font-weight: 800 !important;
@@ -718,7 +522,7 @@
   width: min(460px, 94vw);
   padding: 22px;
   border-radius: 16px;
-  background-color: #1c130c;
+  background-color: var(--c-1c130c, #1c130c);
   background-image: url('/assets/platform/guides/guide_panel_wood_frame.webp?v=20261224f');
   background-size: 100% 100%;
   background-repeat: no-repeat;
@@ -740,14 +544,12 @@
   max-width: none;
   cursor: default;
 }
-.lbg-zoom-card-wrap .lbg-phys-rs { font-size: 22px; }
-.lbg-zoom-card-wrap .lbg-phys-rs small { font-size: 18px; }
-.lbg-zoom-card-wrap .lbg-phys-title { font-size: 16px; }
+
 .lbg-zoom-desc {
   margin: 0;
   font-size: 15px;
   line-height: 1.58;
-  color: #f4e8ce;
+  color: var(--c-f4e8ce, #f4e8ce);
   max-width: 400px;
 }
 
@@ -783,7 +585,7 @@
   .lbg-section-title { font-size: 16px; text-align: center; }
   .lbg-cards-grid { grid-template-columns: 1fr; }
   .lbg-card-row { padding: 14px 12px; gap: 12px; }
-  .lbg-phys-card { width: 108px; height: 144px; }
+  .lbg-phys-card { width: 108px; }
   .lbg-table-panel { padding: 32px 22px 28px; }
   .lbg-parch-row { grid-template-columns: 1fr; gap: 3px; }
   .lbg-roles-grid, .lbg-captains-grid {
@@ -792,10 +594,6 @@
   }
   .lbg-linen-role-card, .lbg-linen-cap-card {
     width: min(296px, 84vw);
-    height: calc(min(296px, 84vw) * 4 / 3);
   }
-  .lbg-role-ribbon { font-size: 16.5px; }
-  .lbg-role-desc-box { font-size: 12px; line-height: 1.28; }
-  .lbg-cap-ribbon { font-size: 15.5px; }
-  .lbg-cap-ability { font-size: 12.2px; line-height: 1.28; }
+
 }

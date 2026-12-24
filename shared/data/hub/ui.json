@@ -1,0 +1,22 @@
+{
+  "titleStyle": "gold",
+  "frame": "cabinet",
+  "mainFrame": "cabinet",
+  "beam": "wood",
+  "head": "none",
+  "btnMain": "gold",
+  "btn": "wood",
+  "ground": "#0a111b",
+  "panel": "#141f2d",
+  "raise": "#2c221a",
+  "line": "#4a3b26",
+  "ink": "#f4ecdc",
+  "muted": "#b9ae9a",
+  "title": "#f6dfa6",
+  "accent": "#f3c86b",
+  "accentInk": "#241404",
+  "good": "#34d399",
+  "danger": "#ef6b6f",
+  "radius": 10,
+  "textSize": 15
+}

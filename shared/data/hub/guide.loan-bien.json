@@ -1,0 +1,86 @@
+{
+  "title": "Cẩm nang Loạn Biển",
+  "summary": "Mỗi người giữ một vai bí mật trên biển. Chỉ Đô Đốc lộ mặt, còn lại phải nhìn cách người khác bắn để đoán ai là bạn.",
+  "players": "4 đến 8 người",
+  "minutes": "20 đến 40 phút",
+  "chapters": [
+    {
+      "id": "vai",
+      "title": "Vai và phe",
+      "lead": "Đầu trận mỗi người nhận một vai và một thuyền trưởng. {role:marshal} lật vai ngay, có thêm 1 máu và đi trước. Vai của người khác chỉ lộ khi tàu của họ chìm.",
+      "blocks": [
+        { "type": "roles", "title": "Bốn vai trên biển" },
+        {
+          "type": "facts",
+          "title": "Khi một tàu chìm",
+          "items": [
+            { "title": "Hạ {role:bandit}", "text": "Ai bắn chìm {role:bandit} cũng được rút ngay 3 lá, kể cả đồng bọn.", "card": "" },
+            { "title": "{role:marshal} bắn nhầm {role:deputy}", "text": "{role:marshal} phải bỏ hết bài trên tay và mọi trang bị trước mặt.", "card": "" },
+            { "title": "{role:drifter} thắng một mình", "text": "Phải là người sống cuối cùng. Nếu {role:marshal} chìm khi còn tàu khác, phe {role:bandit} thắng.", "card": "" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "luot",
+      "title": "Một lượt đi",
+      "lead": "Mỗi lượt có ba bước, sau đó chuyển sang người ngồi bên trái.",
+      "blocks": [
+        {
+          "type": "steps",
+          "title": "",
+          "items": [
+            { "title": "Rút 2 lá", "text": "Nếu trước mặt có {card:powder_keg} hoặc {card:stockade} thì phải lật bài kiểm tra trước khi rút.", "card": "" },
+            { "title": "Đánh bài", "text": "Đánh bao nhiêu lá cũng được, nhưng chỉ một lá {card:quickdraw} mỗi lượt. {card:twin_iron} và {captain:base_wild_willy} bỏ giới hạn này.", "card": "" },
+            { "title": "Bỏ bài thừa", "text": "Cuối lượt, số lá trên tay không được nhiều hơn số máu đang còn.", "card": "" }
+          ]
+        },
+        {
+          "type": "facts",
+          "title": "Khi bị bắn",
+          "items": [
+            { "title": "Bẻ lái để né", "text": "Đánh {card:dodge} để né một phát {card:quickdraw}. Không né thì mất 1 máu.", "card": "dodge" },
+            { "title": "Hồi máu", "text": "{card:whiskey} hồi 1 máu trong lượt của bạn, hoặc cứu bạn ngay khi máu về 0. Khi chỉ còn 2 tàu, lá này mất tác dụng.", "card": "whiskey" },
+            { "title": "Trang bị trước mặt", "text": "Mỗi tàu chỉ có một khẩu pháo. Lắp khẩu mới thì bỏ khẩu cũ. Các trang bị khác không được trùng tên.", "card": "long_repeater" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tam-ban",
+      "title": "Tầm bắn",
+      "lead": "Khoảng cách là số ghế ngắn nhất giữa hai tàu còn sống. Bạn chỉ bắn được tàu nằm trong tầm pháo.",
+      "blocks": [
+        { "type": "range", "title": "Thử trên bàn 7 người" },
+        {
+          "type": "facts",
+          "title": "Đổi khoảng cách",
+          "items": [
+            { "title": "Nhìn gần hơn", "text": "{card:brass_spyglass} trước mặt bạn làm mọi tàu gần bạn thêm 1.", "card": "brass_spyglass" },
+            { "title": "Lùi xa hơn", "text": "{card:saddle_horse} trước mặt bạn làm người khác thấy bạn xa thêm 1.", "card": "saddle_horse" },
+            { "title": "Tàu chìm làm bàn hẹp lại", "text": "Tàu đã chìm không được tính ghế, nên người ngồi xa sẽ gần dần về cuối trận.", "card": "" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lat-bai",
+      "title": "Lật bài kiểm tra",
+      "lead": "Một số lá bắt bạn lật lá trên cùng của chồng bài. Chất và số của lá đó quyết định kết quả.",
+      "blocks": [
+        {
+          "type": "facts",
+          "title": "",
+          "items": [
+            { "title": "{card:iron_plate}", "text": "Khi bị bắn, lật một lá. Ra Cơ ♥ là né được mà không tốn bài. Không ra thì vẫn được đánh {card:dodge}.", "card": "iron_plate" },
+            { "title": "{card:stockade}", "text": "Đầu lượt lật một lá. Ra Cơ ♥ thì thoát, không ra thì mất lượt. Không đặt được lên {role:marshal}.", "card": "stockade" },
+            { "title": "{card:powder_keg}", "text": "Đầu lượt lật một lá. Ra Bích ♠ từ 2 đến 9 thì nổ, mất 3 máu. Không nổ thì chuyển sang người kế tiếp.", "card": "powder_keg" }
+          ]
+        }
+      ]
+    },
+    { "id": "la-bai", "title": "Lá bài", "lead": "Chạm vào lá để xem to và đọc cách dùng.", "blocks": [{ "type": "cards", "title": "" }] },
+    { "id": "thuyen-truong", "title": "Thuyền trưởng", "lead": "Mỗi thuyền trưởng có một kỹ năng riêng và 3 hoặc 4 máu.", "blocks": [{ "type": "captains", "title": "" }] },
+    { "id": "mo-rong", "title": "Bản mở rộng", "lead": "Chủ bàn chọn bản mở rộng khi tạo bàn. Có thể bật nhiều bản cùng lúc.", "blocks": [{ "type": "expansions", "title": "" }] }
+  ]
+}

@@ -4,7 +4,7 @@
   "name": "Bắn Tàu",
   "category": "classic",
   "categoryVi": "Cổ điển",
-  "tagline": "Đặt hạm đội, đoán tọa độ 1v1",
+  "tagline": "Đặt hạm đội, đoán tọa độ một đấu một.",
   "branch": "game/ban-tau",
   "minPlayers": 2,
   "maxPlayers": 2,

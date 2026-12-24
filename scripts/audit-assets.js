@@ -4,7 +4,7 @@
  *
  * 1. Scans web-preview/assets/ (excluding uploads/) and generates web-preview/assets/manifest.json
  * 2. Checks naming rules (snake_case, no spaces/accents) & size budget (> 250 KB warning)
- * 3. Scans web-preview/{index.html,styles.css,app.js,assets-registry.js} & studio/public/app.js
+ * 3. Scans web-preview/{index.html,styles.css,app.js,themes/} & studio/public/
  *    for broken /assets/... paths (404 check) and legacy paths (/assets/{ui,brand,icons,characters,cards,effects}/).
  */
 
@@ -78,14 +78,14 @@ const manifest = {
 
 fs.writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
 
-function collectCss(dir) {
+function collectFiles(dir, pattern) {
   const out = [];
   if (!fs.existsSync(dir)) return out;
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (entry.name.startsWith('_')) continue;
     const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) out.push(...collectCss(full));
-    else if (entry.name.endsWith('.css')) out.push(full);
+    if (entry.isDirectory()) out.push(...collectFiles(full, pattern));
+    else if (pattern.test(entry.name)) out.push(full);
   }
   return out;
 }
@@ -94,9 +94,9 @@ function collectCss(dir) {
 const codeFiles = [
   path.join(ROOT, 'web-preview', 'index.html'),
   path.join(ROOT, 'web-preview', 'styles.css'),
-  ...collectCss(path.join(ROOT, 'web-preview', 'themes')),
+  ...collectFiles(path.join(ROOT, 'web-preview', 'themes'), /\.css$/),
   path.join(ROOT, 'web-preview', 'app.js'),
-  path.join(ROOT, 'studio', 'public', 'app.js'),
+  ...collectFiles(path.join(ROOT, 'studio', 'public'), /\.(?:css|js|html)$/),
 ];
 
 const brokenRefs = [];
@@ -121,6 +121,23 @@ for (const cf of codeFiles) {
   }
 }
 
+// Âm thanh: file được dùng trong sounds.json phải có thật, đúng tên và đủ nhẹ
+const MAX_SOUND_KB = 600;
+const badSounds = [];
+for (const game of fs.readdirSync(path.join(ROOT, 'web-preview', 'games'))) {
+  const audioDir = path.join(ASSETS_ROOT, 'games', game, 'audio');
+  const onDisk = fs.existsSync(audioDir) ? fs.readdirSync(audioDir).filter((f) => !f.startsWith('.')) : [];
+  for (const f of onDisk) {
+    if (!/^[a-z0-9_]+\.(?:mp3|m4a|wav)$/.test(f)) badSounds.push(`${game}/${f}: tên hoặc định dạng không hợp lệ`);
+    if (fs.statSync(path.join(audioDir, f)).size > MAX_SOUND_KB * 1024) badSounds.push(`${game}/${f}: nặng hơn ${MAX_SOUND_KB} KB`);
+  }
+  const list = path.join(ROOT, 'web-preview', 'games', game, 'design', 'sounds.json');
+  if (!fs.existsSync(list)) continue;
+  for (const [key, entry] of Object.entries(JSON.parse(fs.readFileSync(list, 'utf8')).sounds)) {
+    if (entry.source === 'file' && !onDisk.includes(entry.file)) badSounds.push(`${game}: tiếng "${key}" trỏ tới file không có: ${entry.file}`);
+  }
+}
+
 console.log(`=== Tụ Bàn Asset Audit ===`);
 console.log(`Manifest updated: web-preview/assets/manifest.json (${files.length} files, ${manifest.totalKB} KB)`);
 console.log(`Oversized (> ${MAX_RECOMMENDED_KB} KB non-GIF): ${oversized.length}`);
@@ -131,7 +148,9 @@ console.log(`Legacy path refs: ${legacyRefs.length}`);
 for (const l of legacyRefs) console.log(`  [ERR] ${l}`);
 console.log(`Broken static refs (404): ${brokenRefs.length}`);
 for (const b of brokenRefs) console.log(`  [ERR] ${b}`);
+console.log(`Sound problems: ${badSounds.length}`);
+for (const b of badSounds) console.log(`  [ERR] ${b}`);
 
-if (legacyRefs.length > 0 || brokenRefs.length > 0) {
+if (legacyRefs.length > 0 || brokenRefs.length > 0 || badSounds.length > 0) {
   process.exit(1);
 }

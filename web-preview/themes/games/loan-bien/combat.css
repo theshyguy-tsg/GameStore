@@ -1,0 +1,76 @@
+/* ==========================================================================
+ * Loạn Biển — Hiệu ứng giao chiến. Kịch bản: games/loan-bien/combatFx.js · Khung vẽ: games/loan-bien/fx/fx-stage.js
+ * ========================================================================== */
+.lb-fx-stage { position: fixed; inset: 0; z-index: 140; width: 100%; height: 100%; pointer-events: none; }
+
+/* Lá bài đang bay */
+.lb-fly-card { position: fixed; z-index: 138; perspective: 900px; pointer-events: none; will-change: transform; }
+.fly-body { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+.fly-face, .fly-back { position: absolute; inset: 0; border-radius: 6px; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 14px 24px rgb(0 0 0 / 0.55); }
+.fly-face + .fly-back { transform: rotateY(180deg); }
+
+/* Ghế lúc trúng đòn, né, hồi máu */
+.cap-seat.is-hit .cap-plate { border-color: var(--c-ff4a3d, #ff4a3d); box-shadow: 0 0 0 3px rgba(var(--r-ff4a3d, 255, 74, 61), 0.6), 0 0 30px rgba(var(--r-ff4a3d, 255, 74, 61), 0.6); }
+.cap-seat.is-hit .cap-art::after { content: ''; position: absolute; inset: 0; background: var(--c-ff3a26, #ff3a26); mix-blend-mode: hard-light; animation: fx-flash 520ms ease-out forwards; }
+.cap-seat.is-dodge-flash .cap-plate { border-color: var(--c-8bdcff, #8bdcff); box-shadow: 0 0 0 3px rgba(var(--r-6ecdf5, 110, 205, 245), 0.5), 0 0 28px rgba(var(--r-5ac3f0, 90, 195, 240), 0.6); }
+.cap-seat.is-healed .cap-plate { border-color: var(--c-6ff0b4, #6ff0b4); box-shadow: 0 0 0 3px rgba(var(--r-50e6a5, 80, 230, 165), 0.5), 0 0 28px rgba(var(--r-3cdc96, 60, 220, 150), 0.55); }
+@keyframes fx-flash { from { opacity: 0.85; } to { opacity: 0; } }
+
+/* Chữ nổi trên ghế */
+.lb-float-pop { position: fixed; z-index: 142; color: #fff; font: 700 24px/1.2 var(--font-body); white-space: nowrap; pointer-events: none; -webkit-text-stroke: 5px var(--rim, var(--c-1a0d06, #1a0d06)); paint-order: stroke fill; filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.55)); }
+.lb-float-pop.is-dmg { font: 800 54px/1 var(--font-heading); }
+.lb-float-pop.is-heal { --rim: var(--c-06402a, #06402a); color: var(--c-c6ffe3, #c6ffe3); font: 700 40px/1 var(--font-ui); -webkit-text-stroke-width: 7px; }
+.lb-float-pop.is-dodge { --rim: var(--c-0b3b54, #0b3b54); color: var(--c-e2f7ff, #e2f7ff); }
+.lb-float-pop.is-jail { --rim: var(--c-3a0f0a, #3a0f0a); color: var(--c-ffc9a8, #ffc9a8); }
+.lb-float-pop.is-taunt { font: 800 46px/1.15 var(--font-heading); }
+/* Chữ chất lỏng: "Lêu lêu!" bằng nước, số máu mất cùng kiểu nhưng đỏ. Giọt văng do fx-props.js textDrops vẽ */
+.lb-float-pop.is-liquid { display: flex; align-items: baseline; -webkit-text-stroke: 0; color: transparent; }
+.is-liquid i { position: relative; display: block; padding: 0.12em 0.02em 0.14em; font-style: normal; color: var(--rim); -webkit-text-stroke: var(--edge, 8px) var(--rim); paint-order: stroke fill; animation: lb-bob 620ms calc(var(--i) * 55ms) cubic-bezier(0.3, 0, 0.4, 1) 2 alternate both; }
+.is-liquid i::before, .is-liquid i::after { content: attr(data-t); position: absolute; inset: 0; padding: inherit; color: transparent; -webkit-text-stroke: 0; -webkit-background-clip: text; background-clip: text; }
+.is-liquid i::before { background-image: linear-gradient(180deg, var(--l1) 24%, var(--l2) 44%, var(--l3) 60%, var(--l4) 84%); }
+.is-liquid i::after { background-image: radial-gradient(ellipse 60% 26% at 42% 34%, #fff 30%, transparent 72%); opacity: 0.75; }
+.is-liquid i.sp { width: 0.28em; padding: 0; animation: none; } .is-liquid i.sp::before, .is-liquid i.sp::after { content: none; }
+.lb-float-pop.is-taunt { --rim: #0a4468; --l1: #f1feff; --l2: #a5e9fb; --l3: #45bdec; --l4: #1478b4; }
+.lb-float-pop.is-dmg { --rim: #42060a; --edge: 9px; --l1: #ffe9df; --l2: #ff8d78; --l3: #dd2a2e; --l4: #95101a; }
+.lb-float-pop.is-heal { --rim: #063d2a; --edge: 9px; --l1: #ffffff; --l2: #dcfff0; --l3: #7df3c0; --l4: #1fb27a; }
+.lb-float-pop.is-dodge { --rim: #0f2a3c; --edge: 7px; --l1: #ffffff; --l2: #cfe3ee; --l3: #86a9bd; --l4: #dbeaf2; }
+.lb-float-pop.is-jail { --rim: #2c0d06; --edge: 7px; --l1: #fff1d6; --l2: #ffc27a; --l3: #d9702c; --l4: #8a3110; }
+@keyframes lb-bob { from { transform: translateY(5%) rotate(-3deg) scale(1.03, 0.95); } to { transform: translateY(-9%) rotate(3deg) scale(0.97, 1.06); } }
+@media (prefers-reduced-motion: reduce) { .is-liquid i { animation: none; } }
+.lb-hurt-edge { position: fixed; inset: 0; z-index: 139; pointer-events: none; border: 0 solid transparent; border-image: var(--img-lb-hurt-edge) 170 / min(30vmin, 250px) stretch; } /* máu loang và tia văng ở bốn mép, vẽ bằng tools/fx/sheets.py hurt */
+
+/* Kỹ năng thuyền trưởng kích hoạt */
+.lb-skill-trigger-toast { position: fixed; z-index: 143; display: grid; justify-items: center; max-width: 230px; box-sizing: border-box; padding: 6px 14px 8px; border-radius: 8px; background: linear-gradient(var(--c-3a2412, #3a2412), var(--c-1a0f07, #1a0f07)); box-shadow: inset 0 0 0 2px var(--tone, var(--c-f3c86b, #f3c86b)), 0 10px 24px rgb(0 0 0 / 0.7); color: var(--c-f6e7c1, #f6e7c1); text-align: center; text-wrap: balance; pointer-events: none; opacity: 0; transform: translate(-50%, 6px) scale(0.86); transition: transform 260ms cubic-bezier(0.22, 1.35, 0.36, 1), opacity 260ms ease; }
+.lb-skill-trigger-toast { transform: translate(-50%, -86%) scale(0.86); } .lb-skill-trigger-toast.is-below { transform: translate(-50%, -14%) scale(0.86); }
+.lb-skill-trigger-toast.is-shown { opacity: 1; transform: translate(-50%, -100%); } .lb-skill-trigger-toast.is-shown.is-below { transform: translate(-50%, 0); }
+.lb-skill-trigger-toast b { font: 700 16px/1.35 var(--font-heading); color: var(--c-ffe6ac, #ffe6ac); }
+.lb-skill-trigger-toast span { font: 500 13px/1.4 var(--font-body); }
+.lb-skill-trigger-toast.is-heal { --tone: var(--c-34d399, #34d399); }
+.lb-skill-trigger-toast.is-steal { --tone: #b98ae6; }
+
+@media (max-width: 680px) {
+  .lb-float-pop { font-size: 19px; }
+  .lb-float-pop.is-dmg { font-size: 38px; } .lb-float-pop.is-taunt { font-size: 30px; } .lb-float-pop.is-heal { font-size: 33px; }
+}
+
+/* Xin quẻ: lá bay từ chồng rút tới cạnh tàu rồi lật ngửa (games/loan-bien/luck.js) */
+.luck { position: fixed; inset: 0; z-index: 141; pointer-events: none; }
+.lk-card { position: absolute; left: 0; top: 0; width: var(--w); aspect-ratio: 3 / 4; perspective: 800px; filter: drop-shadow(0 16px 20px rgb(0 0 0 / 0.65)); will-change: transform; }
+.lk-turn { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+.is-good .lk-card:not(.is-spare) .fly-face { box-shadow: 0 0 0 3px #5ff0b4, 0 0 26px rgb(52 211 153 / 0.85); } .is-bad .lk-card:not(.is-spare) .fly-face { box-shadow: 0 0 0 3px #ff6a55, 0 0 26px rgb(229 64 74 / 0.85); }
+.lk-card.is-spare .fly-face { filter: grayscale(0.8) brightness(0.7); }
+.lk-tag { position: absolute; display: grid; justify-items: center; transform: translateX(-50%); }
+.lk-tag > span { grid-area: 1 / 1; display: flex; align-items: center; gap: 8px; padding: 6px 18px 8px; border: 0 solid transparent; border-image: var(--mat-plate); color: #ffe3a1; font: 700 16px/1.3 var(--font-body); white-space: nowrap; filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.6)); }
+.lk-got em { color: #f4ead0; font: 700 24px/1.1 var(--font-ui); font-style: normal; } .lk-got em.is-red { color: #ff8576; } .lk-got small { font: 500 13px/1.3 var(--font-body); color: #d9ccad; }
+@media (max-width: 680px), (max-height: 500px) { .lk-tag > span { padding: 4px 13px 6px; font-size: 13.5px; } .lk-got em { font-size: 19px; } }
+
+/* Mời rút: chồng bài, hình lá trước tàu và nút cùng sáng một nhịp */
+.pile.is-call .pile-block { animation: call-lift 1.1s ease-in-out infinite alternate; }
+@keyframes call-lift { from { transform: translateY(8px) rotateX(36deg) rotateZ(var(--rz)); } to { transform: translateY(-3px) rotateX(27deg) rotateZ(var(--rz)); } }
+.pile.is-call .pile-top { animation: call-glow 1.1s ease-in-out infinite alternate; }
+@keyframes call-glow { from { box-shadow: 0 0 0 2px #ffd87a, 0 0 14px rgb(255 206 110 / 0.5); } to { box-shadow: 0 0 0 4px #fff0c0, 0 0 44px rgb(255 206 110 / 1); } }
+.pile-call { position: absolute; z-index: 6; left: 50%; top: 50%; padding: 5px 20px 8px; transform: translate(-50%, -60%); border: 0 solid transparent; border-image: var(--mat-btn-gold); color: #2b1608; font: 700 17px/1.25 var(--font-body); font-style: normal; white-space: nowrap; pointer-events: none; }
+.gear .gear-badge.is-call { z-index: 4; animation: call-badge 0.75s ease-in-out infinite alternate; } .gear .gear-badge.is-call img { filter: drop-shadow(0 0 7px #ffe08a) drop-shadow(0 0 3px #ffe08a); }
+@keyframes call-badge { from { transform: scale(1); } to { transform: scale(1.3); } }
+.tb-expanded-arena .dt-btn.is-call { animation: call-btn 1.1s ease-in-out infinite alternate; }
+@keyframes call-btn { from { filter: brightness(1); } to { filter: brightness(1.22) drop-shadow(0 0 10px rgb(255 206 110 / 0.9)); } }

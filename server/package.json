@@ -6,7 +6,7 @@
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",
-    "test": "node src/selfTest.js"
+    "test": "node src/selfTest.js && node src/rulesTest.js && node src/roomTest.js && node src/roomActionsTest.js && node src/linkTest.js && node src/missionsTest.js && node src/accountsTest.js && node src/apiTest.js && node src/liveTest.js"
   },
   "engines": {
     "node": ">=18.0.0"
