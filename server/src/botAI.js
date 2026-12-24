@@ -42,6 +42,10 @@ export function runBotStep(engine) {
     const target = engine.players.find((p) => p.id === engine.pending.targetId);
     if (!target || !target.isBot) return false;
     const pType = engine.pending.type;
+    if (pType === 'draw_earl') {
+      engine.forceResolvePendingTimeout();
+      return true;
+    }
     if (pType === 'luck') { // vừa vào chơi hộ đúng lúc người kia đang phải rút
       engine.drawLuck(target.id);
       return true;

@@ -39,6 +39,103 @@ const weather = (g, id) => { g.activeEvent = catalog.events.high_noon.find((e) =
 const monster = (g, id) => { g.activeMonster = catalog.events.sea_monsters.find((e) => e.id === id); };
 
 const tests = {
+  'Pedro thoát Hầm Giam chỉ nhặt được lá Hầm Giam, hoặc rút bình thường'() {
+    for (const fromDiscard of [true, false]) {
+      const heart = card('whiskey', 'hearts', '6');
+      const top = [heart, card('dodge'), card('quickdraw')];
+      const { g, b } = table({ caps: { b: 'base_vulture_pedro' }, top });
+      const jail = put(b, card('stockade'));
+      g.askLuck = true;
+      ok(g.endTurn('a')); ok(g.drawLuck('b'));
+      assert.equal(g.pending.topDiscard.uid, jail.uid);
+      assert.deepEqual(g.lastDiscard.map((c) => c.uid), [jail.uid, heart.uid]);
+      ok(g.resolveDrawChoice('b', { fromDiscard }));
+      assert.deepEqual(b.hand, fromDiscard ? [jail, top[1]] : top.slice(1));
+      const topDiscard = fromDiscard ? heart : jail;
+      assert.equal(g.discardPile.at(-1).uid, topDiscard.uid);
+      assert.equal(g.lastDiscard[0].id, topDiscard.id);
+    }
+  },
+  'Rút lá cuối phải xáo ngay, Pedro không thể nhặt lá đã xáo'() {
+    const { g, c } = table({ caps: { c: 'base_vulture_pedro' } });
+    g.deck = [card('dodge'), card('quickdraw')];
+    const old = [card('duel'), card('whiskey')];
+    old.forEach((x) => g._recordDiscard(x));
+    ok(g.endTurn('a'));
+    assert.deepEqual([g.deck.length, g.discardPile.length, g.lastDiscard.length], [2, 0, 0]);
+    ok(g.endTurn('b'));
+    assert.equal(g.phase, 'play');
+    assert.deepEqual(new Set(c.hand), new Set(old));
+    assert.equal(g.deck.length, 0);
+  },
+  'Jack công khai đúng lá thứ hai, cả bốn chất, giữ kín lá thưởng'() {
+    for (const suit of ['hearts', 'diamonds', 'spades', 'clubs']) {
+      const second = card('quickdraw', suit, 'A');
+      const bonus = card('whiskey');
+      const { g, b } = table({ caps: { b: 'base_ace_jack' }, top: [card('dodge'), second, bonus] });
+      ok(g.endTurn('a'));
+      assert.equal(b.hand.length, ['hearts', 'diamonds'].includes(suit) ? 3 : 2);
+      for (const viewer of ['a', 'b', null]) {
+        const view = g.getPublicState(viewer);
+        assert.deepEqual(view.jackReveal, { id: second.id, nameVi: second.nameVi, rank: 'A', suit });
+        if (viewer !== 'b') assert.equal(view.players[1].hand.length, 0);
+      }
+      ok(g.endTurn('b'));
+      assert.equal(g.getPublicState(null).jackReveal, null);
+    }
+  },
+  'Earl có thể chọn mất lượt, không bị tự chọn Cơ kể cả khi khôi phục'() {
+    const bad = card('dodge'), good = card('whiskey', 'hearts', '6');
+    let { g, b } = table({ caps: { b: 'base_lucky_earl' }, top: [bad, good] });
+    const jail = put(b, card('stockade'));
+    g.askLuck = true;
+    ok(g.endTurn('a')); ok(g.drawLuck('b'));
+    assert.equal(g.pending.type, 'draw_earl');
+    assert.deepEqual(g.pending.cards, [bad, good]);
+    no(g.respondAttack('b', null, true));
+    no(g.resolveDrawChoice('c', { cardUid: good.uid }));
+    no(g.resolveDrawChoice('b', { cardUid: jail.uid }));
+    g = GameEngine.restore(catalog, g.snapshot());
+    ok(g.resolveDrawChoice('b', { cardUid: bad.uid }));
+    no(g.resolveDrawChoice('b', { cardUid: good.uid }));
+    assert.equal(g.currentPlayer.id, 'c');
+    assert.deepEqual(g.discardPile.map((c) => c.uid), [bad.uid, good.uid, jail.uid]);
+  },
+  'Earl chọn lá thứ hai cho Mìn rồi chọn riêng cho Hầm Giam'() {
+    const top = [card('dodge', 'spades', '5'), card('quickdraw'), card('whiskey', 'hearts'), card('dodge')];
+    const { g, b, c } = table({ caps: { b: 'base_lucky_earl' }, top });
+    put(b, card('powder_keg'), card('stockade'));
+    g.askLuck = true;
+    ok(g.endTurn('a')); ok(g.drawLuck('b'));
+    ok(g.resolveDrawChoice('b', { cardUid: top[1].uid }));
+    assert.equal(g.pending.luckCard, 'stockade');
+    ok(g.drawLuck('b'));
+    ok(g.resolveDrawChoice('b', { cardUid: top[2].uid }));
+    assert.deepEqual([b.hp, b.hand.length, c.inPlay[0].id, g.phase], [4, 2, 'powder_keg', 'play']);
+  },
+  'Earl lật khiên sau khi xáo, chọn trượt rồi vẫn được né'() {
+    const { g, a, b } = table({ caps: { b: 'base_lucky_earl' } });
+    const bad = card('dodge'), good = card('whiskey', 'hearts');
+    const evade = give(b, card('dodge')); put(b, card('iron_plate'));
+    ok(g.playCard('a', give(a, card('quickdraw')).uid, 'b'));
+    g.deck = [bad]; g.discardPile = [good];
+    ok(g.useBarrelCheck('b'));
+    assert.deepEqual(g.pending.cards, [bad, good]);
+    assert.equal(g.getPublicState('a').pending.attack, undefined);
+    ok(g.resolveDrawChoice('b', { cardUid: bad.uid }));
+    assert.deepEqual([g.pending.type, g.pending.barrelsLeft, g.pending.dodgesNeeded], ['attack', 0, 1]);
+    no(g.useBarrelCheck('b'));
+    ok(g.respondAttack('b', evade.uid));
+    assert.deepEqual([g.phase, b.hp], ['play', 4]);
+  },
+  'Earl hết giờ chọn khiên vẫn tiếp tục Loạt Pháo Mạn đúng thứ tự'() {
+    const { g, a, b } = table({ caps: { b: 'base_lucky_earl' }, top: [card('dodge'), card('whiskey', 'hearts')] });
+    put(b, card('iron_plate'));
+    ok(g.playCard('a', give(a, card('volley_fire')).uid));
+    ok(g.useBarrelCheck('b'));
+    ok(g.forceResolvePendingTimeout());
+    assert.deepEqual([b.hp, g.pending.type, g.pending.targetId], [4, 'aoe_dodge', 'c']);
+  },
   'Phát Bắn Xuyên Sương: bỏ kèm 1 lá, bắn mọi tầm'() {
     const { g, a, c } = table();
     const x = give(a, card('dc_springfield'), card('dodge'));
@@ -559,7 +656,9 @@ const tests = {
     assert.equal(t.g.useBarrelCheck('b').blocked, true);
     t = table({ caps: { b: 'base_lucky_earl' }, top: [card('dodge', 'spades', '5'), card('dodge', 'clubs')] });
     put(t.b, card('powder_keg'));
-    ok(t.g.endTurn('a')); assert.equal(t.b.hp, 4);
+    ok(t.g.endTurn('a')); assert.equal(t.g.pending.type, 'draw_earl');
+    ok(t.g.resolveDrawChoice('b', { cardUid: t.g.pending.cards[1].uid }));
+    assert.equal(t.b.hp, 4);
   },
   'Sid vá tàu ngoài lượt và tự cứu khi sắp chìm'() {
     const { g, a, b } = table({ caps: { b: 'base_doc_sid' } });
@@ -746,6 +845,7 @@ function randomMove(g) {
     const { type } = g.pending;
     if (Math.random() < 0.1) { g.forceResolvePendingTimeout(); return { ok: true }; } // hết giờ
     if (type === 'luck') return g.drawLuck(p.id);
+    if (type === 'draw_earl') return g.resolveDrawChoice(p.id, { cardUid: any(g.pending.cards).uid });
     if (type === 'draw_carl') return g.resolveDrawChoice(p.id, { returnUid: any(g.pending.cards).uid });
     if (type === 'draw_pedro') return g.resolveDrawChoice(p.id, { fromDiscard: Math.random() < 0.5 });
     if (type === 'draw_jesse') return g.resolveDrawChoice(p.id, { targetId: any(g.pending.candidates).id });
@@ -806,7 +906,7 @@ const want = catalog.cards.filter((c) => READY.includes(c.expansion)).map((c) =>
 const wantCaps = catalog.characters.filter((c) => READY.includes(c.expansion)).map((c) => c.id);
 console.log(`Trận ngẫu nhiên: ${rounds}, chưa xong ${stuck}. Lá đã gặp ${want.filter((id) => seen.cards.has(id)).length}/${want.length}, thuyền trưởng ${wantCaps.filter((id) => seen.captains.has(id)).length}/${wantCaps.length}`);
 console.log('Lá chưa gặp:', want.filter((id) => !seen.cards.has(id)).join(', ') || 'không', '| Kiểu chờ:', [...seen.pending].join(', '));
-// Chia bài: đủ lá, tay đầu không quá hai lá cùng tên, chồng rút hiếm khi có hai lá liền nhau giống hệt
+// Chia từ đỉnh chồng rút, giữ cả các lá trùng tên.
 {
   const { shuffleDeck, openingHand, seatOrder } = await import('./rules/deal.js');
   for (const n of [4, 5, 6, 7, 8]) { // đổi chỗ: đủ người, số cặp cũ còn lại không quá mức buộc phải có
@@ -820,16 +920,16 @@ console.log('Lá chưa gặp:', want.filter((id) => !seen.cards.has(id)).join(',
     }
   }
   const base = catalog.cards.filter((c) => c.expansion === 'base').flatMap((c) => c.instances.map((x, i) => ({ uid: `${c.id}${i}`, nameVi: c.nameVi })));
-  let clump = 0;
+  const copies = Array.from({ length: 4 }, () => card('quickdraw'));
+  const stack = [card('dodge'), ...copies];
+  assert.deepEqual(openingHand(stack, 4), [...copies].reverse());
+  assert.equal(stack.length, 1);
   for (let k = 0; k < 400; k += 1) {
     const deck = shuffleDeck(base);
     const hands = Array.from({ length: 7 }, () => openingHand(deck, 4));
     const all = [...deck, ...hands.flat()];
     if (all.length !== base.length || new Set(all.map((c) => c.uid)).size !== base.length) { failed += 1; console.log('✗ Chia bài làm mất hoặc nhân đôi lá'); break; }
-    if (hands.some((h) => h.length !== 4 || h.some((c) => h.filter((x) => x.nameVi === c.nameVi).length > 2))) { failed += 1; console.log('✗ Tay đầu có quá hai lá cùng tên'); break; }
-    clump += deck.filter((c, i) => i && c.nameVi === deck[i - 1].nameVi).length;
+    assert.ok(hands.every((h) => h.length === 4));
   }
-  console.log(`Chia bài: ${(clump / 400).toFixed(2)} cặp liền nhau giống nhau mỗi chồng (xáo thuần khoảng 7)`);
-  if (clump / 400 > 1) { failed += 1; console.log('✗ Chồng rút còn nhiều lá liền nhau giống nhau'); }
 }
 process.exit(failed ? 1 : 0);

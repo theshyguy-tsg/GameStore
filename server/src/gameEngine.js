@@ -9,6 +9,7 @@ const TURN_STEPS = ['reveal', 'weather', 'monster', 'bait', 'keg', 'jail', 'copy
 /** Kỹ năng Vera Gương Biển không sao chép được chính nó. */
 const COPYCAT = 'dc_mirror_vera';
 
+const SUIT_SYMBOL = { hearts: '♥', diamonds: '♦', clubs: '♣', spades: '♠' };
 const SUITS = ['hearts', 'diamonds', 'clubs', 'spades'];
 const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
 
@@ -313,26 +314,28 @@ export class GameEngine {
 
   _drawCheck(player, isGood, sourceLabel = 'Xin quẻ', cardId = null) {
     // Original BANG! Lucky Duke (Earl May Mắn): flip 2 cards and choose the preferred outcome
-    const suitSym = { hearts: '♥', diamonds: '♦', clubs: '♣', spades: '♠' };
     const weatherForced = this._weather('hn_blessings') || this._weather('hn_curse') ? this.activeEvent.nameVi : null;
-    const raw1 = this._drawOne();
+    // Hai lá đang chờ Earl chọn đã được lấy khỏi chồng rút.
+    const pick = this._luckPick;
+    this._luckPick = null;
+    const raw1 = pick?.cards[0] ?? this._drawOne();
     const c1 = this._suited(raw1);
     let chosen = c1;
     let rawChosen = raw1;
     let alt = null;
     if (this._is(player, 'base_lucky_earl')) {
-      const raw2 = this._drawOne();
+      const raw2 = pick?.cards[1] ?? this._drawOne();
       const c2 = this._suited(raw2);
       if (raw1) this._recordDiscard(raw1);
       if (raw2) this._recordDiscard(raw2);
-      const pickFirst = isGood(c1) || !isGood(c2);
+      const pickFirst = pick?.index != null ? pick.index === 0 : !c2 || isGood(c1) || !isGood(c2);
       chosen = pickFirst ? c1 : c2;
       rawChosen = pickFirst ? raw1 : raw2;
       const other = pickFirst ? c2 : c1;
       if (other) alt = { id: other.id, rank: other.rank, suit: other.suit };
-      const pair = [c1, c2].filter(Boolean).map((c) => `${c.rank}${suitSym[c.suit] || c.suit}`).join(' / ');
-      this._log(`🍀 ${player.name} (${this._capn('base_lucky_earl')}) lật 2 lá (${pair}), chọn ${chosen?.rank || ''}${suitSym[chosen?.suit] || chosen?.suit || ''}.`);
-      this._emitSkillTrigger(player, 'Lật 2 lá vận mệnh', `${pair} → ${chosen?.rank || ''}${suitSym[chosen?.suit] || ''}`, 'luck');
+      const pair = [c1, c2].filter(Boolean).map((c) => `${c.rank}${SUIT_SYMBOL[c.suit] || c.suit}`).join(' / ');
+      this._log(`🍀 ${player.name} (${this._capn('base_lucky_earl')}) lật 2 lá (${pair}), chọn ${chosen?.rank || ''}${SUIT_SYMBOL[chosen?.suit] || chosen?.suit || ''}.`);
+      this._emitSkillTrigger(player, 'Lật 2 lá vận mệnh', `${pair} → ${chosen?.rank || ''}${SUIT_SYMBOL[chosen?.suit] || ''}`, 'luck');
     } else if (raw1) {
       this._recordDiscard(raw1);
     }
@@ -360,18 +363,25 @@ export class GameEngine {
     return chosen;
   }
 
+  _refillDeck() {
+    if (this.deck.length || !this.discardPile.length) return;
+    this.deck = shuffleDeck(this.discardPile);
+    this.discardPile = [];
+    this.lastDiscard = [];
+    this.lastShuffleAt = Date.now();
+    this._log('🔄 Chồng bài hết — đã xáo lại chồng bài bỏ.');
+  }
+
   _drawOne() {
-    if (this.deck.length === 0) {
-      if (this.discardPile.length === 0) {
-        this._log('⚠️ Cả chồng bài rút và chồng bỏ đều đã cạn.');
-        return null;
-      }
-      this.deck = shuffleDeck(this.discardPile);
-      this.discardPile = [];
-      this.lastShuffleAt = Date.now();
-      this._log('🔄 Chồng bài hết — đã xáo lại chồng bài bỏ.');
+    // Có thể cả hai chồng đều cạn lúc rút lá cuối, rồi mới có bài bị bỏ.
+    if (!this.deck.length) this._refillDeck();
+    const card = this.deck.pop();
+    if (!card) {
+      this._log('⚠️ Cả chồng bài rút và chồng bỏ đều đã cạn.');
+      return null;
     }
-    return this.deck.pop();
+    if (!this.deck.length) this._refillDeck();
+    return card;
   }
 
   _recordDiscard(card) {
@@ -515,6 +525,7 @@ export class GameEngine {
       return this.startTurn();
     }
     this.turnSeq += 1;
+    this.jackReveal = null;
     player.quickdrawUsed = 0;
     player.fired = false; // đã bắn bằng bất cứ cách nào trong lượt này
     player.abilityUses = 0;
@@ -572,10 +583,11 @@ export class GameEngine {
    * Bấm rồi thì bước này chạy lại từ đầu và đi tiếp. Máy đánh, người vắng và hết giờ thì rút ngay.
    */
   _askLuck(player, cardId, source, isGood) {
-    if (!this.askLuck || player.isBot || this._luckAsked) {
+    if (player.isBot || this._luckAsked) {
       this._luckAsked = false;
       return false;
     }
+    if (!this.askLuck) return this._offerEarl(player, cardId, source);
     this.pending = { type: 'luck', targetId: player.id, luckCard: cardId, source, good: SUITS.filter((suit) => isGood({ suit, rank: '5' })) };
     this.phase = 'awaiting_response';
     return true;
@@ -584,11 +596,33 @@ export class GameEngine {
   /** Người chơi rút lá xin quẻ đang chờ. */
   drawLuck(playerId) {
     if (this.phase !== 'awaiting_response' || this.pending?.type !== 'luck' || this.pending.targetId !== playerId) return { ok: false, error: 'Không có lá nào cần rút lúc này.' };
+    if (this._offerEarl(this.currentPlayer, this.pending.luckCard, this.pending.source)) return { ok: true };
+    return this._resumeLuck();
+  }
+
+  _resumeLuck() {
     this.pending = null;
     this.phase = 'play';
     this._luckAsked = true;
     this._runTurn(this.turnStep);
     return { ok: true };
+  }
+
+  // Chỉ lưu dữ liệu trong pending để có thể khôi phục cả khi đang chọn lá.
+  _offerEarl(player, luckCard, source, attack = null) {
+    if (player.isBot || !this._is(player, 'base_lucky_earl') || this.deck.length + this.discardPile.length < 2) return false;
+    const cards = this._drawMany(2);
+    this.pending = { type: 'draw_earl', targetId: player.id, luckCard, source, cards, attack };
+    this.phase = 'awaiting_response';
+    return true;
+  }
+
+  _finishEarl(index) {
+    const { cards, attack, source, targetId } = this.pending;
+    this._luckPick = { cards, index }; // _drawCheck dùng một lần, rồi bỏ cả hai lá
+    if (!attack) return this._resumeLuck();
+    this.pending = attack;
+    return this._resolveBarrel(this.players.find((p) => p.id === targetId), source);
   }
 
   _turnEvent(player, event) {
@@ -641,9 +675,10 @@ export class GameEngine {
     const jailIdx = player.inPlay.findIndex((c) => c.id === 'stockade');
     if (jailIdx < 0) return undefined;
     if (this._askLuck(player, 'stockade', this._cn('stockade'), (ck) => ck?.suit === 'hearts')) return 'wait';
+    // Bỏ lá kiểm tra trước Hầm Giam để Pedro nhặt đúng lá trên cùng.
+    const check = this._drawCheck(player, (ck) => ck?.suit === 'hearts', this._cn('stockade'), 'stockade');
     const [jail] = player.inPlay.splice(jailIdx, 1);
     this._recordDiscard(jail);
-    const check = this._drawCheck(player, (ck) => ck?.suit === 'hearts', this._cn('stockade'), 'stockade');
     this._fx('jail', { to: player.id, ok: check?.suit === 'hearts' });
     if (check?.suit !== 'hearts') {
       this._log(`🔒 ${player.name} bị giam dưới ${this._cn('stockade')} và mất lượt!`);
@@ -815,14 +850,18 @@ export class GameEngine {
       // Jack Bài Át (Black Jack): flip 2nd card; if Hearts or Diamonds, draw +1 extra
       const drawn = this._drawMany(2);
       player.hand.push(...drawn);
-      const c2 = this._suited(drawn[1]);
-      if (c2 && (c2.suit === 'hearts' || c2.suit === 'diamonds')) {
-        const bonus = this._drawOne();
-        if (bonus) player.hand.push(bonus);
-        drawnLog = `${drawn.length + (bonus ? 1 : 0)} lá (lật ${c2.rank}${c2.suit === 'hearts' ? '♥' : '♦'} đỏ!)`;
-        this._emitSkillTrigger(player, 'Lá đỏ +1 lá', `Lật ${c2.rank}${c2.suit === 'hearts' ? '♥' : '♦'} rút thêm 1 lá`, 'draw');
-      } else {
-        drawnLog = `${drawn.length} lá`;
+      drawnLog = `${drawn.length} lá`;
+      if (drawn[1]) {
+        const { id, nameVi, rank, suit } = drawn[1];
+        const effective = this._suited(drawn[1]).suit;
+        const red = effective === 'hearts' || effective === 'diamonds';
+        const extra = red ? this._give(player, 1) : 0;
+        // Chỉ công khai mặt lá thứ hai, không gửi uid hay lá rút thêm.
+        this.jackReveal = { id, nameVi, rank, suit };
+        const face = `${nameVi} ${rank}${SUIT_SYMBOL[suit]}`;
+        const result = extra ? ' · Rút thêm 1 lá' : '';
+        drawnLog = `${drawn.length + extra} lá (lá thứ hai: ${face}${result})`;
+        this._emitSkillTrigger(player, face + result, 'Lá thứ hai của Jack', 'draw');
       }
     } else if (cid === 'dc_scout_pat' && this._gearCandidates(player).length && Math.random() < 0.4) {
       return this._takeGear(player, this._gearCandidates(player)[0]);
@@ -859,11 +898,17 @@ export class GameEngine {
       return { ok: false, error: 'Không có lựa chọn rút bài đang chờ.' };
     }
     const pType = this.pending.type;
-    if (!['draw_carl', 'draw_pedro', 'draw_jesse', 'draw_pat', 'copy_captain'].includes(pType)) {
+    if (!['draw_earl', 'draw_carl', 'draw_pedro', 'draw_jesse', 'draw_pat', 'copy_captain'].includes(pType)) {
       return { ok: false, error: 'Hành động rút bài không hợp lệ.' };
     }
     const player = this.players.find((p) => p.id === playerId && p.alive);
     if (!player) return { ok: false, error: 'Không tìm thấy người chơi.' };
+
+    if (pType === 'draw_earl') {
+      const index = this.pending.cards.findIndex((c) => c.uid === choice?.cardUid);
+      if (index < 0) return { ok: false, error: 'Hãy chọn một trong hai lá vừa lật.' };
+      return this._finishEarl(index);
+    }
 
     if (pType === 'copy_captain') {
       const other = this.livingPlayers().find((p) => p.id === choice.targetId && p.id !== player.id);
@@ -1071,6 +1116,11 @@ export class GameEngine {
     this.pending.barrelsLeft = left - 1;
     const hasPlate = this._gearWorks(target) && target.inPlay.some((c) => c.id === 'iron_plate');
     const srcLabel = hasPlate ? this._cn('iron_plate') : this._is(target, 'base_ironclad_jules') ? this._capn('base_ironclad_jules') : this._cn('iron_plate');
+    if (this._offerEarl(target, 'iron_plate', srcLabel, this.pending)) return { ok: true };
+    return this._resolveBarrel(target, srcLabel);
+  }
+
+  _resolveBarrel(target, srcLabel) {
     const check = this._drawCheck(target, (ck) => ck?.suit === 'hearts', srcLabel, 'iron_plate');
     if (check?.suit === 'hearts') {
       const note = this._weather('hn_blessings') ? ` (${this.activeEvent.nameVi})` : '';
@@ -1079,7 +1129,7 @@ export class GameEngine {
       if (this.pending.dodgesNeeded <= 0) this._attackDodged(target, 'plate');
       return { ok: true, blocked: true };
     }
-    const sym = { hearts: '♥', diamonds: '♦', clubs: '♣', spades: '♠' }[check?.suit] || check?.suit || '?';
+    const sym = SUIT_SYMBOL[check?.suit] || check?.suit || '?';
     this._log(`${target.name} lật trượt (${check?.rank || '?'}${sym}) — cần đánh ${this._cn('dodge')}.`);
     return { ok: true, blocked: false };
   }
@@ -1088,6 +1138,7 @@ export class GameEngine {
     if (this.phase !== 'awaiting_response' || !this.pending) return { ok: false };
     const pType = this.pending.type;
     if (pType === 'luck') return this.drawLuck(this.pending.targetId);
+    if (pType === 'draw_earl') return this._finishEarl(null); // hết giờ: ưu tiên kết quả có lợi
     if (pType === 'draw_carl') return this.resolveDrawChoice(this.pending.targetId, { returnIndex: 2 });
     if (pType === 'draw_pedro') return this.resolveDrawChoice(this.pending.targetId, { fromDiscard: true });
     if (pType === 'draw_jesse') {
@@ -1136,6 +1187,8 @@ export class GameEngine {
     const target = this.players.find((p) => p.id === playerId);
     const attacker = this.players.find((p) => p.id === this.pending.attackerId);
     const pType = this.pending.type;
+
+    if (pType === 'draw_earl') return { ok: false, error: 'Chọn lá xin quẻ trước.' };
 
     // 1. Interactive Trading Post (Chợ Nổi): pick 1 card from revealed pool
     if (pType === 'trading_post') {
@@ -1224,6 +1277,7 @@ export class GameEngine {
 
     // Auto-roll remaining Barrel / Ironclad Jules checks unless player explicitly chose "Nhận 1 máu" / timeout
     let left = skipBarrel ? 0 : (this.pending.barrelsLeft ?? this._barrelCount(target));
+    if (left > 0 && !target.isBot && this._is(target, 'base_lucky_earl')) return this.useBarrelCheck(playerId);
     while (left > 0 && this.pending.dodgesNeeded > 0) {
       left -= 1;
       const check = this._drawCheck(target, (ck) => ck?.suit === 'hearts', this._cn('iron_plate'), 'iron_plate');
@@ -1612,7 +1666,13 @@ export class GameEngine {
   getPublicState(viewerId = null) {
     let publicPending = this.pending;
     if (publicPending) {
-      if (publicPending.type === 'draw_carl' && viewerId !== publicPending.targetId) {
+      if (publicPending.type === 'draw_earl') {
+        const { type, targetId, luckCard, source, cards } = publicPending;
+        publicPending = { type, targetId, luckCard, source, cards: cards.map((c) => ({
+          id: c.id, nameVi: c.nameVi, rank: c.rank, suit: this._suited(c).suit, border: c.border,
+          uid: viewerId === targetId ? c.uid : undefined,
+        })) };
+      } else if (publicPending.type === 'draw_carl' && viewerId !== publicPending.targetId) {
         publicPending = { ...publicPending, cards: [] };
       } else if (publicPending.type === 'save_death') {
         const { resumePending, resumeStep, onHit, ...safePending } = publicPending;
@@ -1640,6 +1700,7 @@ export class GameEngine {
       deckCount: this.deck.length,
       discardCount: this.discardPile.length,
       lastCheck: this.lastCheck,
+      jackReveal: this.jackReveal,
       turnSeq: this.turnSeq,
       checkHistory: this.checkHistory || [],
       lastSkillTrigger: this.lastSkillTrigger || null,
