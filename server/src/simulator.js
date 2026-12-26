@@ -1,4 +1,5 @@
-import { GameEngine } from './gameEngine.js';
+import { SimulationEngine } from './simulation/simulationEngine.js';
+import { createBotReport } from './simulation/botReport.js';
 import { runBotStep } from './botAI.js';
 
 /**
@@ -24,6 +25,7 @@ export function runSimulation(catalog, { matches = 20, playerCount = 6, maxSteps
     issues: [],
   };
 
+  const botReport = createBotReport();
   let sumRounds = 0;
 
   for (let m = 1; m <= nMatches; m++) {
@@ -33,7 +35,7 @@ export function runSimulation(catalog, { matches = 20, playerCount = 6, maxSteps
         name: `Bot ${i + 1}`,
         isBot: true,
       }));
-      const engine = new GameEngine(catalog, players, expList);
+      const engine = new SimulationEngine(catalog, players, expList);
       const countAllCards = () =>
         engine.deck.length +
         engine.discardPile.length +
@@ -82,9 +84,11 @@ export function runSimulation(catalog, { matches = 20, playerCount = 6, maxSteps
           break;
         }
 
-        // Invariant 3: living players have hp > 0 (except during interactive save_death), no jailed Marshal, no duplicate non-weapon blue cards
+        // Hạm Đội Ma cho phép tàu đã chìm trở lại với 0 máu chỉ trong lượt của chính nó.
         for (const p of engine.players) {
-          if (p.alive && p.hp <= 0 && !(engine.pending?.type === 'save_death' && engine.pending.targetId === p.id)) {
+          const saving = engine.pending?.type === 'save_death' && engine.pending.targetId === p.id;
+          const ghostTurn = p.ghost && p.hp === 0 && p === engine.currentPlayer && engine._weather('hn_ghost_town');
+          if (p.alive && p.hp <= 0 && !saving && !ghostTurn) {
             stats.issues.push({ match: m, step: steps, type: 'LIVING_ZERO_HP', detail: `${p.name} còn sống nhưng hp=${p.hp}` });
             stats.invariantsPassed = false;
           }
@@ -101,6 +105,7 @@ export function runSimulation(catalog, { matches = 20, playerCount = 6, maxSteps
       }
 
       if (engine.phase === 'finished') {
+        botReport.add(engine, m);
         stats.completed += 1;
         sumRounds += engine.roundNumber;
         if (engine.winner?.team && stats.winners[engine.winner.team] !== undefined) {
@@ -118,5 +123,6 @@ export function runSimulation(catalog, { matches = 20, playerCount = 6, maxSteps
 
   stats.avgRounds = stats.completed > 0 ? Number((sumRounds / stats.completed).toFixed(1)) : 0;
   stats.issues = stats.issues.slice(0, 12);
+  stats.bot = botReport.finish(stats);
   return stats;
 }

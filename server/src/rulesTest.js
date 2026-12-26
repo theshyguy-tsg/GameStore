@@ -540,7 +540,7 @@ const tests = {
     ok(g.playCard('a', rum.uid));
     assert.equal(a.hp, 4);
   },
-  'Bart, Kẻ Sương Mù, Suzy, Slab'() {
+  'Bart, Gringa Đạo Chích, Suzy, Slab'() {
     let t = table({ caps: { b: 'base_iron_bart' } });
     ok(t.g.playCard('a', give(t.a, card('quickdraw')).uid, 'b')); ok(t.g.respondAttack('b', null, true));
     assert.equal(t.b.hand.length, 1);
@@ -673,7 +673,7 @@ const tests = {
     ok(g.respondSaveDeath('b', 'use_sid', { uid1: b.hand[0].uid, uid2: b.hand[1].uid }));
     assert.deepEqual([b.alive, b.hp, g.phase], [true, 1, 'play']);
   },
-  'Sam Quạ Đen lấy hết bài của tàu chìm, Joe uống rum hồi 2'() {
+  'Sam Nhặt Xác lấy hết bài của tàu chìm, Joe uống rum hồi 2'() {
     let t = table({ caps: { d: 'base_crow_sam' } });
     t.b.hp = 1; give(t.b, card('duel')); put(t.b, card('iron_plate'));
     ok(t.g.playCard('a', give(t.a, card('quickdraw')).uid, 'b')); ok(t.g.respondAttack('b', null, true));
@@ -745,14 +745,14 @@ const tests = {
     ok(g.useAbility('a', { uids: [a.hand[0].uid] })); assert.equal(a.hand.length, 2);
     no(g.useAbility('a', { uids: [a.hand[0].uid] }));
   },
-  'Finn rút bù khi bị Jesse móc túi hoặc Kẻ Sương Mù lấy bài'() {
+  'Finn rút bù khi bị Jesse Hai Ngón hoặc Gringa Đạo Chích lấy bài'() {
     let t = table({ caps: { b: 'base_pickpocket_jesse', c: 'hc_finn_hands' } });
     give(t.c, card('dodge'), card('dodge'));
     ok(t.g.endTurn('a')); ok(t.g.resolveDrawChoice('b', { targetId: 'c' }));
-    assert.equal(t.c.hand.length, 2, 'Jesse móc túi');
+    assert.equal(t.c.hand.length, 2, 'Jesse Hai Ngón lấy bài');
     t = table({ caps: { a: 'hc_finn_hands', b: 'base_dust_stranger' } });
     ok(t.g.playCard('a', give(t.a, card('quickdraw'), card('dodge')).uid, 'b')); ok(t.g.respondAttack('b', null, true));
-    assert.equal(t.a.hand.length, 1, 'Kẻ Sương Mù');
+    assert.equal(t.a.hand.length, 1, 'Gringa Đạo Chích');
   },
   'Bị cấm bắn thì Bác Sĩ Móc Sắt cũng không bắn được bằng kỹ năng'() {
     const { g, a } = table({ caps: { a: 'dc_doc_holiday' } });

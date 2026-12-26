@@ -30,7 +30,7 @@ export function createNewTable({ state, render, games, expansionBox, createRoom 
   /** Một dòng ngắn nói bản này thêm gì, đếm từ chính dữ liệu bài. */
   function adds(x) {
     const [cards, captains] = [cardsIn([x.id]), captainsIn([x.id])];
-    return [cards && `${cards} lá`, captains && `${captains} thuyền trưởng`, x.features?.includes('event_deck') && 'Thời tiết mỗi vòng'].filter(Boolean).slice(0, 2).join(', ');
+    return [cards && `${cards} lá`, captains && `${captains} thuyền trưởng`, x.features?.includes('event_deck') && `${catalog().events?.[x.id]?.length || ''} lá sự kiện`].filter(Boolean).slice(0, 2).join(', ');
   }
   /** Số người theo các bản đang bật: chỉ bản có ghế thứ 8 mới nới bàn. */
   function seats() {

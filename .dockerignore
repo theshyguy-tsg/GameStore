@@ -3,6 +3,7 @@
 target
 backend-rust/target
 node_modules
+test-local
 server/node_modules
 server/data
 server/logs

@@ -2,7 +2,7 @@
 Phiên 4/4 — Final flagship 48x48 animated pixel-art GIFs for Loạn Biển base captains:
   1. base_heavy_slab — Slab Pháo Nặng (burly cannon master w/ shoulder naval cannon, blast & embers)
   2. base_empty_suzy — Suzy Tay Trắng (alluring blonde violet-corset lady w/ fanning fate cards & sparkles)
-  3. base_crow_sam   — Sam Quạ Đen (gothic raven-mantled mystic w/ flapping crow & violet feathers)
+  3. base_crow_sam   — Sam Nhặt Xác (gothic raven-mantled mystic w/ flapping crow & violet feathers)
   4. base_wild_willy — Willy Nổi Loạn (fiery bandana rebel w/ ammo bandolier, twin flares & rebel sparks)
 Matches approved faction sprites (48x48, transparent bg, thick #0a0e18 outline, 12f @ 120ms).
 """
@@ -231,7 +231,7 @@ def build_suzy():
     return frames
 
 
-# 3) Quạ Đen — fresh iconic redesign (crimson-gold Boa-inspired empress silhouette + LARGE standout
+# 3) Sam Nhặt Xác — fresh iconic redesign (crimson-gold Boa-inspired empress silhouette + LARGE standout
 #    iridescent blue-violet Raven perched prominently on her outstretched gloved hand!)
 def build_sam():
     s_hi, s_mid, s_sh = SKIN_L
@@ -441,7 +441,7 @@ def main():
     jobs = [
         ("base_heavy_slab", "Slab Pháo Nặng", build_slab()),
         ("base_empty_suzy", "Suzy Tay Trắng", build_suzy()),
-        ("base_crow_sam", "Sam Quạ Đen", build_sam()),
+        ("base_crow_sam", "Sam Nhặt Xác", build_sam()),
         ("base_wild_willy", "Willy Nổi Loạn", build_willy()),
     ]
 

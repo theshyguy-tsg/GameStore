@@ -385,7 +385,7 @@ export function runLoanBienCombatFx({ prev, next, youId, roomCode, Assets, playF
       at += span;
       continue;
     }
-    if (e.k === 'reveal') { // chữ do bảng thời tiết giữa bàn lo (arena.js renderWeatherBanner)
+    if (e.k === 'reveal') { // Tên lá cập nhật ở góc bàn (arena.js renderEnvChips).
       after(at, () => sfx(e.kind === 'monster' ? 'hit' : 'skill'));
       at += span;
       continue;

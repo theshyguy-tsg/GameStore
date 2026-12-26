@@ -1,3 +1,6 @@
+/test-local/node.exe
+/test-local/runtime/
+
 # Node.js
 node_modules/
 server/logs/*.jsonl

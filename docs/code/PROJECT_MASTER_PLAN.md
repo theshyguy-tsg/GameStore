@@ -196,19 +196,20 @@ Mỗi hành động trên server nên phát theo envelope thống nhất:
 
 ---
 
-## 6. Sơ đồ file hiện tại trong repository (`c:\Users\congk\bang`)
+## 6. Sơ đồ file trong repository
 
 ```text
-bang/
-├── PROJECT_MASTER_PLAN.md              # [TÀI LIỆU GỐC NÀY]
-├── README.md                           # Hướng dẫn chạy server & Flutter
-├── BANG_RESOURCES.md                   # Tổng hợp nguồn gốc tham khảo
+TuBan/
+├── README.md                           # Hướng dẫn chạy server và Flutter
 ├── .gitignore
+├── test-local/                         # Khởi động và dừng bản thử trên máy
 ├── docs/
-│   ├── BACKEND_AND_DATABASE.md         # Kiến trúc DB & cách push GitHub
-│   ├── DESIGN_SYSTEM_AND_MODULE_SPEC.md# Quy chuẩn Modern Retro-Clean & HubGameModule
-│   ├── LOAN_BIEN_LOBBY_BLUEPRINT.md    # Đúc kết UX từ dautri.com & Loạn Triều
-│   └── mockups/                        # 4 ảnh concept v1 & v2
+│   ├── README.md                       # Mục lục
+│   ├── code/                           # Kiến trúc, API, triển khai và kế hoạch này
+│   ├── rules/                          # Luật chơi và đối chiếu BANG!
+│   ├── tests/                          # Báo cáo kiểm thử
+│   ├── brand/                          # Logo
+│   └── mockups/                        # Mẫu giao diện
 ├── database/
 │   ├── schema.sql                      # Schema PostgreSQL đầy đủ
 │   └── seed.sql                        # Seed Loạn Biển, Bài Thú, Mèo Nổ, 11 mở rộng, avatar
@@ -269,7 +270,7 @@ bang/
 ## 8. Lộ trình kỹ thuật chi tiết & Checklist
 
 ### Pha 1 — Sảnh chung + **Loạn Biển (Bộ gốc)** hoàn chỉnh & mượt
-- [ ] **Chi tiết đầy đủ Tech Stack, Network, Database bổ sung, Hệ thống Mic/Voice (Lọc ồn, Thử mic, Boost âm lượng) & toàn bộ tính năng phụ từ 12 ảnh mới:** xem [TECH_STACK_NETWORK_AUDIO_SPEC.md](file:///c:/Users/congk/bang/docs/TECH_STACK_NETWORK_AUDIO_SPEC.md).
+- [ ] **Chi tiết đầy đủ Tech Stack, Network, Database bổ sung, Hệ thống Mic/Voice (Lọc ồn, Thử mic, Boost âm lượng) & toàn bộ tính năng phụ từ 12 ảnh mới:** xem [TECH_STACK_NETWORK_AUDIO_SPEC.md](TECH_STACK_NETWORK_AUDIO_SPEC.md).
 - [ ] **Backend:** Nối PostgreSQL + Redis, Auth API (Guest + Login/Register + JWT), Avatar/Shop API, mã phòng 6 ký tự + link mời, cấp token **LiveKit SFU** cho Voice (phân quyền `canPublish` cho người chơi & `canSubscribe` cho người xem).
 - [ ] **Database bổ sung:** Thêm `user_settings`, `room_settings`, `room_spectators`, `chat_groups`, `chat_group_members`, `chat_messages`, `daily_challenges`, `user_streaks`, `leaderboard_ratings`.
 - [ ] **Engine:** Thêm **timer 12s** phía server khi bị *Khai Hỏa!*, **auto-play khi hết giờ**, **timeout lượt 30/45/60s**, **3 kỹ năng Đô Đốc**, **Đơn đấu cuối**, phát `seqNo` + `eventType` chuẩn qua WebSocket.

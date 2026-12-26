@@ -37,7 +37,7 @@
   {
     "id": "base_dust_stranger",
     "expansion": "base",
-    "name": "Mị Sương (Selene)",
+    "name": "Gringa Đạo Chích",
     "maxHp": 3,
     "abilityVi": "Mỗi lần mất máu do bài người khác, rút ngẫu nhiên 1 lá trên tay họ.",
     "tags": [
@@ -49,7 +49,7 @@
   {
     "id": "base_pickpocket_jesse",
     "expansion": "base",
-    "name": "Kẻ Móc Túi (Jesse)",
+    "name": "Jesse Hai Ngón",
     "maxHp": 4,
     "abilityVi": "Pha rút bài, có thể rút lá đầu tiên ngẫu nhiên từ tay thuyền trưởng khác.",
     "tags": [
@@ -106,7 +106,7 @@
   {
     "id": "base_vulture_pedro",
     "expansion": "base",
-    "name": "Kẻ Nhặt Xác (Pedro)",
+    "name": "Pedro Bốc Mộ",
     "maxHp": 4,
     "abilityVi": "Pha rút bài, có thể rút lá đầu tiên từ trên cùng chồng bài bỏ.",
     "tags": [
@@ -161,7 +161,7 @@
   {
     "id": "base_crow_sam",
     "expansion": "base",
-    "name": "Quạ Đen (Sera)",
+    "name": "Sam Nhặt Xác",
     "maxHp": 4,
     "abilityVi": "Khi có chiến hạm bị đánh chìm, lấy toàn bộ bài trên tay và trước mặt họ.",
     "tags": [

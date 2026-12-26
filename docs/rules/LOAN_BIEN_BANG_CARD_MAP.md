@@ -57,18 +57,18 @@ Máu trong bảng là mức cơ bản của nhân vật. Đô Đốc được c�
 | Bart Vỏ Sắt | Bart Cassidy | `base_iron_bart` | 4 | Mỗi máu mất đi cho phép rút ngay 1 lá từ chồng rút. | 10 |
 | Jack Bài Át | Black Jack | `base_ace_jack` | 4 | Công khai lá thứ hai trong pha rút, kể cả khi lá đó màu đen. Nếu là Cơ hoặc Rô, rút thêm 1 lá giữ kín. | 10 |
 | Janet Hai Nòng | Calamity Janet | `base_twin_janet` | 4 | Dùng Khai Hỏa! như Bẻ Lái! và ngược lại. Khi dùng để bắn vẫn áp dụng giới hạn bắn. | 10 |
-| Kẻ Sương Mù | El Gringo | `base_dust_stranger` | 3 | Mỗi máu mất do bài của người khác cho phép lấy ngẫu nhiên 1 lá trên tay người đó, nếu còn. | 10 |
-| Jesse Móc Túi | Jesse Jones | `base_pickpocket_jesse` | 4 | Có thể lấy lá đầu tiên của pha rút từ tay người khác một cách ngẫu nhiên. Lá thứ hai rút từ chồng bài. | 10 |
+| Gringa Đạo Chích | El Gringo | `base_dust_stranger` | 3 | Mỗi máu mất do bài của người khác cho phép lấy ngẫu nhiên 1 lá trên tay người đó, nếu còn. | 10 |
+| Jesse Hai Ngón | Jesse Jones | `base_pickpocket_jesse` | 4 | Có thể lấy lá đầu tiên của pha rút từ tay người khác một cách ngẫu nhiên. Lá thứ hai rút từ chồng bài. | 10 |
 | Jules Giáp Thép | Jourdonnais | `base_ironclad_jules` | 4 | Có sẵn hiệu ứng Vỏ Tàu Bọc Thép. Nếu trang bị thêm lá này, được kiểm tra riêng cho từng hiệu ứng. | 10 |
 | Carl Hoa Tiêu | Kit Carlson | `base_sharp_carl` | 4 | Xem 3 lá trên cùng, giữ 2 và đặt lá còn lại lên đầu chồng rút. | 10 |
 | Earl May Mắn | Lucky Duke | `base_lucky_earl` | 4 | Mỗi lần lật kiểm tra, lật 2 lá, tự chọn kết quả của 1 lá rồi bỏ cả hai. Kỹ năng này không áp dụng khi rút bài vào tay. | 10 |
 | Paul Tàu Ma | Paul Regret | `base_ghost_paul` | 3 | Người khác thấy bạn xa hơn 1. Cộng dồn với Buồm Xuôi Gió. | 10 |
-| Pedro Nhặt Xác | Pedro Ramirez | `base_vulture_pedro` | 4 | Có thể lấy lá trên cùng chồng bỏ làm lá đầu tiên của pha rút. Lá thứ hai luôn từ chồng rút. | 10 |
+| Pedro Bốc Mộ | Pedro Ramirez | `base_vulture_pedro` | 4 | Có thể lấy lá trên cùng chồng bỏ làm lá đầu tiên của pha rút. Lá thứ hai luôn từ chồng rút. | 10 |
 | Rose Mắt Ưng | Rose Doolan | `base_hawk_rose` | 4 | Bạn thấy người khác gần hơn 1. Cộng dồn với Kính Viễn Vọng, khoảng cách tối thiểu là 1. | 10 |
 | Bác Sĩ Sid | Sid Ketchum | `base_doc_sid` | 4 | Có thể bỏ 2 lá trên tay để hồi 1 máu bất cứ lúc nào. Có thể lặp lại nếu đủ bài và còn thiếu máu. | 10 |
 | Slab Pháo Nặng | Slab the Killer | `base_heavy_slab` | 4 | Đối thủ cần 2 lần né cho mỗi Khai Hỏa! của bạn. Vỏ Tàu Bọc Thép thành công chỉ tính 1 lần né. | 11 |
 | Suzy Nhanh Tay | Suzy Lafayette | `base_empty_suzy` | 4 | Khi hết bài trên tay, rút ngay 1 lá. | 11 |
-| Sam Quạ Đen | Vulture Sam | `base_crow_sam` | 4 | Khi một người bị loại, thu toàn bộ bài trên tay và trước mặt người đó. | 11 |
+| Sam Nhặt Xác | Vulture Sam | `base_crow_sam` | 4 | Khi một người bị loại, thu toàn bộ bài trên tay và trước mặt người đó. | 11 |
 | Willy Điên Loạn | Willy the Kid | `base_wild_willy` | 4 | Có thể đánh bao nhiêu lá Khai Hỏa! tùy ý trong lượt, vẫn phải tuân theo tầm bắn. | 11 |
 
 ## Vai trò
@@ -84,7 +84,7 @@ BANG! cơ bản có 7 thẻ vai trò cho bàn 4–7 người. Chỉ Đô Đốc 
 
 ## Giá trị và chất
 
-Mỗi mục là một lá riêng trong [cards.json](../games/loan-bien/data/cards.json). ♥ là Cơ, ♦ là Rô, ♣ là Tép và ♠ là Bích. Chẳng hạn, cả hai bản Thuyền Tiếp Tế đều là 9♠. Khi kiểm tra Mìn Biển, xét giá trị và chất của **lá vừa lật**, không dùng 2♥ in trên Mìn Biển.
+Mỗi mục là một lá riêng trong [cards.json](../../games/loan-bien/data/cards.json). ♥ là Cơ, ♦ là Rô, ♣ là Tép và ♠ là Bích. Chẳng hạn, cả hai bản Thuyền Tiếp Tế đều là 9♠. Khi kiểm tra Mìn Biển, xét giá trị và chất của **lá vừa lật**, không dùng 2♥ in trên Mìn Biển.
 
 | Loạn Biển | BANG! | Các lá trong Loạn Biển |
 |---|---|---|
@@ -113,6 +113,6 @@ Mỗi mục là một lá riêng trong [cards.json](../games/loan-bien/data/card
 
 ## Tra cứu trong mã nguồn
 
-- [Bài chơi](../games/loan-bien/data/cards.json), [thuyền trưởng](../games/loan-bien/data/characters.json) và [vai trò](../games/loan-bien/data/roles.json) chứa ID và dữ liệu gốc của Loạn Biển.
-- [Nội dung hiển thị](../web-preview/games/loan-bien/card/design/card-content.json) được [máy chủ đọc khi nạp dữ liệu](../server/src/dataLoader.js).
-- [Hiệu ứng lá bài](../server/src/rules/effects.js), [chia bài](../server/src/rules/deal.js) và [xử lý lượt](../server/src/gameEngine.js) mô tả cách bản Web thực thi luật. [Kiểm thử luật](../server/src/rulesTest.js) có các tình huống cụ thể.
+- [Bài chơi](../../games/loan-bien/data/cards.json), [thuyền trưởng](../../games/loan-bien/data/characters.json) và [vai trò](../../games/loan-bien/data/roles.json) chứa ID và dữ liệu gốc của Loạn Biển.
+- [Nội dung hiển thị](../../web-preview/games/loan-bien/card/design/card-content.json) được [máy chủ đọc khi nạp dữ liệu](../../server/src/dataLoader.js).
+- [Hiệu ứng lá bài](../../server/src/rules/effects.js), [chia bài](../../server/src/rules/deal.js) và [xử lý lượt](../../server/src/gameEngine.js) mô tả cách bản Web thực thi luật. [Kiểm thử luật](../../server/src/rulesTest.js) có các tình huống cụ thể.

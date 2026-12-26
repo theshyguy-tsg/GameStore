@@ -204,6 +204,7 @@ export class RoomManager {
         spectatorsSpeak: false,
         ruleMode: 'full',
         turnTimeoutSec: TURN_DEFAULT,
+        mixedEventCount: 12,
       },
       players: [{
         id: playerId,
@@ -376,6 +377,9 @@ export class RoomManager {
       if (typeof patch[k] === 'boolean') room.settings[k] = patch[k];
     }
     if (['full', 'basic'].includes(patch.ruleMode)) room.settings.ruleMode = patch.ruleMode;
+    if (!room.engine && Number.isInteger(patch.mixedEventCount) && patch.mixedEventCount >= 12 && patch.mixedEventCount <= 26) {
+      room.settings.mixedEventCount = patch.mixedEventCount;
+    }
     if (TURN_CHOICES.includes(Number(patch.turnTimeoutSec))) room.settings.turnTimeoutSec = Number(patch.turnTimeoutSec);
     this.broadcast(room);
   }
@@ -509,7 +513,7 @@ export class RoomManager {
     room.matchSaved = false;
     const seats = seatOrder(room.players, room.lastSeats); // mỗi ván ngồi cạnh người khác
     room.lastSeats = seats.map((p) => p.id);
-    room.engine = new GameEngine(this.catalog, seats, room.enabledExpansions);
+    room.engine = new GameEngine(this.catalog, seats, room.enabledExpansions, room.settings.mixedEventCount);
     room.engine.askLuck = true;
     logger.matchEvent(room.code, 'match_started', { players: room.players.length, expansions: room.enabledExpansions });
     room.startedAt = null;
@@ -752,6 +756,8 @@ export class RoomManager {
       res = room.engine.drawLuck(info.playerId);
     } else if (msg.type === 'use_sid_heal') {
       res = room.engine.useSidHeal(info.playerId, msg.uid1, msg.uid2);
+    } else if (msg.type === 'event_action') {
+      res = room.engine.useEvent(info.playerId, msg);
     } else if (msg.type === 'choose_draw') {
       res = room.engine.resolveDrawChoice(info.playerId, msg.choice || msg);
     } else if (msg.type === 'save_death') {
