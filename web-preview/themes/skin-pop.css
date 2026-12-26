@@ -1,0 +1,27 @@
+/* ==========================================================================
+ * Khung ảnh tròn và hiệu ứng thẻ hồ sơ của các gói đời hai (vẽ bằng tools/packs).
+ * .is-round: khung có lỗ tròn nên ảnh bên trong cũng cắt tròn · .pop: nhân vật nhảy ra khi mở thẻ rồi lui đi.
+ * Chỉ dùng transform và opacity nên nhẹ máy. HTML: features/mini-profile.js (popOf).
+ * ========================================================================== */
+.av-sq-box.is-round > .av-sq-well { border-radius: 50% !important; } .av-sq-box.is-round > .av-sq-frame-art { filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.4)); }
+.has-frame:has(> .sk-frame.is-round) > img:first-child { border-radius: 50% !important; }
+
+.pop { position: absolute; z-index: 4; inset: 0; pointer-events: none; overflow: visible; contain: layout style; }
+.pop-fig { position: absolute; right: -10px; top: -30px; width: 250px; aspect-ratio: 1; background: var(--img-pop) center / contain no-repeat; transform-origin: 82% 42%; animation: pop-fig 13s cubic-bezier(0.3, 0, 0.3, 1) both infinite; }
+.pop > img { position: absolute; right: 105px; top: 95px; width: 30px; height: 30px; object-fit: contain; opacity: 0; --a: calc(var(--i) * 60deg + 14deg); animation: pop-bit 13s cubic-bezier(0.15, 0.7, 0.4, 1) infinite; }
+/* Vào: bật lên từ dưới, nảy một cái; đứng lắc lư vài giây; rồi thu nhỏ biến mất, chín giây sau mới ra lại */
+@keyframes pop-fig {
+  0% { transform: translateY(120px) scale(0.2) rotate(-14deg); opacity: 0; } 3.5% { transform: translateY(-16px) scale(1.10) rotate(5deg); opacity: 1; } 6% { transform: translateY(3px) scale(0.97, 1.03) rotate(-2deg); } 8.5% { transform: none; opacity: 1; }
+  14% { transform: rotate(4deg) translateY(-4px); } 20% { transform: rotate(-4deg); } 26% { transform: rotate(3deg) translateY(-4px); } 30% { transform: none; }
+  34%, 100% { transform: scale(0.3) rotate(10deg); opacity: 0; }
+}
+@keyframes pop-bit { 0%, 2.5% { opacity: 0; transform: rotate(var(--a)) translateX(10px) rotate(calc(var(--a) * -1)) scale(0.2); } 5% { opacity: 1; } 15% { opacity: 1; transform: rotate(var(--a)) translateX(128px) rotate(calc(var(--a) * -1 + 90deg)) scale(1); } 22%, 100% { opacity: 0; transform: rotate(var(--a)) translateX(150px) rotate(calc(var(--a) * -1 + 150deg)) scale(0.5); } }
+.pc-top { position: relative; } .pc:has(.pop) .pc-band { justify-content: start; align-content: start; padding: 12px 16px; } .pc:has(.pop) .pg-sheet-head { z-index: 6; }
+.pc .pg-sheet-body:has(.pop) { overflow-x: clip; }
+.tr-card .pop-fig { width: 210px; right: -22px; top: -22px; } .tr-card .pop > img { right: 78px; top: 78px; }
+/* Trên kệ và khung xem thử */
+.sp-pv.is-pop { overflow: hidden; background: radial-gradient(circle at 50% 46%, rgb(150 140 255 / 0.42), transparent 68%); } .sp-pv.is-pop .pop-fig { position: static; width: 94%; animation: none; transition: transform 260ms cubic-bezier(0.2, 1.5, 0.4, 1); }
+@media (hover: hover) { .sp-item:hover .sp-pv.is-pop .pop-fig { transform: scale(1.08) rotate(-3deg); } } .sp-big .sp-pv.is-pop { overflow: visible; } .sp-big .sp-pv.is-pop .pop-fig { animation: pop-sway 3.6s ease-in-out infinite; } @keyframes pop-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg) translateY(-6px); } }
+.tr-stage[data-focus='profile_effect'] :is(.tr-room, .tr-chat) { display: none; } .tr-stage[data-focus='profile_effect'] .tr-card { zoom: 1.2; }
+@media (prefers-reduced-motion: reduce) { .pop-fig { animation: none !important; transform: scale(0.4); } .pop > img { display: none; } .sp-pv .pop-fig { transform: none; } } :root:is([data-perf='eco'], [data-fx='lite']) .pop > img { display: none; }
+.sp-thumbs > div:has(> :nth-child(7)) { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }

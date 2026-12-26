@@ -108,7 +108,7 @@ def poke(name, size, pad=4):
     def job():
         im = fit(ImageEnhance.Contrast(tight(raw(name))).enhance(1.06), size - pad * 2).filter(ImageFilter.UnsharpMask(1, 45, 2)); c = Image.new('RGBA', (size, size)); return (f'platform/pokes/{name}.webp', ink(put(c, im, size / 2, size / 2), 1 if size < 200 else 2))
     job.__name__ = name; return job
-POKES = [poke(n, 176) for n in ('poke_tomato', 'poke_egg', 'poke_rum', 'poke_rose', 'poke_cannon', 'poke_cheer')] + [poke('splat_tomato', 256), poke('splat_egg', 256), poke('bit_shell', 112), poke('bit_petal', 72)]
+POKES = [poke(n, 176) for n in ('poke_tomato', 'poke_egg', 'poke_rum', 'poke_rose', 'poke_cannon', 'poke_cheer', 'poke_slipper', 'poke_fish')] + [poke('splat_tomato', 256), poke('splat_egg', 256), poke('bit_shell', 112), poke('bit_petal', 72)]
 JOBS = {f.__name__: f for f in (kraken, shot, sink, storm, hideout, ghost, hat, flare, mic_on, mic_off, hp_on, hp_off, chevron, world_chat, info_seal, emblem, hand, pearl, *POKES)}
 if __name__ == '__main__':
     for n in sys.argv[1:] or JOBS:

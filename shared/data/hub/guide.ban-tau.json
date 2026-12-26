@@ -1,0 +1,331 @@
+{
+  "title": "Cẩm nang Bắn Tàu",
+  "summary": "Giấu năm con tàu trên biển của mình, rồi bắn từng ô để tìm và đánh chìm hạm đội đối thủ.",
+  "players": "2 người",
+  "minutes": "5 đến 10 phút",
+  "chapters": [
+    {
+      "id": "luat",
+      "title": "Bắt đầu nhanh",
+      "lead": "Đọc hết trang này là ra khơi được. **Mới chơi thì chọn biển Cổ điển** cho dễ.",
+      "blocks": [
+        {
+          "type": "goal",
+          "items": [
+            {
+              "title": "Mục tiêu",
+              "text": "**Đánh chìm cả năm tàu** của đối thủ trước.",
+              "card": ""
+            },
+            {
+              "title": "Mỗi lượt",
+              "text": "Chọn một ô trên biển đối thủ rồi **bắn**. Trúng thì được bắn thêm một phát.",
+              "card": ""
+            },
+            {
+              "title": "Bạn không thấy gì",
+              "text": "Biển đối thủ **phủ kín sương**. Bắn tới đâu, sương tan tới đó.",
+              "card": ""
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "title": "Một trận",
+          "items": [
+            {
+              "title": "Dàn trận",
+              "text": "**Kéo tàu để dời, chạm để xoay.** Tàu không được chồng lên nhau hay nằm trên đá ngầm. Bạn có gấp ba thời gian của một lượt.",
+              "card": "dan_tran"
+            },
+            {
+              "title": "Bắn từng ô",
+              "text": "**Vòng nước trắng là trượt, lửa cháy là trúng.** Mỗi lượt nhiều nhất hai phát.",
+              "card": "ban_trung"
+            },
+            {
+              "title": "Đánh chìm",
+              "text": "Bắn hết các ô của một tàu thì nó chìm và hiện ra. **Chìm hết năm tàu trước là thua.**",
+              "card": "chim"
+            }
+          ]
+        },
+        {
+          "type": "walk",
+          "title": "Ví dụ một lượt",
+          "items": [
+            {
+              "title": "Bắn một ô giữa biển",
+              "text": "Lửa cháy: trúng. Bạn được **thêm một phát**.",
+              "card": ""
+            },
+            {
+              "title": "Bắn tiếp ô bên phải",
+              "text": "Vòng nước: trượt. Hết lượt, tới đối thủ.",
+              "card": ""
+            },
+            {
+              "title": "Lượt sau thử ô trên và ô dưới",
+              "text": "Bên phải trống thì tàu có thể **nằm dọc**, hoặc kéo sang trái.",
+              "card": ""
+            }
+          ]
+        },
+        {
+          "type": "facts",
+          "title": "Hai vùng biển, chủ phòng chọn",
+          "items": [
+            {
+              "title": "Cổ điển",
+              "text": "Biển 10 x 10 trống, năm tàu thẳng dài **5, 4, 3, 3, 2 ô**. Không thuyền trưởng, không tuyệt kỹ.",
+              "card": "co_dien"
+            },
+            {
+              "title": "Hải đồ thuyền trưởng",
+              "text": "Biển 9 x 9 có bốn đá ngầm, hai đèn biển. Mỗi người chọn **một thuyền trưởng** và có Khí Gió để dùng tuyệt kỹ.",
+              "card": "ham_doi"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "nham",
+          "items": [
+            {
+              "title": "Trúng hai phát liền vẫn chỉ được hai phát.",
+              "text": "Mỗi lượt nhiều nhất hai phát, trừ khi có tuyệt kỹ.",
+              "card": ""
+            },
+            {
+              "title": "Tàu có thể hình chữ L.",
+              "text": "Ở Hải đồ, Soái Hạm và Thuyền Buồm Đôi không thẳng, nên hết hàng thẳng chưa chắc đã chìm.",
+              "card": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bien",
+      "title": "Trên biển",
+      "lead": "Những thứ này **chỉ có ở Hải đồ thuyền trưởng**.",
+      "blocks": [
+        {
+          "type": "facts",
+          "title": "Đá, đèn và bẫy",
+          "items": [
+            {
+              "title": "Đá ngầm",
+              "text": "Không tàu nào nằm được trên đá, nên **không cần bắn** vào đó.",
+              "card": "da"
+            },
+            {
+              "title": "Đèn biển",
+              "text": "Bắn vào ô đèn thì **được 2 Khí Gió**. Mỗi người lấy được một lần ở mỗi đèn. Dưới chân đèn vẫn có thể giấu tàu.",
+              "card": "den"
+            },
+            {
+              "title": "Chum thuốc nổ",
+              "text": "Bẫy của Lão Kình. Bắn nhầm thì **mất 1 Khí Gió** và lộ một ô tàu của bạn.",
+              "card": "chum"
+            },
+            {
+              "title": "Triều xoáy",
+              "text": "Của Hải Ấn. **Nuốt phát đạn đầu tiên** bắn vào vùng bốn ô rồi tan.",
+              "card": "xoay"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Được Khí Gió khi nào",
+          "items": [
+            {
+              "title": "Đầu lượt của bạn",
+              "text": "**+1**",
+              "card": ""
+            },
+            {
+              "title": "Phát đầu bắn trúng",
+              "text": "**+1**",
+              "card": ""
+            },
+            {
+              "title": "Bắn vào đèn biển",
+              "text": "**+2**",
+              "card": ""
+            },
+            {
+              "title": "Một tàu của bạn chìm",
+              "text": "**+1**",
+              "card": ""
+            },
+            {
+              "title": "Giữ nhiều nhất",
+              "text": "**6**",
+              "card": ""
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "nho",
+          "items": [
+            {
+              "title": "Đủ Khí Gió thì nút tuyệt kỹ sáng viền vàng.",
+              "text": "Vạch vàng trên thanh Khí Gió là mức cần có.",
+              "card": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thuyen_truong",
+      "title": "Thuyền trưởng",
+      "lead": "Mỗi người có một thứ **sẵn có** và một **tuyệt kỹ** tốn Khí Gió. Đối thủ chỉ biết bạn chọn ai khi cả hai đã dàn trận xong.",
+      "blocks": [
+        {
+          "type": "facts",
+          "title": "Sáu thuyền trưởng",
+          "items": [
+            {
+              "title": "Linh Đăng",
+              "text": "Sẵn có: bắn trúng đèn biển thì biết quanh đó có bao nhiêu ô tàu. **Rọi Đèn, 6 Khí Gió:** soi hình chữ thập năm ô, lộ bóng tàu một lượt, soi xong vẫn được bắn.",
+              "card": "cap_linh_dang"
+            },
+            {
+              "title": "Hùng Lôi",
+              "text": "Sẵn có: phát thưởng mà trúng thì thêm 1 Khí Gió. **Loạt Pháo Rồng, 6 Khí Gió:** bắn ba ô cùng lúc, xoay được hướng.",
+              "card": "cap_hung_loi"
+            },
+            {
+              "title": "Lão Kình",
+              "text": "Sẵn có: thả ba chum thuốc nổ. **Quăng Lưới, 5 Khí Gió:** bắn một ô, trúng thì khóa tuyệt kỹ đối thủ một lượt, trượt thì lộ các ô tàu quanh đó.",
+              "card": "cap_lao_kinh"
+            },
+            {
+              "title": "Mộc Sư",
+              "text": "Sẵn có: Soái Hạm bọc gỗ lim, phát trúng đầu tiên không ăn thua. **Vá Thuyền, 4 Khí Gió:** sửa một ô bị cháy, tàu còn nguyên thì bọc thêm gỗ.",
+              "card": "cap_moc_su"
+            },
+            {
+              "title": "Vân Triều",
+              "text": "Sẵn có: vào trận với 2 Khí Gió. **Dời Thuyền, 5 Khí Gió:** dời một tàu còn nguyên sang ô bên cạnh, rồi lượt này được bắn thêm một phát.",
+              "card": "cap_van_trieu"
+            },
+            {
+              "title": "Hải Ấn",
+              "text": "Sẵn có: bắn vào đá ngầm thì đạn dội sang ô bên cạnh. **Triều Xoáy, 4 Khí Gió:** che bốn ô trên biển mình trong hai lượt, dựng xong vẫn được bắn.",
+              "card": "cap_hai_an"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Mới chơi nên chọn ai?",
+          "tone": "meo",
+          "items": [
+            {
+              "title": "Hùng Lôi:",
+              "text": "chỉ cần bắn, tuyệt kỹ dễ hiểu nhất.",
+              "card": ""
+            },
+            {
+              "title": "Mộc Sư:",
+              "text": "tàu chịu đòn tốt, lỡ xếp dở vẫn cứu được.",
+              "card": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "meo",
+      "title": "Mẹo",
+      "lead": "Người thắng thường là người **bắn có chủ ý**, không bắn bừa.",
+      "blocks": [
+        {
+          "type": "facts",
+          "title": "Tìm tàu",
+          "items": [
+            {
+              "title": "Bắn cách ô",
+              "text": "Tàu nào cũng dài từ hai ô, nên bắn **xen kẽ như bàn cờ** là đủ để chạm hết mọi con.",
+              "card": ""
+            },
+            {
+              "title": "Trúng rồi thì lần theo",
+              "text": "Bắn **bốn ô quanh chỗ cháy** để biết tàu nằm ngang hay dọc.",
+              "card": ""
+            }
+          ]
+        },
+        {
+          "type": "facts",
+          "title": "Giấu tàu",
+          "items": [
+            {
+              "title": "Đừng xếp sát nhau",
+              "text": "Hai tàu nằm cạnh nhau thì một loạt pháo có thể **trúng cả hai**.",
+              "card": ""
+            },
+            {
+              "title": "Đừng tránh hẳn mép biển",
+              "text": "Nhiều người bắn từ giữa ra, tàu nằm mép thường bị tìm thấy **sau cùng**.",
+              "card": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trong_van",
+      "title": "Trong trận",
+      "lead": "Cách bấm, và chuyện gì xảy ra khi hết giờ hay rời bàn.",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Cách bắn",
+          "items": [
+            {
+              "title": "Điện thoại",
+              "text": "**Chạm một ô để ngắm**, chạm lại ô đó hoặc bấm nút Bắn. Kéo ngón tay để đổi ô ngắm.",
+              "card": ""
+            },
+            {
+              "title": "Máy tính",
+              "text": "**Bấm một lần** là bắn. Dùng phím mũi tên và Enter cũng được.",
+              "card": ""
+            },
+            {
+              "title": "Xem biển mình",
+              "text": "Biển của bạn luôn hiện ở khung nhỏ. Chạm vào để phóng to.",
+              "card": ""
+            }
+          ]
+        },
+        {
+          "type": "facts",
+          "items": [
+            {
+              "title": "Hết giờ một lượt",
+              "text": "Máy **bắn hộ** một ô bất kỳ.",
+              "card": ""
+            },
+            {
+              "title": "Rời bàn",
+              "text": "Mất mạng thì bàn chờ 60 giây, sau đó đối thủ được chọn thắng luôn hoặc chờ tiếp. **Tự rời là thua.**",
+              "card": ""
+            },
+            {
+              "title": "Điểm hạng",
+              "text": "Hai bên đều **đăng nhập Google** và trận có từ mười phát bắn trở lên. Đấu với máy không tính hạng.",
+              "card": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

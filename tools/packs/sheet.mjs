@@ -1,0 +1,4 @@
+/** Tờ xem nhanh mười nhân vật: node tools/packs/sheet.mjs <thư mục tạm> */
+import path from 'node:path'; import fs from 'node:fs'; import { CAST } from './cast.mjs'; import { shot } from './shot.mjs';
+const T = path.resolve(process.argv[2]); fs.mkdirSync(T, { recursive: true });
+shot(T, 'cast', 1700, 1010, Object.values(CAST).map((c, i) => `<div class="at" style="left:${(i % 5) * 340}px;top:${Math.floor(i / 5) * 505}px;width:340px;height:505px;background:${c.pal[3]}"><svg width="340" height="340" viewBox="-5 -10 315 315" style="overflow:visible">${c.full()}</svg><svg width="130" height="130" viewBox="-20 -30 240 240" style="position:absolute;left:20px;top:360px;overflow:visible">${c.head()}</svg><svg width="54" height="54" viewBox="-20 -30 240 240" style="position:absolute;left:190px;top:400px;overflow:visible">${c.head()}</svg></div>`).join(''));

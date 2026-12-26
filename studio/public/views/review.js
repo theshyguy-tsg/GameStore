@@ -1,7 +1,7 @@
 /** Chờ duyệt: mọi thay đổi chưa vào game, gom từ tất cả các khu. */
 import { esc, on } from '../lib/core.js';
 import { approve, discard, pendingChanges, soundState, subscribe } from '../lib/design.js';
-import { playEntry } from '/game/games/loan-bien/audio/sounds.js';
+import { playEntry } from '../game/games/loan-bien/audio/sounds.js';
 
 export const name = 'review';
 const AREAS = [

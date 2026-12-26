@@ -34,6 +34,7 @@
 .lb-float-pop.is-dmg { --rim: #42060a; --edge: 9px; --l1: #ffe9df; --l2: #ff8d78; --l3: #dd2a2e; --l4: #95101a; }
 .lb-float-pop.is-heal { --rim: #063d2a; --edge: 9px; --l1: #ffffff; --l2: #dcfff0; --l3: #7df3c0; --l4: #1fb27a; }
 .lb-float-pop.is-dodge { --rim: #0f2a3c; --edge: 7px; --l1: #ffffff; --l2: #cfe3ee; --l3: #86a9bd; --l4: #dbeaf2; }
+.lb-float-pop.is-kick { --rim: #2c0d06; --edge: 8px; --l1: #fffbe6; --l2: #ffd98a; --l3: #e58a2c; --l4: #9a3f12; font: 800 48px/1.1 var(--font-heading); }
 .lb-float-pop.is-jail { --rim: #2c0d06; --edge: 7px; --l1: #fff1d6; --l2: #ffc27a; --l3: #d9702c; --l4: #8a3110; }
 @keyframes lb-bob { from { transform: translateY(5%) rotate(-3deg) scale(1.03, 0.95); } to { transform: translateY(-9%) rotate(3deg) scale(0.97, 1.06); } }
 @media (prefers-reduced-motion: reduce) { .is-liquid i { animation: none; } }
@@ -50,7 +51,7 @@
 
 @media (max-width: 680px) {
   .lb-float-pop { font-size: 19px; }
-  .lb-float-pop.is-dmg { font-size: 38px; } .lb-float-pop.is-taunt { font-size: 30px; } .lb-float-pop.is-heal { font-size: 33px; }
+  .lb-float-pop.is-dmg { font-size: 38px; } .lb-float-pop.is-taunt { font-size: 30px; } .lb-float-pop.is-kick { font-size: 33px; } .lb-float-pop.is-heal { font-size: 33px; }
 }
 
 /* Xin quẻ: lá bay từ chồng rút tới cạnh tàu rồi lật ngửa (games/loan-bien/luck.js) */

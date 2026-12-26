@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-24",
+  "aspectRatio": "16:9",
+  "maxWidth": 1440,
+  "outputFormat": "webp",
+  "banners": [
+    {
+      "id": "loan_bien_flagship",
+      "file": "web-preview/assets/platform/hub/banners/banner_loan_bien.webp",
+      "title": "Loạn Biển (Flagship)",
+      "align": "left",
+      "status": "pending_upgrade",
+      "prompt": "Wide 16:9 AAA game lobby key art painting, NO text, NO logo, NO frame. Dramatic golden-hour naval battle at sea between classic wooden galleon pirate ships firing warm amber cannons through ocean spray and drifting smoke. Leave darker, calmer open water/sky on the LEFT third for UI title typography. Painterly semi-realistic medieval fantasy oil illustration with rich brush texture, volumetric warm lantern glow, deep teal waves, antique bronze atmosphere."
+    },
+    {
+      "id": "event_sea_monsters",
+      "file": "web-preview/assets/platform/hub/banners/banner_sea_monsters.webp",
+      "title": "Thủy Quái Trỗi Dậy",
+      "align": "left",
+      "status": "pending_upgrade",
+      "prompt": "Wide 16:9 AAA game expansion banner art, NO text, NO logo. Colossal ancient sea serpent/kraken rising on the RIGHT side from stormy bioluminescent emerald-teal ocean waves during midnight lightning, silhouette of a brave wooden galleon confronting it. Keep the LEFT third moody, deep, and calm for UI typography. Classic dark-fantasy oil painting with crisp etched wave detail and dramatic moonlight rim lighting."
+    },
+    {
+      "id": "event_hidden_chart",
+      "file": "web-preview/assets/platform/hub/banners/banner_hidden_chart.webp",
+      "title": "Hải Đồ Bí Ẩn",
+      "align": "right",
+      "status": "pending_upgrade",
+      "prompt": "Wide 16:9 AAA game expansion banner art, NO text, NO logo. On the LEFT side, an adventurer's weathered wooden desk illuminated by candlelight showcasing an unrolled glowing antique treasure map, brass sextant, compass, scattered gold doubloons, and emerald spyglass. Keep the RIGHT third softly shadowed for UI typography. Rich warm sepia oil painting, museum-grade texture, golden dust motes."
+    },
+    {
+      "id": "event_silver_port",
+      "file": "web-preview/assets/platform/hub/banners/banner_silver_port.webp",
+      "title": "Cảng Bạc",
+      "align": "center",
+      "status": "pending_upgrade",
+      "prompt": "Wide 16:9 AAA game expansion banner art, NO text, NO logo. Bustling medieval harbor town at twilight festival with grand timber-framed tavern buildings glowing warmly along both sides, tall-masted galleons moored at lantern-lit stone piers, subtle distant warm fireworks reflecting on rippled dark violet-navy water. Clear calm center channel for centered UI typography. Rich painterly oil illustration with antique illustration charm."
+    },
+    {
+      "id": "event_upcoming_ma_soi",
+      "file": "web-preview/assets/platform/hub/banners/banner_ma_soi.webp",
+      "title": "Ma Sói (Game sắp ra mắt)",
+      "align": "left",
+      "status": "pending_upgrade",
+      "prompt": "Wide 16:9 AAA upcoming game teaser banner art, NO text, NO logo. On the RIGHT side, a misty medieval village perched beneath a massive pale-silver full moon with the ominous silhouette of a werewolf atop a gothic pine ridge, flickering warm cottage windows below. Keep the LEFT third in deep blue-black atmospheric mist for UI typography. Painterly dark gothic fantasy illustration, crisp moonlight chiaroscuro."
+    },
+    {
+      "id": "event_shop_showcase",
+      "file": "web-preview/assets/platform/hub/banners/banner_shop.webp",
+      "title": "Cửa Hàng Trang Bị & Skin",
+      "align": "right",
+      "status": "pending_upgrade",
+      "prompt": "Wide 16:9 AAA in-game shop showcase banner art, NO text, NO logo. On the LEFT side, an opulent antique pirate captain's treasure gallery and walnut cabinet overflowing with ornate engraved playing card frames, gilded wooden treasure chests, glowing sapphire/gold coins, brass spyglasses, and crimson velvet banners under warm chandelier light. Keep the RIGHT third dimly shadowed for UI typography. Rich warm oil painting matching classic medieval RPG luxury."
+    }
+  ]
+}

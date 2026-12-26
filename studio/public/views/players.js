@@ -3,7 +3,7 @@
  * Gồm: KPI trực tiếp, lưu lượng 3 tiền tệ (Xu Vàng, Kim Cương, Sapphire),
  * danh sách lọc/tìm theo tên hoặc IP, Inspector xử lý 4 mức phạt & Audit Log bất biến.
  */
-import { api, esc, fold, on, toast } from '../lib/core.js';
+import { BASE, api, esc, fold, on, toast } from '../lib/core.js';
 
 export const name = 'players';
 
@@ -23,6 +23,15 @@ const fmtRemain = (expiresAt) => {
   if (hours >= 1) return `Còn ${hours} giờ`;
   return `Còn ${Math.max(1, Math.ceil(ms / 60_000))} phút`;
 };
+
+/** Lệnh đã vào game chưa. Game trả lời trong khoảng 4 giây; chờ lâu hơn là máy chủ game đang tắt. */
+const orderState = (s) => (s === 'ok' ? '<span class="pm-badge is-ok">Game đã nhận</span>' : s === 'wait' ? '<span class="pm-badge is-warn">Chờ game nhận</span>' : `<span class="tag" title="${esc(s)}">Không làm được</span> <small class="meta">${esc(s)}</small>`);
+const CURRENCY = { gold: 'Xu Vàng', gem: 'Kim Cương', sapphire: 'Sapphire' };
+function deviceOf(ua = '') {
+  const app = /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Firefox\//.test(ua) ? 'Firefox' : /Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : '';
+  const os = /iPhone|iPad/.test(ua) ? 'iPhone hoặc iPad' : /Android/.test(ua) ? 'Android' : /Windows/.test(ua) ? 'Windows' : /Mac OS/.test(ua) ? 'máy Mac' : /Linux/.test(ua) ? 'Linux' : '';
+  return [app, os].filter(Boolean).join(' trên ') || 'Chưa ghi nhận';
+}
 
 const DURATION_OPTS = [
   ['30m', '30 phút'],
@@ -46,7 +55,7 @@ const REASON_PRESETS = [
 const ui = {
   tab: 'players', // 'players' | 'bans' | 'audit'
   search: '',
-  filter: 'all', // 'all' | 'online' | 'google' | 'guest' | 'warned' | 'banned'
+  filter: 'all', // 'all' | 'online' | 'google' | 'guest' | 'unfinished' | 'warned' | 'banned'
   selectedId: null,
 };
 
@@ -71,9 +80,10 @@ export function mount(el) {
           <input type="search" data-ref="search" placeholder="Tìm tên, @username, email hoặc IP" aria-label="Tìm người chơi" />
           <select data-ref="filter" aria-label="Lọc trạng thái">
             <option value="all">Tất cả người chơi</option>
-            <option value="online">Đang online</option>
+            <option value="online">Đang ở bàn</option>
             <option value="google">Tài khoản Google</option>
             <option value="guest">Khách (Guest)</option>
+            <option value="unfinished">Chưa chọn tên xong</option>
             <option value="warned">Đã bị nhắc nhở / khóa chat</option>
             <option value="banned">Đang bị cấm</option>
           </select>
@@ -104,6 +114,7 @@ export function mount(el) {
   const dialog = el.querySelector('#pm-dialog');
   let data = { kpis: {}, economy: { gold: {}, gem: {}, sapphire: {} }, players: [], ipBans: [], auditLogs: [] };
   let pendingSubmit = null;
+  let gone = false;
 
   const selectedPlayer = () => data.players.find((p) => p.id === ui.selectedId) || data.players[0] || null;
 
@@ -113,18 +124,21 @@ export function mount(el) {
       if (ui.filter === 'online' && !p.online) return false;
       if (ui.filter === 'google' && p.guest) return false;
       if (ui.filter === 'guest' && !p.guest) return false;
+      if (ui.filter === 'unfinished' && !p.setup) return false;
       if (ui.filter === 'warned' && !p.warningCount && !p.activeMute) return false;
       if (ui.filter === 'banned' && !p.activeBan) return false;
       if (!q) return true;
-      return [p.name, p.username, p.email, p.lastIp, p.id].some((v) => fold(v).includes(q));
+      return [p.name, p.username, p.email, p.lastIp, p.id, ...p.oldHandles].some((v) => fold(v).includes(q));
     });
   }
 
   function renderTop() {
     const k = data.kpis || {};
     ref.kpis.innerHTML = [
-      ['Đang online', k.online, 'ok'],
+      ['Đang ở bàn', k.online, 'ok'],
       ['Tổng tài khoản', k.totalAccounts, ''],
+      ['Mới hôm nay', k.newToday, k.newToday ? 'ok' : ''],
+      ['Chưa chọn tên', k.unfinished, k.unfinished ? 'wait' : ''],
       ['Google', k.google, ''],
       ['Khách', k.guests, ''],
       ['Đang cấm TK', k.banned, k.banned ? 'fix' : ''],
@@ -165,8 +179,8 @@ export function mount(el) {
             : p.activeMute
               ? '<span class="pm-badge is-warn">Khóa chat</span>'
               : p.online
-                ? `<span class="pm-badge is-ok">Online${p.roomCode ? ` · ${esc(p.roomCode)}` : ''}</span>`
-                : '<span class="dim">Offline</span>';
+                ? `<span class="pm-badge is-ok">Ở bàn${p.roomCode ? ` ${esc(p.roomCode)}` : ''}</span>`
+                : p.setup ? `<span class="pm-badge is-warn">${p.setup === 'rename' ? 'Chờ đặt lại tên' : 'Chưa chọn tên'}</span>` : '<span class="dim">Không ở bàn</span>';
           const ipWarn = p.sharedIpCount > 1 ? ` <span class="pm-badge is-warn" title="${p.sharedIpCount} nick dùng chung IP">×${p.sharedIpCount}</span>` : '';
           return `<tr class="${sel?.id === p.id ? 'is-selected' : ''}" data-pick="${esc(p.id)}">
             <td><b>${esc(p.name)}</b>${p.isOwner ? ' <span class="pm-badge is-gold">Chủ</span>' : ''}<br><small class="meta">@${esc(p.username)}${p.guest ? ' · Khách' : ' · Google'}</small></td>
@@ -248,7 +262,18 @@ export function mount(el) {
       ${p.activeMute ? `<div class="pm-alert is-warn"><b>Đang khóa chat</b> — ${fmtRemain(p.activeMute.expiresAt)}<br><small>${esc(p.activeMute.reason)}</small></div>` : ''}
 
       <fieldset>
-        <legend>Thông tin & Mạng</legend>
+        <legend>Tài khoản</legend>
+        <dl class="pm-kv">
+          <dt>Tạo lúc</dt><dd>${fmtDate(p.createdAt)}</dd>
+          <dt>Bước tạo người chơi</dt><dd>${p.setup === 'rename' ? 'Đang chờ đặt lại tên' : p.setup ? 'Chưa chọn tên' : 'Đã xong'}</dd>
+          ${p.guest ? '' : `<dt>Gmail</dt><dd>${esc(p.email)}${p.verified ? ' <span class="pm-badge is-ok">Đã xác minh</span>' : ''}</dd>`}
+          ${p.oldHandles.length ? `<dt>Tên @ cũ</dt><dd>${p.oldHandles.map((h) => `@${esc(h)}`).join(', ')}</dd>` : ''}
+          <dt>Máy gần nhất</dt><dd>${esc(deviceOf(p.agent))}</dd>
+        </dl>
+      </fieldset>
+
+      <fieldset>
+        <legend>Mạng & Tài sản</legend>
         <dl class="pm-kv">
           <dt>IP gần nhất</dt><dd><code>${esc(p.lastIp || 'Chưa ghi nhận')}</code>${p.sharedIpCount > 1 ? ` <span class="pm-badge is-warn">×${p.sharedIpCount} nick</span>` : ''}</dd>
           <dt>Trình độ</dt><dd>Lv.${p.level} · ${p.wins} thắng / ${p.games} trận</dd>
@@ -269,7 +294,9 @@ export function mount(el) {
         </div>
         <div class="row-actions">
           <button type="button" class="btn" data-act="adjust">Cộng / trừ tiền tệ</button>
+          <button type="button" class="btn" data-act="rename" ${p.isOwner ? 'disabled' : ''}>Yêu cầu đặt lại tên</button>
         </div>
+        ${p.adjusts.length || p.rename ? `<ul class="pm-warn-list">${p.rename ? `<li><span>Đặt lại tên ${orderState(p.rename.state)}</span><small class="meta">${fmtDate(p.rename.createdAt)}</small></li>` : ''}${p.adjusts.map((a) => `<li><span>${a.delta > 0 ? '+' : ''}${num(a.delta)} ${CURRENCY[a.currency]} ${orderState(a.state)}</span><small class="meta">${fmtDate(a.createdAt)}</small></li>`).join('')}</ul>` : ''}
       </fieldset>
 
       <fieldset>
@@ -297,8 +324,13 @@ export function mount(el) {
 
   async function refresh() {
     try {
-      data = await api('/api/admin/players');
+      const next = await api('/api/admin/players');
+      if (gone) return;
+      data = next;
+      const typing = document.activeElement?.matches?.('[data-ref="note-input"]') ? { text: document.activeElement.value, at: document.activeElement.selectionStart } : null;
       renderAll();
+      const box = typing && el.querySelector('[data-ref="note-input"]'); // đang gõ ghi chú mà có dữ liệu mới thì giữ nguyên chữ
+      if (box) { box.value = typing.text; box.focus(); box.setSelectionRange(typing.at, typing.at); }
     } catch (e) {
       toast(`Không tải được dữ liệu người chơi: ${e.message}`, true);
     }
@@ -346,6 +378,16 @@ export function mount(el) {
         onConfirm: (fd) => submitAction({ action: 'warn', userId: p.id, username: p.username, reason: fd.get('reason') }, `Đã nhắc nhở @${p.username}`),
       });
     },
+    rename() {
+      const p = selectedPlayer(); if (!p) return;
+      openModal({
+        title: `Yêu cầu @${p.username} đặt lại tên`,
+        sub: `Tên "${p.name}" bị gỡ ngay và thay bằng tên tạm. Lần tới mở game, người này phải chọn tên khác.`,
+        html: reasonHtml(),
+        okLabel: 'Gỡ tên này',
+        onConfirm: (fd) => submitAction({ action: 'rename', userId: p.id, reason: fd.get('reason') }, `Đã gửi yêu cầu đặt lại tên tới @${p.username}`),
+      });
+    },
     mute() {
       const p = selectedPlayer(); if (!p) return;
       openModal({
@@ -361,7 +403,7 @@ export function mount(el) {
       const p = selectedPlayer(); if (!p) return;
       openModal({
         title: `Cấm tài khoản @${p.username}`,
-        sub: 'Người chơi sẽ bị chặn đăng nhập cho đến khi hết hạn.',
+        sub: 'Người này bị mời ra khỏi bàn ngay, và không vào lại được cho đến khi hết hạn. Xu, cấp và bạn bè vẫn giữ.',
         html: durationHtml('7d') + reasonHtml(),
         okLabel: 'Xác nhận cấm',
         onConfirm: (fd) => submitAction({ action: 'ban', userId: p.id, username: p.username, duration: fd.get('duration'), reason: fd.get('reason') }, `Đã cấm tài khoản @${p.username}`),
@@ -426,6 +468,10 @@ export function mount(el) {
   ref.search.addEventListener('input', () => { ui.search = ref.search.value; renderPlayersTable(); });
   ref.filter.addEventListener('change', () => { ui.filter = ref.filter.value; renderPlayersTable(); });
 
+  // Game ghi dữ liệu là trang này tự lấy bản mới, không phải bấm Làm mới
+  const source = new EventSource(`${BASE}/api/admin/live`);
+  let soon = 0;
+  source.onmessage = () => { clearTimeout(soon); soon = setTimeout(refresh, 250); };
   refresh();
-  return {};
+  return { destroy: () => { gone = true; clearTimeout(soon); source.close(); } };
 }

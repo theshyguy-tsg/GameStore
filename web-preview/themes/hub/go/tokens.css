@@ -1,0 +1,76 @@
+/* ==========================================================================
+ * Theme sảnh "Quán Gỗ": gỗ óc chó và đồng khắc. Đây cũng là bản gốc: theme khác thiếu biến nào thì lấy biến ở đây.
+ * Trong phòng chờ và bàn chơi luôn dùng bản này, trừ khi trò có chất liệu riêng (themes/games/<trò>/).
+ * Màu và cỡ chữ của theme này sửa ở Studio, mục "Bộ khung giao diện" (shared/data/hub/ui.json).
+ * Cách thêm theme mới: themes/hub/README.md
+ * ========================================================================== */
+:root {
+  --img-hub-bg-desktop: url('/assets/platform/hub/hub_bg_desktop.webp?v=20270131w');
+  --img-hub-bg-mobile: url('/assets/platform/hub/hub_bg_mobile.webp?v=20270131w');
+  --img-hub-walnut-bar: url('/assets/platform/hub/hub_walnut_bar_h.webp?v=20270131w');
+  --img-hub-walnut-grain: url('/assets/platform/hub/hub_walnut_grain_h.webp?v=20270131w');
+  --img-hub-walnut-rail: url('/assets/platform/hub/hub_walnut_rail_v.webp?v=20270131w');
+  --img-ui-btn-gold: url('/assets/platform/hub/buttons/btn_action_start_gold.webp?v=20270131w');
+  --img-ui-btn-emerald: url('/assets/platform/hub/buttons/btn_action_invite_teal.webp?v=20270131w');
+  --img-ui-btn-walnut: url('/assets/platform/hub/buttons/btn_action_slate_steel.webp?v=20270131w');
+  --img-ui-btn-crimson: url('/assets/platform/hub/buttons/btn_action_leave_crimson.webp?v=20270131w');
+  --img-mat-ship-teak: url('/assets/platform/hub/materials/surface_ship_teak.webp?v=20270131w');
+  --img-mat-slate-brass: url('/assets/platform/hub/materials/surface_slate_brass.webp?v=20270131w');
+  --img-mat-parlor-felt: url('/assets/platform/hub/materials/surface_parlor_felt.webp?v=20270131w');
+  --img-btn-start-gold: url('/assets/platform/hub/buttons/btn_action_start_gold.webp?v=20270131w');
+  --img-btn-leave-crimson: url('/assets/platform/hub/buttons/btn_action_leave_crimson.webp?v=20270131w');
+  --img-btn-invite-teal: url('/assets/platform/hub/buttons/btn_action_invite_teal.webp?v=20270131w');
+  --img-btn-slate-steel: url('/assets/platform/hub/buttons/btn_action_slate_steel.webp?v=20270131w');
+  --img-btn-menu-wood: url('/assets/platform/hub/buttons/ui_btn_menu_wood.webp?v=20270131w');
+  --img-wallet-capsule: url('/assets/platform/hub/buttons/ui_wallet_capsule.webp?v=20270131w');
+  --img-quick-primary: url('/assets/platform/hub/buttons/ui_quick_card_primary.webp?v=20270131w');
+  --img-quick-secondary: url('/assets/platform/hub/buttons/ui_quick_card_secondary.webp?v=20270131w');
+  --img-pill-gold: url('/assets/platform/hub/buttons/ui_pill_gold_active.webp?v=20270131w');
+  --img-pill-wood: url('/assets/platform/hub/buttons/ui_pill_wood_idle.webp?v=20270131w');
+  --img-ui-cabinet-frame: url('/assets/platform/hub/ui_cabinet_frame_9s.webp?v=20270131w');
+  --img-ui-cabinet-beam: url('/assets/platform/hub/ui_cabinet_shelf_beam.webp?v=20270131w');
+  --img-bar-wood-beam: url('/assets/platform/hub/buttons/ui_bar_wood_beam.webp?v=20270131w');
+  --img-btn-collapse: url('/assets/platform/hub/buttons/ui_btn_collapse_chevron.webp?v=20270131w');
+  --img-btn-rail-expand: url('/assets/platform/hub/buttons/ui_btn_rail_expand.webp?v=20270131w');
+  --img-btn-rail-collapse: url('/assets/platform/hub/buttons/ui_btn_rail_collapse.webp?v=20270131w');
+  --img-btn-plus-invite: url('/assets/platform/hub/buttons/ui_btn_plus_invite.webp?v=20270131w');
+  --img-seat-host-plate: url('/assets/platform/hub/buttons/ui_seat_host_plate.webp?v=20270131w');
+  --img-mobile-dock-wood: url('/assets/platform/hub/buttons/ui_mobile_dock_wood.webp?v=20270131w');
+  --img-nav-tab-active: url('/assets/platform/hub/buttons/ui_nav_tab_active.webp?v=20270131w');
+  --img-nav-tab-idle: url('/assets/platform/hub/buttons/ui_nav_tab_idle.webp?v=20270131w');
+  --img-sidebar-wood-plank: url('/assets/platform/hub/buttons/ui_sidebar_wood_plank.webp?v=20270131w');
+  --img-sidebar-brass-rail: url('/assets/platform/hub/buttons/ui_sidebar_brass_rail.webp?v=20270131w');
+  --img-mascot-crest-frame: url('/assets/platform/hub/buttons/ui_mascot_crest_frame.webp?v=20270131w');
+  --img-btn-close-x: url('/assets/platform/hub/buttons/ui_btn_close_x.webp?v=20270131w');
+  --img-ui-frame-hero: url('/assets/platform/hub/ui_frame_hero_9s.webp?v=20270131w');
+  --img-ui-panel-brass: url('/assets/platform/hub/ui_panel_brass_9s.webp?v=20270131w');
+  --mat-frame-walnut: var(--img-ui-frame-hero) 96 / 22px stretch;
+  --mat-frame-cabinet: var(--img-ui-cabinet-frame) 118 / 20px stretch;
+  --mat-frame-brass: var(--img-ui-panel-brass) 94 / 14px stretch;
+  --mat-frame-none: none;
+  --mat-head-walnut: linear-gradient(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.46)), var(--img-hub-walnut-grain) center / cover;
+  --mat-head-none: none;
+  --mat-beam-wood: var(--img-ui-cabinet-beam) 32 76 32 76 fill / 7px 16px stretch;
+  --mat-beam-none: none;
+  --mat-title-gold: linear-gradient(#ffe6a8 20%, #f0bd62 46%, #c27c2c 62%, #eab254 82%);
+  --mat-title-ivory: linear-gradient(#fffaf0 20%, #f3dfb4 46%, #c9a062 62%, #f0d9a8 82%);
+  --mat-title-silver: linear-gradient(#f7fbff 20%, #c3d2e6 46%, #7f93b0 62%, #cbd8ea 82%);
+  --pg-carve-edge: #4a1c0a;
+  --mat-btn-gold: var(--img-btn-start-gold) 46 82 46 82 fill / 9px 16px stretch;
+  --mat-btn-teal: var(--img-btn-invite-teal) 46 82 46 82 fill / 9px 16px stretch;
+  --mat-btn-steel: var(--img-btn-slate-steel) 46 82 46 82 fill / 9px 16px stretch;
+  --mat-btn-crimson: var(--img-btn-leave-crimson) 46 82 46 82 fill / 9px 16px stretch;
+  --mat-btn-wood: var(--img-nav-tab-idle) 44 52 44 52 fill / 10px 12px stretch;
+  --mat-plate: var(--img-seat-host-plate) 54 82 54 82 fill / 8px 12px stretch;
+  --mat-tile: var(--img-nav-tab-idle) 44 52 44 52 fill / 12px 14px stretch;
+  --mat-tile-on: var(--img-nav-tab-active) 44 52 44 52 fill / 12px 14px stretch;
+  --mat-card: var(--img-quick-secondary) 44 48 44 48 fill / 11px 12px stretch;
+  --mat-card-wood: var(--img-quick-primary) 48 54 48 54 fill / 12px 13px stretch;
+  --img-prof-banner: url('/assets/platform/hub/prof_banner_tex.png?v=20270131w');
+  --img-hub-table-scene: url('/assets/platform/hub/scene_game_table.webp');
+  --img-prof-banner-luxury: url('/assets/platform/hub/profile_banner_tavern_luxury.webp?v=20270131w');
+  --img-page-missions: url('/assets/platform/hub/profile_banner_tavern_luxury.webp?v=20270131w');
+  --img-page-guide: url('/assets/platform/guides/guide_banner_loan_bien.webp?v=20270131w');
+  --img-page-friends: url('/assets/platform/hub/hub_bg_desktop.webp?v=20270131w');
+  --img-page-friends-at: 50% 12%;
+}

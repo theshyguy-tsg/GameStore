@@ -4,7 +4,7 @@
  * themes/games/loan-bien/card.css, thông số bố cục ở card-layout.js.
  */
 
-import { Assets } from '../../../assets-registry.js?v=20270119m';
+import { Assets } from '../../../assets-registry.js?v=20270131w';
 
 const esc = (v) => String(v ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -79,7 +79,7 @@ export function renderPlayCard(card) {
   return `
     <div class="lbk lbk-play grp-${group}">
       <div class="lbk-face" style="${nameFit(name)}">
-        <div class="lbk-art" data-part="art"><img src="${Assets.lb.cardArt(card.faceId || card.id)}" alt="" draggable="false" /></div>
+        <div class="lbk-art" data-part="art"><img src="${Assets.lb.cardArt(card.faceId || card.id)}" alt="" draggable="false" loading="lazy" decoding="async" /></div>
         <div class="lbk-rank ${SUITS[print.suit]?.red ? 'is-red' : ''}" data-part="rank"><span>${esc(print.rank || '')}</span>${suitSvg(print.suit)}</div>
         <div class="lbk-stamp" data-part="stamp">${STAMP_SVG}<span class="lbk-stamp-label">${GROUP_LABEL[group]}</span>${range}</div>
         <div class="lbk-name" data-part="name"><span>${esc(name)}</span></div>
@@ -94,7 +94,7 @@ export function renderCaptainCard(captain) {
   return `
     <div class="lbk lbk-captain" data-captain-id="${esc(captain.id)}">
       <div class="lbk-face" style="${nameFit(captain.name)};${textFit(ability)}">
-        <div class="lbk-portrait" data-part="portrait"><img src="${Assets.lb.character(captain.id)}" alt="" draggable="false" /></div>
+        <div class="lbk-portrait" data-part="portrait"><img src="${Assets.lb.character(captain.id)}" alt="" draggable="false" loading="lazy" decoding="async" /></div>
         <div class="lbk-tag" data-part="tag" title="${hp} máu gốc">${plank.repeat(Math.min(5, hp))}<b>${hp}</b></div>
         <div class="lbk-name" data-part="name"><span>${esc(captain.name)}</span></div>
         <div class="lbk-text" data-part="text"><span>${esc(ability)}</span></div>
@@ -107,7 +107,7 @@ export function renderRoleCard(role) {
   return `
     <div class="lbk lbk-role">
       <div class="lbk-face" style="${nameFit(role.name)};${textFit(role.short)}">
-        <div class="lbk-portrait" data-part="portrait"><img src="${Assets.lb.rolePortrait(role.id)}" alt="" draggable="false" /></div>
+        <div class="lbk-portrait" data-part="portrait"><img src="${Assets.lb.rolePortrait(role.id)}" alt="" draggable="false" loading="lazy" decoding="async" /></div>
         <div class="lbk-tag is-${role.cls}" data-part="tag">${esc(role.badge)}</div>
         <div class="lbk-name" data-part="name"><span>${esc(role.name)}</span></div>
         <div class="lbk-text" data-part="text"><span>${esc(role.short)}</span></div>
@@ -116,7 +116,7 @@ export function renderRoleCard(role) {
 }
 
 export function renderCardBack() {
-  return `<div class="lbk lbk-back"><div class="lbk-face"><img src="${Assets.lb.cardArt('deck_back')}" alt="Mặt lưng" draggable="false" /></div></div>`;
+  return `<div class="lbk lbk-back"><div class="lbk-face"><img src="${Assets.lb.cardArt('deck_back')}" alt="Mặt lưng" draggable="false" loading="lazy" decoding="async" /></div></div>`;
 }
 
 /** Lá Thời Tiết / Thủy Quái / Sự Kiện: dùng đúng khung đồng-gỗ và giấy da của bộ gốc. */
@@ -142,15 +142,16 @@ export function renderEventCard(ev) {
 }
 
 /** Độ xòe và độ chồng của bài trên tay, theo số lá và bề rộng màn hình. */
-export function handLayout(count, viewportWidth, viewportHeight = 900) {
+/** `size`: cỡ lá người chơi chọn trong Cài đặt, 1 là bình thường. */
+export function handLayout(count, viewportWidth, viewportHeight = 900, k = 1, size = 1) {
   const mobile = viewportWidth <= 680;
   const n = Math.max(1, count);
   // Màn rộng: bài bên trái, lời nhắc và nút bấm bên phải (xem .hand-tray ở match.css)
   const low = !mobile && viewportHeight <= 500; // điện thoại xoay ngang
   const wide = viewportWidth >= 1000;
-  const room = low ? viewportWidth - 424 : wide ? Math.min(viewportWidth, 1500) - 566 : viewportWidth - (mobile ? 20 : 48);
-  const full = low ? 68 : mobile ? (viewportHeight < 740 ? 76 : 86) : (viewportHeight < 860 ? 104 : 122);
-  const gap = mobile ? 6 : 10;
+  const room = low ? viewportWidth - 424 : wide ? Math.min(viewportWidth, 1500 * k) - 566 * k : viewportWidth - (mobile ? 20 : 48);
+  const full = low ? 68 * size : mobile ? (viewportHeight < 740 ? 78 : viewportHeight < 820 ? 88 : 96) * size : (viewportHeight < 860 ? 110 : 132) * k * size;
+  const gap = mobile ? 6 : 10 * k;
   const fit = (room - gap * (n - 1)) / n;
   // Vừa thì xếp rời để đọc trọn lá. Không vừa thì xếp chồng và ghi tên lá ở dưới phần còn thấy.
   const stacked = fit < full * 0.86;

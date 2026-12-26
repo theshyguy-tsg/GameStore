@@ -2,9 +2,9 @@
  * Loạn Biển — Chồng rút và chồng bỏ giữa bàn: khối 3D dày mỏng theo số lá, cùng các chuyển động nhấc lá, xào bài.
  * Kiểu dáng: themes/games/loan-bien/deck.css
  */
-import { isCalm as calm } from '../../motion/level.js?v=20270119m';
-import { Assets } from '../../assets-registry.js?v=20270119m';
-import { renderCardBack, renderPlayCard } from './card/card-template.js?v=20270119m';
+import { isCalm as calm } from '../../motion/level.js?v=20270131w';
+import { Assets } from '../../assets-registry.js?v=20270131w';
+import { renderCardBack, renderPlayCard } from './card/card-template.js?v=20270131w';
 
 const SIDES = '<i class="pile-tray"></i><i class="pile-side is-left"></i><i class="pile-side is-right"></i><i class="pile-side is-front"></i>';
 const thick = (n) => (n > 0 ? 2.5 + Math.min(100, n) * 0.36 : 0).toFixed(1);

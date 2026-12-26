@@ -1,7 +1,7 @@
 {
   "gameId": "loan-bien",
   "gameNameVi": "Loạn Biển",
-  "version": 6,
+  "version": 7,
   "items": [
     {
       "id": "lb_table_default",
@@ -29,7 +29,7 @@
       "isDefault": false,
       "price": {
         "gold": 900,
-        "gem": 0
+        "gem": 45
       },
       "previewImage": "/assets/games/loan-bien/skins/table_midnight.webp",
       "cssVars": {
@@ -94,7 +94,7 @@
       "isDefault": false,
       "price": {
         "gold": 450,
-        "gem": 0
+        "gem": 22
       },
       "previewImage": "/assets/games/loan-bien/skins/skin_suzy_jade.webp",
       "characterId": "base_empty_suzy",
@@ -113,7 +113,7 @@
       "isDefault": false,
       "price": {
         "gold": 600,
-        "gem": 0
+        "gem": 30
       },
       "previewImage": "/assets/games/loan-bien/skins/skin_slab_navy.webp",
       "characterId": "base_heavy_slab",
@@ -132,7 +132,7 @@
       "isDefault": false,
       "price": {
         "gold": 600,
-        "gem": 0
+        "gem": 30
       },
       "previewImage": "/assets/games/loan-bien/skins/skin_jack_spade.webp",
       "characterId": "base_ace_jack",
@@ -151,7 +151,7 @@
       "isDefault": false,
       "price": {
         "gold": 1200,
-        "gem": 0
+        "gem": 60
       },
       "previewImage": "/assets/games/loan-bien/skins/skin_rose_frost.webp",
       "characterId": "base_hawk_rose",
@@ -170,7 +170,7 @@
       "isDefault": false,
       "price": {
         "gold": 1200,
-        "gem": 0
+        "gem": 60
       },
       "previewImage": "/assets/games/loan-bien/skins/skin_janet_golden.webp",
       "characterId": "base_twin_janet",
@@ -182,14 +182,14 @@
     {
       "id": "lb_skin_sam_blood",
       "slot": "character",
-      "nameVi": "Sam Áo Choàng Máu",
+      "nameVi": "Sera Áo Choàng Máu",
       "descriptionVi": "Áo choàng da đỏ sẫm, con quạ ánh đỏ.",
       "rarity": "epic",
       "status": "live",
       "isDefault": false,
       "price": {
         "gold": 1500,
-        "gem": 0
+        "gem": 75
       },
       "previewImage": "/assets/games/loan-bien/skins/skin_sam_blood.webp",
       "characterId": "base_crow_sam",
@@ -208,7 +208,7 @@
       "isDefault": false,
       "price": {
         "gold": 2400,
-        "gem": 0
+        "gem": 120
       },
       "previewImage": "/assets/games/loan-bien/skins/skin_jules_gilded.webp",
       "characterId": "base_ironclad_jules",
@@ -227,7 +227,7 @@
       "isDefault": false,
       "price": {
         "gold": 2400,
-        "gem": 0
+        "gem": 120
       },
       "previewImage": "/assets/games/loan-bien/skins/skin_paul_wisp.webp",
       "characterId": "base_ghost_paul",
@@ -262,7 +262,7 @@
       "isDefault": false,
       "price": {
         "gold": 300,
-        "gem": 0
+        "gem": 15
       },
       "previewImage": "/assets/games/loan-bien/skins/back_crimson.webp",
       "cssVars": {},
@@ -280,7 +280,7 @@
       "isDefault": false,
       "price": {
         "gold": 300,
-        "gem": 0
+        "gem": 15
       },
       "previewImage": "/assets/games/loan-bien/skins/back_emerald.webp",
       "cssVars": {},
@@ -298,7 +298,7 @@
       "isDefault": false,
       "price": {
         "gold": 800,
-        "gem": 0
+        "gem": 40
       },
       "previewImage": "/assets/games/loan-bien/skins/back_violet.webp",
       "cssVars": {},
@@ -332,7 +332,7 @@
       "isDefault": false,
       "price": {
         "gold": 700,
-        "gem": 0
+        "gem": 35
       },
       "previewImage": "/assets/games/loan-bien/skins/frame_sunburnt_phao.webp",
       "cssVars": {
@@ -355,7 +355,7 @@
       "isDefault": false,
       "price": {
         "gold": 700,
-        "gem": 0
+        "gem": 35
       },
       "previewImage": "/assets/games/loan-bien/skins/frame_seaweed_phao.webp",
       "cssVars": {
@@ -394,7 +394,7 @@
       "isDefault": false,
       "price": {
         "gold": 500,
-        "gem": 0
+        "gem": 25
       },
       "previewImage": "/assets/games/loan-bien/characters/base_hawk_rose.webp",
       "cssVars": {
@@ -415,7 +415,7 @@
       "isDefault": false,
       "price": {
         "gold": 500,
-        "gem": 0
+        "gem": 25
       },
       "previewImage": "/assets/games/loan-bien/characters/base_hawk_rose.webp",
       "cssVars": {
@@ -436,7 +436,7 @@
       "isDefault": false,
       "price": {
         "gold": 2000,
-        "gem": 0
+        "gem": 100
       },
       "previewImage": "/assets/games/loan-bien/characters/base_hawk_rose.webp",
       "cssVars": {
@@ -473,7 +473,7 @@
       "isDefault": false,
       "price": {
         "gold": 400,
-        "gem": 0
+        "gem": 20
       },
       "previewImage": "/assets/games/loan-bien/skins/hp_coral_on.png",
       "cssVars": {},
@@ -491,12 +491,175 @@
       "isDefault": false,
       "price": {
         "gold": 400,
-        "gem": 0
+        "gem": 20
       },
       "previewImage": "/assets/games/loan-bien/skins/hp_jade_on.png",
       "cssVars": {},
       "assetOverrides": {
         "hp_plank_on": "/assets/games/loan-bien/skins/hp_jade_on.png"
+      }
+    },
+    {
+      "id": "lb_card_frame_medieval",
+      "slot": "card_frame",
+      "nameVi": "Cổ Điển Medieval",
+      "descriptionVi": "Giấy da cũ, viền vàng đồng chạm khắc & tranh sơn dầu cổ điển cho toàn bộ thuyền trưởng.",
+      "rarity": "rare",
+      "status": "draft",
+      "isDefault": false,
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
+      "previewImage": "/assets/games/loan-bien/cards/frames/frame_medieval_captain.webp",
+      "cssVars": {
+        "--img-lb-card-captain": "url('/assets/games/loan-bien/cards/frames/frame_medieval_captain.webp')",
+        "--lbk-captain-pack": "medieval",
+        "--lbk-portrait-fit": "cover",
+        "--lbk-portrait-pos": "center top",
+        "--lbk-cap-portrait-top": "16%",
+        "--lbk-cap-portrait-height": "46%",
+        "--lbk-cap-portrait-inset": "16%",
+        "--lbk-cap-name-top": "63.5%",
+        "--lbk-cap-text-top": "77%"
+      },
+      "assetOverrides": {}
+    },
+    {
+      "id": "lb_card_frame_dark_gothic",
+      "slot": "card_frame",
+      "nameVi": "Dark Fantasy Gothic",
+      "descriptionVi": "Khung sắt đen rèn gai, bạc xước & sắc đỏ máu cùng trọn bộ chân dung hắc ám.",
+      "rarity": "legendary",
+      "status": "draft",
+      "isDefault": false,
+      "price": {
+        "gold": 2800,
+        "gem": 180
+      },
+      "previewImage": "/assets/games/loan-bien/cards/frames/frame_medieval_captain.webp",
+      "cssVars": {
+        "--lbk-captain-pack": "dark_gothic",
+        "--lbk-portrait-fit": "cover",
+        "--lbk-portrait-pos": "center top",
+        "--lbk-cap-portrait-top": "16%",
+        "--lbk-cap-portrait-height": "46%",
+        "--lbk-cap-portrait-inset": "16%",
+        "--lbk-cap-name-top": "63.5%",
+        "--lbk-cap-text-top": "77%"
+      },
+      "assetOverrides": {}
+    },
+    {
+      "id": "lb_fx_default",
+      "slot": "fx",
+      "nameVi": "Lửa Đạn Cổ Điển",
+      "descriptionVi": "Lửa cam và khói thuốc súng.",
+      "rarity": "common",
+      "status": "live",
+      "isDefault": true,
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
+      "previewImage": "/assets/games/loan-bien/fx/fx_cannonball.webp",
+      "cssVars": {},
+      "assetOverrides": {}
+    },
+    {
+      "id": "lb_fx_candy",
+      "slot": "fx",
+      "nameVi": "Kẹo Gậy Nổ Tung",
+      "descriptionVi": "Trúng đích là kẹo gậy và cầu đỏ văng khắp boong.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1400,
+        "gem": 70
+      },
+      "previewImage": "/assets/platform/hub/packs/sp_thong_a.webp",
+      "cssVars": {
+        "--fx-tint": "hue-rotate(-18deg) saturate(1.35)"
+      },
+      "assetOverrides": {
+        "fx_bit": "/assets/platform/hub/packs/sp_thong_a.webp"
+      },
+      "until": "2027-01-06"
+    },
+    {
+      "id": "lb_fx_frost",
+      "slot": "fx",
+      "nameVi": "Pháo Băng Cực Bắc",
+      "descriptionVi": "Lửa đạn hóa xanh lạnh, mảnh băng vỡ tung.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 900,
+        "gem": 45
+      },
+      "previewImage": "/assets/platform/hub/packs/sp_lb_ice.webp",
+      "cssVars": {
+        "--fx-tint": "hue-rotate(172deg) saturate(0.95) brightness(1.15)"
+      },
+      "assetOverrides": {
+        "fx_bit": "/assets/platform/hub/packs/sp_lb_ice.webp"
+      }
+    },
+    {
+      "id": "lb_fx_lotus",
+      "slot": "fx",
+      "nameVi": "Cánh Sen Rơi",
+      "descriptionVi": "Phát đạn hồng nhạt, cánh sen bay lả tả.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 900,
+        "gem": 45
+      },
+      "previewImage": "/assets/platform/hub/packs/sp_sen_a.webp",
+      "cssVars": {
+        "--fx-tint": "hue-rotate(-62deg) saturate(0.9) brightness(1.1)"
+      },
+      "assetOverrides": {
+        "fx_bit": "/assets/platform/hub/packs/sp_sen_a.webp"
+      }
+    },
+    {
+      "id": "lb_fx_ghost",
+      "slot": "fx",
+      "nameVi": "Lửa Ma Trơi",
+      "descriptionVi": "Lửa xanh lục và những chiếc đầu lâu cười.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1500,
+        "gem": 75
+      },
+      "previewImage": "/assets/platform/hub/packs/sp_lb_skull.webp",
+      "cssVars": {
+        "--fx-tint": "hue-rotate(78deg) saturate(1.2)"
+      },
+      "assetOverrides": {
+        "fx_bit": "/assets/platform/hub/packs/sp_lb_skull.webp"
+      }
+    },
+    {
+      "id": "lb_fx_gold",
+      "slot": "fx",
+      "nameVi": "Mưa Đồng Vàng",
+      "descriptionVi": "Bắn trúng ai là vàng rơi đầy tàu người đó.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 2400,
+        "gem": 120
+      },
+      "previewImage": "/assets/platform/hub/packs/sp_lb_coin.webp",
+      "cssVars": {
+        "--fx-tint": "saturate(1.3) brightness(1.12)"
+      },
+      "assetOverrides": {
+        "fx_bit": "/assets/platform/hub/packs/sp_lb_coin.webp"
       }
     }
   ]

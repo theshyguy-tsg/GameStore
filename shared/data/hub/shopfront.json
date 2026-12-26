@@ -1,0 +1,58 @@
+{
+  "events": [
+    {
+      "id": "dem_noel",
+      "kicker": "Tới hết 6 tháng 1",
+      "title": "Mùa Thông Đỏ",
+      "note": "Bộ sáu món Giáng sinh, chỉ bán tới hết mùa.",
+      "tone": "ruby",
+      "from": "",
+      "to": "2027-01-06",
+      "items": [
+        "tb_frame_thong",
+        "tb_mini_thong",
+        "tb_scene_thong"
+      ]
+    },
+    {
+      "id": "trung_thu",
+      "kicker": "Gói mới",
+      "title": "Trăng Cuội",
+      "note": "Thỏ ngọc, cây đa và biển mây trên cung trăng.",
+      "tone": "amethyst",
+      "from": "",
+      "to": "",
+      "items": [
+        "tb_frame_trang",
+        "tb_mini_trang",
+        "tb_scene_trang"
+      ]
+    },
+    {
+      "id": "khai_hoa",
+      "kicker": "Loạn Biển",
+      "title": "Bắn cho rực rỡ",
+      "note": "Lần đầu đổi được hiệu ứng khi đạn của bạn trúng đích.",
+      "tone": "sapphire",
+      "from": "",
+      "to": "",
+      "items": [
+        "lb_fx_gold",
+        "lb_fx_ghost",
+        "lb_fx_frost"
+      ]
+    }
+  ],
+  "fresh": [
+    "tb_frame_sonmai",
+    "tb_frame_huyetnguyet",
+    "tb_frame_thuymac",
+    "tb_mini_luongtu",
+    "tb_pop_phale",
+    "tb_frame_thanhhoa",
+    "tb_frame_dongho",
+    "tb_mini_trungco",
+    "tb_frame_vuctham",
+    "tb_frame_duongpho"
+  ]
+}

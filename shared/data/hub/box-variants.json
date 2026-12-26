@@ -35,7 +35,7 @@
     },
     "ban_tau": {
       "slug": "ban-tau",
-      "activeVariant": "soon",
+      "activeVariant": "base",
       "availableVariants": ["base", "soon"]
     }
   }

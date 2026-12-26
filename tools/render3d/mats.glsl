@@ -34,7 +34,9 @@ float hgt(float m, vec3 q) { // vân nổi, chỉ dùng để nghiêng pháp tuy
   if (m == SUCK) return .004 * noise(q * 30.);
   if (m == FOG) return .05 * fbm(q * 5.) + .012 * fbm(q * 15.);
   if (m == SEA) return .05 * fbm(q * vec3(2.2, 1., 3.2)) + .016 * noise(q * vec3(8., 1., 12.));
+  if (m == COPPER || m == PLAT || m == RGOLD) return .0040 * fbm(q * 7.) + .0008 * noise(q * 45.);
   if (m == RED) return .003 * fbm(q * 11.);
+  if (m >= 50.) return .0035 * fbm(q * vec3(8., 42., 42.)) + .0030 * noise(q * 13.);
   return 0.;
 }
 vec3 bump(float m, vec3 q, vec3 p, vec3 n, float k) { // q là toạ độ của vật nên vân đi theo vật
@@ -46,6 +48,11 @@ void mats(float m, vec3 q, vec3 n, float cav, float edge, out vec3 a, out float 
     float t = clamp(cav * 1.5 + smoothstep(.46, .72, f) * .55 - edge * .9, 0., 1.);
     vec3 clean = vec3(.89, .61, .25), old = m == BRONZE ? vec3(.12, .20, .15) : vec3(.20, .105, .035);
     a = mix(clean, old, t); a = mix(a, vec3(.98, .78, .42), edge * .7); me = mix(1., m == BRONZE ? .35 : .75, t); ro = mix(.19, .55, t) + .10 * fine - .05 * edge; }
+  else if (m == RGOLD) { float t = clamp(cav * 1.35 + smoothstep(.50, .76, f) * .30 - edge * .9, 0., 1.); a = mix(vec3(.97, .66, .25), vec3(.24, .105, .022), t); a = mix(a, vec3(1., .86, .52), edge * .7); me = mix(1., .8, t); ro = mix(.17, .46, t) + .06 * fine; }
+  else if (m == COPPER) { float t = clamp(cav * 1.4 + smoothstep(.48, .74, f) * .45 - edge * .9, 0., 1.); a = mix(vec3(.86, .40, .20), vec3(.17, .065, .035), t); a = mix(a, vec3(1., .66, .42), edge * .7); me = mix(1., .75, t); ro = mix(.22, .55, t) + .08 * fine; }
+  else if (m == PLAT) { float t = clamp(cav * 1.25 + smoothstep(.55, .78, f) * .25 - edge * .8, 0., 1.); a = mix(vec3(.80, .93, .95), vec3(.09, .20, .23), t); a = mix(a, vec3(1.), edge * .6); me = mix(1., .8, t); ro = mix(.14, .42, t) + .05 * fine; }
+  else if (m == DIAM) { a = vec3(.16, .52, .95); me = .5; ro = .03; em = vec3(.05, .42, .95) * pow(.5 + .5 * sin(dot(n, vec3(19., 13., 7.)) + 1.), 3.) + vec3(.004, .035, .11); }
+  else if (m == TEAL) { a = mix(vec3(.015, .30, .27), vec3(.004, .09, .10), clamp(f * .8 + cav, 0., 1.)); ro = .12; em = vec3(.0, .055, .05) * (.5 + f); }
   else if (m == STEEL || m == SILVER) { float t = clamp(cav * 1.2 + smoothstep(.55, .75, f) * .35 - edge * .6, 0., 1.); a = mix(m == STEEL ? vec3(.80, .82, .85) : vec3(.90, .87, .80), vec3(.17, .15, .13), t); a = a * (.95 + .25 * sc) + .06; me = 1.; ro = mix(.21, .48, t) + .07 * fine; }
   else if (m == IRON) { float r = smoothstep(.50, .70, f + cav * .28 - edge * .2); a = mix(vec3(.34, .35, .37), vec3(.24, .09, .035), r * .85); a = mix(a, vec3(.55, .56, .58), edge * .65); me = mix(1., .1, r); ro = mix(.46, .9, r) - .12 * edge; }
   else if (m == WOOD || m == OAK) {
@@ -57,6 +64,14 @@ void mats(float m, vec3 q, vec3 n, float cav, float edge, out vec3 a, out float 
   else if (m == ROPE) { a = vec3(.42, .28, .13) * (.55 + .7 * (sin((q.x + q.y + q.z) * 95.) * .5 + .5)) * (1. - .6 * cav); ro = .95; }
   else if (m == GLASS) { a = vec3(.012, .055, .085); ro = .03; em = vec3(.004, .045, .07) * (.4 + .9 * max(-n.y, 0.)); }
   else if (m == FIRE) { a = vec3(.8, .3, .05); { float k = smoothstep(.17, .02, length(q)); em = mix(vec3(1.7, .33, .03), vec3(6., 3.3, 1.), k); } }
+  else if (m == BUOM) { float w = sin(q.x * 190.) * sin(q.y * 190.) * .5 + .5; a = mix(vec3(.36, .135, .062), vec3(.17, .058, .028), clamp(smoothstep(.40, .75, f) * .8 + cav * .8, 0., 1.)); a *= .86 + .2 * w; a = mix(a, vec3(.46, .27, .16), .35 * smoothstep(.62, .8, noise(q * 5. + 9.))); ro = .95; }
+  else if (m == TRE) { float s = noise(q * vec3(5., 70., 70.)); a = mix(vec3(.60, .42, .15), vec3(.34, .20, .06), clamp(s * .7 + cav, 0., 1.)); ro = .38; }
+  else if (m == SANH) { float dr = smoothstep(.42, .60, fbm(vec3(q.x * 7., q.y * 7., 2.))); a = mix(vec3(.21, .085, .036), vec3(.055, .024, .014), dr); a = mix(a, vec3(.30, .17, .08), .5 * cav); ro = mix(.12, .34, 1. - dr); }
+  else if (m == DAO) { float s = noise(q * 34.); a = mix(vec3(.52, .47, .38), vec3(.27, .24, .19), clamp(s * .55 + f * .4 + cav * .9, 0., 1.)); ro = .9; }
+  else if (m >= 50.) { // gỗ sơn: lớp sơn mờ có vệt cọ, cạnh mòn lộ gỗ, khe ngấm màu nâu
+    vec3 c = m == P_SKIN ? vec3(.47, .215, .108) : m == P_NAVY ? vec3(.012, .036, .078) : m == P_BLACK ? vec3(.030, .020, .017) : m == P_CREAM ? vec3(.74, .62, .43) : m == P_RED ? vec3(.255, .016, .016) : m == P_LEATHER ? vec3(.115, .040, .016) : vec3(.150, .066, .024);
+    float grain = fbm(q * vec3(4., 60., 60.)), brush = fbm(q * vec3(30., 5., 9.)); a = c * (.80 + .42 * brush); if (m == P_SKIN) a = mix(a, vec3(.60, .17, .10), .35 * smoothstep(.35, .7, f));
+    a = mix(a, a * vec3(.34, .24, .18), clamp(cav * 1.35, 0., 1.)); a = mix(a, vec3(.42, .24, .105) * (.6 + .8 * grain), smoothstep(.62, 1.05, edge * (.55 + .9 * f)) * (m == P_SKIN ? .12 : .5)); ro = .40 + .22 * grain; }
   else if (m == PEARL) { a = vec3(.02, .02, .035); ro = .09; em = (.5 + .5 * cos(5. * n.y + 2. * n.x + vec3(4., 2.2, .8))) * .035; }
   else if (m == NAVY) { a = mix(vec3(.022, .05, .15), vec3(.008, .016, .05), clamp(cav + f * .5, 0., 1.)); ro = .85; }
   else if (m == BLACK) { a = vec3(.018, .017, .019) * (.6 + f); ro = .9; }

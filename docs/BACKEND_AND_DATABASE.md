@@ -5,6 +5,7 @@
 ## 0. Bản đang chạy (Node + SQLite)
 
 - **8080 là client, 8081 là quản trị.** Người chơi chỉ nói chuyện với 8080. Studio 8081 chỉ mở trên máy chủ, ghi nội dung vào file và đọc cơ sở dữ liệu ở chế độ chỉ đọc.
+- **Vào Studio từ xa:** chỉ qua `/studio/` trên tên miền của game, do `server/src/studioGate.js` gác. Bấm nút Quản trị trong Hồ sơ, máy chủ xét tài khoản (Google đã xác thực, đúng `ADMIN_EMAILS`, chưa khai thì chỉ chủ game), đặt cookie 12 giờ rồi mới chuyển tiếp. Tài khoản nhận tiền và mã đăng nhập Google không mở từ xa. Trong Studio, đường dẫn gọi bằng JS phải ghép `BASE` (`studio/public/lib/core.js`), import và iframe dùng đường tương đối.
 - **API chia theo phần:** mỗi phần là một file trong `server/src/api/` (tài khoản, hồ sơ, bạn bè, chat, phòng, trận, nhiệm vụ, cửa hàng, bang hội, nội dung, vận hành); `router.js` lo đăng nhập, quyền và giới hạn chung, `socket.js` là phần trực tiếp trong bàn. Danh sách đủ ở `docs/API.md`, sinh bằng `node scripts/api-docs.mjs`.
 - **Một file dữ liệu:** `server/data/tuban.sqlite`. Danh sách bảng nằm ở `TABLES` trong `server/src/db/store.js` (tài khoản, bạn bè, phòng, trận, sổ xu, cửa hàng, thông báo). Lần chạy đầu tự chuyển `hub_db.json` và `shop_db.json` sang, file cũ giữ nguyên.
 - **Thời gian thực:** mọi lần `store.save()` phát sự kiện `changes`; `server/src/realtime.js` gửi tin `sync` cho đúng người bị ảnh hưởng.

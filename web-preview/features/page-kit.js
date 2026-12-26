@@ -7,10 +7,13 @@
  *
  * Mọi hàm trả về chuỗi HTML. Chuỗi truyền vào `html`, `body`, `aside`, `actions` là HTML đã an toàn; các chữ còn lại được esc() ở đây.
  */
+import { frameArt, frameOf } from './skin-tag.js?v=20270131w';
+import { iconUrl, markUrl } from '../themes/hub/look.js?v=20270131w';
+
 export const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 export const num = (n) => Number(n || 0).toLocaleString('vi-VN');
-export const icon = (name, size = 24) => `<img class="pg-ico" src="/assets/platform/icons/${esc(name)}.png" width="${size}" height="${size}" alt="" />`;
-export const coins = (n, sign = '') => `<span class="pg-coins"><img src="/assets/platform/hub/currencies/currency_gold_coin.webp" width="20" height="20" alt="xu" />${sign}${num(n)}</span>`;
+export const icon = (name, size = 24) => `<img class="pg-ico" src="${iconUrl(esc(name))}" width="${size}" height="${size}" alt="" decoding="async" />`;
+export const coins = (n, sign = '') => `<span class="pg-coins"><img src="${markUrl('gold', '/assets/platform/hub/currencies/currency_gold_coin.webp')}" width="20" height="20" alt="xu" />${sign}${num(n)}</span>`;
 /** { 'data-x': 1, disabled: true } -> thuộc tính HTML. Giá trị false/null thì bỏ. */
 export const attrs = (o = {}) => Object.entries(o).filter(([, v]) => v !== false && v != null).map(([k, v]) => (v === true ? k : `${k}="${esc(v)}"`)).join(' ');
 
@@ -70,21 +73,29 @@ export const tabs = (items, active, on, { cls = '', label = '' } = {}) => `
 export const progress = (value, max, { label = 'Tiến độ' } = {}) => `
   <span class="pg-bar" role="progressbar" aria-label="${esc(label)}" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${value}"><i style="width:${max ? Math.min(100, (value / max) * 100) : 0}%"></i></span>`;
 
-export const avatar = (src, { size = 44, status = '' } = {}) => `
-  <span class="pg-av" style="--av:${size}px"><img src="${esc(src)}" alt="" />${status ? `<i class="is-${status}"></i>` : ''}</span>`;
+/** `id`: mã người chơi, có thì hiện luôn khung ảnh người đó đang đeo. */
+export const avatar = (src, { size = 44, status = '', id = '' } = {}) => `
+  <span class="pg-av ${id && frameOf(id) ? 'has-frame' : ''}" style="--av:${size}px"><img src="${esc(src)}" alt="" loading="lazy" decoding="async" />${id ? frameArt(id) : ''}${status ? `<i class="is-${status}"></i>` : ''}</span>`;
 
 /** Hàng danh sách: hình, hai dòng chữ, phần bên phải. */
 export const row = ({ lead = '', title, sub = '', extra = '', actions = '', cls = '' }) => `
   <div class="pg-row ${cls}">${lead}<span class="pg-row-text"><b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}${extra}</span>${actions ? `<span class="pg-row-acts">${actions}</span>` : ''}</div>`;
 
+/**
+ * Danh sách lựa chọn trong hộp hỏi: mỗi hàng là một nút, có hình, tên việc và điều sẽ xảy ra, nên đọc tới đâu bấm được tới đó.
+ * `tone`: '' | 'main' (việc nên chọn) | 'danger' (khó làm lại). choices([{ ico, art, title, text, tone, on }]). `art` là đường dẫn tranh nhỏ, có thì thay cho `ico`.
+ */
+export const choices = (list) => `<div class="pg-choices">${list.filter(Boolean).map(({ ico, art = '', title, text, tone = '', on = {} }) => `
+  <button type="button" class="${tone ? `is-${tone}` : ''}" ${attrs(on)}><span class="pg-choice-art">${art ? `<img src="${esc(art)}" alt="" />` : icon(ico, 40)}</span><b>${esc(title)}</b><small>${esc(text)}</small></button>`).join('')}</div>`;
+
 export const empty = ({ ico = '', art = '', title, text = '', actions = '' }) => `
   <div class="pg-empty">${art || (ico ? icon(ico, 52) : '')}<b>${esc(title)}</b>${text ? `<p>${esc(text)}</p>` : ''}${actions}</div>`;
 
-/** Bảng nổi giữa màn hình. `close` là thuộc tính của nút đóng, gắn cả vào nền. `bar` là dải mục, `foot` là hàng nút, cả hai nằm yên khi phần giữa cuộn. */
-export const sheet = ({ title, body, close, bar = '', foot = '', cls = '' }) => `
+/** Bảng nổi giữa màn hình. `close` là thuộc tính của nút đóng, gắn cả vào nền. `bar` là dải mục, `foot` là hàng nút, cả hai nằm yên khi phần giữa cuộn. `tools`: nút nhỏ cạnh nút đóng. */
+export const sheet = ({ title, body, close, bar = '', foot = '', cls = '', tools = '', style = '' }) => `
   <div class="pg-sheet-bg" ${attrs(close)} data-sheet-bg>
-    <div class="pg-sheet ${cls}" role="dialog" aria-modal="true" aria-label="${esc(title)}">
-      <div class="pg-sheet-head"><h3 class="pg-carve">${esc(title)}</h3><button type="button" class="pg-x" aria-label="Đóng" ${attrs(close)}>×</button></div>
+    <div class="pg-sheet ${cls}" ${style ? `style="${esc(style)}"` : ''} role="dialog" aria-modal="true" aria-label="${esc(title)}">
+      <div class="pg-sheet-head"><h3 class="pg-carve">${esc(title)}</h3>${tools}<button type="button" class="pg-x" aria-label="Đóng" ${attrs(close)}>×</button></div>
       ${bar ? `<div class="pg-sheet-bar">${bar}</div>` : ''}
       <div class="pg-sheet-body">${body}</div>
       ${foot ? `<div class="pg-sheet-foot">${foot}</div>` : ''}
@@ -106,7 +117,11 @@ export function delegate(key, actions) {
   };
   for (const type of ['click', 'input', 'submit']) document.addEventListener(type, run(type));
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') document.querySelector(`[data-sheet-bg][data-${key}] .pg-x`)?.click();
+    if (e.key !== 'Escape' || e.defaultPrevented) return;
+    const top = [...document.querySelectorAll('[data-sheet-bg]')].at(-1); // nhiều bảng chồng nhau thì chỉ đóng bảng trên cùng
+    if (!top?.matches(`[data-${key}]`)) return;
+    e.preventDefault();
+    top.querySelector('.pg-x')?.click();
   });
 }
 

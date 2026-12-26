@@ -34,7 +34,7 @@ export default {
     'GET /api/catalog': { who: 'all', raw: true, about: 'Lá bài, thuyền trưởng, bản mở rộng của Loạn Biển', run: ({ catalog }) => catalog },
     'GET /api/config/banners': { who: 'all', about: 'Băng rôn ở sảnh', run: banners },
     'GET /api/config/boxes': { who: 'all', about: 'Kiểu hộp game', run: () => read('box-variants.json', { version: 1, variants: ['base', 'hot', 'new', 'soon'], games: {} }) },
-    'GET /api/config/ui': { who: 'all', about: 'Màu và cỡ do Studio duyệt', run: () => ({ vars: cssVarsOf('ui', getContent('ui')), guides: guideSlugs() }) },
+    'GET /api/config/ui': { who: 'all', about: 'Màu và cỡ do Studio duyệt', run: () => { const ui = getContent('ui'); return { vars: cssVarsOf('ui', ui), look: ui.look, guides: guideSlugs() }; } },
     'GET /api/guide': {
       who: 'all', about: 'Hướng dẫn của một game (game)',
       run({ query }) {
@@ -43,7 +43,19 @@ export default {
         return { guide: getContent(`guide.${slug}`) };
       },
     },
-    'GET /api/inbox': { who: 'all', about: 'Tin chung, kèm thông báo riêng nếu đã đăng nhập', run: ({ me }) => ({ news: read('inbox.json', {}).items || [], notifications: me ? hubStore.getNotifications(me) : [] }) },
+    'GET /api/announcements': {
+      who: 'all', about: 'Tin tức / thông báo chung đang hiển thị',
+      run: () => ({ items: hubStore.listAnnouncements({ onlyActive: true, seedItems: read('inbox.json', {}).items || [] }) }),
+    },
+    'GET /api/inbox': {
+      who: 'all', about: 'Tin chung (DB), kèm thông báo riêng nếu đã đăng nhập',
+      run: ({ me }) => ({
+        news: hubStore.listAnnouncements({ onlyActive: true, seedItems: read('inbox.json', {}).items || [] }),
+        notifications: me ? hubStore.getNotifications(me) : [],
+      }),
+    },
+    'POST /api/notifications/read': { who: 'user', about: 'Đánh dấu đã đọc vài thư (ids)', run: ({ me, body }) => ({ count: hubStore.markNotificationsRead(me, body.ids) }) },
+    'POST /api/notifications/delete': { who: 'user', about: 'Xóa thư: một vài lá (ids), hoặc mọi lá đã đọc (read: true)', run: ({ me, body }) => ({ items: hubStore.deleteNotifications(me, body) }) },
     'POST /api/notifications/read-all': { who: 'user', about: 'Đánh dấu đã đọc hết', run: ({ me }) => ({ count: hubStore.markAllNotificationsRead(me) }) },
   },
 };

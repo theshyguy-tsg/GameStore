@@ -1,5 +1,5 @@
 /** Tin chung trong hòm thư của mọi người chơi. Lưu là hiện ngay ở sảnh. */
-import { api, clone, esc, fold, on, same, toast } from '../lib/core.js';
+import { api, clone, esc, fold, nameFields, on, same, toast } from '../lib/core.js';
 
 export const name = 'news';
 
@@ -16,6 +16,7 @@ export function mount(el) {
           <div class="text-field"><label>Nội dung</label><textarea data-f="preview" rows="3" maxlength="300">${esc(it.preview)}</textarea></div>
           <div class="bar"><input type="date" data-f="date" value="${esc(it.date)}" aria-label="Ngày" /><label class="check"><input type="checkbox" data-f="pinned" ${it.pinned ? 'checked' : ''} /> Ghim</label><button type="button" class="btn quiet" data-act="remove">Xóa</button></div>
         </section>`).join('') || '<p class="empty">Hòm thư chưa có tin nào.</p>'}`;
+    nameFields(el);
   }
   on(el, 'input', '[data-f]', (x) => {
     items[x.closest('[data-i]').dataset.i][x.dataset.f] = x.type === 'checkbox' ? x.checked : x.value;

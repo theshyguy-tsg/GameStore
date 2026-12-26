@@ -1,39 +1,65 @@
-import { seatOrder } from './rules/deal.js';
-import { GameEngine } from './gameEngine.js';
+import { Hall } from './hall.js';
+import { botFace } from './profile/avatars.js';
+import { createHash } from 'node:crypto';
+import { DEFAULT_GAME, gameOf, isHosted } from './games/index.js';
 import { MAX_WAIT_MS } from './rules/pace.js';
-import { runBotStep } from './botAI.js';
 import { hubStore } from './db/hubStore.js';
 import { logger } from './logger.js';
+import { muteText } from './moderation.js';
 import { VoiceChannels } from './voice.js';
+import { Calls } from './social/calls.js';
+import { faceUrl, push } from './social/webPush.js';
 
 import { store } from './db/store.js';
 import { HALL_SHOP, shopService } from './shop/shopService.js';
 import { PlayClock } from './playClock.js';
+import { isMember, rankOf } from './progression.js';
 import { canUseAvatar, safeName } from './profile/identity.js';
 
 /** Các món trêu nhau. Tên hiện và màn diễn nằm ở web-preview/features/poke-fx.js. */
-const POKES = new Set(['tomato', 'egg', 'cannon', 'rum', 'rose', 'cheer']);
+const POKES = new Set(['tomato', 'egg', 'shell', 'cannon', 'slipper', 'fish', 'rum', 'rose', 'cheer']);
 
 const RECONNECT_MS = 45_000; // chủ phòng vắng quá chừng này thì chuyển quyền cho người khác
-const WAIT_MS = Number(process.env.TUBAN_WAIT_MS) || 60_000; // tới lượt người đang vắng: cả bàn chờ chừng này rồi mới bỏ phiếu cho máy chơi hộ
+const WAIT_MS = Number(process.env.TUBAN_WAIT_MS) || 60_000; // trò hai người: đối thủ vắng quá chừng này thì được chọn nhận thắng hay chờ tiếp
+const COVER_MS = Number(process.env.TUBAN_WAIT_MS) || 20_000; // trò đông người: chờ chừng này rồi máy đi hộ, để một người ra ngoài không làm cả bàn đứng
 const HOLD_MS = Number(process.env.TUBAN_HOLD_MS) || 4_000; // cả bàn cùng vắng: sau chừng này thì trận tạm dừng
 const SEAT_MS = 3 * 60_000; // giữ ghế ở phòng chờ
+const LEFT_MS = 5 * 60_000; // ai cũng bấm thoát giữa trận: giữ trận chừng này để lỡ tay còn vào lại được
 const MATCH_MS = 10 * 60_000; // giữ trận đang đánh khi không còn ai kết nối
 const RESUME_MS = 20_000; // sau khi máy chủ khởi động lại, chờ mọi người vào lại rồi mới chạy tiếp
-const OPENING_MS = 7_000; // đầu trận: mọi người xem bài, chưa ai được đi
+/** Những việc chỉ cần bấm một nút để lấy bài: quên bấm thì máy bấm hộ, không tính là bỏ bàn. */
+const PRESS = new Set(['luck', 'claim', 'draw_start']);
+/** Trận không còn ai nhìn vào, chỉ đang giữ chỗ cho người bấm thoát quay lại. */
+const deserted = (room) => Boolean(room.engine) && room.spectators.length === 0 && !room.players.some((p) => p.client || (!p.left && !isRealBot(p)));
+export const GUEST_ID_RE = /^g_[a-f0-9]{12,32}$/;
+/**
+ * Mã khách trên máy là chìa khóa vào lại ghế nên không được cho người khác thấy.
+ * Trong bàn chỉ dùng mã suy ra từ nó: biết mã này cũng không tính ngược hay vào lại được.
+ */
+export const guestSeatId = (secret) => (typeof secret === 'string' && GUEST_ID_RE.test(secret) ? `g_${createHash('sha256').update(`ghe:${secret}`).digest('hex').slice(0, 24)}` : null);
+const guestIdOf = (v) => (typeof v === 'string' && GUEST_ID_RE.test(v) ? v : null);
+const viewerOf = (client) => client?.userId || guestIdOf(client?.guestId) || null;
+const identityId = (payload) => payload?.userId || guestIdOf(payload?.guestId) || null;
+
 const isRealBot = (p) => p.id.startsWith('bot_');
 const inMatch = (room) => Boolean(room.engine && room.engine.phase !== 'finished');
 const keepMs = (room) => (inMatch(room) ? MATCH_MS : SEAT_MS);
-/** here: đang nhìn vào bàn · away: chuyển sang tab hay ứng dụng khác · lost: rớt mạng */
+/** Rời bàn thật: điện thoại mở ứng dụng khác (`away`), hoặc ra sảnh mà giữ ghế (`hub`). Máy tính chỉ đổi tab (`tab`) thì vẫn là đang ngồi ở bàn. */
+const isOut = (c) => Boolean((c.away && !c.tab) || c.hub);
+/** here: đang nhìn vào bàn · away: ra sảnh, chuyển sang tab hay ứng dụng khác · lost: rớt mạng */
 const linkOf = (p) => (isRealBot(p) ? 'here' : p.awaySince ? 'away' : p.client ? 'here' : 'lost');
-/** Chủ phòng chọn một trong các mức này. Bàn cũ còn giữ mức khác thì tính theo mặc định. */
-const TURN_CHOICES = [25, 45, 60, 90, 120];
-const TURN_DEFAULT = 60;
-const turnSeconds = (room) => (TURN_CHOICES.includes(room.settings?.turnTimeoutSec) ? room.settings.turnTimeoutSec : TURN_DEFAULT);
+/** Mức giờ chủ phòng chọn, theo từng trò. Bàn cũ còn giữ mức khác thì tính theo mặc định. */
+const turnSeconds = (room) => (gameOf(room).turns.includes(room.settings?.turnTimeoutSec) ? room.settings.turnTimeoutSec : gameOf(room).turnDefault);
 const RESPONSE_MS = 12000;
+const TAB_RESPONSE_MS = 20000; // đang ở tab khác thì cần thêm vài giây để nghe gọi và bấm về
 const LUCK_MS = 9000; // xin quẻ chỉ có một nút để bấm, chờ ngắn hơn rồi rút hộ
-const maxPlayers = (room) => (room.enabledExpansions.includes('dodge_city') ? 8 : 7);
-const minPlayers = (room) => (room.enabledExpansions.includes('dodge_city') ? 3 : 4);
+const maxPlayers = (room) => gameOf(room).seats(room).max;
+const minPlayers = (room) => gameOf(room).seats(room).min;
+/** Lựa chọn riêng của trò (games/<trò>), chỉ nhận giá trị có trong danh sách. */
+const pickOptions = (game, given = {}, now = {}) => Object.fromEntries(game.options.map((o) => {
+  const ok = (v) => o.items.some(([id]) => id === v);
+  return [o.id, ok(given?.[o.id]) ? given[o.id] : ok(now?.[o.id]) ? now[o.id] : o.def];
+}));
 
 export class RoomManager {
   constructor(catalog) {
@@ -44,11 +70,11 @@ export class RoomManager {
     this.onPresence = null; // realtime.js gắn vào để báo cho bạn bè
     this.onTraffic = null; // traffic.js gắn vào để đo lưu lượng
     this.clock = new PlayClock(hubStore);
-    this._presence = {};
-    this._roomsSig = '';
+    this.hall = new Hall(this, { viewerOf, busy: (c) => this._playing(c), hidden: (c) => Boolean(c.away && !c.tab) });
     this._dirty = new Set();
     this._saveTimer = null;
     this.voice = new VoiceChannels(this);
+    this.calls = new Calls(this); // gọi thoại trong tin riêng, nhóm và hội
   }
 
   isOnline(userId) {
@@ -60,13 +86,20 @@ export class RoomManager {
   presenceOf(userId) {
     if (!this.isOnline(userId)) return { status: 'offline' };
     for (const room of this.rooms.values()) {
-      if (!room.players.some((p) => p.userId === userId && p.client)) continue;
+      const seat = room.players.find((p) => p.userId === userId && p.client); if (!seat) continue;
       const playing = room.engine && room.engine.phase !== 'finished';
-      const out = { status: playing ? 'in_game' : 'in_lobby' };
+      const ears = this.voice?.members.get(room)?.get(seat.id);
+      const out = { status: playing ? 'in_game' : 'in_lobby', ...(ears ? { voice: ears.mic ? 'mic' : 'on' } : {}) }; // bạn bè thấy người này đang nghe hay đang nói trong bàn
       if (!room.settings.isPrivate) Object.assign(out, { roomCode: room.code, playerCount: room.players.length, maxPlayers: maxPlayers(room) });
       return out;
     }
     return { status: 'online' };
+  }
+
+  /** Mã bàn người này đang ngồi, không ngồi đâu thì null. */
+  seatedAt(userId) {
+    for (const room of this.rooms.values()) if (room.players.some((p) => p.userId === userId && p.client)) return room.code;
+    return null;
   }
 
   registerClient(client) {
@@ -76,6 +109,9 @@ export class RoomManager {
 
   unregisterClient(client) {
     this.clients.delete(client);
+    // Tải lại trang: kết nối mới tới trước khi kết nối cũ kịp đóng. Cũ vừa đóng thì trả ghế cho mới ngay, không chờ
+    const id = viewerOf(client);
+    if (id) setImmediate(() => { for (const c of this.clients) if (viewerOf(c) === id && !this.clientRoom.has(c)) this.resumeSeat(c); });
     this.broadcastPresence();
   }
 
@@ -85,22 +121,42 @@ export class RoomManager {
     return map;
   }
 
-  broadcastPresence() {
-    const users = this.getPresenceMap();
-    // So cả mã bàn và số người, để bạn bè thấy đúng còn chỗ hay không
-    const now = Object.fromEntries(Object.keys(users).map((id) => [id, JSON.stringify(this.presenceOf(id))]));
-    for (const id of new Set([...Object.keys(now), ...Object.keys(this._presence)])) {
-      if (now[id] !== this._presence[id]) this.onPresence?.(id);
+  getOnlineCounts() {
+    const userIds = new Set();
+    const guestIds = new Set();
+    let untaggedGuests = 0;
+    for (const c of this.clients) {
+      if (c.userId) userIds.add(c.userId);
+      else if (guestIdOf(c.guestId)) guestIds.add(c.guestId);
+      else untaggedGuests += 1;
     }
-    this._presence = now;
-    this.onTraffic?.();
-    this.broadcastAll({
-      type: 'presence_update',
-      users,
-      onlineUsers: Object.keys(users).length,
+    let activeGames = 0;
+    let publicRooms = 0;
+    let privateRooms = 0;
+    for (const r of this.rooms.values()) {
+      if ((r.engine && r.engine.phase === 'finished') || deserted(r)) continue;
+      if (r.engine) activeGames += 1;
+      if (r.settings.isPrivate) privateRooms += 1;
+      else publicRooms += 1;
+    }
+    const onlineUsers = userIds.size;
+    const onlineGuests = guestIds.size + untaggedGuests;
+    return {
+      onlineTotal: onlineUsers + onlineGuests,
+      onlineUsers,
+      onlineGuests,
       onlineConnections: this.clients.size,
-    });
+      activeRooms: publicRooms + privateRooms,
+      publicRooms,
+      privateRooms,
+      activeGames,
+    };
   }
+
+  broadcastPresence() { this.hall.presence(); }
+
+  /** Người này đang mở Tụ Bàn trên màn hình của ít nhất một máy. Nếu không thì tin quan trọng phải gửi bằng thông báo đẩy. */
+  isWatching(userId) { return [...this.clients].some((c) => c.userId === userId && !c.away); }
 
   pushToUser(userId, payload) {
     if (!userId) return;
@@ -112,17 +168,7 @@ export class RoomManager {
   }
 
   getTelemetrySnapshot() {
-    const presence = this.getPresenceMap();
-    let activeGames = 0;
-    for (const r of this.rooms.values()) {
-      if (r.engine && r.engine.phase !== 'finished') activeGames += 1;
-    }
-    return {
-      onlineConnections: this.clients.size,
-      onlineUsers: Object.keys(presence).length,
-      activeRooms: this.rooms.size,
-      activeGames,
-    };
+    return this.getOnlineCounts();
   }
 
   broadcastAll(payload) {
@@ -131,14 +177,7 @@ export class RoomManager {
     }
   }
 
-  broadcastRoomsList() {
-    const rooms = this.listRooms('all');
-    const sig = JSON.stringify(rooms);
-    if (sig === this._roomsSig) return; // mỗi nước đi trong trận không làm đổi danh sách
-    this._roomsSig = sig;
-    this.broadcastAll({ type: 'rooms_list_update', rooms });
-    this.broadcastPresence();
-  }
+  broadcastRoomsList() { this.hall.list(); }
 
   broadcastWorldChat() {
     this.broadcastAll({ type: 'world_chat_update', messages: hubStore.getChatMessages('world', null, 50) });
@@ -151,25 +190,51 @@ export class RoomManager {
     return this.rooms.has(code) ? this._genCode() : code;
   }
 
-  listRooms(statusFilter = 'all') {
+  _genPublicId() {
+    return `rm_${Math.random().toString(36).slice(2, 10)}`;
+  }
+
+  /** Đang ngồi trong ván và nhìn vào bàn. Ra sảnh giữ ghế thì không tính. */
+  _playing(client) {
+    const info = this.clientRoom.get(client); const room = info && this.rooms.get(info.code);
+    return Boolean(room && inMatch(room) && !client.hub);
+  }
+
+  /** `only`: chỉ những bàn người này đang có ghế. */
+  listRooms(statusFilter = 'all', viewerId = null, { only = null } = {}) {
     const list = [];
+    const vid = viewerId || null;
     for (const room of this.rooms.values()) {
       const status = room.engine ? (room.engine.phase === 'finished' ? 'finished' : 'playing') : 'waiting';
-      if (room.settings.isPrivate) continue; // bàn riêng tư: vào bằng mã hoặc lời mời, không lộ mã ở danh sách
       if (statusFilter === 'waiting' && status !== 'waiting') continue;
       if (statusFilter === 'playing' && status !== 'playing') continue;
+      if (!room.publicId) room.publicId = this._genPublicId();
       const host = room.players.find((p) => p.id === room.hostId);
+      const max = maxPlayers(room);
+      const isPrivate = Boolean(room.settings.isPrivate);
+      const mySeat = vid ? room.players.find((p) => !isRealBot(p) && (p.id === vid || (p.userId && p.userId === vid))) : null;
+      let viewerSeat = isPrivate ? 'locked' : (status === 'playing' || room.players.length >= max ? 'spectate' : 'join');
+      if (mySeat) {
+        if (status === 'finished') viewerSeat = 'rejoin';
+        else viewerSeat = mySeat.client && !mySeat.left ? 'active' : 'rejoin';
+      }
+      if (only && !mySeat) continue;
+      if (!mySeat && deserted(room)) continue; // trận đang giữ cho người vừa thoát thì chỉ người đó thấy
+      const canSeeCode = !isPrivate || Boolean(mySeat);
       list.push({
-        code: room.code,
+        publicId: room.publicId,
+        code: canSeeCode ? room.code : '',
         gameId: room.gameId,
         hostName: host?.name || 'Host',
         hostUsername: host?.username || '',
         playerCount: room.players.length,
-        maxPlayers: maxPlayers(room),
+        maxPlayers: max,
         spectatorCount: room.spectators.length,
-        isPrivate: room.settings.isPrivate,
+        isPrivate,
         status,
         enabledExpansions: room.enabledExpansions,
+        viewerSeat,
+        canRejoin: viewerSeat === 'active' || viewerSeat === 'rejoin',
       });
     }
     return list;
@@ -185,15 +250,19 @@ export class RoomManager {
   createRoom(client, given = {}) {
     const payload = this._identity(given, 'Thuyền trưởng');
     const code = this._genCode();
-    const playerId = payload.userId || `p_${Date.now()}_${Math.floor(Math.random() * 999)}`;
+    const playerId = identityId(payload) || `p_${Date.now()}_${Math.floor(Math.random() * 999)}`;
     this.leaveCurrent(client);
-    const reqExps = Array.isArray(payload.enabledExpansions)
+    this._dropAbandoned(viewerOf(client));
+    const gameId = isHosted(payload.gameId) ? payload.gameId : DEFAULT_GAME;
+    const game = gameOf({ gameId });
+    const reqExps = game.expansions && Array.isArray(payload.enabledExpansions)
       ? payload.enabledExpansions.filter((id) => this._playable(id))
       : [];
     const enabledExpansions = ['base', ...new Set(reqExps)];
     const room = {
+      publicId: this._genPublicId(),
       code,
-      gameId: payload.gameId || 'loan_bien',
+      gameId,
       hostId: playerId,
       enabledExpansions,
       settings: {
@@ -203,7 +272,8 @@ export class RoomManager {
         spectatorsHearVoice: true,
         spectatorsSpeak: false,
         ruleMode: 'full',
-        turnTimeoutSec: TURN_DEFAULT,
+        turnTimeoutSec: game.turnDefault,
+        game: pickOptions(game, payload.options),
       },
       players: [{
         id: playerId,
@@ -224,7 +294,13 @@ export class RoomManager {
     };
     this.rooms.set(code, room);
     this.clientRoom.set(client, { code, playerId, isSpectator: false });
-    logger.info('room', 'room_created', { code, hostId: playerId, isPrivate: room.settings.isPrivate });
+    logger.info('room', 'room_created', { code, gameId, hostId: playerId, isPrivate: room.settings.isPrivate });
+    if (payload.solo && game.duel) { // đấu với máy: vào ván ngay, không qua phòng chờ
+      room.settings.isPrivate = true;
+      this._seatBot(room);
+      this._start(room);
+      return { code, playerId };
+    }
     this.broadcast(room);
     return { code, playerId };
   }
@@ -240,21 +316,32 @@ export class RoomManager {
     if (info && info.code !== exceptCode) this.removeClient(client, true);
   }
 
-  /** Vừa mở lại app hay đổi máy: đưa thẳng về bàn đang giữ chỗ, không cần nhớ mã. */
+  /** Đã sang bàn khác thì những trận cũ chỉ còn giữ chỗ cho riêng người này được đóng lại. */
+  _dropAbandoned(id, exceptCode = null) {
+    if (!id) return;
+    for (const room of [...this.rooms.values()]) {
+      if (room.code !== exceptCode && deserted(room) && room.players.every((p) => isRealBot(p) || p.id === id || p.userId === id)) this._delete(room);
+    }
+  }
+
+  /** Vừa mở lại app hay đổi máy: đưa thẳng về bàn đang giữ chỗ (cả tài khoản đăng nhập lẫn khách). */
   resumeSeat(client) {
-    if (!client.userId || this.clientRoom.has(client)) return null;
+    const vid = viewerOf(client);
+    if (!vid || this.clientRoom.has(client)) return null;
+    const isMine = (p) => !isRealBot(p) && (p.id === vid || (p.userId && p.userId === vid));
     for (const room of this.rooms.values()) {
-      const seat = room.players.find((p) => p.userId === client.userId && !p.client && !p.left);
-      if (seat) return this.joinRoom(client, room.code, { userId: client.userId });
+      const seat = room.players.find((p) => isMine(p) && !p.client && !p.left);
+      if (seat) return this.joinRoom(client, room.code, client.userId ? { userId: client.userId } : { guestId: client.guestId });
     }
     // Đổi từ wifi sang 4G: kết nối cũ đã chết nhưng chưa báo đóng nên vẫn chiếm ghế. Hỏi thử, im lặng thì nhường ghế cho kết nối mới.
     for (const room of this.rooms.values()) {
-      const old = room.players.find((p) => p.userId === client.userId && p.client && p.client !== client)?.client;
+      const old = room.players.find((p) => isMine(p) && p.client && p.client !== client)?.client;
       if (!old?.ping) continue;
       const asked = Date.now();
       old.ping();
       setTimeout(() => {
-        if (old.lastSeen >= asked || client.closed) return;
+        if (client.closed || this.clientRoom.has(client)) return;
+        if (!old.closed && old.lastSeen >= asked) return; // kết nối cũ còn sống thật. Lời chào đóng máy cũng làm lastSeen mới lên nên phải xét `closed`
         old.terminate();
         this.resumeSeat(client);
       }, 1500).unref();
@@ -268,18 +355,22 @@ export class RoomManager {
     const room = this.rooms.get(String(code || '').trim().toUpperCase());
     if (!room) return { error: 'Không tìm thấy phòng với mã này.' };
     this.leaveCurrent(client, room.code);
+    this._dropAbandoned(viewerOf(client), room.code);
 
     const userId = payload.userId || null;
-    const playerId = userId || `p_${Date.now()}_${Math.floor(Math.random() * 999)}`;
+    const playerId = identityId(payload) || `p_${Date.now()}_${Math.floor(Math.random() * 999)}`;
 
     // Reconnect if already in room (restore human control if Bot temporarily took over!)
     const existing = room.players.find((p) => p.id === playerId);
     if (existing) {
-      if (existing.client && existing.client !== client) this.clientRoom.delete(existing.client);
+      if (existing.client && existing.client !== client) { // cùng tài khoản mở hai máy: máy cũ phải biết là ghế đã sang máy mới, nếu không nó đứng hình
+        this.clientRoom.delete(existing.client);
+        existing.client.sendJson({ type: 'left_room', moved: true, code: room.code });
+      }
       existing.client = client;
       existing.left = false;
       existing.lostAt = null;
-      if (client.away) existing.awaySince ??= Date.now(); // tab ẩn tự nối lại: người chưa thật sự quay về
+      if (isOut(client)) existing.awaySince ??= Date.now(); // tab ẩn tự nối lại: người chưa thật sự quay về
       else this._takeBack(room, existing);
       if (room.paused && room.players.every((p) => p.client || p.left || isRealBot(p))) this._resume(room);
       this.clock.start(room, existing);
@@ -352,7 +443,7 @@ export class RoomManager {
     const info = this.clientRoom.get(client);
     if (!info || info.isSpectator) return;
     const room = this.rooms.get(info.code);
-    if (!room || room.hostId !== info.playerId || room.engine || !this._playable(expansionId)) return;
+    if (!room || room.hostId !== info.playerId || room.engine || !gameOf(room).expansions || !this._playable(expansionId)) return;
     const set = new Set(room.enabledExpansions);
     if (on === set.has(expansionId)) return; // bấm đúp hoặc mạng gửi lại thì không bị đảo ngược
     if (set.has(expansionId)) {
@@ -376,7 +467,8 @@ export class RoomManager {
       if (typeof patch[k] === 'boolean') room.settings[k] = patch[k];
     }
     if (['full', 'basic'].includes(patch.ruleMode)) room.settings.ruleMode = patch.ruleMode;
-    if (TURN_CHOICES.includes(Number(patch.turnTimeoutSec))) room.settings.turnTimeoutSec = Number(patch.turnTimeoutSec);
+    if (patch.game && !inMatch(room)) room.settings.game = pickOptions(gameOf(room), patch.game, room.settings.game);
+    if (gameOf(room).turns.includes(Number(patch.turnTimeoutSec))) room.settings.turnTimeoutSec = Number(patch.turnTimeoutSec);
     this.broadcast(room);
   }
 
@@ -385,6 +477,11 @@ export class RoomManager {
     if (!info || info.isSpectator) return;
     const room = this.rooms.get(info.code);
     if (!room || room.hostId !== info.playerId || room.engine || room.players.length >= maxPlayers(room)) return;
+    this._seatBot(room);
+    this.broadcast(room);
+  }
+
+  _seatBot(room) {
     let botIdx = 1;
     while (room.players.some((p) => p.name === `Máy ${botIdx}`)) botIdx += 1;
     room.players.push({
@@ -392,12 +489,11 @@ export class RoomManager {
       userId: null,
       username: `bot_${botIdx}`,
       name: `Máy ${botIdx}`,
-      avatarId: 'av_pirate_01',
+      avatarId: botFace(botIdx),
       isBot: true,
       ready: true,
       client: null,
     });
-    this.broadcast(room);
   }
 
   removeBot(client, botId) {
@@ -412,6 +508,7 @@ export class RoomManager {
     if (targetId === room.hostId) return;
     const idx = room.players.findIndex((p) => p.id === targetId);
     if (idx === -1) return;
+    for (const p of [...room.players, ...room.spectators]) p.client?.sendJson({ type: 'room_kick', playerId: targetId, n: this.kickSeq = (this.kickSeq || 0) + 1 }); // báo trước để mọi máy kịp diễn cảnh đá khỏi ghế
     const [removed] = room.players.splice(idx, 1);
     if (removed?.client) {
       this.clientRoom.delete(removed.client);
@@ -481,7 +578,11 @@ export class RoomManager {
       playerCount: room.players.length,
       maxPlayers: maxPlayers(room),
     });
-    if (!online) hubStore.addNotification(targetUserId, { kind: 'invite', title: `${sender.name} mời bạn vào bàn`, body: `Mã phòng ${room.code}` });
+    if (!this.isWatching(targetUserId)) void push(targetUserId, { title: `${sender.name} rủ bạn vào bàn`, body: `Bàn ${room.code}, ${room.players.length}/${maxPlayers(room)} người. Chạm để mở Tụ Bàn.`, tag: `invite:${room.code}`, kind: 'invite', icon: faceUrl(sender.avatarId) }, { ttl: 600, urgency: 'high' });
+    if (!online) hubStore.addNotification(targetUserId, {
+      key: `invite:${room.code}:${fromUserId}`, kind: 'invite', title: `${sender.name} mời bạn vào bàn`, body: 'Bạn đang vắng lúc lời mời được gửi. Bàn có thể đã đóng hoặc đã vào trận.',
+      data: { from: { id: fromUserId, displayName: sender.name, avatarId: sender.avatarId }, roomCode: room.code, gameId: room.gameId, players: `${room.players.length}/${maxPlayers(room)}` },
+    });
     this._save(room);
     return { ok: true, online, invitedName: target.profile?.displayName || target.user.username };
   }
@@ -506,16 +607,22 @@ export class RoomManager {
     if (notReady.length > 0) {
       return { error: `Còn ${notReady.length} người chơi chưa bấm Sẵn sàng.` };
     }
-    room.matchSaved = false;
-    const seats = seatOrder(room.players, room.lastSeats); // mỗi ván ngồi cạnh người khác
-    room.lastSeats = seats.map((p) => p.id);
-    room.engine = new GameEngine(this.catalog, seats, room.enabledExpansions);
-    room.engine.askLuck = true;
-    logger.matchEvent(room.code, 'match_started', { players: room.players.length, expansions: room.enabledExpansions });
-    room.startedAt = null;
-    room.opening = { until: Date.now() + OPENING_MS, ready: [], timer: setTimeout(() => this._begin(room), OPENING_MS) };
-    this.broadcast(room);
+    this._start(room);
     return { ok: true };
+  }
+
+  _start(room) {
+    const game = gameOf(room);
+    room.matchSaved = false;
+    room.again = null;
+    const seats = game.order(room.players, room.lastSeats);
+    room.lastSeats = seats.map((p) => p.id);
+    room.engine = game.create({ catalog: this.catalog, room, seats });
+    logger.matchEvent(room.code, 'match_started', { gameId: room.gameId, players: room.players.length, expansions: room.enabledExpansions });
+    room.startedAt = null;
+    room.opening = { until: Date.now() + game.openingMs, total: game.openingMs, ready: [], timer: game.openingMs ? setTimeout(() => this._begin(room), game.openingMs) : null };
+    if (game.openingMs) this.broadcast(room);
+    else this._begin(room);
   }
 
   /** Người chơi báo đã xem bài xong. Đủ mọi người thật thì vào trận sớm, không phải chờ hết giờ. */
@@ -532,7 +639,7 @@ export class RoomManager {
     clearTimeout(room.opening.timer);
     room.opening = null;
     room.startedAt = new Date().toISOString();
-    for (const p of room.players) if (!p.client && !isRealBot(p)) this._autopilot(room, p);
+    if (gameOf(room).absent === 'bot') for (const p of room.players) if (!p.client && !isRealBot(p)) this._autopilot(room, p);
     this._holdIfEmpty(room);
     this.clock.startRoom(room);
     this._driveBots(room);
@@ -546,6 +653,7 @@ export class RoomManager {
     const info = this.clientRoom.get(client);
     const room = info && !info.isSpectator ? this.rooms.get(info.code) : null;
     if (!room || room.engine?.phase !== 'finished') return { error: 'Trận trước chưa kết thúc.' };
+    if (gameOf(room).duel) return this._playAgain(room, info.playerId);
     if (room.hostId !== info.playerId) return { error: 'Chờ chủ phòng mở ván mới.' };
     this._openLobby(room);
     this.broadcast(room);
@@ -554,10 +662,26 @@ export class RoomManager {
     return onlyBots && room.players.length >= minP ? this.startGame(client) : { ok: true };
   }
 
+  /** Đấu tay đôi: hai bên cùng bấm Đánh lại là vào ván mới ngay, không phải qua phòng chờ. Đối thủ là máy thì vào luôn. */
+  _playAgain(room, playerId) {
+    room.again = [...new Set([...(room.again || []), playerId])];
+    const foes = room.players.filter((p) => !isRealBot(p));
+    if (room.players.length < minPlayers(room) || foes.some((p) => p.left)) {
+      this.backToRoom(room, playerId);
+      return { ok: true };
+    }
+    if (!foes.every((p) => p.client && room.again.includes(p.id))) { this.broadcast(room); return { ok: true }; }
+    this._openLobby(room);
+    for (const p of room.players) Object.assign(p, { ready: true, viewing: false });
+    this._start(room);
+    return { ok: true };
+  }
+
   /** Trận xong, bàn trở lại phòng chờ. Ai còn đọc bảng tổng kết thì máy người đó vẫn giữ bảng tới khi bấm về. */
   _openLobby(room) {
     this._clearTimers(room);
     room.engine = null;
+    room.again = null;
     room.matchSaved = false;
     room.rewards = null;
     // Người đã rời trận được bot chơi thay: ván mới không giữ chỗ đó nữa. Người vừa rớt mạng thì vẫn giữ.
@@ -645,6 +769,8 @@ export class RoomManager {
   }
 
   handleAction(client, msg) {
+    if (this.calls.handle(client, msg)) return;
+    if (client.call && this.voice.handle(client, msg)) return; // đang gọi thì tiếng thuộc về cuộc gọi, kể cả khi không ngồi bàn nào
     const info = this.clientRoom.get(client);
     if (!info) return;
     const room = this.rooms.get(info.code);
@@ -653,6 +779,8 @@ export class RoomManager {
     if (this.voice.handle(client, msg)) return;
 
     if (msg.type === 'chat_message') {
+      const muted = muteText(client.userId);
+      if (muted) return client.sendJson({ type: 'error', message: muted });
       const scope = msg.scope === 'world' ? 'world' : 'room';
       const sender = room.players.find((p) => p.id === info.playerId) || room.spectators.find((s) => s.id === info.playerId);
       const saved = hubStore.addChatMessage({
@@ -665,7 +793,7 @@ export class RoomManager {
       if (saved && scope === 'room') {
         room.bubbles = room.bubbles || {};
         room.bubbles[info.playerId] = {
-          text: String(msg.text || '').trim().slice(0, 60),
+          text: String(msg.text || '').trim().slice(0, 180),
           at: Date.now(),
         };
       }
@@ -678,10 +806,10 @@ export class RoomManager {
       if (!POKES.has(msg.actionId)) return;
       const now = Date.now();
       room.interactCooldowns = room.interactCooldowns || {};
-      if (now - (room.interactCooldowns[info.playerId] || 0) < 1200) return;
+      if (now - (room.interactCooldowns[info.playerId] || 0) < (inMatch(room) ? 2000 : 1200)) return; // trong trận thưa hơn, để còn nhìn thấy bàn
       const sender = room.players.find((p) => p.id === info.playerId) || room.spectators.find((s) => s.id === info.playerId);
       const target = room.players.find((p) => p.id === msg.targetId);
-      if (!sender || !target) return;
+      if (!sender || !target || (sender.userId && target.userId && hubStore.isBlocked(sender.userId, target.userId))) return; // đã chặn nhau thì không trêu được
       room.interactCooldowns[info.playerId] = now;
       const evPayload = {
         type: 'room_interaction',
@@ -734,31 +862,9 @@ export class RoomManager {
     if (actor && (actor.isBot || actor.awaySince || actor.idle)) this._takeBack(room, actor); // đã tự ra nước đi thì chắc chắn đang ngồi đây
 
     // Bấm lá giữ lại chưa phải một nước đi: không báo cho ai, không tính lại giờ
-    if (msg.type === 'keep_cards') return void room.engine.markKeep(info.playerId, msg.uids);
+    if (msg.type === 'keep_cards') return void room.engine.markKeep?.(info.playerId, msg.uids);
 
-    let res = { ok: false };
-    if (msg.type === 'play_card') {
-      res = room.engine.playCard(info.playerId, msg.cardUid, msg.targetId, msg.choice || null);
-    } else if (msg.type === 'use_in_play') {
-      res = room.engine.useInPlay(info.playerId, msg.cardUid, msg.targetId, msg.choice || null);
-    } else if (msg.type === 'use_ability') {
-      res = room.engine.useAbility(info.playerId, { uids: Array.isArray(msg.uids) ? msg.uids.map(String) : [], targetId: msg.targetId });
-    } else if (msg.type === 'respond_attack') {
-      const cardUid = msg.dodgeCardUid || msg.cardUid || null;
-      res = room.engine.respondAttack(info.playerId, cardUid, !cardUid);
-    } else if (msg.type === 'barrel_check') {
-      res = room.engine.useBarrelCheck(info.playerId);
-    } else if (msg.type === 'draw_luck') {
-      res = room.engine.drawLuck(info.playerId);
-    } else if (msg.type === 'use_sid_heal') {
-      res = room.engine.useSidHeal(info.playerId, msg.uid1, msg.uid2);
-    } else if (msg.type === 'choose_draw') {
-      res = room.engine.resolveDrawChoice(info.playerId, msg.choice || msg);
-    } else if (msg.type === 'save_death') {
-      res = room.engine.respondSaveDeath(info.playerId, msg.action || 'accept_death', msg);
-    } else if (msg.type === 'end_turn') {
-      res = room.engine.endTurn(info.playerId, msg.discardUids || []);
-    }
+    const res = gameOf(room).act(room.engine, info.playerId, msg) || { ok: false };
 
     if (!res.ok && res.error) {
       client.sendJson({ type: 'error', message: res.error });
@@ -804,10 +910,11 @@ export class RoomManager {
 
   /** Người vắng mà phải xin quẻ thì rút hộ ngay, không bắt cả bàn chờ chỉ để bấm một nút. */
   _luckForAbsent(room) {
-    for (let i = 0; i < 6 && room.engine.pending?.type === 'luck'; i += 1) {
+    for (let i = 0; i < 12 && PRESS.has(room.engine.pending?.type); i += 1) {
       const p = this._needs(room);
       if (!p || p.isBot || (linkOf(p) === 'here' && (p.idle || 0) < 2)) return;
-      room.engine.drawLuck(p.id);
+      room.engine.forceResolvePendingTimeout();
+      room.engine.offerClaims();
     }
   }
 
@@ -826,7 +933,9 @@ export class RoomManager {
       if (!inMatch(room)) room.wait = null;
       return;
     }
+    room.engine.offerClaims();
     this._luckForAbsent(room);
+    this._holdIfEmpty(room);
     if (this._syncWait(room)) return; // tới việc của người đang vắng: đồng hồ dừng, cả bàn chờ
 
     if (room.engine.phase === 'awaiting_response' && room.engine.pending?.targetId) {
@@ -839,8 +948,8 @@ export class RoomManager {
       room._turnTimerKey = null;
 
       const targetId = room.engine.pending.targetId;
-      const luck = room.engine.pending.type === 'luck';
-      const windowMs = (luck ? LUCK_MS : RESPONSE_MS) + this._showLeft(room);
+      const luck = PRESS.has(room.engine.pending.type);
+      const windowMs = (luck ? LUCK_MS : this._needs(room)?.client?.away ? TAB_RESPONSE_MS : RESPONSE_MS) + this._showLeft(room);
       room.responseDeadlineAt = Date.now() + windowMs;
       room.responseTimer = setTimeout(() => {
         room.responseTimer = null;
@@ -869,7 +978,7 @@ export class RoomManager {
         room.turnTimer = null;
       }
       // Vừa vắng rồi quay lại giữa lượt: chạy tiếp phần giờ còn lại chứ không tính lại từ đầu
-      const left = room.turnLeft?.key === turnKey ? Math.max(15_000, room.turnLeft.ms) : turnSeconds(room) * 1000;
+      const left = room.turnLeft?.key === turnKey ? Math.max(15_000, room.turnLeft.ms) : turnSeconds(room) * 1000 * (room.engine.turnScale || 1); // turnScale: bước cần nhiều giờ hơn một lượt, như dàn trận
       room.turnLeft = null;
       const timeoutMs = left + this._showLeft(room);
       room._turnTimerKey = turnKey;
@@ -903,8 +1012,16 @@ export class RoomManager {
     this.clock.stopRoom(room);
     const mergedPlayers = room.engine.players.map((ep) => {
       const rp = room.players.find((p) => p.id === ep.id);
-      return { ...ep, userId: rp?.userId || null };
+      const tally = { played: 0, fired: 0, dealt: 0, taken: 0, dodged: 0, healed: 0, sunk: 0, ...room.engine.tally?.[ep.id] };
+      return { ...ep, isBot: rp ? isRealBot(rp) || ep.isBot : ep.isBot, userId: rp?.userId || null, avatarId: rp?.avatarId || null, tally };
     });
+    const game = gameOf(room);
+    if (game.duel) { // tỉ số của hai người này từ lúc ngồi cùng bàn; đổi đối thủ thì tính lại
+      const pair = mergedPlayers.map((p) => p.id).sort().join('|');
+      if (room.series?.pair !== pair) room.series = { pair, wins: {} };
+      const id = room.engine.winner?.playerId;
+      if (id) room.series.wins[id] = (room.series.wins[id] || 0) + 1;
+    }
     const match = hubStore.recordMatch({
       roomCode: room.code,
       gameId: room.gameId,
@@ -915,6 +1032,10 @@ export class RoomManager {
       players: mergedPlayers,
       events: room.engine.log || [],
       startedAt: room.startedAt || null,
+      duel: Boolean(game.duel),
+      plain: Boolean(game.plain),
+      worth: game.worth?.(room.engine) || {},
+      extra: game.record?.(room.engine) || null,
     });
     room.rewards = Object.fromEntries(mergedPlayers.map((p, i) => [p.id, match.players[i].reward || null]));
     room.lastMatch = {
@@ -924,13 +1045,18 @@ export class RoomManager {
       roundNumber: room.engine.roundNumber,
       seconds: room.startedAt ? Math.round((Date.now() - Date.parse(room.startedAt)) / 1000) : null,
       expansions: room.enabledExpansions,
+      mvp: match.mvp || null,
+      awards: match.awards || {},
+      scores: match.scores || {},
       players: mergedPlayers.map((ep) => {
         const rp = room.players.find((p) => p.id === ep.id);
         return {
           id: ep.id, name: ep.name, isBot: rp ? isRealBot(rp) : ep.isBot, role: ep.role, hp: ep.hp, maxHp: ep.maxHp, alive: ep.alive,
           character: { id: (ep.trueCharacter || ep.character)?.id, name: (ep.trueCharacter || ep.character)?.name },
           avatarId: rp?.avatarId || null,
-          tally: { played: 0, fired: 0, dealt: 0, taken: 0, dodged: 0, healed: 0, sunk: 0, ...room.engine.tally?.[ep.id] },
+          tally: ep.tally,
+          score: match.scores?.[ep.id] ?? 0,
+          awards: match.awards?.[ep.id] || [],
         };
       }),
       rewards: room.rewards,
@@ -957,15 +1083,16 @@ export class RoomManager {
       clearTimeout(room.botTimer);
       room.botTimer = null;
     }
+    room.engine?.offerClaims();
     if (!this._needsBotAction(room)) return;
     // Calm, readable pacing per single bot action so weak phones & players never miss an animation!
     // Khi không còn người thật nào sống, người ngồi chờ kết quả xem bot đánh nhanh gấp đôi.
     const humanAlive = room.engine.players.some((p) => p.alive && !p.isBot);
-    const delayMs = this._showLeft(room) + (room.engine.phase === 'awaiting_response' ? 1100 : 1400) / (humanAlive ? 1 : 2);
+    const delayMs = this._showLeft(room) + gameOf(room).think(room) / (humanAlive ? 1 : 2);
     room.botTimer = setTimeout(() => {
       room.botTimer = null;
       if (!this.rooms.has(room.code) || !room.engine || room.engine.phase === 'finished') return;
-      const acted = runBotStep(room.engine);
+      const acted = gameOf(room).bot(room.engine);
       if (!acted) return;
       this._syncResponseTimer(room);
       this._persistIfFinished(room);
@@ -980,6 +1107,7 @@ export class RoomManager {
     const info = this.clientRoom.get(client);
     if (!info) return;
     this.clientRoom.delete(client);
+    if (explicitLeave) setImmediate(() => this.clients.has(client) && this.hall.catchUp(client));
     const room = this.rooms.get(info.code);
     if (!room) return;
 
@@ -1001,20 +1129,26 @@ export class RoomManager {
       }
     }
     this._holdIfEmpty(room);
-    if (explicitLeave) return this._tidy(room);
+    if (explicitLeave) {
+      if (inMatch(room)) setTimeout(() => { if (this.rooms.get(room.code) === room) this._tidy(room); }, LEFT_MS).unref();
+      return this._tidy(room);
+    }
     this.broadcast(room);
     for (const ms of [RECONNECT_MS, keepMs(room)]) setTimeout(() => { if (this.rooms.get(room.code) === room) this._tidy(room); }, ms).unref();
   }
 
   /* ---- Tạm rời, rớt mạng, quay lại ---- */
 
-  /** Người chơi chuyển sang tab hay ứng dụng khác (`on`) hoặc vừa quay lại. Kết nối vẫn còn. */
-  setAway(client, on) {
-    client.away = on;
+  /** Người chơi ẩn trang (`hidden`; `tab`: máy tính đổi tab), ra sảnh giữ ghế (`hub`), hoặc vừa quay lại bàn. Kết nối vẫn còn. */
+  setAway(client, hidden, hub = false, tab = false) {
+    Object.assign(client, { away: hidden, hub, tab: hidden && tab });
+    this.hall.catchUp(client);
+    const on = isOut(client);
     const info = this.clientRoom.get(client);
     const room = info && !info.isSpectator ? this.rooms.get(info.code) : null;
     const p = room?.players.find((x) => x.id === info.playerId);
-    if (!p || p.client !== client || Boolean(p.awaySince) === on) return;
+    if (!p || p.client !== client) return;
+    if (Boolean(p.awaySince) === on) return this._holdIfEmpty(room);
     if (on) {
       p.awaySince = Date.now();
       this.clock.stop(room, p.id);
@@ -1034,8 +1168,8 @@ export class RoomManager {
     if (ep) ep.isBot = on;
   }
 
-  /* Người đang vắng mà tới việc của họ: máy KHÔNG tự chen vào. Bàn dừng chờ WAIT_MS, sau đó những người còn ngồi đây
-     bỏ phiếu. Quá nửa đồng ý thì máy chơi hộ, không thì ván cứ treo tới khi người đó về. Phiếu đổi được bất cứ lúc nào. */
+  /* Người đang vắng mà tới việc của họ: máy không chen vào ngay. Bàn chờ COVER_MS cho họ kịp về, sau đó máy đi hộ tới khi họ quay
+     lại, nên không ai làm cả bàn đứng được. Trò hai người (`absent: 'forfeit'`) không có máy đi hộ: chờ WAIT_MS rồi đối thủ chọn. */
 
   /** Ván đang đợi ai đi hoặc đáp trả. */
   _needs(room) {
@@ -1062,22 +1196,30 @@ export class RoomManager {
     this._clearTimers(room);
     this.clock.stop(room, p.id);
     const old = room.wait?.id === p.id ? room.wait : null;
+    const alone = gameOf(room).absent === 'forfeit'; const ms = alone ? WAIT_MS : COVER_MS;
     clearTimeout(room.wait?.timer);
-    room.wait = { id: p.id, phase: old?.phase || 'back', until: Date.now() + WAIT_MS, votes: old?.votes || {}, timer: null, live: true };
+    room.wait = { id: p.id, phase: old?.phase || 'back', until: Date.now() + ms, votes: old?.votes || {}, timer: null, live: true };
     if (room.wait.phase === 'vote') { this._countVotes(room); return Boolean(room.wait); }
+    // Đã thoát hẳn khỏi game: báo riêng cho người đó qua thông báo của máy. Đang ở sảnh hay tab khác thì trang đã có chuông
+    if (linkOf(p) === 'lost' && p.userId && !this.isWatching(p.userId)) void push(p.userId, { title: 'Tới lượt bạn', body: `Bàn ${room.code} chờ bạn ${Math.round(ms / 1000)} giây${alone ? '' : ', sau đó máy đi hộ'}. Chạm để vào lại.`, tag: `turn:${room.code}`, kind: 'turn' }, { ttl: Math.ceil(ms / 1000) + 40, urgency: 'high' });
     const wait = room.wait;
     wait.timer = setTimeout(() => {
       if (room.wait !== wait || this.rooms.get(room.code) !== room) return;
-      wait.phase = 'vote';
-      wait.until = null;
-      this._countVotes(room);
+      if (alone) {
+        wait.phase = 'vote';
+        wait.until = null;
+        this._countVotes(room);
+      } else {
+        room.wait = null;
+        this._botTakesOver(room, p);
+      }
       this.broadcast(room);
-    }, WAIT_MS);
+    }, ms);
     wait.timer.unref?.();
     return true;
   }
 
-  /** Bỏ phiếu cho máy chơi hộ người đang vắng (`yes`) hay chờ tiếp. */
+  /** Trò hai người: đối thủ vắng quá lâu, nhận thắng (`yes`) hay chờ tiếp. */
   voteAbsent(client, yes) {
     const info = this.clientRoom.get(client);
     const room = info && !info.isSpectator ? this.rooms.get(info.code) : null;
@@ -1131,9 +1273,11 @@ export class RoomManager {
     if (p && !p.isBot) p.idle = (p.idle || 0) + 1;
   }
 
-  /** Không còn người thật nào nhìn vào bàn thì trận đứng yên, có người quay lại là chạy tiếp. */
+  /** Không còn người thật nào nhìn vào bàn thì trận đứng yên, có người quay lại là chạy tiếp.
+      Người đang ở tab khác vẫn tính là có mặt khi máy đi; tới việc của họ mà cả bàn không ai nhìn thì đứng chờ, không ai thiệt lượt. */
   _holdIfEmpty(room) {
-    const seen = room.spectators.length > 0 || room.players.some((p) => !isRealBot(p) && !p.left && linkOf(p) === 'here');
+    const here = room.players.filter((p) => !isRealBot(p) && !p.left && linkOf(p) === 'here'); const needs = this._needs(room);
+    const seen = room.spectators.length > 0 || here.some((p) => !p.client?.away) || (here.length > 0 && !(needs && !needs.isBot && here.includes(needs)));
     if (seen || !inMatch(room)) {
       clearTimeout(room.holdTimer);
       room.holdTimer = null;
@@ -1160,8 +1304,10 @@ export class RoomManager {
     this._syncResponseTimer(room);
   }
 
+  /** Người này không chơi tiếp được: tùy trò mà máy chơi hộ hoặc xử thua. */
   _botTakesOver(room, p) {
-    this._autopilot(room, p);
+    if (gameOf(room).absent === 'forfeit') room.engine.forfeit(p.id);
+    else this._autopilot(room, p);
     this._driveBots(room);
     this._syncResponseTimer(room);
     this._persistIfFinished(room);
@@ -1171,7 +1317,8 @@ export class RoomManager {
   /** Dọn bàn: bỏ chỗ của người không quay lại, chuyển chủ phòng, xóa bàn khi không còn ai. */
   _tidy(room) {
     if (room.paused) return;
-    const pending = room.players.some((p) => !p.client && !p.left && !isRealBot(p) && p.lostAt && Date.now() - p.lostAt < keepMs(room) - 500);
+    const pending = room.players.some((p) => !p.client && !p.left && !isRealBot(p) && p.lostAt && Date.now() - p.lostAt < keepMs(room) - 500)
+      || (inMatch(room) && room.players.some((p) => p.left && !isRealBot(p) && p.lostAt && Date.now() - p.lostAt < LEFT_MS - 500));
     if (!room.engine) room.players = room.players.filter((p) => p.client || isRealBot(p) || (p.lostAt && Date.now() - p.lostAt < SEAT_MS - 500));
     if (!pending && !room.players.some((p) => p.client) && room.spectators.length === 0) return this._delete(room);
     const host = room.players.find((p) => p.id === room.hostId);
@@ -1211,6 +1358,7 @@ export class RoomManager {
       const room = this.rooms.get(code);
       if (!room) continue;
       const row = {
+        publicId: room.publicId || this._genPublicId(),
         code,
         gameId: room.gameId,
         status: room.engine ? (room.engine.phase === 'finished' ? 'finished' : 'playing') : 'waiting',
@@ -1225,6 +1373,7 @@ export class RoomManager {
         lastSeats: room.lastSeats || [],
         rewards: room.rewards || null,
         lastMatch: room.lastMatch || null,
+        series: room.series || null,
         startedAt: room.startedAt || null,
         createdAt: room.createdAt,
         updatedAt: new Date().toISOString(),
@@ -1245,10 +1394,11 @@ export class RoomManager {
       if (!fresh || !row.players.some((p) => p.userId && !p.left)) continue;
       const room = {
         ...structuredClone(row),
+        publicId: row.publicId || this._genPublicId(),
         players: row.players.map(({ online, ...p }) => ({ ...p, client: null, awaySince: null, idle: 0, lostAt: isRealBot(p) ? null : Date.now(), isBot: isRealBot(p) || Boolean(p.left) })),
         spectators: [],
         bubbles: {},
-        engine: row.engine ? GameEngine.restore(this.catalog, row.engine) : null,
+        engine: row.engine ? gameOf(row).restore({ catalog: this.catalog, data: row.engine }) : null,
         paused: true,
       };
       if (room.engine) for (const ep of room.engine.players) ep.isBot = room.players.find((p) => p.id === ep.id)?.isBot ?? true;
@@ -1282,7 +1432,7 @@ export class RoomManager {
     const now = Date.now();
     const activeBubbles = {};
     for (const [pid, b] of Object.entries(room.bubbles || {})) {
-      if (now - b.at < 5500) activeBubbles[pid] = b;
+      if (now - b.at < Math.min(11_000, 4_500 + String(b.text).length * 60)) activeBubbles[pid] = b; // câu dài thì để lâu hơn cho kịp đọc
     }
     room.bubbles = activeBubbles;
     const chatMessages = hubStore.getChatMessages('room', room.code, 40);
@@ -1293,7 +1443,12 @@ export class RoomManager {
       hostId: room.hostId,
       enabledExpansions: room.enabledExpansions,
       roomSettings: { ...room.settings, turnTimeoutSec: turnSeconds(room) },
-      turnChoices: TURN_CHOICES,
+      turnChoices: gameOf(room).turns,
+      gameOptions: gameOf(room).options,
+      hasExpansions: Boolean(gameOf(room).expansions),
+      absent: gameOf(room).absent,
+      again: room.engine?.phase === 'finished' ? room.again || [] : null,
+      series: room.series?.wins || null,
       minPlayers: minPlayers(room),
       maxPlayers: maxPlayers(room),
       paused: Boolean(room.paused),
@@ -1307,13 +1462,15 @@ export class RoomManager {
           userId: pl.userId || null,
           name: pl.name,
           username: pl.username,
-          avatarId: pl.avatarId || acc?.profile?.avatarId || (pl.isBot ? 'av_pirate_01' : 'av_admiral_01'),
+          avatarId: pl.avatarId || acc?.profile?.avatarId || (pl.isBot ? botFace(1) : 'av_admiral_01'),
           frameId: pl.frameId || acc?.profile?.frameId || 'frame_default',
           nameplateId: pl.nameplateId || acc?.profile?.nameplateId || (pl.id === room.hostId ? 'np_captain_wood' : 'np_default'),
           bio: acc?.profile?.bio || (pl.isBot ? 'Thuyền viên Bot AI tinh nhuệ của Tụ Bàn.' : ''),
           stats: acc ? { wins: acc.user.wins, matches: acc.user.gamesPlayed } : null,
+          rank: acc && isMember(acc.user) ? { elo: rankOf(acc.user, room.gameId).elo } : null, // điểm hạng ở đúng trò của bàn này
           online: Boolean(pl.client) || isRealBot(pl),
           link: linkOf(pl),
+          hub: Boolean(pl.client?.hub && !pl.client.away), // ra sảnh nhưng vẫn mở game
           auto: Boolean(pl.isBot) && !isRealBot(pl) && !pl.left,
           skins: pl.userId ? { ...shopService.publicLoadout(pl.userId, HALL_SHOP), ...shopService.publicLoadout(pl.userId, room.gameId) } : {},
           isBot: isRealBot(pl) || Boolean(pl.left),
@@ -1330,7 +1487,7 @@ export class RoomManager {
       chatBubbles: activeBubbles,
       responseDeadlineAt: room.responseDeadlineAt || null,
       turnDeadlineAt: room.turnDeadlineAt || null,
-      opening: room.opening ? { leftMs: Math.max(0, room.opening.until - now), totalMs: OPENING_MS, ready: room.opening.ready } : null,
+      opening: room.opening ? { leftMs: Math.max(0, room.opening.until - now), totalMs: room.opening.total, ready: room.opening.ready } : null,
     };
     // Bảng tổng kết của trận vừa rồi. Mỗi người chỉ nhận phần thưởng của mình.
     const { rewards, ...recap } = (!room.engine || room.engine.phase === 'finished') && room.lastMatch ? room.lastMatch : {};

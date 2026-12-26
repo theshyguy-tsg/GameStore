@@ -26,7 +26,7 @@
 <script type="module">
   const SETS = [['base_', 'Bộ gốc'], ['dc_', 'Cảng Bạc'], ['sm_', 'Thủy Quái Trỗi Dậy']];
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const [spec, cast] = await Promise.all([fetch('/concepts/characters.json').then((r) => r.json()), fetch('/api/characters').then((r) => r.json())]);
+  const [spec, cast] = await Promise.all([fetch('characters.json').then((r) => r.json()), fetch('../api/characters').then((r) => r.json())]);
   const info = new Map(cast.characters.map((c) => [c.id, c]));
   document.querySelector('main').innerHTML = SETS.map(([key, name]) => {
     const list = spec.characters.filter((c) => c.id.startsWith(key));

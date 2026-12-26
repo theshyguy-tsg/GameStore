@@ -2,8 +2,9 @@
  * Kiểm tra loa và mic trong Cài đặt: thử loa, nói rồi nghe lại, xem mạng có nối thẳng được không và đang nghe từng người bằng đường nào.
  * Tiếng thu thử chỉ nằm trong bộ nhớ của trang vài giây rồi bỏ, không gửi đi đâu.
  */
-import { button, delegate, esc } from './page-kit.js?v=20270119m';
-import { addWorklet, rmsOf } from './voice-relay.js?v=20270119m';
+import { button, delegate, esc } from './page-kit.js?v=20270131w';
+import { polishClip } from './voice-polish.js?v=20270131w';
+import { addWorklet, rmsOf } from './voice-relay.js?v=20270131w';
 
 const SAY_MS = 4000;
 const wait = (ms) => new Promise((r) => { setTimeout(r, ms); });
@@ -12,6 +13,7 @@ const LINK = { direct: ['good', 'Nối thẳng'], server: ['good', 'Qua máy ch�
 export function createVoiceCheck({ voice, nameOf, reload }) {
   const ui = { mic: ['idle', 'Bấm Thử mic rồi nói vài câu.'], spk: ['idle', 'Bấm để nghe ba nốt nhạc.'], net: ['idle', 'Đang xem…'], busy: '', level: 0 };
   let timer = null;
+  let clip = null; let verdict = ui.mic; // đoạn vừa thu, chỉ nằm trong bộ nhớ của trang
 
   const rows = () => [...document.querySelectorAll('[data-vc-row]')];
   function paint() {
@@ -32,7 +34,8 @@ export function createVoiceCheck({ voice, nameOf, reload }) {
       const html = voice.stats().map((p) => { const [tone, text] = LINK[p.link]; return `<li data-tone="${tone}"><b>${esc(nameOf(p.id))}</b><span>${text}</span></li>`; }).join('');
       if (list.dataset.now !== html) { list.dataset.now = html; list.innerHTML = html || `<li><span>${live.room ? 'Chưa có ai khác trong kênh thoại.' : 'Vào bàn để xem đang nghe từng người bằng đường nào.'}</span></li>`; }
     }
-    for (const b of document.querySelectorAll('[data-vc]')) b.disabled = Boolean(ui.busy);
+    for (const b of document.querySelectorAll('[data-vc]')) { b.disabled = Boolean(ui.busy); b.classList.toggle('is-playing', b.dataset.vc === ui.playing); }
+    for (const el of document.querySelectorAll('.vc-again')) el.hidden = !clip;
   }
 
   async function tryMic() {
@@ -42,7 +45,7 @@ export function createVoiceCheck({ voice, nameOf, reload }) {
     paint();
     let stream = null;
     try {
-      stream = await voice.grabMic();
+      stream = await voice.grabMic({ plain: true });
       const name = voice.micName(stream);
       reload(); // đã được phép nên giờ mới có tên thiết bị
       const ctx = await voice.listener.open();
@@ -57,17 +60,9 @@ export function createVoiceCheck({ voice, nameOf, reload }) {
       ui.level = 0;
       if (!blocks.length || peak < 0.0005) ui.mic = ['bad', `${name} không có tiếng. Bật công tắc mic trên tai nghe, hoặc chọn mic khác ở trên.`];
       else {
-        ui.mic = ['warn', 'Đang phát lại giọng của bạn…'];
-        const all = new Float32Array(blocks.length * blocks[0].length);
-        blocks.forEach((b, i) => all.set(b, i * b.length));
-        const buf = ctx.createBuffer(1, all.length, 48000);
-        buf.copyToChannel(all, 0);
-        const src = ctx.createBufferSource();
-        src.buffer = buf;
-        src.connect(voice.listener.out);
-        src.start();
-        await wait(all.length / 48);
-        ui.mic = peak < 0.012 ? ['warn', `${name} chạy được nhưng tiếng nhỏ. Hãy để mic gần miệng hơn.`] : ['good', `${name} chạy tốt.`];
+        clip = new Float32Array(blocks.length * blocks[0].length); blocks.forEach((b, i) => clip.set(b, i * b.length));
+        verdict = peak < 0.012 ? ['warn', `${name} chạy được nhưng tiếng nhỏ. Hãy để mic gần miệng hơn.`] : ['good', `${name} chạy tốt. Đổi mức lọc ồn rồi nghe lại để so.`];
+        await play('clean');
       }
     } catch (err) {
       ui.mic = ['bad', err.name === 'NotAllowedError' ? 'Trình duyệt đang chặn mic. Bấm biểu tượng cạnh địa chỉ trang để cho phép.' : err.name === 'NotFoundError' ? 'Không tìm thấy mic trên máy này.' : 'Chưa mở được mic. Có thể ứng dụng khác đang giữ.'];
@@ -77,6 +72,14 @@ export function createVoiceCheck({ voice, nameOf, reload }) {
     ui.level = 0;
     paint();
   }
+
+  /** Phát lại đoạn vừa thu: `raw` là tiếng gốc, `clean` là tiếng bên kia nghe thấy với mức đang chọn. */
+  async function play(kind) {
+    const ctx = await voice.listener.open(); await ctx.resume(); ui.mic = ['warn', kind === 'raw' ? 'Đang phát bản gốc, chưa lọc…' : 'Đang phát bản đã lọc, đúng như người khác nghe…']; ui.playing = kind; paint();
+    const sound = kind === 'raw' ? clip : await polishClip(clip, voice.tone()); const buf = ctx.createBuffer(1, sound.length, 48000); buf.copyToChannel(sound, 0);
+    const src = ctx.createBufferSource(); src.buffer = buf; src.connect(voice.listener.out); src.start(); await wait(sound.length / 48); ui.playing = ''; ui.mic = verdict;
+  }
+  async function replay(kind) { if (ui.busy || !clip) return; ui.busy = 'play'; try { await play(kind); } catch { ui.playing = ''; ui.mic = ['bad', 'Trình duyệt chưa cho phát tiếng.']; } ui.busy = ''; paint(); }
 
   async function trySpeaker() {
     if (ui.busy) return;
@@ -123,13 +126,17 @@ export function createVoiceCheck({ voice, nameOf, reload }) {
     paint();
   }
 
-  delegate('vc', { mic: tryMic, spk: trySpeaker });
+  delegate('vc', { mic: tryMic, spk: trySpeaker, raw: () => replay('raw'), clean: () => replay('clean') });
+  const again = () => `<div class="vc-again" ${clip ? '' : 'hidden'}>${button('Nghe bản gốc', { on: { 'data-vc': 'raw' } })}${button('Nghe bản đã lọc', { on: { 'data-vc': 'clean' } })}</div>`;
   return {
+    /** Dòng gọn cho bảng cài đặt trong phòng: thanh đo tiếng và nút Thử, kết quả hiện ngay dưới. */
+    renderRow: () => `<div class="st-row is-mic"><label><b>Thử micro</b></label><div class="st-ctrl"><div class="vc-bar" aria-hidden="true"><i></i></div>${button('Thử', { on: { 'data-vc': 'mic', disabled: Boolean(ui.busy) } })}</div><div class="vc"><div data-vc-row="mic" data-tone="${ui.mic[0]}"><span>${esc(ui.mic[1])}</span></div>${again()}</div></div>`,
     open() { timer ??= setInterval(paint, 120); checkNet().catch(() => { ui.net = ['warn', 'Chưa xem được mạng.']; paint(); }); },
     render: () => `
       <div class="vc">
         <div class="vc-row"><div data-vc-row="mic" data-tone="${ui.mic[0]}"><b>Mic</b><span>${esc(ui.mic[1])}</span></div>${button('Thử mic', { on: { 'data-vc': 'mic', disabled: Boolean(ui.busy) } })}</div>
         <div class="vc-bar" aria-hidden="true"><i></i></div>
+        ${again()}
         <div class="vc-row"><div data-vc-row="spk" data-tone="${ui.spk[0]}"><b>Loa</b><span>${esc(ui.spk[1])}</span></div>${button('Thử loa', { on: { 'data-vc': 'spk', disabled: Boolean(ui.busy) } })}</div>
         <div class="vc-row"><div data-vc-row="net" data-tone="${ui.net[0]}"><b>Đường tiếng</b><span>${esc(ui.net[1])}</span></div></div>
         <ul class="vc-people"></ul>

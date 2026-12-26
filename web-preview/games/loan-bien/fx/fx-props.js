@@ -2,8 +2,8 @@
  * Loạn Biển — Các màn diễn lớn: móc câu cướp bài, lồng sắt nhốt tù, Kraken quất xúc tu, luồng khí katana.
  * Chỉ vẽ, không biết luật. Hình vẽ bằng `python tools/fx/sheets.py`. Kịch bản gọi từ combatFx.js.
  */
-import { add, blend, burst, easeOut, flash, frame, freeze, imageOf, isEco, play, ring, sparks, streaks } from './fx-stage.js?v=20270120c';
-import { FREEZE_MS, SHEETS } from './fx-config.js?v=20270119m';
+import { add, blend, burst, easeOut, flash, frame, freeze, imageOf, isEco, play, ring, sparks, splinters, streaks } from './fx-stage.js?v=20270131w';
+import { FREEZE_MS, SHEETS } from './fx-config.js?v=20270131w';
 
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (t) => Math.max(0, Math.min(1, t));
@@ -72,6 +72,61 @@ export function hookPull(a, b, { ms, delay = 0, size = 74, onCatch, onMove, onDo
       k = 0;
     },
   });
+}
+
+/* ---------- Rìu phá hoại ---------- */
+/**
+ * Lá Phá Hoại: thùng hàng của đối thủ nện xuống trước ghế, rìu xoay từ `a` bay tới, vung lên rồi giáng thẳng vào thùng.
+ * Thùng nứt làm hai, nửa nào đổ về phía nửa ấy, ván và dây thừng văng ra. `onHit`: lúc lưỡi rìu cắm vào, để lá bài chẻ đôi.
+ */
+export function axeChop(a, b, { ms, delay = 0, size = 96, onLand, onHit }) {
+  const from = b.x >= a.x ? 1 : -1; // rìu bổ từ phía người ra đòn
+  const BOX = 0.12; const FLY = 0.36; const RAISE = 0.44; const STRIKE = 0.5; const REST = 0.66;
+  const box = size * 1.12; const boxH = (box * 320) / 352; const crate = { x: b.x, y: b.y + size * 0.12 };
+  const top = { x: crate.x - from * size * 0.42, y: crate.y - boxH * 0.92 };
+  const seeds = Array.from({ length: 9 }, () => ({ vx: (Math.random() - 0.5) * 420, vy: -160 - Math.random() * 260, r: Math.random() * TAU, w: (Math.random() - 0.5) * 16, s: 0.55 + Math.random() * 0.6, rope: Math.random() < 0.34 }));
+  let landed = false; let hit = false;
+  /** Một nửa thùng, mép vỡ hình răng cưa. `side` -1 nửa trái, 1 nửa phải. */
+  const half = (c, side, t) => {
+    const k = smooth((t - STRIKE) / 0.34); const img = imageOf('crate'); if (!img) return;
+    c.save(); c.translate(crate.x + side * k * size * 0.40, crate.y + k * k * size * 0.16); c.rotate(side * k * 0.62); c.globalAlpha = 1 - smooth((t - 0.78) / 0.2);
+    c.beginPath(); const jag = [0, 0.05, -0.04, 0.06, -0.03, 0.04, 0]; jag.forEach((j, i) => c.lineTo(j * box, -boxH * 0.56 + (i / 6) * boxH * 1.12)); c.lineTo(side * box * 0.62, boxH * 0.56); c.lineTo(side * box * 0.62, -boxH * 0.56); c.closePath(); c.clip();
+    c.drawImage(img, -box / 2, -boxH / 2, box, boxH);
+    if (k > 0.02) { c.strokeStyle = 'rgba(255,226,170,0.9)'; c.lineWidth = 3; c.beginPath(); jag.forEach((j, i) => c.lineTo(j * box, -boxH * 0.5 + (i / 6) * boxH)); c.stroke(); } // thớ gỗ mới lộ ra
+    c.restore();
+  };
+  add({
+    ms, delay, exact: true,
+    draw(c, t) {
+      if (t < STRIKE) { // thùng rơi xuống, nảy nhẹ
+        const k = clamp(t / BOX); const fall = 1 - k * k; const squash = t > BOX && t < BOX + 0.06 ? 0.9 : 1;
+        c.save(); c.globalAlpha = Math.min(1, k * 2.4); c.translate(crate.x, crate.y - fall * size * 1.1 + ((1 - squash) * boxH) / 2); c.scale(2 - squash, squash); c.shadowColor = 'rgba(0,0,0,0.55)'; c.shadowBlur = 10; c.shadowOffsetY = 7; frame(c, 'crate', 0, box, boxH); c.restore();
+        if (k >= 1 && !landed) { landed = true; play('smoke', { x: crate.x, y: crate.y + boxH * 0.42, size: size * 1.1, ms: 520, alpha: 0.5 }); onLand?.(); }
+      } else {
+        if (!hit) {
+          hit = true; const p = { x: crate.x, y: crate.y - boxH * 0.14 }; flash({ ...p, r: size * 1.5, ms: 240 }); streaks({ ...p, r: size * 1.8, n: 16 }); sparks({ ...p, n: 18, speed: 460 }); ring({ ...p, r: size * 1.15, ms: 360, width: 6 });
+          splinters({ ...p, n: isEco() ? 5 : 12, speed: 360, size: size * 0.36 }); play('smoke', { ...p, size: size * 1.7, ms: 780, alpha: 0.6, grow: 0.5 }); freeze(FREEZE_MS); onHit?.();
+        }
+        half(c, -1, t); half(c, 1, t);
+        const s = ((t - STRIKE) * ms) / 1000; // mảnh ván và khúc dây văng theo đường cong
+        for (const q of seeds) {
+          c.save(); c.globalAlpha = 1 - smooth((t - 0.8) / 0.2); c.translate(crate.x + q.vx * s, crate.y - boxH * 0.1 + q.vy * s + 620 * s * s); c.rotate(q.r + q.w * s);
+          if (q.rope) { c.lineCap = 'round'; for (const [w, col] of [[7, '#2a1a0c'], [4.4, '#c9a063']]) { c.strokeStyle = col; c.lineWidth = w * q.s; c.beginPath(); c.moveTo(-size * 0.14, 0); c.quadraticCurveTo(0, -size * 0.12, size * 0.15, size * 0.02); c.stroke(); } } else frame(c, 'plank', 0, size * 0.30 * q.s, size * 0.20 * q.s);
+          c.restore();
+        }
+      }
+      // Rìu: xoay tít khi bay, vung lên lấy đà, giáng xuống, cắm lại một nhịp rồi rơi
+      if (t < BOX * 0.6) return;
+      let x; let y; let turn; let alpha = 1; const S2 = size * 1.2;
+      if (t < FLY) { const k = easeOut((t - BOX * 0.6) / (FLY - BOX * 0.6)); x = lerp(a.x, top.x, k); y = lerp(a.y, top.y, k) - Math.sin(k * Math.PI) * size * 0.7; turn = from * (-0.5 + (1 - k) * -11); alpha = Math.min(1, k * 5); } else if (t < RAISE) { const k = smooth((t - FLY) / (RAISE - FLY)); x = top.x - from * k * size * 0.16; y = top.y - k * size * 0.22; turn = from * (-0.5 - k * 0.75); } else if (t < STRIKE) { const k = ((t - RAISE) / (STRIKE - RAISE)) ** 2; x = lerp(top.x - from * size * 0.16, crate.x - from * size * 0.34, k); y = lerp(top.y - size * 0.22, crate.y - boxH * 0.36, k); turn = from * lerp(-1.25, 0.62, k); } else { const k = clamp((t - STRIKE) / (REST - STRIKE)); const fall = smooth((t - REST) / 0.26); x = crate.x - from * size * (0.34 + fall * 0.35); y = crate.y - boxH * 0.36 + fall * size * 0.8; turn = from * (0.62 + Math.sin(k * 26) * 0.07 * (1 - k) - fall * 0.9); alpha = 1 - fall; }
+      if (t < FLY || (t > RAISE && t < STRIKE)) { // vệt lưỡi rìu
+        c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = alpha * 0.55; c.translate(x, y); c.rotate(turn); c.scale(-from, 1); const g = c.createRadialGradient(0, 0, S2 * 0.2, 0, 0, S2 * 0.62); g.addColorStop(0, 'rgba(190,225,255,0)'); g.addColorStop(0.8, 'rgba(200,230,255,0.55)'); g.addColorStop(1, 'rgba(200,230,255,0)'); c.strokeStyle = g; c.lineWidth = S2 * 0.3; c.beginPath(); c.arc(0, 0, S2 * 0.44, 1.2, 3.3); c.stroke(); c.restore();
+      }
+      if (alpha <= 0) return;
+      c.save(); c.globalAlpha = alpha; c.translate(x, y); c.rotate(turn); c.scale(-from, 1); c.shadowColor = 'rgba(0,0,0,0.5)'; c.shadowBlur = 8; c.shadowOffsetY = 6; frame(c, 'axe', 0, S2, S2); c.restore();
+    },
+  });
+  return ms * STRIKE;
 }
 
 /* ---------- Lồng sắt ---------- */
@@ -186,7 +241,12 @@ const ARMS = [
 ];
 let beast = null; // con Kraken đang ở giữa bàn: { x, y, size, born, leaveAt, hurtAt }
 export const krakenUp = () => Boolean(beast && !beast.leaveAt);
-export const krakenAt = () => (beast ? { x: beast.x, y: beast.y, size: beast.size } : null);
+/** Con quái trồi lên thật lớn rồi thu lại vừa khoảng trống giữa bàn (`rest`), để thấy được máu và trang bị của mọi người. */
+const SHOW_MS = 1900; // giữ cỡ lớn bấy lâu
+const calmDown = (me, now = performance.now()) => 1 - (1 - me.rest) * smooth((now - me.born - SHOW_MS) / 650);
+const lift = (me, k) => me.size * 0.28 * (1 - k); // thu nhỏ thì nâng mặt nước lên để vẫn ở giữa bàn, không tụt xuống ghế của mình
+export const krakenAt = () => { if (!beast) return null; const k = calmDown(beast); return { x: beast.x, y: beast.y + beast.size * 0.4 * (1 - k) - lift(beast, k), size: beast.size * k }; };
+addEventListener('resize', () => krakenClear()); // xoay máy: chỗ cũ không còn là giữa bàn, lần cập nhật sau sẽ gọi lại đúng chỗ
 
 /** Bọt sóng ôm quanh một thứ đang nhô khỏi mặt nước: hạt bọt to nhỏ trôi quanh, phía trước dày hơn phía sau. */
 export function foam(c, x, y, r, s, alpha) {
@@ -206,9 +266,9 @@ export function foam(c, x, y, r, s, alpha) {
   c.restore();
 }
 
-export function krakenRise({ x, y, size, delay = 0 }) {
+export function krakenRise({ x, y, size, rest = 1, delay = 0 }) {
   if (beast && !beast.leaveAt) return;
-  const me = { x, y, size, born: performance.now() + delay, leaveAt: 0, hurtAt: 0, mistAt: 0 };
+  const me = { x, y, size, rest, born: performance.now() + delay, leaveAt: 0, hurtAt: 0, mistAt: 0 };
   beast = me;
   document.documentElement.classList.add('is-kraken');
   const line = y + size * 0.4; // mặt nước
@@ -222,6 +282,7 @@ export function krakenRise({ x, y, size, delay = 0 }) {
     ms: 90000, delay, exact: true,
     end: () => gone(me),
     draw(c) {
+      if (beast !== me) return false; // đã dọn: xoay máy hoặc sang ván khác
       const now = performance.now();
       const age = now - me.born;
       const up = back(age / 1300);
@@ -230,12 +291,15 @@ export function krakenRise({ x, y, size, delay = 0 }) {
       const show = up * (1 - down);
       const hurt = clamp(1 - (now - me.hurtAt) / 700);
       const s = now / 1000;
-      if (!isEco() && show > 0.8 && now - me.mistAt > 520) { // sương và sóng liếm quanh chân
+      const k = calmDown(me, now);
+      if (!isEco() && k === 1 && show > 0.8 && now - me.mistAt > 520) { // sương và sóng liếm quanh chân
         me.mistAt = now;
         const w = Math.random() * 2 - 1;
         play('mist', { x: x + w * size * 0.8, y: line + size * 0.04, size: size * 0.6, ms: 1700, rise: size * 0.14, grow: 0.5, alpha: 0.55, rot: Math.random() * 6 });
         if (Math.random() < 0.5) { const a = arms[Math.floor(Math.random() * arms.length)]; play('splash', { x: x + a.at * size, y: line + a.deep * size - size * 0.08, size: size * 0.34, ms: 800, alpha: 0.8 }); }
       }
+      c.save();
+      c.translate(x, line - lift(me, k)); c.scale(k, k); c.translate(-x, -line);
       // vũng nước tối quanh thân
       c.save();
       c.translate(x, line + size * 0.03); c.scale(1, 0.3);
@@ -284,6 +348,7 @@ export function krakenRise({ x, y, size, delay = 0 }) {
       c.restore();
       foam(c, x, line + size * 0.03, size * 0.50, s, 0.95 * show);
       arms.forEach((a, i) => !a.back && arm(a, i));
+      c.restore();
       return true;
     },
   });
@@ -392,17 +457,56 @@ const LIQUID = {
   verdant: { dark: '#063d2a', body: '#2fd295', light: '#e2fff2' },
 };
 /** Giọt nước: đuôi nhọn ngược hướng bay, bụng tròn, đốm sáng. */
+const dropArt = new Map(); // tông -> hình giọt vẽ sẵn: ruột sâu, rìa sẫm, bóng gắt phía đèn, ánh hắt ở đáy
+function dropOf(tone) {
+  if (dropArt.has(tone)) return dropArt.get(tone);
+  const k = document.createElement('canvas');
+  k.width = 132; k.height = 72;
+  const c = k.getContext('2d');
+  const body = () => { c.beginPath(); c.arc(96, 36, 27, -Math.PI / 2, Math.PI / 2); c.quadraticCurveTo(66, 60, 6, 36); c.quadraticCurveTo(66, 12, 96, 9); c.closePath(); };
+  body(); c.fillStyle = tone.dark; c.fill();
+  c.save(); body(); c.clip();
+  let g = c.createRadialGradient(88, 26, 2, 94, 38, 40); g.addColorStop(0, tone.body); g.addColorStop(0.62, tone.body); g.addColorStop(1, tone.dark); c.fillStyle = g; c.fillRect(0, 0, 132, 72);
+  g = c.createRadialGradient(106, 54, 0, 106, 54, 22); g.addColorStop(0, tone.light); g.addColorStop(1, 'rgba(255,255,255,0)'); c.globalAlpha = 0.5; c.fillStyle = g; c.fillRect(0, 0, 132, 72);
+  c.restore();
+  c.fillStyle = 'rgba(255,255,255,0.95)'; c.beginPath(); c.ellipse(88, 23, 11, 5, -0.25, 0, TAU); c.fill(); c.beginPath(); c.ellipse(70, 28, 3.4, 2, -0.3, 0, TAU); c.fill();
+  dropArt.set(tone, k);
+  return k;
+}
 export function drip(c, x, y, r, angle, tone, alpha) {
+  const k = r * 1.28 / 27;
   c.save();
   c.globalAlpha *= alpha;
   c.translate(x, y);
   c.rotate(angle);
-  const shape = (k) => { c.beginPath(); c.arc(0, 0, r * k, -Math.PI / 2, Math.PI / 2); c.quadraticCurveTo(-r * 0.9 * k, r * 0.8 * k, -r * 2.5 * k, 0); c.quadraticCurveTo(-r * 0.9 * k, -r * 0.8 * k, 0, -r * k); };
-  c.fillStyle = tone.dark; shape(1.28); c.fill();
-  c.fillStyle = tone.body; shape(1); c.fill();
-  c.rotate(-angle);
-  c.fillStyle = tone.light; c.beginPath(); c.ellipse(-r * 0.3, -r * 0.36, r * 0.34, r * 0.24, -0.7, 0, TAU); c.fill();
+  if (Math.cos(angle) < 0) c.scale(1, -1); // bóng sáng luôn ở phía trên
+  c.scale(k, k);
+  c.drawImage(dropOf(tone), -96, -36);
   c.restore();
+}
+
+/** Trúng đòn chảy máu: khối máu bung ra từ chỗ trúng, rồi một vệt dính lại trên khung ảnh, chảy xuống và khô dần. `at()` trả về khung ảnh. */
+export function bleed({ x, y, size, at, dir = 0, amount = 1, seed = 0 }) {
+  const big = 1 + 0.16 * Math.min(3, amount - 1);
+  play('blood', { x, y, size: size * 2.15 * big, ms: 640, rot: Math.cos(dir) * 0.16, flip: seed % 2 === 1 });
+  if (!isEco()) play('blood', { x: x + Math.cos(dir) * size * 0.2, y: y + Math.sin(dir) * size * 0.2, size: size * 1.35 * big, ms: 520, delay: 70, rot: dir + 1.9, alpha: 0.9 });
+  const n = Math.abs(seed) % 6;
+  add({
+    ms: 2300, delay: 90, exact: true,
+    draw(c, t) {
+      const r = at();
+      if (!r) return false;
+      const run = clamp(t / 0.34); // chảy từ trên xuống
+      const k = r.width * 1.05 * big;
+      c.beginPath(); c.roundRect(r.left + 2, r.top + 2, r.width - 4, r.height - 4, 6); c.clip();
+      c.beginPath(); c.rect(r.left, r.top, r.width, k * (0.52 + 0.55 * run)); c.clip();
+      c.globalAlpha = 0.94 * clamp((1 - t) / 0.3) * clamp(t * 16);
+      c.translate(r.left + r.width * (0.40 + 0.05 * (n % 5)), r.top + k * 0.47);
+      const pop = 1 + 0.22 * (1 - clamp(t / 0.05));
+      c.scale(pop, pop);
+      frame(c, 'stain', n, k, k);
+    },
+  });
 }
 /** Chữ nổi bật ra: một vòng giọt văng rồi rơi, sau đó vài giọt nhỏ chảy từ chân chữ. `w`: bề rộng chữ. */
 export function textDrops({ x, y, w, kind = 'tide', delay = 0, rise = 0, ms = 1700 }) {

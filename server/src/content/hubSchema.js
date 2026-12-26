@@ -29,6 +29,8 @@ const clientId = (key, label) => text(key, label, 120, {
   patternVi: 'dán Client ID, dạng 1234-abc.apps.googleusercontent.com. Không dán Client secret (GOCSPX-…).',
 });
 const reward = int('rewardCoins', 'Thưởng xu', 0, 10000);
+const day = (key, label) => text(key, label, 10, { optional: true, pattern: /^(\d{4}-\d{2}-\d{2})?$/, patternVi: 'viết dạng 2027-01-31.' });
+const shopItem = text('', 'Mã món', 60, { pattern: /^[a-z0-9_]{3,60}$/, patternVi: 'mã món chỉ gồm chữ thường, số và gạch dưới.' });
 const TOKENS_HINT = 'Viết {card:quickdraw}, {captain:base_wild_willy} hoặc {role:marshal} để tự hiện đúng tên lá, thuyền trưởng, vai đang dùng.';
 
 export const DOCS = {
@@ -70,11 +72,60 @@ export const DOCS = {
       int('slowMinutesPerLevel', 'Số phút mỗi cấp sau mốc đó', 1, 6000),
     ],
   },
+  accounts: {
+    file: 'accounts.json',
+    labelVi: 'Tạo người chơi',
+    noteVi: 'Áp dụng ngay cho người tạo mới và người đổi tên. Tên đang dùng thì không tự đổi; muốn đổi, dùng nút Yêu cầu đặt lại tên ở mục Người chơi.',
+    fields: [
+      choice('guests', 'Chơi tư cách khách', [['on', 'Cho phép'], ['off', 'Chỉ nhận tài khoản Google']]),
+      area('blockedWords', 'Từ cấm trong tên, cách nhau bằng dấu phẩy. Thêm * phía trước để cấm cả khi viết liền trong từ khác', 3000, { optional: true }),
+    ],
+  },
   login: {
     file: 'login.json',
+    local: true, // mỗi máy chủ một bản, không đưa vào kho mã
     labelVi: 'Đăng nhập Google',
     noteVi: 'Dán Client ID lấy ở Google Cloud, mục Credentials. Lưu xong tải lại trang game là nút Google chạy. Client secret không cần và không dán vào đây.',
     fields: [clientId('web', 'Client ID cho web'), clientId('android', 'Client ID cho Android'), clientId('ios', 'Client ID cho iOS')],
+  },
+  vip: {
+    file: 'vip.json',
+    labelVi: 'Bậc VIP và gói nạp',
+    noteVi: 'Nạp 1.000đ được 1 điểm VIP. Quyền lợi chỉ nên là diện mạo và xu, đừng thêm thứ giúp thắng trận. Đổi giá gói không ảnh hưởng đơn đã tạo.',
+    fields: [
+      list('levels', 'Các bậc VIP', group('', '', [int('need', 'Cần điểm', 1, 1000000), int('daily', 'Xu mỗi ngày', 0, 5000), int('bonus', 'Thêm xu sau trận (%)', 0, 50), text('perk', 'Quà của bậc', 90)]), { min: 6, max: 6, itemLabel: 'VIP {n}' }),
+      list('packs', 'Gói nạp', group('', '', [id, int('vnd', 'Giá (đồng)', 1000, 20000000), int('gem', 'Kim cương', 1, 1000000), int('extra', 'Tặng thêm', 0, 1000000)]), { min: 1, max: 9, itemLabel: 'Gói {n}' }),
+    ],
+    check(data) { const bad = data.levels.findIndex((l, i) => i && l.need <= data.levels[i - 1].need); return bad > 0 ? [`VIP ${bad + 1} phải cần nhiều điểm hơn VIP ${bad}.`] : []; },
+  },
+  payment: {
+    file: 'payment.json',
+    local: true, // số tài khoản của chủ game: chỉ nằm trên máy chủ này
+    labelVi: 'Tài khoản nhận tiền',
+    noteVi: 'Tự nhập tài khoản ngân hàng để người chơi quét mã. Mọi thứ ở đây chỉ nằm trên máy này. Mã BIN: Vietcombank 970436, Techcombank 970407, MB 970422, ACB 970416, BIDV 970418, VietinBank 970415, VPBank 970432, TPBank 970423, Agribank 970405. Nối SePay để tiền về là tự cộng: bấm Tạo mã, Lưu, rồi bên SePay thêm webhook sự kiện Có tiền vào, địa chỉ https://loanbien.k3mdenz.site/api/pay/sepay, bảo mật API Key, dán mã vừa tạo. Ngân hàng nào SePay chỉ nhận qua tài khoản ảo thì nhập số tài khoản ảo.',
+    fields: [
+      choice('open', 'Cổng nạp', [['off', 'Đóng'], ['on', 'Mở cho người chơi']], { optional: true }),
+      text('bankName', 'Tên ngân hàng', 40, { optional: true }),
+      text('bin', 'Mã BIN', 6, { optional: true, pattern: /^(\d{6})?$/, patternVi: 'mã BIN gồm đúng 6 số.' }),
+      text('account', 'Số tài khoản', 19, { optional: true, pattern: /^([0-9A-Za-z]{4,19})?$/, patternVi: 'số tài khoản chỉ gồm chữ và số, không dấu cách.' }),
+      text('holder', 'Tên chủ tài khoản', 50, { optional: true }),
+      text('sepayKey', 'SePay: mã bí mật webhook', 80, { optional: true, secret: 'make', pattern: /^([\w-]{24,80})?$/, patternVi: 'mã bí mật dài từ 24 ký tự, chỉ gồm chữ, số, gạch ngang. Bấm Tạo mã cho nhanh.' }),
+      text('sepayToken', 'SePay: API Token (để đối soát bù)', 200, { optional: true, secret: 'paste', pattern: /^[\x21-\x7e]{0,200}$/, patternVi: 'API Token không có dấu cách.' }),
+    ],
+  },
+  shopfront: {
+    file: 'shopfront.json',
+    labelVi: 'Sự kiện cửa hàng',
+    noteVi: 'Trang đầu của cửa hàng. Mỗi sự kiện gom vài món thành một tấm lớn; món chưa bán thì tự ẩn. Ngày viết dạng 2027-01-31, để trống là không giới hạn.',
+    fields: [
+      list('events', 'Sự kiện', group('', '', [
+        id, text('kicker', 'Dòng nhỏ phía trên', 30), text('title', 'Tên sự kiện', 40), area('note', 'Lời giới thiệu', 120),
+        choice('tone', 'Tông màu', [['ruby', 'Rượu vang'], ['emerald', 'Ngọc lục'], ['sapphire', 'Lam đêm'], ['amethyst', 'Tím khói']]),
+        day('from', 'Từ ngày'), day('to', 'Hết ngày'),
+        list('items', 'Món trong sự kiện', shopItem, { min: 1, max: 6, itemLabel: 'Món {n}', compact: true }),
+      ]), { max: 6, itemLabel: 'sự kiện' }),
+      list('fresh', 'Mới lên kệ', shopItem, { max: 12, itemLabel: 'Món {n}', compact: true }),
+    ],
   },
   ui: {
     file: 'ui.json',
@@ -82,6 +133,7 @@ export const DOCS = {
     noteVi: 'Một chỗ sửa cho mọi màn: Nhiệm vụ, Xếp hạng, Bạn bè, Hướng dẫn, Cài đặt và Cửa hàng.',
     fields: [
       material('titleStyle', 'Chữ khắc tên màn và tên mảng', '--pg-carve', 'title', [['gold', 'Vàng khắc'], ['ivory', 'Ngà khắc'], ['silver', 'Bạc khắc']]),
+      choice('look', 'Theme mặc định của sảnh', [['sao', 'Đêm Sao'], ['go', 'Quán Gỗ']], { optional: true }),
       material('frame', 'Khung tủ', '--pg-frame', 'frame', [['cabinet', 'Gỗ chạm đồng'], ['walnut', 'Gỗ óc chó'], ['brass', 'Viền đồng'], ['none', 'Không khung']]),
       material('mainFrame', 'Khung đầu trang và hộp nổi', '--pg-frame-main', 'frame', [['cabinet', 'Gỗ chạm đồng'], ['walnut', 'Gỗ óc chó'], ['brass', 'Viền đồng'], ['none', 'Không khung']]),
       material('beam', 'Thanh kệ ngăn các mảng', '--pg-beam', 'beam', [['wood', 'Gỗ và đồng'], ['none', 'Để trống']]),
@@ -103,9 +155,10 @@ export const DOCS = {
       list('chapters', 'Các chương', group('', '', [
         id, text('title', 'Tên chương', 28), area('lead', 'Mở đầu', 320, { optional: true }),
         list('blocks', 'Nội dung', group('', '', [
-          choice('type', 'Dạng', [['facts', 'Danh sách ý'], ['steps', 'Các bước'], ['roles', 'Bốn vai và cách chia'], ['range', 'Thử tầm bắn'], ['cards', 'Tủ lá bài'], ['captains', 'Tủ thuyền trưởng'], ['expansions', 'Bản mở rộng']]),
+          choice('type', 'Dạng', [['goal', 'Ba ô mục tiêu'], ['steps', 'Các bước'], ['walk', 'Ví dụ từng bước'], ['facts', 'Danh sách ý'], ['table', 'Bảng tra hai cột'], ['note', 'Ô nhắc'], ['roles', 'Bốn vai và cách chia'], ['range', 'Thử tầm bắn'], ['cards', 'Tủ lá bài'], ['captains', 'Tủ thuyền trưởng'], ['expansions', 'Bản mở rộng']]),
           text('title', 'Tiêu đề', 60, { optional: true }),
-          list('items', 'Ý', group('', '', [text('title', 'Tên ý', 60), area('text', 'Nội dung', 420), text('card', 'Mã lá minh họa', 40, { optional: true, pattern: /^[a-z0-9_]*$/ })]), { max: 12, itemLabel: 'ý', when: { type: ['facts', 'steps'] } }),
+          choice('tone', 'Loại ô nhắc', [['nho', 'Nhớ'], ['meo', 'Mẹo'], ['nham', 'Hay nhầm']], { optional: true, when: { type: ['note'] } }),
+          list('items', 'Ý, bọc **hai dấu sao** để tô nổi', group('', '', [text('title', 'Tên ý', 60), area('text', 'Nội dung', 420), text('card', 'Mã lá minh họa', 40, { optional: true, pattern: /^[a-z0-9_]*$/ })]), { max: 12, itemLabel: 'ý', when: { type: ['goal', 'steps', 'walk', 'facts', 'table', 'note'] } }),
         ]), { min: 1, max: 8, itemLabel: 'khối' }),
       ]), { min: 1, max: 14, itemLabel: 'chương' }),
     ],
@@ -148,6 +201,7 @@ function cleanField(f, value, where) {
       return n;
     }
     case 'choice': {
+      if (f.optional && value === undefined) return f.options[0][0];
       if (!f.options.some(([v]) => v === value)) throw new Error(`${at}: lựa chọn không hợp lệ.`);
       return value;
     }

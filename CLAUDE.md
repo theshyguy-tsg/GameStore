@@ -4,6 +4,8 @@ This repository (`c:\Users\congk\Downloads\gamestore`) is the unified monorepo f
 
 ---
 
+> **Quy trình làm việc chung:** đọc [AGENTS.md](AGENTS.md) trước khi sửa. Thư mục này là bản đang chạy thật, nên làm trong chỗ riêng do `node scripts/workflow.mjs new` tạo.
+
 ## 1. Repository Architecture (Single Unified Monorepo)
 
 - **`web-preview/`** — Live Web Hub & Tabletop Client (ES Modules, zero-build, served at `http://localhost:8080` → `https://loanbien.k3mdenz.site/`):
@@ -26,10 +28,11 @@ This repository (`c:\Users\congk\Downloads\gamestore`) is the unified monorepo f
   - `cards.json`, `characters.json`, `expansions.json`, `events.json`, `roles.json`, `legends.json`, `train.json`
   - `shared/data/hub/banners.json` (Event Banner CMS v3)
   - `shared/data/shop/{currencies.json, catalog.loan-bien.json, catalog.ma-soi.json}`
-- **`backend-rust/`** & **`games/loan-bien/engine/`** — High-performance Rust backend & Postgres migrations (`database/`, `Dockerfile`, `docker-compose.yml`).
+- **`backend-rust/`** & **`games/loan-bien/engine/`** — **FROZEN, do not run or edit.** Node.js in `server/` is the only game server (decided 2026-12-26). Bots for every game: `docs/MAY_CHOI.md`. Postgres migrations live in `database/`; `Dockerfile` builds the Node server.
 - **`app/`** — Flutter / Dart native mobile client scaffold (`app/lib/`).
 - **`scripts/audit-assets.js`** — Asset manifest generator & 404/budget validator.
 - **`.agents/rules/studio-pipeline.md`** — Permanent studio ruleset (always read & obey!).
+- **`docs/DESIGN_AND_ANIMATION_MEMORY.md`** — Detailed technical memory of how textures, 3D path-traced assets (`tools/render3d/`), procedural FX sheets (`tools/fx/sheets.py`), 9-slice CSS craft, liquid/carved text, and 60/90/120 FPS animations (`fx-stage.js`, `combatFx.js`, `patch.js`) are built and reused. Read before any UI/FX design or redesign!
 
 ---
 
@@ -43,6 +46,8 @@ This repository (`c:\Users\congk\Downloads\gamestore`) is the unified monorepo f
    - Lock `color-scheme: dark only` (prevent Mobile Force Dark inversion).
 2. **Card & Character Style:**
    - High-craft **32-bit pixel / hand-painted Hearthstone-tavern hybrid**, crisp Vietnamese diacritics (full support for `Ă Â Đ Ê Ô Ơ Ư` and all tone marks), clean readability on 9:16 portrait mobile screens.
+   - **Layout:** CSS Grid + `subgrid` + Container Queries (`@container`) + fluid sizes (`clamp()`), spacing from `--space-*`, `--radius-*`, `--tap` tokens, `--safe-*` insets. Flexbox only for a single small row. See `docs/DESIGN_AND_ANIMATION_MEMORY.md` §6b.
+   - **Screen transitions:** one file per game in `web-preview/transitions/scenes/`, registered in `web-preview/transitions/catalog.js`.
 3. **Asset Budget & Naming Rules:**
    - Large painterly UI/frames/plates (`> 128px`): **`.webp` ≤ 250 KB**.
    - Small crisp icons (`≤ 64px`): lossless **`.png`**.

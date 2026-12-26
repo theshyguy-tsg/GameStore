@@ -21,7 +21,12 @@ import { fileURLToPath } from 'node:url';
 import { hubStore } from '../db/hubStore.js';
 import { store } from '../db/store.js';
 import { equipKey, itemErrors, normalizeItem } from './catalogSchema.js';
+import { createGacha, vnToday } from './gacha.js';
+import { createVip } from './vip.js';
+import { createSepay } from './sepay.js';
 
+/** Giá quy đổi khi mua gói bằng kim cương, cùng tỉ lệ với giá từng món trong danh mục. */
+export const GOLD_PER_GEM = 20;
 const fail = (message, status = 400) => { throw Object.assign(new Error(message), { status }); };
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -36,6 +41,11 @@ const SLUG_ALIASES = {
 
 /** Cửa hàng chung của sảnh (nền thẻ hồ sơ…), không thuộc trò nào. */
 export const HALL_SHOP = 'tu-ban';
+/** Hai loại này nằm trong hồ sơ người chơi (phòng, bạn bè, chat đều đọc ở đó), cửa hàng chỉ bán và đổi giúp. Mã món là mã ghi trong hồ sơ. */
+const PROFILE_SLOTS = { avatar_frame: 'frameId', nameplate: 'nameplateId' };
+const SAME_LOOK = { fr_brass_helm: 'frame_default', fr_teal_wave: 'frame_admiral' }; // mã khung đời cũ
+/** Chỉ mình thấy, không gửi cho người cùng bàn. */
+const PRIVATE_SLOTS = new Set(['hall_scene']);
 
 export function normalizeGameSlug(raw) {
   const key = String(raw || '').trim().toLowerCase();
@@ -102,6 +112,56 @@ export class ShopService {
     return out;
   }
 
+  /** Món theo mùa đã qua ngày cuối (`until`): không bán nữa, ai có rồi vẫn dùng. */
+  isOver(item) { return Boolean(item.until && item.until < vnToday()); }
+
+  /** Giá một gói với riêng người này: chỉ tính món chưa có, rồi giảm `off` phần trăm. */
+  packPrice(userId, pack) {
+    const rest = pack.items.map((id) => this.itemIndex.get(id)).filter((x) => x && x.status === 'live' && !this.owns(userId, x));
+    const full = rest.reduce((n, x) => n + x.price.gold, 0);
+    const gold = Math.round((full * (100 - (rest.length > 1 ? pack.off : 0))) / 1000) * 10;
+    return { items: rest, full, gold, gem: Math.round(gold / GOLD_PER_GEM) };
+  }
+
+  purchasePack(userId, packId, currency = 'gold') {
+    if (!['gold', 'gem'].includes(currency)) fail('Loại tiền tệ không hợp lệ.');
+    const pack = (this.catalogs.get(HALL_SHOP)?.packs || []).find((p) => p.id === packId);
+    if (!pack) fail('Không tìm thấy gói này.', 404);
+    if (this.isOver(pack)) fail('Gói này đã hết mùa bán.');
+    const { items, gold, gem } = this.packPrice(userId, pack); const price = currency === 'gem' ? gem : gold;
+    if (!items.length) fail('Bạn đã có đủ món trong gói.', 409);
+    const rec = this._record(userId, true);
+    if (this._walletOf(userId, rec)[currency] < price) fail('Số dư không đủ để mua gói này.', 402);
+    this.store.batch(() => {
+      if (currency === 'gem') rec.wallet.gem -= price; else this.coins.adjustCoins(userId, -price, `Mua gói: ${pack.nameVi}`, `${packId}:${rec.inventory.length}`);
+      rec.inventory.push(...items.map((x) => x.id));
+      rec.updatedAt = new Date().toISOString();
+      this._logTx({ type: 'purchase', userId, gameId: HALL_SHOP, skinId: packId, currency, amount: -price, balanceAfter: this._walletOf(userId, rec)[currency] });
+    });
+    return { ok: true, pack: packId, got: items.map((x) => x.id), wallet: this._walletOf(userId, rec), inventory: [...rec.inventory] };
+  }
+
+  /** Ai cũng có, hoặc đã mua. */
+  owns(userId, item) {
+    return Boolean(item && (item.isDefault || item.free || (item.vip && vip.wears(userId, item)) || this._record(userId).inventory?.includes(item.id)));
+  }
+
+  /** Hồ sơ hỏi: người này được dùng khung hay biển tên này không. */
+  ownsLook(userId, slot, id) {
+    const item = this.itemIndex.get(SAME_LOOK[id] || id);
+    return Boolean(item && item.slot === slot && item.status !== 'draft' && this.owns(userId, item));
+  }
+
+  _profileLook(userId) {
+    const profile = this.coins.getProfile?.(userId);
+    const out = {};
+    for (const [slot, field] of Object.entries(PROFILE_SLOTS)) {
+      const id = SAME_LOOK[profile?.[field]] || profile?.[field];
+      if (this.itemIndex.get(id)?.slot === slot) out[slot] = id;
+    }
+    return out;
+  }
+
   _walletOf(userId, rec) {
     return { gold: this.coins.getCoins(userId), gem: Number(rec?.wallet?.gem || 0) };
   }
@@ -139,6 +199,7 @@ export class ShopService {
     to.wallet.gem = Number(to.wallet.gem || 0) + Number(from.wallet?.gem || 0);
     to.inventory = [...new Set([...to.inventory, ...(from.inventory || [])])];
     to.equipped = { ...(from.equipped || {}), ...to.equipped };
+    for (const k of ['gacha', 'season']) if (from[k]) to[k] = { ...from[k], ...to[k] };
     this.store.db.shopUsers = this.store.db.shopUsers.filter((r) => r !== from);
     this.store.save();
   }
@@ -156,7 +217,7 @@ export class ShopService {
   getCatalog(gameSlug) {
     const cat = this.catalogs.get(normalizeGameSlug(gameSlug));
     if (!cat) return null;
-    return { ...cat, items: cat.items.filter((x) => x.status !== 'draft'), meta: this.currencies };
+    return { ...cat, items: cat.items.filter((x) => x.status !== 'draft').map((x) => (this.isOver(x) ? { ...x, over: true } : x)), meta: this.currencies };
   }
 
   getUserLoadout(userId, gameSlug = null) {
@@ -167,6 +228,7 @@ export class ShopService {
       equipped[slug] = {
         ...this._defaultEquippedForGame(slug),
         ...(rec.equipped?.[slug] || {}),
+        ...(slug === HALL_SHOP ? this._profileLook(userId) : {}),
       };
     }
     return {
@@ -182,7 +244,20 @@ export class ShopService {
     const slug = normalizeGameSlug(gameSlug);
     const mine = this.store.db.shopUsers.find((r) => r.userId === userId)?.equipped?.[slug] || {};
     const base = this._defaultEquippedForGame(slug);
-    return Object.fromEntries(Object.entries(mine).filter(([slot, id]) => id !== base[slot]));
+    return Object.fromEntries(Object.entries(mine).filter(([slot, id]) => id !== base[slot] && !PRIVATE_SLOTS.has(slot)));
+  }
+
+  /** Cộng hoặc trừ Kim Cương theo lệnh của người quản lý. Cùng `refId` thì chỉ làm một lần, không cho xuống dưới 0. */
+  adjustGem(userId, delta, reason, refId) {
+    if (this.store.db.shopLedger.some((t) => t.userId === userId && t.refId === refId)) return;
+    if (!this.coins.getAccount(userId)) throw new Error('Không tìm thấy tài khoản.');
+    const rec = this._record(userId, true);
+    const next = Number(rec.wallet.gem || 0) + delta;
+    if (next < 0) throw new Error('Số dư Kim Cương không đủ.');
+    rec.wallet.gem = next;
+    rec.updatedAt = new Date().toISOString();
+    this._logTx({ type: 'adjust', userId, currency: 'gem', amount: delta, balanceAfter: next, reason, refId });
+    this.store.save();
   }
 
   grantCurrency(userId, currency, amount, reason = 'reward') {
@@ -207,8 +282,10 @@ export class ShopService {
   purchaseSkin(userId, skinId, currency = 'gold') {
     const item = this.itemIndex.get(skinId);
     if (!item || item.status === 'draft') fail('Không tìm thấy skin trong cửa hàng.', 404);
-    if (item.isDefault) fail('Skin mặc định đã có sẵn miễn phí.', 409);
+    if (item.vip) fail(`Món này là quà của VIP ${item.vip}, không bán.`);
+    if (item.isDefault || item.free) fail('Món này đã có sẵn, không cần mua.', 409);
     if (item.status !== 'live') fail('Skin này chưa mở bán.');
+    if (this.isOver(item)) fail('Món này chỉ bán trong mùa lễ, hẹn bạn mùa sau.');
     const cur = String(currency || 'gold');
     if (!['gold', 'gem'].includes(cur)) fail('Loại tiền tệ không hợp lệ.');
     const price = item.price[cur];
@@ -250,18 +327,30 @@ export class ShopService {
       const item = this.itemIndex.get(skinId);
       if (!item || item.gameId !== slug) fail('Skin không thuộc game này.', 404);
       if (slot && slot !== item.slot && slot !== equipKey(item)) fail('Skin không đúng loại.');
-      if (!item.isDefault && !rec.inventory.includes(skinId)) fail('Bạn chưa sở hữu skin này.', 403);
+      if (!this.owns(userId, item)) fail('Bạn chưa sở hữu skin này.', 403);
       key = equipKey(item);
     } else if (!key) fail('Chưa chọn ô cần tháo.');
+    const base = this._defaultEquippedForGame(slug);
+    if (slug === HALL_SHOP && PROFILE_SLOTS[key]) {
+      this.coins.setLook(userId, PROFILE_SLOTS[key], skinId || base[key]);
+      return { ok: true, gameId: slug, slot: key, skinId: skinId || null, equipped: this.getUserLoadout(userId, slug).equipped[slug], look: { [PROFILE_SLOTS[key]]: skinId || base[key] } };
+    }
     const mine = { ...rec.equipped[slug] };
     if (skinId && !this.itemIndex.get(skinId).isDefault) mine[key] = skinId;
     else delete mine[key];
     rec.equipped = { ...rec.equipped, [slug]: mine };
     rec.updatedAt = new Date().toISOString();
     this.store.save();
-    return { ok: true, gameId: slug, slot: key, skinId: skinId || null, equipped: { ...this._defaultEquippedForGame(slug), ...mine } };
+    return { ok: true, gameId: slug, slot: key, skinId: skinId || null, equipped: this.getUserLoadout(userId, slug).equipped[slug] };
   }
 }
 
 export const shopService = new ShopService();
+export const gacha = createGacha({ shop: shopService });
+/** `vipEvents.changed(userId)`: index.js gắn vào để báo cho máy người chơi. */
+export const vipEvents = { changed: () => {} };
+export const vip = createVip({ hub: hubStore, shop: shopService, onPaid: (id) => vipEvents.changed(id) });
+export const sepay = createSepay({ hub: hubStore, vip, batch: (fn) => store.batch(fn), seen: (at) => store.setMeta('sepay_seen', at) });
+hubStore.vipBonus = (id) => vip.bonusOf(id); // progression.js cộng thêm xu sau trận
+hubStore.looks = shopService; // hồ sơ hỏi cửa hàng xem khung, biển tên nào được dùng
 export default shopService;

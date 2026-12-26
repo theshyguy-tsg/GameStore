@@ -5,18 +5,188 @@
   "minutes": "20 đến 40 phút",
   "chapters": [
     {
-      "id": "vai",
-      "title": "Vai và phe",
-      "lead": "Đầu trận mỗi người nhận một vai và một thuyền trưởng. {role:marshal} lật vai ngay, có thêm 1 máu và đi trước. Vai của người khác chỉ lộ khi tàu của họ chìm.",
+      "id": "bat-dau",
+      "title": "Bắt đầu nhanh",
+      "lead": "Đọc hết trang này là ngồi vào bàn được. Các chương sau để tra khi cần. Tên lá có gạch chân thì chạm vào để xem.",
       "blocks": [
-        { "type": "roles", "title": "Bốn vai trên biển" },
+        {
+          "type": "goal",
+          "items": [
+            {
+              "title": "Mục tiêu",
+              "text": "Mỗi người giữ một **vai bí mật**, vai nào thắng theo cách của vai đó.",
+              "card": ""
+            },
+            {
+              "title": "Máu là mạng sống",
+              "text": "Thuyền trưởng có 3 hoặc 4 máu. **Hết máu là tàu chìm** và vai lộ ra.",
+              "card": ""
+            },
+            {
+              "title": "Trận kết thúc khi",
+              "text": "**{role:marshal} chìm**, hoặc mọi {role:bandit} và {role:drifter} đều đã chìm.",
+              "card": ""
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "title": "Trước khi chơi, máy chia sẵn",
+          "items": [
+            {
+              "title": "Nhận vai",
+              "text": "{role:marshal} lật vai cho cả bàn thấy. Mọi người khác **giữ kín**.",
+              "card": ""
+            },
+            {
+              "title": "Nhận thuyền trưởng",
+              "text": "Mỗi người một thuyền trưởng có **kỹ năng riêng**. {role:marshal} được thêm 1 máu.",
+              "card": ""
+            },
+            {
+              "title": "Nhận bài",
+              "text": "Có bao nhiêu máu thì được **bấy nhiêu lá**. {role:marshal} đi trước, rồi theo chiều kim đồng hồ.",
+              "card": ""
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "title": "Một lượt của bạn",
+          "items": [
+            {
+              "title": "Rút 2 lá",
+              "text": "Máy rút giúp bạn khi vào lượt.",
+              "card": ""
+            },
+            {
+              "title": "Đánh bài",
+              "text": "Đánh bao nhiêu lá cũng được, nhưng **chỉ một lá {card:quickdraw}** mỗi lượt.",
+              "card": ""
+            },
+            {
+              "title": "Bỏ bài thừa",
+              "text": "Hết lượt, trên tay chỉ được giữ số lá **bằng số máu** đang còn.",
+              "card": ""
+            }
+          ]
+        },
+        {
+          "type": "walk",
+          "title": "Ví dụ: một phát bắn",
+          "items": [
+            {
+              "title": "Chọn tàu trong tầm",
+              "text": "Chưa lắp pháo thì tầm là 1: chỉ bắn được **hai tàu ngồi sát bên**.",
+              "card": ""
+            },
+            {
+              "title": "Đánh {card:quickdraw}",
+              "text": "Kéo lá lên tàu đó rồi thả.",
+              "card": "quickdraw"
+            },
+            {
+              "title": "Họ đáp lại",
+              "text": "Có {card:dodge} thì đánh ra để né. Không có thì **mất 1 máu**.",
+              "card": "dodge"
+            },
+            {
+              "title": "Máu về 0?",
+              "text": "Có {card:whiskey} thì được uống để tự cứu, trừ khi trên biển chỉ còn 2 tàu.",
+              "card": "whiskey"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Ba điều người mới hay nhầm",
+          "tone": "nham",
+          "items": [
+            {
+              "title": "Thua không phải lúc tàu bạn chìm.",
+              "text": "Tàu chìm rồi, **phe bạn thắng thì bạn vẫn thắng**, trừ {role:drifter}.",
+              "card": ""
+            },
+            {
+              "title": "Trang bị để trước mặt, không tính vào bài trên tay.",
+              "text": "Lắp được bao nhiêu cứ lắp.",
+              "card": ""
+            },
+            {
+              "title": "Bắn ai cũng là nói cho cả bàn biết bạn theo ai.",
+              "text": "Phát đầu tiên là lời khai rõ nhất.",
+              "card": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vai",
+      "title": "Vai và cách thắng",
+      "lead": "{role:marshal} lộ vai từ đầu. Vai của người khác **chỉ lộ khi tàu của họ chìm**.",
+      "blocks": [
+        {
+          "type": "roles",
+          "title": "Bốn vai trên biển"
+        },
+        {
+          "type": "table",
+          "title": "Ai thắng khi nào",
+          "items": [
+            {
+              "title": "{role:marshal}",
+              "text": "Mọi {role:bandit} và {role:drifter} đều chìm.",
+              "card": ""
+            },
+            {
+              "title": "{role:deputy}",
+              "text": "Thắng cùng {role:marshal}, **kể cả khi tàu bạn đã chìm**.",
+              "card": ""
+            },
+            {
+              "title": "{role:bandit}",
+              "text": "**{role:marshal} chìm**, ai bắn phát cuối cũng được. Tàu bạn chìm trước vẫn thắng cùng phe.",
+              "card": ""
+            },
+            {
+              "title": "{role:drifter}",
+              "text": "Là **tàu duy nhất còn sống**. Phải để {role:marshal} chìm sau cùng.",
+              "card": ""
+            }
+          ]
+        },
         {
           "type": "facts",
           "title": "Khi một tàu chìm",
           "items": [
-            { "title": "Hạ {role:bandit}", "text": "Ai bắn chìm {role:bandit} cũng được rút ngay 3 lá, kể cả đồng bọn.", "card": "" },
-            { "title": "{role:marshal} bắn nhầm {role:deputy}", "text": "{role:marshal} phải bỏ hết bài trên tay và mọi trang bị trước mặt.", "card": "" },
-            { "title": "{role:drifter} thắng một mình", "text": "Phải là người sống cuối cùng. Nếu {role:marshal} chìm khi còn tàu khác, phe {role:bandit} thắng.", "card": "" }
+            {
+              "title": "Hạ {role:bandit}",
+              "text": "Ai bắn chìm cũng được **rút ngay 3 lá**, kể cả đồng bọn.",
+              "card": ""
+            },
+            {
+              "title": "{role:marshal} bắn nhầm {role:deputy}",
+              "text": "{role:marshal} phải **bỏ hết bài** trên tay và mọi trang bị trước mặt.",
+              "card": ""
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Nếu bạn là {role:drifter}",
+          "tone": "nham",
+          "items": [
+            {
+              "title": "Đừng để {role:marshal} chìm sớm.",
+              "text": "Trên biển còn từ 2 tàu mà {role:marshal} chìm thì **phe {role:bandit} thắng**, dù chính bạn bắn phát cuối.",
+              "card": ""
+            },
+            {
+              "title": "Bàn 8 người có hai {role:drifter}, không cùng phe.",
+              "text": "Phải hạ người kia trước rồi mới tay đôi với {role:marshal}.",
+              "card": ""
+            }
           ]
         }
       ]
@@ -24,24 +194,79 @@
     {
       "id": "luot",
       "title": "Một lượt đi",
-      "lead": "Mỗi lượt có ba bước, sau đó chuyển sang người ngồi bên trái.",
+      "lead": "Ba bước, làm lần lượt. Xong thì tới người ngồi bên trái.",
       "blocks": [
         {
           "type": "steps",
-          "title": "",
           "items": [
-            { "title": "Rút 2 lá", "text": "Nếu trước mặt có {card:powder_keg} hoặc {card:stockade} thì phải lật bài kiểm tra trước khi rút.", "card": "" },
-            { "title": "Đánh bài", "text": "Đánh bao nhiêu lá cũng được, nhưng chỉ một lá {card:quickdraw} mỗi lượt. {card:twin_iron} và {captain:base_wild_willy} bỏ giới hạn này.", "card": "" },
-            { "title": "Bỏ bài thừa", "text": "Cuối lượt, số lá trên tay không được nhiều hơn số máu đang còn.", "card": "" }
+            {
+              "title": "Rút 2 lá",
+              "text": "Trước mặt có {card:powder_keg} hoặc {card:stockade} thì phải **xin quẻ trước** khi rút.",
+              "card": ""
+            },
+            {
+              "title": "Đánh bài",
+              "text": "Bao nhiêu lá cũng được, nhưng chỉ một {card:quickdraw}. {card:twin_iron} và {captain:base_wild_willy} **bỏ giới hạn này**.",
+              "card": ""
+            },
+            {
+              "title": "Bỏ bài thừa",
+              "text": "Số lá trên tay không được **nhiều hơn số máu** đang còn.",
+              "card": ""
+            }
           ]
         },
         {
           "type": "facts",
           "title": "Khi bị bắn",
           "items": [
-            { "title": "Bẻ lái để né", "text": "Đánh {card:dodge} để né một phát {card:quickdraw}. Không né thì mất 1 máu.", "card": "dodge" },
-            { "title": "Hồi máu", "text": "{card:whiskey} hồi 1 máu trong lượt của bạn, hoặc cứu bạn ngay khi máu về 0. Khi chỉ còn 2 tàu, lá này mất tác dụng.", "card": "whiskey" },
-            { "title": "Trang bị trước mặt", "text": "Mỗi tàu chỉ có một khẩu pháo. Lắp khẩu mới thì bỏ khẩu cũ. Các trang bị khác không được trùng tên.", "card": "long_repeater" }
+            {
+              "title": "Né",
+              "text": "Đánh {card:dodge} để né một phát {card:quickdraw}. Không né thì mất 1 máu.",
+              "card": "dodge"
+            },
+            {
+              "title": "Hồi máu",
+              "text": "{card:whiskey} hồi 1 máu trong lượt của bạn, hoặc **cứu bạn ngay** khi máu về 0.",
+              "card": "whiskey"
+            }
+          ]
+        },
+        {
+          "type": "facts",
+          "title": "Những lá hay gặp",
+          "items": [
+            {
+              "title": "Lấy bài",
+              "text": "{card:snatch} lấy 1 lá của tàu **cách 1**.",
+              "card": "snatch"
+            },
+            {
+              "title": "Phá bài",
+              "text": "{card:rustle} bỏ 1 lá của **bất kỳ tàu nào**, trên tay hay trước mặt.",
+              "card": "rustle"
+            },
+            {
+              "title": "Tay đôi",
+              "text": "{card:duel}: hai tàu lần lượt bỏ {card:quickdraw}, ai hết trước **mất 1 máu**.",
+              "card": "duel"
+            },
+            {
+              "title": "Đánh cả bàn",
+              "text": "{card:volley_fire}: mọi tàu khác phải bỏ {card:dodge}. {card:stampede}: phải bỏ {card:quickdraw}. Không có thì mất 1 máu.",
+              "card": "volley_fire"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "nho",
+          "items": [
+            {
+              "title": "Mỗi tàu chỉ có một khẩu pháo.",
+              "text": "Lắp khẩu mới thì bỏ khẩu cũ. Trang bị khác không được trùng tên.",
+              "card": ""
+            }
           ]
         }
       ]
@@ -49,38 +274,237 @@
     {
       "id": "tam-ban",
       "title": "Tầm bắn",
-      "lead": "Khoảng cách là số ghế ngắn nhất giữa hai tàu còn sống. Bạn chỉ bắn được tàu nằm trong tầm pháo.",
+      "lead": "Khoảng cách là **số ghế ngắn nhất** giữa hai tàu còn sống. Bạn chỉ bắn được tàu nằm trong tầm pháo.",
       "blocks": [
-        { "type": "range", "title": "Thử trên bàn 7 người" },
+        {
+          "type": "range",
+          "title": "Thử trên bàn 7 người"
+        },
         {
           "type": "facts",
           "title": "Đổi khoảng cách",
           "items": [
-            { "title": "Nhìn gần hơn", "text": "{card:brass_spyglass} trước mặt bạn làm mọi tàu gần bạn thêm 1.", "card": "brass_spyglass" },
-            { "title": "Lùi xa hơn", "text": "{card:saddle_horse} trước mặt bạn làm người khác thấy bạn xa thêm 1.", "card": "saddle_horse" },
-            { "title": "Tàu chìm làm bàn hẹp lại", "text": "Tàu đã chìm không được tính ghế, nên người ngồi xa sẽ gần dần về cuối trận.", "card": "" }
+            {
+              "title": "Nhìn gần hơn",
+              "text": "{card:brass_spyglass} trước mặt bạn làm mọi tàu **gần bạn thêm 1**.",
+              "card": "brass_spyglass"
+            },
+            {
+              "title": "Lùi xa hơn",
+              "text": "{card:saddle_horse} trước mặt bạn làm người khác thấy bạn **xa thêm 1**.",
+              "card": "saddle_horse"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "nho",
+          "items": [
+            {
+              "title": "Tàu chìm không tính ghế.",
+              "text": "Bàn hẹp dần về cuối trận, người ngồi xa sẽ **tự gần lại**.",
+              "card": ""
+            }
           ]
         }
       ]
     },
     {
       "id": "lat-bai",
-      "title": "Lật bài kiểm tra",
-      "lead": "Một số lá bắt bạn lật lá trên cùng của chồng bài. Chất và số của lá đó quyết định kết quả.",
+      "title": "Xin quẻ",
+      "lead": "Xin quẻ là **lật lá trên cùng** của chồng bài. Hình và số ở góc lá đó quyết định bạn gặp may hay không.",
       "blocks": [
         {
-          "type": "facts",
-          "title": "",
+          "type": "table",
+          "title": "Lật ra gì thì sao",
           "items": [
-            { "title": "{card:iron_plate}", "text": "Khi bị bắn, lật một lá. Ra Cơ ♥ là né được mà không tốn bài. Không ra thì vẫn được đánh {card:dodge}.", "card": "iron_plate" },
-            { "title": "{card:stockade}", "text": "Đầu lượt lật một lá. Ra Cơ ♥ thì thoát, không ra thì mất lượt. Không đặt được lên {role:marshal}.", "card": "stockade" },
-            { "title": "{card:powder_keg}", "text": "Đầu lượt lật một lá. Ra Bích ♠ từ 2 đến 9 thì nổ, mất 3 máu. Không nổ thì chuyển sang người kế tiếp.", "card": "powder_keg" }
+            {
+              "title": "Cơ ♥",
+              "text": "**May.** Né được đạn, thoát được hầm.",
+              "card": ""
+            },
+            {
+              "title": "Bích ♠ từ 2 đến 9",
+              "text": "**Rủi** nếu trước mặt có {card:powder_keg}: nổ, mất 3 máu.",
+              "card": ""
+            },
+            {
+              "title": "Lá khác",
+              "text": "Không né được, không thoát được, nhưng mìn cũng không nổ.",
+              "card": ""
+            }
+          ]
+        },
+        {
+          "type": "facts",
+          "title": "Ba lá bắt xin quẻ",
+          "items": [
+            {
+              "title": "{card:iron_plate}",
+              "text": "Khi bị bắn thì xin quẻ. Ra **Cơ ♥** là né mà không tốn bài. Không ra vẫn được đánh {card:dodge}.",
+              "card": "iron_plate"
+            },
+            {
+              "title": "{card:stockade}",
+              "text": "Đầu lượt xin quẻ. Ra **Cơ ♥** thì thoát, không ra thì **mất lượt**. Không đặt được lên {role:marshal}.",
+              "card": "stockade"
+            },
+            {
+              "title": "{card:powder_keg}",
+              "text": "Đầu lượt xin quẻ. Ra **Bích ♠ 2 đến 9** thì nổ. Không nổ thì chuyển sang người kế tiếp.",
+              "card": "powder_keg"
+            }
           ]
         }
       ]
     },
-    { "id": "la-bai", "title": "Lá bài", "lead": "Chạm vào lá để xem to và đọc cách dùng.", "blocks": [{ "type": "cards", "title": "" }] },
-    { "id": "thuyen-truong", "title": "Thuyền trưởng", "lead": "Mỗi thuyền trưởng có một kỹ năng riêng và 3 hoặc 4 máu.", "blocks": [{ "type": "captains", "title": "" }] },
-    { "id": "mo-rong", "title": "Bản mở rộng", "lead": "Chủ bàn chọn bản mở rộng khi tạo bàn. Có thể bật nhiều bản cùng lúc.", "blocks": [{ "type": "expansions", "title": "" }] }
+    {
+      "id": "la-bai",
+      "title": "Lá bài",
+      "lead": "Chạm vào lá để xem to và đọc cách dùng.",
+      "blocks": [
+        {
+          "type": "cards"
+        }
+      ]
+    },
+    {
+      "id": "thuyen-truong",
+      "title": "Thuyền trưởng",
+      "lead": "Mỗi thuyền trưởng có một kỹ năng riêng và 3 hoặc 4 máu. Chạm vào để đọc kỹ năng.",
+      "blocks": [
+        {
+          "type": "captains"
+        }
+      ]
+    },
+    {
+      "id": "meo",
+      "title": "Mẹo cho người mới",
+      "lead": "Loạn Biển thắng bằng **đoán người**, không chỉ bằng bài tốt.",
+      "blocks": [
+        {
+          "type": "facts",
+          "title": "Theo từng vai",
+          "items": [
+            {
+              "title": "{role:marshal}",
+              "text": "Nhìn xem **ai bắn bạn trước**: gần như chắc là {role:bandit}. Đừng bắn người chưa rõ, lỡ là {role:deputy} thì mất hết bài.",
+              "card": ""
+            },
+            {
+              "title": "{role:deputy}",
+              "text": "Bắn những ai bắn {role:marshal}. Đứng ra **đỡ đòn thay** được thì cứ đỡ.",
+              "card": ""
+            },
+            {
+              "title": "{role:bandit}",
+              "text": "Dồn đạn vào {role:marshal} **càng sớm càng tốt**. Ngồi xa thì lo kiếm pháo tầm dài trước.",
+              "card": ""
+            },
+            {
+              "title": "{role:drifter}",
+              "text": "Đứng về **bên đang yếu** cho hai phe cùng mòn. Để {role:marshal} sống tới cuối.",
+              "card": ""
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Dùng bài khéo",
+          "tone": "meo",
+          "items": [
+            {
+              "title": "Giữ ít nhất một lá {card:dodge}",
+              "text": "trước khi hết lượt.",
+              "card": ""
+            },
+            {
+              "title": "{card:rustle} và {card:snatch}",
+              "text": "nên dùng để gỡ pháo và trang bị của tàu nguy hiểm nhất.",
+              "card": ""
+            },
+            {
+              "title": "Còn ít máu thì giữ được ít bài,",
+              "text": "nên đánh bớt ra thay vì để bị bỏ.",
+              "card": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trong-tran",
+      "title": "Trong trận",
+      "lead": "Cách cầm bài, và chuyện gì xảy ra khi hết giờ hay vắng mặt.",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Cách đánh",
+          "items": [
+            {
+              "title": "Kéo lá lên bàn",
+              "text": "Lá không cần nhắm thì **thả là đánh**.",
+              "card": ""
+            },
+            {
+              "title": "Kéo lá tới một tàu",
+              "text": "Mũi tên đi theo tay bạn. Tàu sáng lên là **thả để bắn**.",
+              "card": ""
+            },
+            {
+              "title": "Chạm lá rồi chạm tàu",
+              "text": "Cách khác nếu không quen kéo.",
+              "card": ""
+            },
+            {
+              "title": "Giữ một lá",
+              "text": "Mở lá ra **xem to** và đọc cách dùng.",
+              "card": ""
+            },
+            {
+              "title": "Lướt ngang tay bài",
+              "text": "Xem lần lượt từng lá.",
+              "card": ""
+            }
+          ]
+        },
+        {
+          "type": "facts",
+          "items": [
+            {
+              "title": "Hết giờ một lượt",
+              "text": "Lượt **tự kết thúc**, bài thừa tự bỏ. Chủ bàn đặt từ 25 tới 120 giây.",
+              "card": ""
+            },
+            {
+              "title": "Không kịp đỡ đòn",
+              "text": "Tính như **không đỡ**. Bị bắn thì bạn có khoảng 12 giây để đáp.",
+              "card": ""
+            },
+            {
+              "title": "Ra ngoài hay mất mạng",
+              "text": "Máy cầm lái thay để bàn không phải chờ. **Quay lại là chơi tiếp ngay.**",
+              "card": ""
+            },
+            {
+              "title": "Điểm hạng",
+              "text": "Bàn có từ **hai người đăng nhập Google** thì tính hạng. Chơi với máy vẫn có xu và kinh nghiệm.",
+              "card": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mo-rong",
+      "title": "Bản mở rộng",
+      "lead": "Chủ bàn chọn khi tạo bàn, bật nhiều bản cùng lúc được. **Mới chơi thì chơi bộ gốc vài trận trước.**",
+      "blocks": [
+        {
+          "type": "expansions"
+        }
+      ]
+    }
   ]
 }

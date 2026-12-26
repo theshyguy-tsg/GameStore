@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Bản phác sảnh chung</title>
   <link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Philosopher:wght@700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/game/themes/platform.tokens.css" />
-  <link rel="stylesheet" href="/game/themes/typography.tokens.css" />
-  <link rel="stylesheet" href="/game/themes/pages.css" />
+  <link rel="stylesheet" href="../game/themes/platform.tokens.css" /><link rel="stylesheet" href="../game/themes/hub/go/tokens.css" />
+  <link rel="stylesheet" href="../game/themes/typography.tokens.css" />
+  <link rel="stylesheet" href="../game/themes/pages.css" />
   <!-- Bản phác để chọn hướng, chưa nối vào game. Tên người, bàn và điểm trong trang này là dữ liệu mẫu. -->
   <style>
     :root { --game: #f0c45c; }
@@ -63,7 +63,7 @@
 </head>
 <body>
   <script type="module">
-    import { avatar, button, cabinet, icon, panel, progress, tabs } from '/game/features/page-kit.js';
+    import { avatar, button, cabinet, icon, panel, progress, tabs } from '../game/features/page-kit.js';
     const box = (slug) => `/assets/platform/hub/boxes/${slug}/box_base.webp`;
     const plaque = (id) => `/assets/platform/hub/plaques/plaque_${id}.webp`;
     const scene = (slug) => `/assets/platform/hub/hero_${slug}_desktop.webp`;

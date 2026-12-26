@@ -1,8 +1,177 @@
 {
   "gameId": "tu-ban",
   "gameNameVi": "Tụ Bàn",
-  "version": 1,
+  "version": 4,
   "items": [
+    {
+      "id": "frame_default",
+      "slot": "avatar_frame",
+      "nameVi": "Đồng Cổ Điển",
+      "descriptionVi": "Khung đồng nâu của Tụ Bàn.",
+      "rarity": "common",
+      "status": "live",
+      "isDefault": true,
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
+      "previewImage": "/assets/platform/hub/frames/av_frame_brass.webp",
+      "cssVars": {},
+      "assetOverrides": {
+        "frame": "/assets/platform/hub/frames/av_frame_brass.webp"
+      }
+    },
+    {
+      "id": "frame_admiral",
+      "slot": "avatar_frame",
+      "nameVi": "Đô Đốc",
+      "descriptionVi": "Men xanh cẩn hoa văn vàng.",
+      "rarity": "rare",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
+      "previewImage": "/assets/platform/hub/frames/av_frame_admiral.webp",
+      "cssVars": {},
+      "assetOverrides": {
+        "frame": "/assets/platform/hub/frames/av_frame_admiral.webp"
+      },
+      "free": true
+    },
+    {
+      "id": "frame_pirate",
+      "slot": "avatar_frame",
+      "nameVi": "Hải Tặc Đỏ",
+      "descriptionVi": "Đồng nhuộm đỏ của băng hải tặc.",
+      "rarity": "rare",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
+      "previewImage": "/assets/platform/hub/frames/av_frame_brass.webp",
+      "cssVars": {},
+      "assetOverrides": {
+        "frame": "/assets/platform/hub/frames/av_frame_brass.webp"
+      },
+      "free": true
+    },
+    {
+      "id": "frame_kraken",
+      "slot": "avatar_frame",
+      "nameVi": "Kraken",
+      "descriptionVi": "Vàng và men biển sâu.",
+      "rarity": "epic",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
+      "previewImage": "/assets/platform/hub/frames/av_frame_admiral.webp",
+      "cssVars": {},
+      "assetOverrides": {
+        "frame": "/assets/platform/hub/frames/av_frame_admiral.webp"
+      },
+      "free": true
+    },
+    {
+      "id": "np_default",
+      "slot": "nameplate",
+      "nameVi": "Hải Quân Cổ Điển",
+      "descriptionVi": "Viền thép xanh biển trầm.",
+      "rarity": "common",
+      "status": "live",
+      "isDefault": true,
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
+      "previewImage": "/assets/platform/hub/shelf/plate.webp",
+      "cssVars": {
+        "--np": "#8ea8c6"
+      },
+      "assetOverrides": {}
+    },
+    {
+      "id": "np_captain_wood",
+      "slot": "nameplate",
+      "nameVi": "Gỗ Sồi Khảm Đồng",
+      "descriptionVi": "Gỗ sồi đóng đinh đồng cổ.",
+      "rarity": "rare",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
+      "previewImage": "/assets/platform/hub/shelf/plate.webp",
+      "cssVars": {
+        "--np": "#e2b563"
+      },
+      "assetOverrides": {},
+      "free": true
+    },
+    {
+      "id": "np_admiral_gold",
+      "slot": "nameplate",
+      "nameVi": "Đô Đốc Hoàng Kim",
+      "descriptionVi": "Viền vàng của Đô Đốc hạm đội.",
+      "rarity": "legendary",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
+      "previewImage": "/assets/platform/hub/shelf/plate.webp",
+      "cssVars": {
+        "--np": "#ffd873"
+      },
+      "assetOverrides": {},
+      "free": true
+    },
+    {
+      "id": "np_pirate_crimson",
+      "slot": "nameplate",
+      "nameVi": "Hải Tặc Hắc Ám",
+      "descriptionVi": "Thép đen viền đỏ thẫm.",
+      "rarity": "epic",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
+      "previewImage": "/assets/platform/hub/shelf/plate.webp",
+      "cssVars": {
+        "--np": "#f06868"
+      },
+      "assetOverrides": {},
+      "free": true
+    },
+    {
+      "id": "np_kraken_abyss",
+      "slot": "nameplate",
+      "nameVi": "Đáy Biển Kraken",
+      "descriptionVi": "Ánh lân tinh xanh ngọc.",
+      "rarity": "epic",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
+      "previewImage": "/assets/platform/hub/shelf/plate.webp",
+      "cssVars": {
+        "--np": "#54e2c2"
+      },
+      "assetOverrides": {},
+      "free": true
+    },
     {
       "id": "tb_mini_plain",
       "slot": "mini_profile",
@@ -49,7 +218,7 @@
       "isDefault": false,
       "price": {
         "gold": 500,
-        "gem": 0
+        "gem": 25
       },
       "previewImage": "/assets/platform/hub/mini/mini_misty_hall.webp",
       "cssVars": {
@@ -67,7 +236,7 @@
       "isDefault": false,
       "price": {
         "gold": 900,
-        "gem": 0
+        "gem": 45
       },
       "previewImage": "/assets/platform/hub/mini/mini_night_sea.webp",
       "cssVars": {
@@ -92,6 +261,4044 @@
         "--img-mini-profile": "url('/assets/platform/hub/mini/mini_moon_village.webp')"
       },
       "assetOverrides": {}
+    },
+    {
+      "id": "tb_scene_season",
+      "slot": "hall_scene",
+      "nameVi": "Theo Mùa",
+      "descriptionVi": "Tự đổi theo tháng: Noel cuối năm, bong bóng ngày thường.",
+      "rarity": "common",
+      "status": "live",
+      "isDefault": true,
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
+      "previewImage": "/assets/platform/hub/shelf/scene_noel.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "fx": {
+        "kind": "season"
+      }
+    },
+    {
+      "id": "tb_scene_noel",
+      "slot": "hall_scene",
+      "nameVi": "Noel",
+      "descriptionVi": "Tuyết rơi, dây thông và bóng đèn màu.",
+      "rarity": "rare",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
+      "previewImage": "/assets/platform/hub/shelf/scene_noel.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "fx": {
+        "kind": "noel"
+      },
+      "free": true
+    },
+    {
+      "id": "tb_scene_snow",
+      "slot": "hall_scene",
+      "nameVi": "Tuyết Rơi",
+      "descriptionVi": "Bông tuyết sáu cánh, không dây đèn.",
+      "rarity": "rare",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
+      "previewImage": "/assets/platform/hub/shelf/scene_snow.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "fx": {
+        "kind": "snow"
+      },
+      "free": true
+    },
+    {
+      "id": "tb_scene_bubble",
+      "slot": "hall_scene",
+      "nameVi": "Bong Bóng",
+      "descriptionVi": "Bong bóng nước và nắng xiên.",
+      "rarity": "rare",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
+      "previewImage": "/assets/platform/hub/shelf/scene_bubble.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "fx": {
+        "kind": "bubble"
+      },
+      "free": true
+    },
+    {
+      "id": "tb_scene_firefly",
+      "slot": "hall_scene",
+      "nameVi": "Đom Đóm",
+      "descriptionVi": "Đàn đom đóm gọi nhau trong sương.",
+      "rarity": "rare",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
+      "previewImage": "/assets/platform/hub/shelf/scene_firefly.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "fx": {
+        "kind": "firefly"
+      },
+      "free": true
+    },
+    {
+      "id": "tb_scene_meteor",
+      "slot": "hall_scene",
+      "nameVi": "Sao Băng",
+      "descriptionVi": "Trời sao, thỉnh thoảng một vệt băng qua.",
+      "rarity": "epic",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 1200,
+        "gem": 60
+      },
+      "previewImage": "/assets/platform/hub/shelf/scene_meteor.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "fx": {
+        "kind": "meteor"
+      }
+    },
+    {
+      "id": "tb_scene_blossom",
+      "slot": "hall_scene",
+      "nameVi": "Hoa Xuân",
+      "descriptionVi": "Cánh mai vàng, cánh đào hồng bay theo gió.",
+      "rarity": "epic",
+      "status": "soon",
+      "isDefault": false,
+      "price": {
+        "gold": 1500,
+        "gem": 75
+      },
+      "previewImage": "/assets/platform/hub/shelf/scene_blossom.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "fx": {
+        "kind": "blossom"
+      }
+    },
+    {
+      "id": "tb_wave_sea",
+      "slot": "voice_wave",
+      "nameVi": "Sóng Biển",
+      "descriptionVi": "Mặt biển dâng theo tiếng nói, bọt vỡ khi nói to.",
+      "rarity": "common",
+      "status": "live",
+      "isDefault": true,
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
+      "previewImage": "/assets/platform/hub/shelf/wave_sea.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "fx": {
+        "kind": "sea"
+      }
+    },
+    {
+      "id": "tb_wave_aurora",
+      "slot": "voice_wave",
+      "nameVi": "Cực Quang",
+      "descriptionVi": "Dải sáng xanh tím uốn theo giọng.",
+      "rarity": "rare",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 800,
+        "gem": 40
+      },
+      "previewImage": "/assets/platform/hub/shelf/wave_aurora.webp",
+      "cssVars": {
+        "--vw-1": "#5ff0c0",
+        "--vw-2": "#8f7bff"
+      },
+      "assetOverrides": {},
+      "fx": {
+        "kind": "ribbon"
+      }
+    },
+    {
+      "id": "tb_wave_ember",
+      "slot": "voice_wave",
+      "nameVi": "Lửa Hồng",
+      "descriptionVi": "Dải lửa cam đỏ bùng theo tiếng.",
+      "rarity": "epic",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 1200,
+        "gem": 60
+      },
+      "previewImage": "/assets/platform/hub/shelf/wave_ember.webp",
+      "cssVars": {
+        "--vw-1": "#ffc14d",
+        "--vw-2": "#f2453d"
+      },
+      "assetOverrides": {},
+      "fx": {
+        "kind": "ribbon"
+      }
+    },
+    {
+      "id": "tb_wave_bars",
+      "slot": "voice_wave",
+      "nameVi": "Cột Nhạc",
+      "descriptionVi": "Cột sáng nhảy theo nhịp nói.",
+      "rarity": "rare",
+      "status": "live",
+      "isDefault": false,
+      "price": {
+        "gold": 600,
+        "gem": 30
+      },
+      "previewImage": "/assets/platform/hub/shelf/wave_bars.webp",
+      "cssVars": {
+        "--vw-1": "#ffd873",
+        "--vw-2": "#e2853f"
+      },
+      "assetOverrides": {},
+      "fx": {
+        "kind": "bars"
+      }
+    },
+    {
+      "id": "tb_cover_plain",
+      "slot": "profile_cover",
+      "nameVi": "Gỗ Mộc",
+      "descriptionVi": "Đầu trang hồ sơ để trơn như lúc đầu.",
+      "rarity": "common",
+      "status": "live",
+      "isDefault": true,
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
+      "previewImage": "/assets/platform/hub/mini/mini_plain.webp",
+      "cssVars": {},
+      "assetOverrides": {}
+    },
+    {
+      "id": "tb_frame_thong",
+      "slot": "avatar_frame",
+      "nameVi": "Vòng Lá Đêm Đông",
+      "descriptionVi": "Cành thông, quả nhựa ruồi, nơ đỏ và hai cây nến còn cháy.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1200,
+        "gem": 60
+      },
+      "previewImage": "/assets/platform/hub/packs/av_thong.webp",
+      "cssVars": {
+        "--av-out": "14%"
+      },
+      "assetOverrides": {
+        "frame": "/assets/platform/hub/packs/av_thong.webp"
+      },
+      "until": "2027-01-06"
+    },
+    {
+      "id": "tb_plate_thong",
+      "slot": "nameplate",
+      "nameVi": "Mái Nhà Tuyết",
+      "descriptionVi": "Căn nhà gỗ ấm đèn nằm cuối hàng tên của bạn.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 700,
+        "gem": 35
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_thong.webp",
+      "cssVars": {
+        "--np": "#e0564e",
+        "--np-img": "url('/assets/platform/hub/packs/plate_thong.webp')"
+      },
+      "assetOverrides": {},
+      "until": "2027-01-06"
+    },
+    {
+      "id": "tb_mini_thong",
+      "slot": "mini_profile",
+      "nameVi": "Thư Gửi Mùa Đông",
+      "descriptionVi": "Khung cành thông treo cầu, nền rừng tuyết dưới cực quang.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1500,
+        "gem": 75
+      },
+      "previewImage": "/assets/platform/hub/packs/card_thong.webp",
+      "cssVars": {
+        "--img-mini-profile": "url('/assets/platform/hub/packs/card_thong.webp')",
+        "--img-mini-frame": "url('/assets/platform/hub/packs/frame_thong.webp')",
+        "--mini-accent": "#ffd98a"
+      },
+      "assetOverrides": {},
+      "until": "2027-01-06"
+    },
+    {
+      "id": "tb_cover_thong",
+      "slot": "profile_cover",
+      "nameVi": "Rừng Thông Sau Đêm",
+      "descriptionVi": "Bức tranh dài cả khu rừng tuyết và cây thông treo đèn.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 900,
+        "gem": 45
+      },
+      "previewImage": "/assets/platform/hub/packs/cover_thong.webp",
+      "cssVars": {
+        "--img-cover": "url('/assets/platform/hub/packs/cover_thong.webp')"
+      },
+      "assetOverrides": {},
+      "until": "2027-01-06"
+    },
+    {
+      "id": "tb_scene_thong",
+      "slot": "hall_scene",
+      "nameVi": "Kẹo Gậy Và Tuyết",
+      "descriptionVi": "Tuyết rơi lẫn kẹo gậy và cầu đỏ. Thỉnh thoảng một chú bánh gừng nhảy ngang màn hình.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1300,
+        "gem": 65
+      },
+      "previewImage": "/assets/platform/hub/packs/card_thong.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "until": "2027-01-06",
+      "fx": {
+        "kind": "thong"
+      }
+    },
+    {
+      "id": "tb_wave_thong",
+      "slot": "voice_wave",
+      "nameVi": "Dây Đèn Nhấp Nháy",
+      "descriptionVi": "Nói càng to càng nhiều bóng đèn sáng.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1000,
+        "gem": 50
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_thong.webp",
+      "cssVars": {
+        "--vw-1": "#ff5a4d",
+        "--vw-2": "#ffd061"
+      },
+      "assetOverrides": {},
+      "until": "2027-01-06",
+      "fx": {
+        "kind": "garland"
+      }
+    },
+    {
+      "id": "tb_frame_ho",
+      "slot": "avatar_frame",
+      "nameVi": "Tai Hổ Lục Lạc",
+      "descriptionVi": "Tai, đuôi và bàn chân hổ ôm lấy ảnh của bạn, thêm chiếc lục lạc đồng.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1200,
+        "gem": 60
+      },
+      "previewImage": "/assets/platform/hub/packs/av_ho.webp",
+      "cssVars": {
+        "--av-out": "14%"
+      },
+      "assetOverrides": {
+        "frame": "/assets/platform/hub/packs/av_ho.webp"
+      }
+    },
+    {
+      "id": "tb_plate_ho",
+      "slot": "nameplate",
+      "nameVi": "Nấp Sau Rặng Tre",
+      "descriptionVi": "Hổ con ló đầu nhìn vào tên bạn.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 700,
+        "gem": 35
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_ho.webp",
+      "cssVars": {
+        "--np": "#f09a32",
+        "--np-img": "url('/assets/platform/hub/packs/plate_ho.webp')"
+      },
+      "assetOverrides": {}
+    },
+    {
+      "id": "tb_mini_ho",
+      "slot": "mini_profile",
+      "nameVi": "Hổ Canh Cửa",
+      "descriptionVi": "Khung lông vằn, hai bàn chân giữ chặt tấm thẻ.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1500,
+        "gem": 75
+      },
+      "previewImage": "/assets/platform/hub/packs/card_ho.webp",
+      "cssVars": {
+        "--img-mini-profile": "url('/assets/platform/hub/packs/card_ho.webp')",
+        "--img-mini-frame": "url('/assets/platform/hub/packs/frame_ho.webp')",
+        "--mini-accent": "#ffc46b"
+      },
+      "assetOverrides": {}
+    },
+    {
+      "id": "tb_cover_ho",
+      "slot": "profile_cover",
+      "nameVi": "Hoàng Hôn Rừng Tre",
+      "descriptionVi": "Mặt trời đỏ sau rừng tre, hổ con ngồi chờ.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 900,
+        "gem": 45
+      },
+      "previewImage": "/assets/platform/hub/packs/cover_ho.webp",
+      "cssVars": {
+        "--img-cover": "url('/assets/platform/hub/packs/cover_ho.webp')"
+      },
+      "assetOverrides": {}
+    },
+    {
+      "id": "tb_scene_ho",
+      "slot": "hall_scene",
+      "nameVi": "Gió Tre",
+      "descriptionVi": "Lá tre bay, đèn lồng đỏ thả lên trời, thỉnh thoảng hổ con ló đầu ở mép dưới.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1300,
+        "gem": 65
+      },
+      "previewImage": "/assets/platform/hub/packs/card_ho.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "fx": {
+        "kind": "ho"
+      }
+    },
+    {
+      "id": "tb_wave_ho",
+      "slot": "voice_wave",
+      "nameVi": "Vằn Hổ",
+      "descriptionVi": "Vằn đen vươn ra theo từng tiếng nói.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1000,
+        "gem": 50
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_ho.webp",
+      "cssVars": {
+        "--vw-1": "#ffb14a",
+        "--vw-2": "#c65a16"
+      },
+      "assetOverrides": {},
+      "fx": {
+        "kind": "claw"
+      }
+    },
+    {
+      "id": "tb_frame_sen",
+      "slot": "avatar_frame",
+      "nameVi": "Vành Sen Chuồn Chuồn",
+      "descriptionVi": "Dây leo bện quanh ảnh, sen nở ở góc và một chú chuồn chuồn ghé lại.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1200,
+        "gem": 60
+      },
+      "previewImage": "/assets/platform/hub/packs/av_sen.webp",
+      "cssVars": {
+        "--av-out": "14%"
+      },
+      "assetOverrides": {
+        "frame": "/assets/platform/hub/packs/av_sen.webp"
+      }
+    },
+    {
+      "id": "tb_plate_sen",
+      "slot": "nameplate",
+      "nameVi": "Ao Trăng",
+      "descriptionVi": "Hoa sen nở trên mặt nước tối.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 700,
+        "gem": 35
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_sen.webp",
+      "cssVars": {
+        "--np": "#f492ae",
+        "--np-img": "url('/assets/platform/hub/packs/plate_sen.webp')"
+      },
+      "assetOverrides": {}
+    },
+    {
+      "id": "tb_mini_sen",
+      "slot": "mini_profile",
+      "nameVi": "Góc Ao Nhà",
+      "descriptionVi": "Khung dây leo và sen, nền ao đêm có núi xa.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1500,
+        "gem": 75
+      },
+      "previewImage": "/assets/platform/hub/packs/card_sen.webp",
+      "cssVars": {
+        "--img-mini-profile": "url('/assets/platform/hub/packs/card_sen.webp')",
+        "--img-mini-frame": "url('/assets/platform/hub/packs/frame_sen.webp')",
+        "--mini-accent": "#ffc4d2"
+      },
+      "assetOverrides": {}
+    },
+    {
+      "id": "tb_cover_sen",
+      "slot": "profile_cover",
+      "nameVi": "Đầm Sen Mùa Hạ",
+      "descriptionVi": "Mặt đầm rộng, trăng tròn sau dãy núi.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 900,
+        "gem": 45
+      },
+      "previewImage": "/assets/platform/hub/packs/cover_sen.webp",
+      "cssVars": {
+        "--img-cover": "url('/assets/platform/hub/packs/cover_sen.webp')"
+      },
+      "assetOverrides": {}
+    },
+    {
+      "id": "tb_scene_sen",
+      "slot": "hall_scene",
+      "nameVi": "Đom Đóm Đầm Sen",
+      "descriptionVi": "Cánh sen rơi, đom đóm lập lòe, chuồn chuồn bay vụt qua.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1300,
+        "gem": 65
+      },
+      "previewImage": "/assets/platform/hub/packs/card_sen.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "fx": {
+        "kind": "sen"
+      }
+    },
+    {
+      "id": "tb_wave_sen",
+      "slot": "voice_wave",
+      "nameVi": "Cánh Sen Nở",
+      "descriptionVi": "Hàng cánh sen vươn cao theo tiếng nói.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1000,
+        "gem": 50
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_sen.webp",
+      "cssVars": {
+        "--vw-1": "#f9a8c0",
+        "--vw-2": "#c8507f"
+      },
+      "assetOverrides": {},
+      "fx": {
+        "kind": "petals"
+      }
+    },
+    {
+      "id": "tb_frame_trang",
+      "slot": "avatar_frame",
+      "nameVi": "Vành Trăng Thỏ Ngọc",
+      "descriptionVi": "Trăng khuyết ôm nửa khung, thỏ ngọc ngồi trên mây, sao treo lủng lẳng.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 1800,
+        "gem": 90
+      },
+      "previewImage": "/assets/platform/hub/packs/av_trang.webp",
+      "cssVars": {
+        "--av-out": "14%"
+      },
+      "assetOverrides": {
+        "frame": "/assets/platform/hub/packs/av_trang.webp"
+      }
+    },
+    {
+      "id": "tb_plate_trang",
+      "slot": "nameplate",
+      "nameVi": "Dưới Gốc Đa",
+      "descriptionVi": "Đèn lồng treo trên cành đa giữa biển mây.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 700,
+        "gem": 35
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_trang.webp",
+      "cssVars": {
+        "--np": "#b9a8ff",
+        "--np-img": "url('/assets/platform/hub/packs/plate_trang.webp')"
+      },
+      "assetOverrides": {}
+    },
+    {
+      "id": "tb_mini_trang",
+      "slot": "mini_profile",
+      "nameVi": "Thư Từ Cung Trăng",
+      "descriptionVi": "Khung sao đêm, mây cuộn và thỏ ngọc, nền trăng rằm.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 2250,
+        "gem": 112
+      },
+      "previewImage": "/assets/platform/hub/packs/card_trang.webp",
+      "cssVars": {
+        "--img-mini-profile": "url('/assets/platform/hub/packs/card_trang.webp')",
+        "--img-mini-frame": "url('/assets/platform/hub/packs/frame_trang.webp')",
+        "--mini-accent": "#ffe6ae"
+      },
+      "assetOverrides": {}
+    },
+    {
+      "id": "tb_cover_trang",
+      "slot": "profile_cover",
+      "nameVi": "Biển Mây Đêm Rằm",
+      "descriptionVi": "Thỏ ngọc ngắm trăng bên gốc đa.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 900,
+        "gem": 45
+      },
+      "previewImage": "/assets/platform/hub/packs/cover_trang.webp",
+      "cssVars": {
+        "--img-cover": "url('/assets/platform/hub/packs/cover_trang.webp')"
+      },
+      "assetOverrides": {}
+    },
+    {
+      "id": "tb_scene_trang",
+      "slot": "hall_scene",
+      "nameVi": "Thả Đèn Trời",
+      "descriptionVi": "Đèn trời bay lên giữa các vì sao, thỏ ngọc nhảy qua.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1300,
+        "gem": 65
+      },
+      "previewImage": "/assets/platform/hub/packs/card_trang.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "fx": {
+        "kind": "trang"
+      }
+    },
+    {
+      "id": "tb_wave_trang",
+      "slot": "voice_wave",
+      "nameVi": "Mây Che Trăng",
+      "descriptionVi": "Mây dâng theo tiếng nói, trăng tròn dần khi bạn nói to.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1000,
+        "gem": 50
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_trang.webp",
+      "cssVars": {
+        "--vw-1": "#d9d4ff",
+        "--vw-2": "#7d79d0"
+      },
+      "assetOverrides": {},
+      "fx": {
+        "kind": "moon"
+      }
+    },
+    {
+      "id": "tb_frame_rong",
+      "slot": "avatar_frame",
+      "nameVi": "Vỏ Ngọc San Hô",
+      "descriptionVi": "Vảy rồng xanh viền vàng, san hô đỏ và viên ngọc trên đỉnh.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 1800,
+        "gem": 90
+      },
+      "previewImage": "/assets/platform/hub/packs/av_rong.webp",
+      "cssVars": {
+        "--av-out": "14%"
+      },
+      "assetOverrides": {
+        "frame": "/assets/platform/hub/packs/av_rong.webp"
+      }
+    },
+    {
+      "id": "tb_plate_rong",
+      "slot": "nameplate",
+      "nameVi": "Trước Cổng Thủy Cung",
+      "descriptionVi": "Mái cong sáng đèn dưới lớp nước xanh.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 700,
+        "gem": 35
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_rong.webp",
+      "cssVars": {
+        "--np": "#5fd6c8",
+        "--np-img": "url('/assets/platform/hub/packs/plate_rong.webp')"
+      },
+      "assetOverrides": {}
+    },
+    {
+      "id": "tb_mini_rong",
+      "slot": "mini_profile",
+      "nameVi": "Thiệp Mời Long Cung",
+      "descriptionVi": "Khung vảy rồng, vỏ sò và sao biển, nền cổng cung điện.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 2250,
+        "gem": 112
+      },
+      "previewImage": "/assets/platform/hub/packs/card_rong.webp",
+      "cssVars": {
+        "--img-mini-profile": "url('/assets/platform/hub/packs/card_rong.webp')",
+        "--img-mini-frame": "url('/assets/platform/hub/packs/frame_rong.webp')",
+        "--mini-accent": "#a6fff0"
+      },
+      "assetOverrides": {}
+    },
+    {
+      "id": "tb_cover_rong",
+      "slot": "profile_cover",
+      "nameVi": "Đường Xuống Long Cung",
+      "descriptionVi": "Cả dải đáy biển, đàn cá và tia nắng xuyên nước.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 900,
+        "gem": 45
+      },
+      "previewImage": "/assets/platform/hub/packs/cover_rong.webp",
+      "cssVars": {
+        "--img-cover": "url('/assets/platform/hub/packs/cover_rong.webp')"
+      },
+      "assetOverrides": {}
+    },
+    {
+      "id": "tb_scene_rong",
+      "slot": "hall_scene",
+      "nameVi": "Đàn Cá Đáy Biển",
+      "descriptionVi": "Cá bơi ngang, ngọc trai nổi lên và tia nắng lay động.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1300,
+        "gem": 65
+      },
+      "previewImage": "/assets/platform/hub/packs/card_rong.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "fx": {
+        "kind": "rong"
+      }
+    },
+    {
+      "id": "tb_wave_rong",
+      "slot": "voice_wave",
+      "nameVi": "Chuỗi Ngọc Trai",
+      "descriptionVi": "Ba chuỗi ngọc lượn theo giọng bạn.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1000,
+        "gem": 50
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_rong.webp",
+      "cssVars": {
+        "--vw-1": "#f6e9f0",
+        "--vw-2": "#5ccfc4"
+      },
+      "assetOverrides": {},
+      "fx": {
+        "kind": "pearl"
+      }
+    },
+    {
+      "id": "tb_plate_long",
+      "slot": "nameplate",
+      "nameVi": "Rồng Vàng",
+      "descriptionVi": "Rồng vàng uốn quanh tên bạn giữa biển mây.",
+      "rarity": "epic",
+      "status": "live",
+      "vip": 1,
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_long.webp",
+      "cssVars": {
+        "--np": "#f3c86b",
+        "--np-img": "url('/assets/platform/hub/packs/plate_long.webp')"
+      },
+      "assetOverrides": {}
+    },
+    {
+      "id": "tb_frame_long",
+      "slot": "avatar_frame",
+      "nameVi": "Long Ấn",
+      "descriptionVi": "Rồng vàng cuộn quanh khung nhung tía, ngậm viên ngọc đỏ.",
+      "rarity": "legendary",
+      "status": "live",
+      "vip": 2,
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
+      "previewImage": "/assets/platform/hub/packs/av_long.webp",
+      "cssVars": {
+        "--av-out": "14%"
+      },
+      "assetOverrides": {
+        "frame": "/assets/platform/hub/packs/av_long.webp"
+      }
+    },
+    {
+      "id": "tb_mini_long",
+      "slot": "mini_profile",
+      "nameVi": "Điện Rồng",
+      "descriptionVi": "Khung nhung tía viền rồng, nền điện vàng trên mây.",
+      "rarity": "legendary",
+      "status": "live",
+      "vip": 3,
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
+      "previewImage": "/assets/platform/hub/packs/card_long.webp",
+      "cssVars": {
+        "--img-mini-profile": "url('/assets/platform/hub/packs/card_long.webp')",
+        "--img-mini-frame": "url('/assets/platform/hub/packs/frame_long.webp')",
+        "--mini-accent": "#ffe08a"
+      },
+      "assetOverrides": {}
+    },
+    {
+      "id": "tb_cover_long",
+      "slot": "profile_cover",
+      "nameVi": "Điện Rồng Trên Mây",
+      "descriptionVi": "Điện vàng giữa biển mây lúc hoàng hôn, rồng bay lượn phía trên.",
+      "rarity": "legendary",
+      "status": "live",
+      "vip": 4,
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
+      "previewImage": "/assets/platform/hub/packs/cover_long.webp",
+      "cssVars": {
+        "--img-cover": "url('/assets/platform/hub/packs/cover_long.webp')"
+      },
+      "assetOverrides": {}
+    },
+    {
+      "id": "tb_scene_long",
+      "slot": "hall_scene",
+      "nameVi": "Rồng Bay",
+      "descriptionVi": "Vụn vàng rơi, đèn lồng thả lên và một chú rồng bay ngang màn hình.",
+      "rarity": "legendary",
+      "status": "live",
+      "vip": 6,
+      "price": {
+        "gold": 0,
+        "gem": 0
+      },
+      "previewImage": "/assets/platform/hub/packs/card_long.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "fx": {
+        "kind": "long"
+      }
+    },
+    {
+      "id": "tb_frame_holy",
+      "slot": "avatar_frame",
+      "nameVi": "Cửu Vĩ Hỏa",
+      "descriptionVi": "Chín chiếc đuôi lửa xoáy quanh khung vàng, hồ ly nhắm mắt ở góc.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 1800,
+        "gem": 90
+      },
+      "previewImage": "/assets/platform/hub/packs/av_holy.webp",
+      "cssVars": {
+        "--av-out": "14%",
+        "--av-round": "50%"
+      },
+      "assetOverrides": {
+        "frame": "/assets/platform/hub/packs/av_holy.webp"
+      },
+      "gacha": false
+    },
+    {
+      "id": "tb_plate_holy",
+      "slot": "nameplate",
+      "nameVi": "Chiều Tím Hồ Tây",
+      "descriptionVi": "Hồ ly ngồi trước vầng trăng, tháp cổ in bóng xuống hồ.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 700,
+        "gem": 35
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_holy.webp",
+      "cssVars": {
+        "--np": "#ff7aa8",
+        "--np-img": "url('/assets/platform/hub/packs/plate_holy.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_pop_holy",
+      "slot": "profile_effect",
+      "nameVi": "Hồ Ly Hiện Hình",
+      "descriptionVi": "Hồ ly bung chín đuôi trên thẻ hồ sơ của bạn.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1500,
+        "gem": 75
+      },
+      "previewImage": "/assets/platform/hub/packs/pop_holy.webp",
+      "cssVars": {
+        "--img-pop": "url('/assets/platform/hub/packs/pop_holy.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_mini_holy",
+      "slot": "mini_profile",
+      "nameVi": "Thư Hồ Ly",
+      "descriptionVi": "Khung san hô kết hoa sen, nền hồ chiều.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 2250,
+        "gem": 112
+      },
+      "previewImage": "/assets/platform/hub/packs/card_holy.webp",
+      "cssVars": {
+        "--img-mini-profile": "url('/assets/platform/hub/packs/card_holy.webp')",
+        "--img-mini-frame": "url('/assets/platform/hub/packs/frame_holy.webp')",
+        "--mini-accent": "#ffb3cf"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_cover_holy",
+      "slot": "profile_cover",
+      "nameVi": "Trăng Lên Tháp Cổ",
+      "descriptionVi": "Mặt hồ, hoa sen và những đốm lửa hồng.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 900,
+        "gem": 45
+      },
+      "previewImage": "/assets/platform/hub/packs/cover_holy.webp",
+      "cssVars": {
+        "--img-cover": "url('/assets/platform/hub/packs/cover_holy.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_scene_holy",
+      "slot": "hall_scene",
+      "nameVi": "Lửa Hồ Ly",
+      "descriptionVi": "Đốm lửa hồng bay lên giữa sảnh, hồ ly ghé qua.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1300,
+        "gem": 65
+      },
+      "previewImage": "/assets/platform/hub/packs/card_holy.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "holy"
+      }
+    },
+    {
+      "id": "tb_wave_holy",
+      "slot": "voice_wave",
+      "nameVi": "Đuôi Lửa",
+      "descriptionVi": "Lửa hồng dâng theo tiếng nói.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1000,
+        "gem": 50
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_holy.webp",
+      "cssVars": {
+        "--vw-1": "#ff9ac6",
+        "--vw-2": "#ff5c5c"
+      },
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "holy"
+      }
+    },
+    {
+      "id": "tb_frame_meovutru",
+      "slot": "avatar_frame",
+      "nameVi": "Vành Đai Sao",
+      "descriptionVi": "Vành sao xanh, quỹ đạo sáng và chiếc tên lửa bay vòng quanh.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 1800,
+        "gem": 90
+      },
+      "previewImage": "/assets/platform/hub/packs/av_meovutru.webp",
+      "cssVars": {
+        "--av-out": "14%",
+        "--av-round": "50%"
+      },
+      "assetOverrides": {
+        "frame": "/assets/platform/hub/packs/av_meovutru.webp"
+      },
+      "gacha": false
+    },
+    {
+      "id": "tb_plate_meovutru",
+      "slot": "nameplate",
+      "nameVi": "Dạo Trên Cung Trăng",
+      "descriptionVi": "Mèo phi hành đứng giữa dải ngân hà.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 700,
+        "gem": 35
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_meovutru.webp",
+      "cssVars": {
+        "--np": "#6fc8ff",
+        "--np-img": "url('/assets/platform/hub/packs/plate_meovutru.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_pop_meovutru",
+      "slot": "profile_effect",
+      "nameVi": "Mèo Rời Tàu",
+      "descriptionVi": "Mèo phi hành lơ lửng bay ra khỏi thẻ, vẫy tay chào.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1500,
+        "gem": 75
+      },
+      "previewImage": "/assets/platform/hub/packs/pop_meovutru.webp",
+      "cssVars": {
+        "--img-pop": "url('/assets/platform/hub/packs/pop_meovutru.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_mini_meovutru",
+      "slot": "mini_profile",
+      "nameVi": "Nhật Ký Hành Trình",
+      "descriptionVi": "Khung quỹ đạo có hành tinh, sao và tên lửa.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 2250,
+        "gem": 112
+      },
+      "previewImage": "/assets/platform/hub/packs/card_meovutru.webp",
+      "cssVars": {
+        "--img-mini-profile": "url('/assets/platform/hub/packs/card_meovutru.webp')",
+        "--img-mini-frame": "url('/assets/platform/hub/packs/frame_meovutru.webp')",
+        "--mini-accent": "#a9ecff"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_cover_meovutru",
+      "slot": "profile_cover",
+      "nameVi": "Ngân Hà Xanh Tím",
+      "descriptionVi": "Hành tinh có vành, tên lửa và mặt trăng đầy hố.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 900,
+        "gem": 45
+      },
+      "previewImage": "/assets/platform/hub/packs/cover_meovutru.webp",
+      "cssVars": {
+        "--img-cover": "url('/assets/platform/hub/packs/cover_meovutru.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_scene_meovutru",
+      "slot": "hall_scene",
+      "nameVi": "Mưa Hành Tinh",
+      "descriptionVi": "Sao vàng và hành tinh nhỏ trôi qua sảnh.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1300,
+        "gem": 65
+      },
+      "previewImage": "/assets/platform/hub/packs/card_meovutru.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "meovutru"
+      }
+    },
+    {
+      "id": "tb_wave_meovutru",
+      "slot": "voice_wave",
+      "nameVi": "Tín Hiệu Vũ Trụ",
+      "descriptionVi": "Dải sóng xanh tím mang theo những ngôi sao.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1000,
+        "gem": 50
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_meovutru.webp",
+      "cssVars": {
+        "--vw-1": "#4fe0ff",
+        "--vw-2": "#7a6bff"
+      },
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "meovutru"
+      }
+    },
+    {
+      "id": "tb_frame_bingo",
+      "slot": "avatar_frame",
+      "nameVi": "Vòng Dây Bí",
+      "descriptionVi": "Dây bí quấn quanh khung, bí ngô cười toe và đàn dơi.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 1800,
+        "gem": 90
+      },
+      "previewImage": "/assets/platform/hub/packs/av_bingo.webp",
+      "cssVars": {
+        "--av-out": "14%",
+        "--av-round": "50%"
+      },
+      "assetOverrides": {
+        "frame": "/assets/platform/hub/packs/av_bingo.webp"
+      },
+      "gacha": false
+    },
+    {
+      "id": "tb_plate_bingo",
+      "slot": "nameplate",
+      "nameVi": "Hàng Rào Đêm Hội",
+      "descriptionVi": "Bí ngô khoác áo choàng trước vầng trăng lớn.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 700,
+        "gem": 35
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_bingo.webp",
+      "cssVars": {
+        "--np": "#ffa24d",
+        "--np-img": "url('/assets/platform/hub/packs/plate_bingo.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_pop_bingo",
+      "slot": "profile_effect",
+      "nameVi": "Bí Ngô Hù Ma",
+      "descriptionVi": "Bí ngô bật lên khỏi thẻ, giơ cao chiếc đèn.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1500,
+        "gem": 75
+      },
+      "previewImage": "/assets/platform/hub/packs/pop_bingo.webp",
+      "cssVars": {
+        "--img-pop": "url('/assets/platform/hub/packs/pop_bingo.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_mini_bingo",
+      "slot": "mini_profile",
+      "nameVi": "Thiệp Đêm Hội",
+      "descriptionVi": "Khung gỗ có dơi, kẹo và bí ngô.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 2250,
+        "gem": 112
+      },
+      "previewImage": "/assets/platform/hub/packs/card_bingo.webp",
+      "cssVars": {
+        "--img-mini-profile": "url('/assets/platform/hub/packs/card_bingo.webp')",
+        "--img-mini-frame": "url('/assets/platform/hub/packs/frame_bingo.webp')",
+        "--mini-accent": "#ffc98a"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_cover_bingo",
+      "slot": "profile_cover",
+      "nameVi": "Trăng Trên Đồi",
+      "descriptionVi": "Cây khô, hàng rào và những quả bí phát sáng.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 900,
+        "gem": 45
+      },
+      "previewImage": "/assets/platform/hub/packs/cover_bingo.webp",
+      "cssVars": {
+        "--img-cover": "url('/assets/platform/hub/packs/cover_bingo.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_scene_bingo",
+      "slot": "hall_scene",
+      "nameVi": "Kẹo Rơi, Dơi Bay",
+      "descriptionVi": "Kẹo rơi lả tả, dơi lượn qua sảnh.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1300,
+        "gem": 65
+      },
+      "previewImage": "/assets/platform/hub/packs/card_bingo.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "bingo"
+      }
+    },
+    {
+      "id": "tb_wave_bingo",
+      "slot": "voice_wave",
+      "nameVi": "Tiếng Cười Bí Ngô",
+      "descriptionVi": "Sóng cam tím có dơi bay ra khi bạn nói to.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1000,
+        "gem": 50
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_bingo.webp",
+      "cssVars": {
+        "--vw-1": "#ff9330",
+        "--vw-2": "#8a4fd6"
+      },
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "bingo"
+      }
+    },
+    {
+      "id": "tb_frame_lan",
+      "slot": "avatar_frame",
+      "nameVi": "Trống Hội",
+      "descriptionVi": "Khung trống đỏ đinh vàng viền lông trắng, đầu lân ở góc.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 1800,
+        "gem": 90
+      },
+      "previewImage": "/assets/platform/hub/packs/av_lan.webp",
+      "cssVars": {
+        "--av-out": "14%",
+        "--av-round": "50%"
+      },
+      "assetOverrides": {
+        "frame": "/assets/platform/hub/packs/av_lan.webp"
+      },
+      "gacha": false
+    },
+    {
+      "id": "tb_plate_lan",
+      "slot": "nameplate",
+      "nameVi": "Phố Đèn Lồng",
+      "descriptionVi": "Lân múa trước dãy phố đỏ đêm hội.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 700,
+        "gem": 35
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_lan.webp",
+      "cssVars": {
+        "--np": "#ffcb45",
+        "--np-img": "url('/assets/platform/hub/packs/plate_lan.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_pop_lan",
+      "slot": "profile_effect",
+      "nameVi": "Lân Khai Hội",
+      "descriptionVi": "Lân nhảy ra khỏi thẻ, lắc đầu mừng hội.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1500,
+        "gem": 75
+      },
+      "previewImage": "/assets/platform/hub/packs/pop_lan.webp",
+      "cssVars": {
+        "--img-pop": "url('/assets/platform/hub/packs/pop_lan.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_mini_lan",
+      "slot": "mini_profile",
+      "nameVi": "Thiệp Khai Xuân",
+      "descriptionVi": "Khung đỏ có hoa mai, đèn lồng và đầu lân.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 2250,
+        "gem": 112
+      },
+      "previewImage": "/assets/platform/hub/packs/card_lan.webp",
+      "cssVars": {
+        "--img-mini-profile": "url('/assets/platform/hub/packs/card_lan.webp')",
+        "--img-mini-frame": "url('/assets/platform/hub/packs/frame_lan.webp')",
+        "--mini-accent": "#ffe08a"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_cover_lan",
+      "slot": "profile_cover",
+      "nameVi": "Pháo Hoa Đêm Hội",
+      "descriptionVi": "Pháo hoa nở trên mái phố, đèn lồng treo cao.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 900,
+        "gem": 45
+      },
+      "previewImage": "/assets/platform/hub/packs/cover_lan.webp",
+      "cssVars": {
+        "--img-cover": "url('/assets/platform/hub/packs/cover_lan.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_scene_lan",
+      "slot": "hall_scene",
+      "nameVi": "Hoa Mai Ngày Hội",
+      "descriptionVi": "Cánh mai vàng rơi, đèn lồng bay lên, lân đi qua sảnh.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1300,
+        "gem": 65
+      },
+      "previewImage": "/assets/platform/hub/packs/card_lan.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "lan"
+      }
+    },
+    {
+      "id": "tb_wave_lan",
+      "slot": "voice_wave",
+      "nameVi": "Nhịp Trống",
+      "descriptionVi": "Sóng đỏ vàng nảy theo giọng nói như nhịp trống.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1000,
+        "gem": 50
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_lan.webp",
+      "cssVars": {
+        "--vw-1": "#ffcb45",
+        "--vw-2": "#e8303a"
+      },
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "lan"
+      }
+    },
+    {
+      "id": "tb_frame_cavoi",
+      "slot": "avatar_frame",
+      "nameVi": "Vòng Mây",
+      "descriptionVi": "Mây trắng ôm quanh khung, cá voi con phun nước ở góc.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 1800,
+        "gem": 90
+      },
+      "previewImage": "/assets/platform/hub/packs/av_cavoi.webp",
+      "cssVars": {
+        "--av-out": "14%",
+        "--av-round": "50%"
+      },
+      "assetOverrides": {
+        "frame": "/assets/platform/hub/packs/av_cavoi.webp"
+      },
+      "gacha": false
+    },
+    {
+      "id": "tb_plate_cavoi",
+      "slot": "nameplate",
+      "nameVi": "Trên Tầng Mây",
+      "descriptionVi": "Cá voi nổi lên giữa biển mây trắng.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 700,
+        "gem": 35
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_cavoi.webp",
+      "cssVars": {
+        "--np": "#8fd0f7",
+        "--np-img": "url('/assets/platform/hub/packs/plate_cavoi.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_pop_cavoi",
+      "slot": "profile_effect",
+      "nameVi": "Cá Voi Vẫy Đuôi",
+      "descriptionVi": "Cá voi bơi ngang thẻ hồ sơ, phun một vòi nước.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1500,
+        "gem": 75
+      },
+      "previewImage": "/assets/platform/hub/packs/pop_cavoi.webp",
+      "cssVars": {
+        "--img-pop": "url('/assets/platform/hub/packs/pop_cavoi.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_mini_cavoi",
+      "slot": "mini_profile",
+      "nameVi": "Thư Gửi Bầu Trời",
+      "descriptionVi": "Khung trời xanh có mây, diều và cá voi.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 2250,
+        "gem": 112
+      },
+      "previewImage": "/assets/platform/hub/packs/card_cavoi.webp",
+      "cssVars": {
+        "--img-mini-profile": "url('/assets/platform/hub/packs/card_cavoi.webp')",
+        "--img-mini-frame": "url('/assets/platform/hub/packs/frame_cavoi.webp')",
+        "--mini-accent": "#d6f1ff"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_cover_cavoi",
+      "slot": "profile_cover",
+      "nameVi": "Đảo Trên Mây",
+      "descriptionVi": "Ngôi nhà nhỏ trên hòn đảo bay giữa trời.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 900,
+        "gem": 45
+      },
+      "previewImage": "/assets/platform/hub/packs/cover_cavoi.webp",
+      "cssVars": {
+        "--img-cover": "url('/assets/platform/hub/packs/cover_cavoi.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_scene_cavoi",
+      "slot": "hall_scene",
+      "nameVi": "Trời Đầy Diều",
+      "descriptionVi": "Mây trôi, diều bay, cá voi lượn qua sảnh.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1300,
+        "gem": 65
+      },
+      "previewImage": "/assets/platform/hub/packs/card_cavoi.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "cavoi"
+      }
+    },
+    {
+      "id": "tb_wave_cavoi",
+      "slot": "voice_wave",
+      "nameVi": "Sóng Mây",
+      "descriptionVi": "Mây dâng theo tiếng nói.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1000,
+        "gem": 50
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_cavoi.webp",
+      "cssVars": {
+        "--vw-1": "#bfeaff",
+        "--vw-2": "#3f7fe0"
+      },
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "cavoi"
+      }
+    },
+    {
+      "id": "tb_frame_neon",
+      "slot": "avatar_frame",
+      "nameVi": "Ống Đèn Neon",
+      "descriptionVi": "Hai nửa ống neon xanh hồng có tai mèo phát sáng.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 1800,
+        "gem": 90
+      },
+      "previewImage": "/assets/platform/hub/packs/av_neon.webp",
+      "cssVars": {
+        "--av-out": "14%",
+        "--av-round": "50%"
+      },
+      "assetOverrides": {
+        "frame": "/assets/platform/hub/packs/av_neon.webp"
+      },
+      "gacha": false
+    },
+    {
+      "id": "tb_plate_neon",
+      "slot": "nameplate",
+      "nameVi": "Đường Chân Trời Neon",
+      "descriptionVi": "Robot đứng trước thành phố và mặt trời hoàng hôn.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 700,
+        "gem": 35
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_neon.webp",
+      "cssVars": {
+        "--np": "#ff5fc4",
+        "--np-img": "url('/assets/platform/hub/packs/plate_neon.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_pop_neon",
+      "slot": "profile_effect",
+      "nameVi": "Robot Lên Sóng",
+      "descriptionVi": "Robot bật lên khỏi thẻ, giơ tay chào.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1500,
+        "gem": 75
+      },
+      "previewImage": "/assets/platform/hub/packs/pop_neon.webp",
+      "cssVars": {
+        "--img-pop": "url('/assets/platform/hub/packs/pop_neon.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_mini_neon",
+      "slot": "mini_profile",
+      "nameVi": "Bảng Điều Khiển",
+      "descriptionVi": "Khung neon hai màu có tim điểm ảnh và nốt nhạc.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 2250,
+        "gem": 112
+      },
+      "previewImage": "/assets/platform/hub/packs/card_neon.webp",
+      "cssVars": {
+        "--img-mini-profile": "url('/assets/platform/hub/packs/card_neon.webp')",
+        "--img-mini-frame": "url('/assets/platform/hub/packs/frame_neon.webp')",
+        "--mini-accent": "#8df3ff"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_cover_neon",
+      "slot": "profile_cover",
+      "nameVi": "Hoàng Hôn Điện Tử",
+      "descriptionVi": "Lưới sáng chạy dài dưới chân thành phố.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 900,
+        "gem": 45
+      },
+      "previewImage": "/assets/platform/hub/packs/cover_neon.webp",
+      "cssVars": {
+        "--img-cover": "url('/assets/platform/hub/packs/cover_neon.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_scene_neon",
+      "slot": "hall_scene",
+      "nameVi": "Tim Điểm Ảnh",
+      "descriptionVi": "Tim điểm ảnh và nốt nhạc trôi khắp sảnh.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1300,
+        "gem": 65
+      },
+      "previewImage": "/assets/platform/hub/packs/card_neon.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "neon"
+      }
+    },
+    {
+      "id": "tb_wave_neon",
+      "slot": "voice_wave",
+      "nameVi": "Nhịp Điện Tử",
+      "descriptionVi": "Cột sáng xanh hồng nhảy theo giọng nói.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1000,
+        "gem": 50
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_neon.webp",
+      "cssVars": {
+        "--vw-1": "#28e7ff",
+        "--vw-2": "#ff2fb0"
+      },
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "neon"
+      }
+    },
+    {
+      "id": "tb_frame_nam",
+      "slot": "avatar_frame",
+      "nameVi": "Vòng Lá Nấm",
+      "descriptionVi": "Lá rừng và nấm đỏ mọc quanh khung gỗ, đom đóm bay lên.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 1800,
+        "gem": 90
+      },
+      "previewImage": "/assets/platform/hub/packs/av_nam.webp",
+      "cssVars": {
+        "--av-out": "14%",
+        "--av-round": "50%"
+      },
+      "assetOverrides": {
+        "frame": "/assets/platform/hub/packs/av_nam.webp"
+      },
+      "gacha": false
+    },
+    {
+      "id": "tb_plate_nam",
+      "slot": "nameplate",
+      "nameVi": "Lối Mòn Trong Rừng",
+      "descriptionVi": "Tinh linh nấm soi đèn giữa vệt nắng.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 700,
+        "gem": 35
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_nam.webp",
+      "cssVars": {
+        "--np": "#8fd66b",
+        "--np-img": "url('/assets/platform/hub/packs/plate_nam.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_pop_nam",
+      "slot": "profile_effect",
+      "nameVi": "Nấm Nhú Lên",
+      "descriptionVi": "Tinh linh nấm mọc lên từ thẻ, giơ đèn đom đóm.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1500,
+        "gem": 75
+      },
+      "previewImage": "/assets/platform/hub/packs/pop_nam.webp",
+      "cssVars": {
+        "--img-pop": "url('/assets/platform/hub/packs/pop_nam.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_mini_nam",
+      "slot": "mini_profile",
+      "nameVi": "Sổ Tay Rừng Già",
+      "descriptionVi": "Khung gỗ rêu có lá và nấm.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 2250,
+        "gem": 112
+      },
+      "previewImage": "/assets/platform/hub/packs/card_nam.webp",
+      "cssVars": {
+        "--img-mini-profile": "url('/assets/platform/hub/packs/card_nam.webp')",
+        "--img-mini-frame": "url('/assets/platform/hub/packs/frame_nam.webp')",
+        "--mini-accent": "#d9f7a0"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_cover_nam",
+      "slot": "profile_cover",
+      "nameVi": "Nắng Xuyên Tán Lá",
+      "descriptionVi": "Vệt nắng, nấm đỏ và đàn đom đóm.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 900,
+        "gem": 45
+      },
+      "previewImage": "/assets/platform/hub/packs/cover_nam.webp",
+      "cssVars": {
+        "--img-cover": "url('/assets/platform/hub/packs/cover_nam.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_scene_nam",
+      "slot": "hall_scene",
+      "nameVi": "Lá Rơi Trong Rừng",
+      "descriptionVi": "Lá xanh và nấm nhỏ bay qua sảnh.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1300,
+        "gem": 65
+      },
+      "previewImage": "/assets/platform/hub/packs/card_nam.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "nam"
+      }
+    },
+    {
+      "id": "tb_wave_nam",
+      "slot": "voice_wave",
+      "nameVi": "Tiếng Rừng",
+      "descriptionVi": "Sóng xanh lá có lá bay theo tiếng nói.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1000,
+        "gem": 50
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_nam.webp",
+      "cssVars": {
+        "--vw-1": "#c9f27a",
+        "--vw-2": "#3f9a5a"
+      },
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "nam"
+      }
+    },
+    {
+      "id": "tb_frame_keo",
+      "slot": "avatar_frame",
+      "nameVi": "Vòng Kẹo Kem",
+      "descriptionVi": "Kẹo sọc hồng phủ kem chảy, có quả anh đào trên đỉnh.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 1800,
+        "gem": 90
+      },
+      "previewImage": "/assets/platform/hub/packs/av_keo.webp",
+      "cssVars": {
+        "--av-out": "14%",
+        "--av-round": "50%"
+      },
+      "assetOverrides": {
+        "frame": "/assets/platform/hub/packs/av_keo.webp"
+      },
+      "gacha": false
+    },
+    {
+      "id": "tb_plate_keo",
+      "slot": "nameplate",
+      "nameVi": "Đồi Kẹo Bông",
+      "descriptionVi": "Gấu hồng ngồi giữa đồi kẹo mút và kem ốc quế.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 700,
+        "gem": 35
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_keo.webp",
+      "cssVars": {
+        "--np": "#ff9fc4",
+        "--np-img": "url('/assets/platform/hub/packs/plate_keo.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_pop_keo",
+      "slot": "profile_effect",
+      "nameVi": "Gấu Mời Bánh",
+      "descriptionVi": "Gấu hồng ló lên khỏi thẻ cùng chiếc bánh vòng to.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1500,
+        "gem": 75
+      },
+      "previewImage": "/assets/platform/hub/packs/pop_keo.webp",
+      "cssVars": {
+        "--img-pop": "url('/assets/platform/hub/packs/pop_keo.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_mini_keo",
+      "slot": "mini_profile",
+      "nameVi": "Thực Đơn Ngọt",
+      "descriptionVi": "Khung kẹo hồng có kẹo mút và gấu nhỏ.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 2250,
+        "gem": 112
+      },
+      "previewImage": "/assets/platform/hub/packs/card_keo.webp",
+      "cssVars": {
+        "--img-mini-profile": "url('/assets/platform/hub/packs/card_keo.webp')",
+        "--img-mini-frame": "url('/assets/platform/hub/packs/frame_keo.webp')",
+        "--mini-accent": "#ffe0ec"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_cover_keo",
+      "slot": "profile_cover",
+      "nameVi": "Xứ Sở Kẹo Ngọt",
+      "descriptionVi": "Kẹo mút khổng lồ và dòng kem chảy.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 900,
+        "gem": 45
+      },
+      "previewImage": "/assets/platform/hub/packs/cover_keo.webp",
+      "cssVars": {
+        "--img-cover": "url('/assets/platform/hub/packs/cover_keo.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_scene_keo",
+      "slot": "hall_scene",
+      "nameVi": "Mưa Kẹo",
+      "descriptionVi": "Kẹo gói và kẹo mút rơi đầy sảnh.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1300,
+        "gem": 65
+      },
+      "previewImage": "/assets/platform/hub/packs/card_keo.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "keo"
+      }
+    },
+    {
+      "id": "tb_wave_keo",
+      "slot": "voice_wave",
+      "nameVi": "Kem Chảy",
+      "descriptionVi": "Sóng kem hồng tím dâng theo giọng nói.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1000,
+        "gem": 50
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_keo.webp",
+      "cssVars": {
+        "--vw-1": "#ffb8d6",
+        "--vw-2": "#b07cff"
+      },
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "keo"
+      }
+    },
+    {
+      "id": "tb_frame_cuphep",
+      "slot": "avatar_frame",
+      "nameVi": "Vòng Tròn Phép",
+      "descriptionVi": "Vòng cổ ngữ dát vàng, cú pháp sư canh ở góc.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 1800,
+        "gem": 90
+      },
+      "previewImage": "/assets/platform/hub/packs/av_cuphep.webp",
+      "cssVars": {
+        "--av-out": "14%",
+        "--av-round": "50%"
+      },
+      "assetOverrides": {
+        "frame": "/assets/platform/hub/packs/av_cuphep.webp"
+      },
+      "gacha": false
+    },
+    {
+      "id": "tb_plate_cuphep",
+      "slot": "nameplate",
+      "nameVi": "Thư Viện Đêm",
+      "descriptionVi": "Cú pháp sư đứng bên cửa sổ có trăng.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 700,
+        "gem": 35
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_cuphep.webp",
+      "cssVars": {
+        "--np": "#a98bff",
+        "--np-img": "url('/assets/platform/hub/packs/plate_cuphep.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_pop_cuphep",
+      "slot": "profile_effect",
+      "nameVi": "Cú Niệm Chú",
+      "descriptionVi": "Cú pháp sư hiện ra trên thẻ, vung đũa phép.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1500,
+        "gem": 75
+      },
+      "previewImage": "/assets/platform/hub/packs/pop_cuphep.webp",
+      "cssVars": {
+        "--img-pop": "url('/assets/platform/hub/packs/pop_cuphep.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_mini_cuphep",
+      "slot": "mini_profile",
+      "nameVi": "Trang Sách Phép",
+      "descriptionVi": "Khung vàng có trăng, sao và sách cổ.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 2250,
+        "gem": 112
+      },
+      "previewImage": "/assets/platform/hub/packs/card_cuphep.webp",
+      "cssVars": {
+        "--img-mini-profile": "url('/assets/platform/hub/packs/card_cuphep.webp')",
+        "--img-mini-frame": "url('/assets/platform/hub/packs/frame_cuphep.webp')",
+        "--mini-accent": "#ffe08a"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_cover_cuphep",
+      "slot": "profile_cover",
+      "nameVi": "Kệ Sách Ngàn Năm",
+      "descriptionVi": "Sách bay và vòng phép sáng trên sàn.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 900,
+        "gem": 45
+      },
+      "previewImage": "/assets/platform/hub/packs/cover_cuphep.webp",
+      "cssVars": {
+        "--img-cover": "url('/assets/platform/hub/packs/cover_cuphep.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_scene_cuphep",
+      "slot": "hall_scene",
+      "nameVi": "Sách Bay",
+      "descriptionVi": "Ánh sao xanh và những quyển sách bay qua sảnh.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1300,
+        "gem": 65
+      },
+      "previewImage": "/assets/platform/hub/packs/card_cuphep.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "cuphep"
+      }
+    },
+    {
+      "id": "tb_wave_cuphep",
+      "slot": "voice_wave",
+      "nameVi": "Thần Chú",
+      "descriptionVi": "Dải phép xanh tím sáng dần khi bạn nói.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1000,
+        "gem": 50
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_cuphep.webp",
+      "cssVars": {
+        "--vw-1": "#8df0ff",
+        "--vw-2": "#6d4bd0"
+      },
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "cuphep"
+      }
+    },
+    {
+      "id": "tb_frame_soi",
+      "slot": "avatar_frame",
+      "nameVi": "Bờm Lửa Xanh",
+      "descriptionVi": "Lửa xanh bùng quanh vành thép, sói mắt sáng ở góc.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 1800,
+        "gem": 90
+      },
+      "previewImage": "/assets/platform/hub/packs/av_soi.webp",
+      "cssVars": {
+        "--av-out": "14%",
+        "--av-round": "50%"
+      },
+      "assetOverrides": {
+        "frame": "/assets/platform/hub/packs/av_soi.webp"
+      },
+      "gacha": false
+    },
+    {
+      "id": "tb_plate_soi",
+      "slot": "nameplate",
+      "nameVi": "Đêm Cực Quang",
+      "descriptionVi": "Sói gầm giữa rừng thông tuyết.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 700,
+        "gem": 35
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_soi.webp",
+      "cssVars": {
+        "--np": "#39c3ff",
+        "--np-img": "url('/assets/platform/hub/packs/plate_soi.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_pop_soi",
+      "slot": "profile_effect",
+      "nameVi": "Sói Gầm",
+      "descriptionVi": "Sói lao lên khỏi thẻ cùng bờm lửa xanh.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1500,
+        "gem": 75
+      },
+      "previewImage": "/assets/platform/hub/packs/pop_soi.webp",
+      "cssVars": {
+        "--img-pop": "url('/assets/platform/hub/packs/pop_soi.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_mini_soi",
+      "slot": "mini_profile",
+      "nameVi": "Dấu Ấn Bầy Sói",
+      "descriptionVi": "Khung thép có lửa xanh và băng nhọn.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 2250,
+        "gem": 112
+      },
+      "previewImage": "/assets/platform/hub/packs/card_soi.webp",
+      "cssVars": {
+        "--img-mini-profile": "url('/assets/platform/hub/packs/card_soi.webp')",
+        "--img-mini-frame": "url('/assets/platform/hub/packs/frame_soi.webp')",
+        "--mini-accent": "#bfeeff"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_cover_soi",
+      "slot": "profile_cover",
+      "nameVi": "Đỉnh Núi Tuyết",
+      "descriptionVi": "Cực quang trải trên dãy núi tuyết.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 900,
+        "gem": 45
+      },
+      "previewImage": "/assets/platform/hub/packs/cover_soi.webp",
+      "cssVars": {
+        "--img-cover": "url('/assets/platform/hub/packs/cover_soi.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_scene_soi",
+      "slot": "hall_scene",
+      "nameVi": "Tàn Lửa Lam",
+      "descriptionVi": "Tàn lửa xanh và tinh thể băng bay trong sảnh.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1300,
+        "gem": 65
+      },
+      "previewImage": "/assets/platform/hub/packs/card_soi.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "soi"
+      }
+    },
+    {
+      "id": "tb_wave_soi",
+      "slot": "voice_wave",
+      "nameVi": "Hơi Thở Sói",
+      "descriptionVi": "Lửa xanh bốc cao theo tiếng nói.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1000,
+        "gem": 50
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_soi.webp",
+      "cssVars": {
+        "--vw-1": "#39c3ff",
+        "--vw-2": "#1f6bff"
+      },
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "soi"
+      }
+    },
+    {
+      "id": "tb_frame_duongpho",
+      "slot": "avatar_frame",
+      "nameVi": "Vành Chrome Đường Phố",
+      "descriptionVi": "Vành kim loại chrome nét mực đậm, vương miện graffiti và tia sét vàng bứt phá.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 1800,
+        "gem": 90
+      },
+      "previewImage": "/assets/platform/hub/packs/av_duongpho.webp",
+      "cssVars": {
+        "--av-out": "14%",
+        "--av-round": "50%"
+      },
+      "assetOverrides": {
+        "frame": "/assets/platform/hub/packs/av_duongpho.webp"
+      },
+      "gacha": false
+    },
+    {
+      "id": "tb_plate_duongpho",
+      "slot": "nameplate",
+      "nameVi": "Bức Tường Graffiti",
+      "descriptionVi": "Vương miện chrome nhỏ sơn vàng đỏ giữa đêm đường phố.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 700,
+        "gem": 35
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_duongpho.webp",
+      "cssVars": {
+        "--np": "#ffe02e",
+        "--np-img": "url('/assets/platform/hub/packs/plate_duongpho.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_pop_duongpho",
+      "slot": "profile_effect",
+      "nameVi": "Vương Miện Bùng Nổ",
+      "descriptionVi": "Vương miện chrome cùng tia sét và vệt sơn bật lên khỏi thẻ hồ sơ.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1500,
+        "gem": 75
+      },
+      "previewImage": "/assets/platform/hub/packs/pop_duongpho.webp",
+      "cssVars": {
+        "--img-pop": "url('/assets/platform/hub/packs/pop_duongpho.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_mini_duongpho",
+      "slot": "mini_profile",
+      "nameVi": "Khung Truyện Đường Phố",
+      "descriptionVi": "Khung chrome chấm halftone, vương miện và tia chớp bốn góc.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 2250,
+        "gem": 112
+      },
+      "previewImage": "/assets/platform/hub/packs/card_duongpho.webp",
+      "cssVars": {
+        "--img-mini-profile": "url('/assets/platform/hub/packs/card_duongpho.webp')",
+        "--img-mini-frame": "url('/assets/platform/hub/packs/frame_duongpho.webp')",
+        "--mini-accent": "#fff08a"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_cover_duongpho",
+      "slot": "profile_cover",
+      "nameVi": "Đêm Phố Halftone",
+      "descriptionVi": "Bầu trời đô thị đêm cùng vương miện chrome rực rỡ.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 900,
+        "gem": 45
+      },
+      "previewImage": "/assets/platform/hub/packs/cover_duongpho.webp",
+      "cssVars": {
+        "--img-cover": "url('/assets/platform/hub/packs/cover_duongpho.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_scene_duongpho",
+      "slot": "hall_scene",
+      "nameVi": "Sét Vàng Đường Phố",
+      "descriptionVi": "Tia sét manga và ngôi sao chrome phun sơn bay khắp sảnh.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1300,
+        "gem": 65
+      },
+      "previewImage": "/assets/platform/hub/packs/card_duongpho.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "duongpho"
+      }
+    },
+    {
+      "id": "tb_wave_duongpho",
+      "slot": "voice_wave",
+      "nameVi": "Nhịp Đường Phố",
+      "descriptionVi": "Cột nhạc vàng rực và đỏ cam nhảy dồn theo giọng nói.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1000,
+        "gem": 50
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_duongpho.webp",
+      "cssVars": {
+        "--vw-1": "#ffe02e",
+        "--vw-2": "#ff3344"
+      },
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "duongpho"
+      }
+    },
+    {
+      "id": "tb_frame_vuctham",
+      "slot": "avatar_frame",
+      "nameVi": "Vành Lân Tinh Vực Sâu",
+      "descriptionVi": "Vành vàng cổ phủ vỏ sò, sứa điện quang phát sáng xanh biếc quấn quanh.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 1800,
+        "gem": 90
+      },
+      "previewImage": "/assets/platform/hub/packs/av_vuctham.webp",
+      "cssVars": {
+        "--av-out": "14%",
+        "--av-round": "50%"
+      },
+      "assetOverrides": {
+        "frame": "/assets/platform/hub/packs/av_vuctham.webp"
+      },
+      "gacha": false
+    },
+    {
+      "id": "tb_plate_vuctham",
+      "slot": "nameplate",
+      "nameVi": "Rãnh Sâu Phát Quang",
+      "descriptionVi": "Sứa thủy tinh lân tinh lơ lửng trên di tích vàng dưới đáy biển.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 700,
+        "gem": 35
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_vuctham.webp",
+      "cssVars": {
+        "--np": "#2cebff",
+        "--np-img": "url('/assets/platform/hub/packs/plate_vuctham.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_pop_vuctham",
+      "slot": "profile_effect",
+      "nameVi": "Nữ Hoàng Sứa Vực Thẳm",
+      "descriptionVi": "Sứa hoàng gia đội vương miện vàng tỏa xúc tu sáng trên thẻ hồ sơ.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1500,
+        "gem": 75
+      },
+      "previewImage": "/assets/platform/hub/packs/pop_vuctham.webp",
+      "cssVars": {
+        "--img-pop": "url('/assets/platform/hub/packs/pop_vuctham.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_mini_vuctham",
+      "slot": "mini_profile",
+      "nameVi": "Khung Cổ Vật Biển Sâu",
+      "descriptionVi": "Khung vàng chìm khắc san hô, ngọc trai và sứa phát quang ở góc.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 2250,
+        "gem": 112
+      },
+      "previewImage": "/assets/platform/hub/packs/card_vuctham.webp",
+      "cssVars": {
+        "--img-mini-profile": "url('/assets/platform/hub/packs/card_vuctham.webp')",
+        "--img-mini-frame": "url('/assets/platform/hub/packs/frame_vuctham.webp')",
+        "--mini-accent": "#b8fbff"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_cover_vuctham",
+      "slot": "profile_cover",
+      "nameVi": "Vực Thẳm Lân Tinh",
+      "descriptionVi": "Ánh sáng khúc xạ xuyên làn nước tối chiếu xuống rạn sứa sáng.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 900,
+        "gem": 45
+      },
+      "previewImage": "/assets/platform/hub/packs/cover_vuctham.webp",
+      "cssVars": {
+        "--img-cover": "url('/assets/platform/hub/packs/cover_vuctham.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_scene_vuctham",
+      "slot": "hall_scene",
+      "nameVi": "Sứa Trôi Vực Thẳm",
+      "descriptionVi": "Sứa con phát quang và ngọc trai đáy biển nổi lên khắp sảnh.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1300,
+        "gem": 65
+      },
+      "previewImage": "/assets/platform/hub/packs/card_vuctham.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "vuctham"
+      }
+    },
+    {
+      "id": "tb_wave_vuctham",
+      "slot": "voice_wave",
+      "nameVi": "Lân Tinh Vực Sâu",
+      "descriptionVi": "Làn sóng xanh điện quang bồng bềnh theo tiếng nói.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1000,
+        "gem": 50
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_vuctham.webp",
+      "cssVars": {
+        "--vw-1": "#2cebff",
+        "--vw-2": "#1a68d8"
+      },
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "vuctham"
+      }
+    },
+    {
+      "id": "tb_frame_trungco",
+      "slot": "avatar_frame",
+      "nameVi": "Vành Đồng Gia Huy",
+      "descriptionVi": "Vành đồng cổ chạm hoa văn acanthus, dây da đóng đinh và khiên sư tử.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 1800,
+        "gem": 90
+      },
+      "previewImage": "/assets/platform/hub/packs/av_trungco.webp",
+      "cssVars": {
+        "--av-out": "14%",
+        "--av-round": "50%"
+      },
+      "assetOverrides": {
+        "frame": "/assets/platform/hub/packs/av_trungco.webp"
+      },
+      "gacha": false
+    },
+    {
+      "id": "tb_plate_trungco",
+      "slot": "nameplate",
+      "nameVi": "Pháo Đài Hoàng Hôn",
+      "descriptionVi": "Cờ gia huy sư tử vàng tung bay trước tòa thành đá Trung Cổ.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 700,
+        "gem": 35
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_trungco.webp",
+      "cssVars": {
+        "--np": "#e8be6b",
+        "--np-img": "url('/assets/platform/hub/packs/plate_trungco.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_pop_trungco",
+      "slot": "profile_effect",
+      "nameVi": "Khiên Sư Tử Hoàng Kim",
+      "descriptionVi": "Gia huy sư tử đồng và song kiếm hiệp sĩ hiện lên trên thẻ hồ sơ.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1500,
+        "gem": 75
+      },
+      "previewImage": "/assets/platform/hub/packs/pop_trungco.webp",
+      "cssVars": {
+        "--img-pop": "url('/assets/platform/hub/packs/pop_trungco.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_mini_trungco",
+      "slot": "mini_profile",
+      "nameVi": "Bản Khắc Cổ Điển",
+      "descriptionVi": "Khung đồng chạm khắc buộc da cổ điển đính cành nguyệt quế vàng.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 2250,
+        "gem": 112
+      },
+      "previewImage": "/assets/platform/hub/packs/card_trungco.webp",
+      "cssVars": {
+        "--img-mini-profile": "url('/assets/platform/hub/packs/card_trungco.webp')",
+        "--img-mini-frame": "url('/assets/platform/hub/packs/frame_trungco.webp')",
+        "--mini-accent": "#ffe6b0"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_cover_trungco",
+      "slot": "profile_cover",
+      "nameVi": "Thành Cổ Sepia",
+      "descriptionVi": "Ánh chiều vàng ấm trải qua pháo đài đá và lá mùa thu.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 900,
+        "gem": 45
+      },
+      "previewImage": "/assets/platform/hub/packs/cover_trungco.webp",
+      "cssVars": {
+        "--img-cover": "url('/assets/platform/hub/packs/cover_trungco.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_scene_trungco",
+      "slot": "hall_scene",
+      "nameVi": "Dấu Ấn Hiệp Sĩ",
+      "descriptionVi": "Huy hiệu hoàng gia và lá sồi vàng cổ điển trôi qua sảnh.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1300,
+        "gem": 65
+      },
+      "previewImage": "/assets/platform/hub/packs/card_trungco.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "trungco"
+      }
+    },
+    {
+      "id": "tb_wave_trungco",
+      "slot": "voice_wave",
+      "nameVi": "Kèn Đồng Cổ Điển",
+      "descriptionVi": "Sóng vàng đồng trầm ấm dâng nhịp theo giọng nói.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1000,
+        "gem": 50
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_trungco.webp",
+      "cssVars": {
+        "--vw-1": "#e8be6b",
+        "--vw-2": "#a85a2c"
+      },
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "trungco"
+      }
+    },
+    {
+      "id": "tb_frame_dongho",
+      "slot": "avatar_frame",
+      "nameVi": "Vành Cơ Khí Thời Gian",
+      "descriptionVi": "Vành đồng thau khắc số La Mã, bánh răng lồng khớp và bóng đèn hổ phách.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 1800,
+        "gem": 90
+      },
+      "previewImage": "/assets/platform/hub/packs/av_dongho.webp",
+      "cssVars": {
+        "--av-out": "14%",
+        "--av-round": "50%"
+      },
+      "assetOverrides": {
+        "frame": "/assets/platform/hub/packs/av_dongho.webp"
+      },
+      "gacha": false
+    },
+    {
+      "id": "tb_plate_dongho",
+      "slot": "nameplate",
+      "nameVi": "Xưởng Đồng Hồ Cổ",
+      "descriptionVi": "Cỗ máy thiên văn bằng đồng thau tỏa sáng ấm trong xưởng cổ.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 700,
+        "gem": 35
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_dongho.webp",
+      "cssVars": {
+        "--np": "#f0a848",
+        "--np-img": "url('/assets/platform/hub/packs/plate_dongho.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_pop_dongho",
+      "slot": "profile_effect",
+      "nameVi": "Cú Cơ Khí Đồng Hồ",
+      "descriptionVi": "Cú máy đồng thau mắt ngọc bích mang lõi đèn hổ phách bật ra khỏi thẻ.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1500,
+        "gem": 75
+      },
+      "previewImage": "/assets/platform/hub/packs/pop_dongho.webp",
+      "cssVars": {
+        "--img-pop": "url('/assets/platform/hub/packs/pop_dongho.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_mini_dongho",
+      "slot": "mini_profile",
+      "nameVi": "Khung Đồng Hồ Victoria",
+      "descriptionVi": "Khung đồng đóng đinh tán có bánh răng, ống đèn và thấu kính.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 2250,
+        "gem": 112
+      },
+      "previewImage": "/assets/platform/hub/packs/card_dongho.webp",
+      "cssVars": {
+        "--img-mini-profile": "url('/assets/platform/hub/packs/card_dongho.webp')",
+        "--img-mini-frame": "url('/assets/platform/hub/packs/frame_dongho.webp')",
+        "--mini-accent": "#ffe0a3"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_cover_dongho",
+      "slot": "profile_cover",
+      "nameVi": "Thiên Văn Cơ Khí",
+      "descriptionVi": "Hệ bánh răng khổng lồ và làn hơi ấm trong đêm xưởng đồng hồ.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 900,
+        "gem": 45
+      },
+      "previewImage": "/assets/platform/hub/packs/cover_dongho.webp",
+      "cssVars": {
+        "--img-cover": "url('/assets/platform/hub/packs/cover_dongho.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_scene_dongho",
+      "slot": "hall_scene",
+      "nameVi": "Bánh Răng Thời Gian",
+      "descriptionVi": "Bánh răng đồng thau xoay nhẹ cùng ống đèn hổ phách bay trong sảnh.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1300,
+        "gem": 65
+      },
+      "previewImage": "/assets/platform/hub/packs/card_dongho.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "dongho"
+      }
+    },
+    {
+      "id": "tb_wave_dongho",
+      "slot": "voice_wave",
+      "nameVi": "Nhịp Bánh Răng",
+      "descriptionVi": "Cột nhịp đồng hổ phách gõ đều theo giọng nói.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1000,
+        "gem": 50
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_dongho.webp",
+      "cssVars": {
+        "--vw-1": "#ffb84d",
+        "--vw-2": "#9c5220"
+      },
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "dongho"
+      }
+    },
+    {
+      "id": "tb_frame_thanhhoa",
+      "slot": "avatar_frame",
+      "nameVi": "Vành Sứ Thanh Hoa",
+      "descriptionVi": "Vành sứ trắng men rạn vẽ rồng xanh coban, nối bằng vân vàng Kintsugi.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 1800,
+        "gem": 90
+      },
+      "previewImage": "/assets/platform/hub/packs/av_thanhhoa.webp",
+      "cssVars": {
+        "--av-out": "14%",
+        "--av-round": "50%"
+      },
+      "assetOverrides": {
+        "frame": "/assets/platform/hub/packs/av_thanhhoa.webp"
+      },
+      "gacha": false
+    },
+    {
+      "id": "tb_plate_thanhhoa",
+      "slot": "nameplate",
+      "nameVi": "Hải Vân Sứ Cổ",
+      "descriptionVi": "Rồng Thanh Hoa uốn lượn giữa mây sứ và sóng biển rạn vàng.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 700,
+        "gem": 35
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_thanhhoa.webp",
+      "cssVars": {
+        "--np": "#68b4ff",
+        "--np-img": "url('/assets/platform/hub/packs/plate_thanhhoa.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_pop_thanhhoa",
+      "slot": "profile_effect",
+      "nameVi": "Thanh Long Giữ Ngọc",
+      "descriptionVi": "Tượng rồng sứ men rạn hàn vàng ôm viên ngọc sáng bật lên khỏi thẻ.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1500,
+        "gem": 75
+      },
+      "previewImage": "/assets/platform/hub/packs/pop_thanhhoa.webp",
+      "cssVars": {
+        "--img-pop": "url('/assets/platform/hub/packs/pop_thanhhoa.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_mini_thanhhoa",
+      "slot": "mini_profile",
+      "nameVi": "Khung Sứ Hàn Vàng",
+      "descriptionVi": "Khung gốm sứ vẽ hoa sen xanh coban nứt đường vàng tinh xảo.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 2250,
+        "gem": 112
+      },
+      "previewImage": "/assets/platform/hub/packs/card_thanhhoa.webp",
+      "cssVars": {
+        "--img-mini-profile": "url('/assets/platform/hub/packs/card_thanhhoa.webp')",
+        "--img-mini-frame": "url('/assets/platform/hub/packs/frame_thanhhoa.webp')",
+        "--mini-accent": "#d8efff"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_cover_thanhhoa",
+      "slot": "profile_cover",
+      "nameVi": "Biển Sứ Kintsugi",
+      "descriptionVi": "Mặt men xanh lam sâu thẳm xuyên qua những mạch vàng rực rỡ.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 900,
+        "gem": 45
+      },
+      "previewImage": "/assets/platform/hub/packs/cover_thanhhoa.webp",
+      "cssVars": {
+        "--img-cover": "url('/assets/platform/hub/packs/cover_thanhhoa.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_scene_thanhhoa",
+      "slot": "hall_scene",
+      "nameVi": "Mây Sứ Thanh Hoa",
+      "descriptionVi": "Đám mây sứ hàn vàng và cánh sen xanh trôi lơ lửng trong sảnh.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1300,
+        "gem": 65
+      },
+      "previewImage": "/assets/platform/hub/packs/card_thanhhoa.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "thanhhoa"
+      }
+    },
+    {
+      "id": "tb_wave_thanhhoa",
+      "slot": "voice_wave",
+      "nameVi": "Vân Sứ Thanh Hoa",
+      "descriptionVi": "Làn mây sứ xanh lam ánh vàng cuộn theo giọng nói.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1000,
+        "gem": 50
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_thanhhoa.webp",
+      "cssVars": {
+        "--vw-1": "#68b4ff",
+        "--vw-2": "#f0be4a"
+      },
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "thanhhoa"
+      }
+    },
+    {
+      "id": "tb_frame_phale",
+      "slot": "avatar_frame",
+      "nameVi": "Vành Kính Màu Nguyệt",
+      "descriptionVi": "Vành đồng thau Art Nouveau khảm kính sapphire tím và hai cánh bướm pha lê.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 1800,
+        "gem": 90
+      },
+      "previewImage": "/assets/platform/hub/packs/av_phale.webp",
+      "cssVars": {
+        "--av-out": "14%",
+        "--av-round": "50%"
+      },
+      "assetOverrides": {
+        "frame": "/assets/platform/hub/packs/av_phale.webp"
+      },
+      "gacha": false
+    },
+    {
+      "id": "tb_plate_phale",
+      "slot": "nameplate",
+      "nameVi": "Vòm Kính Ánh Trăng",
+      "descriptionVi": "Bướm kính màu rực sáng trước vầng trăng khuyết và hoa thủy tinh.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 700,
+        "gem": 35
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_phale.webp",
+      "cssVars": {
+        "--np": "#b89cff",
+        "--np-img": "url('/assets/platform/hub/packs/plate_phale.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_pop_phale",
+      "slot": "profile_effect",
+      "nameVi": "Bướm Kính Ánh Trăng",
+      "descriptionVi": "Cánh bướm kính màu viền đồng vàng ôm trăng ngọc trai bật ra khỏi thẻ.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1500,
+        "gem": 75
+      },
+      "previewImage": "/assets/platform/hub/packs/pop_phale.webp",
+      "cssVars": {
+        "--img-pop": "url('/assets/platform/hub/packs/pop_phale.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_mini_phale",
+      "slot": "mini_profile",
+      "nameVi": "Khung Kính Art Nouveau",
+      "descriptionVi": "Khung đồng uốn lượn khảm kính tím xanh với bướm pha lê ở góc.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 2250,
+        "gem": 112
+      },
+      "previewImage": "/assets/platform/hub/packs/card_phale.webp",
+      "cssVars": {
+        "--img-mini-profile": "url('/assets/platform/hub/packs/card_phale.webp')",
+        "--img-mini-frame": "url('/assets/platform/hub/packs/frame_phale.webp')",
+        "--mini-accent": "#e6dcff"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_cover_phale",
+      "slot": "profile_cover",
+      "nameVi": "Thánh Đường Kính Màu",
+      "descriptionVi": "Ánh trăng chiếu xuyên qua vòm kính hoa văn cổ điển rực rỡ.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 900,
+        "gem": 45
+      },
+      "previewImage": "/assets/platform/hub/packs/cover_phale.webp",
+      "cssVars": {
+        "--img-cover": "url('/assets/platform/hub/packs/cover_phale.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_scene_phale",
+      "slot": "hall_scene",
+      "nameVi": "Cánh Bướm Kính Màu",
+      "descriptionVi": "Bướm thủy tinh và trăng khuyết đồng vàng lượn qua sảnh.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1300,
+        "gem": 65
+      },
+      "previewImage": "/assets/platform/hub/packs/card_phale.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "phale"
+      }
+    },
+    {
+      "id": "tb_wave_phale",
+      "slot": "voice_wave",
+      "nameVi": "Dải Kính Màu",
+      "descriptionVi": "Dải sóng tím lam ánh ngọc trai uyển chuyển theo tiếng nói.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1000,
+        "gem": 50
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_phale.webp",
+      "cssVars": {
+        "--vw-1": "#a88aff",
+        "--vw-2": "#68d4ff"
+      },
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "phale"
+      }
+    },
+    {
+      "id": "tb_frame_luongtu",
+      "slot": "avatar_frame",
+      "nameVi": "Vành Titan Lượng Tử",
+      "descriptionVi": "Vành titan cắt vát chạy mạch sáng xanh hồng đính tinh thể hologram.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 1800,
+        "gem": 90
+      },
+      "previewImage": "/assets/platform/hub/packs/av_luongtu.webp",
+      "cssVars": {
+        "--av-out": "14%",
+        "--av-round": "50%"
+      },
+      "assetOverrides": {
+        "frame": "/assets/platform/hub/packs/av_luongtu.webp"
+      },
+      "gacha": false
+    },
+    {
+      "id": "tb_plate_luongtu",
+      "slot": "nameplate",
+      "nameVi": "Thành Phố Mưa Đêm",
+      "descriptionVi": "Bóng mũ giáp titan giữa vòng sáng lượng tử và màn mưa neon.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 700,
+        "gem": 35
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_luongtu.webp",
+      "cssVars": {
+        "--np": "#28e7ff",
+        "--np-img": "url('/assets/platform/hub/packs/plate_luongtu.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_pop_luongtu",
+      "slot": "profile_effect",
+      "nameVi": "Vệ Binh Lượng Tử",
+      "descriptionVi": "Mũ giáp titan công nghệ cao cùng vòng hologram bật lên khỏi thẻ.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1500,
+        "gem": 75
+      },
+      "previewImage": "/assets/platform/hub/packs/pop_luongtu.webp",
+      "cssVars": {
+        "--img-pop": "url('/assets/platform/hub/packs/pop_luongtu.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_mini_luongtu",
+      "slot": "mini_profile",
+      "nameVi": "Khung Giao Diện Titan",
+      "descriptionVi": "Khung thép titan sắc cạnh đính lăng kính pha lê phát sáng.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 2250,
+        "gem": 112
+      },
+      "previewImage": "/assets/platform/hub/packs/card_luongtu.webp",
+      "cssVars": {
+        "--img-mini-profile": "url('/assets/platform/hub/packs/card_luongtu.webp')",
+        "--img-mini-frame": "url('/assets/platform/hub/packs/frame_luongtu.webp')",
+        "--mini-accent": "#c2f8ff"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_cover_luongtu",
+      "slot": "profile_cover",
+      "nameVi": "Chân Trời Lượng Tử",
+      "descriptionVi": "Phố đêm mưa sáng đèn neon và lăng kính tán sắc huyền ảo.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 900,
+        "gem": 45
+      },
+      "previewImage": "/assets/platform/hub/packs/cover_luongtu.webp",
+      "cssVars": {
+        "--img-cover": "url('/assets/platform/hub/packs/cover_luongtu.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_scene_luongtu",
+      "slot": "hall_scene",
+      "nameVi": "Lăng Kính Lượng Tử",
+      "descriptionVi": "Tinh thể hologram và vi mạch neon bay lơ lửng khắp sảnh.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1300,
+        "gem": 65
+      },
+      "previewImage": "/assets/platform/hub/packs/card_luongtu.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "luongtu"
+      }
+    },
+    {
+      "id": "tb_wave_luongtu",
+      "slot": "voice_wave",
+      "nameVi": "Tần Số Lượng Tử",
+      "descriptionVi": "Cột tần số xanh băng và hồng neon nhảy sắc theo giọng nói.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1000,
+        "gem": 50
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_luongtu.webp",
+      "cssVars": {
+        "--vw-1": "#28e7ff",
+        "--vw-2": "#ff2fb0"
+      },
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "luongtu"
+      }
+    },
+    {
+      "id": "tb_frame_thuymac",
+      "slot": "avatar_frame",
+      "nameVi": "Vòng Mực Bạch Hổ",
+      "descriptionVi": "Nét cọ mực tàu khô vẩy vàng lá, bạch hổ vờn sương và ấn triện son.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 1800,
+        "gem": 90
+      },
+      "previewImage": "/assets/platform/hub/packs/av_thuymac.webp",
+      "cssVars": {
+        "--av-out": "14%",
+        "--av-round": "50%"
+      },
+      "assetOverrides": {
+        "frame": "/assets/platform/hub/packs/av_thuymac.webp"
+      },
+      "gacha": false
+    },
+    {
+      "id": "tb_plate_thuymac",
+      "slot": "nameplate",
+      "nameVi": "Núi Mờ Bạch Hổ",
+      "descriptionVi": "Bạch hổ thủy mặc bước ra từ làn sương mực giữa tùng cổ và vẩy vàng.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 700,
+        "gem": 35
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_thuymac.webp",
+      "cssVars": {
+        "--np": "#e6d8b8",
+        "--np-img": "url('/assets/platform/hub/packs/plate_thuymac.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_pop_thuymac",
+      "slot": "profile_effect",
+      "nameVi": "Bạch Hổ Xuất Sơn",
+      "descriptionVi": "Bạch hổ vẽ mực tàu gầm vang cùng vệt cọ vàng bật lên khỏi thẻ.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1500,
+        "gem": 75
+      },
+      "previewImage": "/assets/platform/hub/packs/pop_thuymac.webp",
+      "cssVars": {
+        "--img-pop": "url('/assets/platform/hub/packs/pop_thuymac.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_mini_thuymac",
+      "slot": "mini_profile",
+      "nameVi": "Khung Giấy Tuyên Mực",
+      "descriptionVi": "Khung nét cọ thủy mặc có sương trắng, lá tùng và triện đỏ.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 2250,
+        "gem": 112
+      },
+      "previewImage": "/assets/platform/hub/packs/card_thuymac.webp",
+      "cssVars": {
+        "--img-mini-profile": "url('/assets/platform/hub/packs/card_thuymac.webp')",
+        "--img-mini-frame": "url('/assets/platform/hub/packs/frame_thuymac.webp')",
+        "--mini-accent": "#fff4d6"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_cover_thuymac",
+      "slot": "profile_cover",
+      "nameVi": "Sơn Thủy Mực Tàu",
+      "descriptionVi": "Núi mờ sương mực trầm mặc điểm ánh vàng lá cổ phong.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 900,
+        "gem": 45
+      },
+      "previewImage": "/assets/platform/hub/packs/cover_thuymac.webp",
+      "cssVars": {
+        "--img-cover": "url('/assets/platform/hub/packs/cover_thuymac.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_scene_thuymac",
+      "slot": "hall_scene",
+      "nameVi": "Giọt Mực Vàng Lá",
+      "descriptionVi": "Vệt mực vẩy vàng và ấn triện son trôi chậm trong sảnh.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1300,
+        "gem": 65
+      },
+      "previewImage": "/assets/platform/hub/packs/card_thuymac.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "thuymac"
+      }
+    },
+    {
+      "id": "tb_wave_thuymac",
+      "slot": "voice_wave",
+      "nameVi": "Sóng Thủy Mặc",
+      "descriptionVi": "Nhịp mực trắng đen ánh vàng cuộn mạnh theo giọng nói.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1000,
+        "gem": 50
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_thuymac.webp",
+      "cssVars": {
+        "--vw-1": "#e6e8f0",
+        "--vw-2": "#d63b3b"
+      },
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "thuymac"
+      }
+    },
+    {
+      "id": "tb_frame_huyetnguyet",
+      "slot": "avatar_frame",
+      "nameVi": "Vành Sắt Huyết Ngọc",
+      "descriptionVi": "Vành sắt rèn thánh đường, hoa hồng nhung quấn gai và viên hồng ngọc giác cắt.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 1800,
+        "gem": 90
+      },
+      "previewImage": "/assets/platform/hub/packs/av_huyetnguyet.webp",
+      "cssVars": {
+        "--av-out": "14%",
+        "--av-round": "50%"
+      },
+      "assetOverrides": {
+        "frame": "/assets/platform/hub/packs/av_huyetnguyet.webp"
+      },
+      "gacha": false
+    },
+    {
+      "id": "tb_plate_huyetnguyet",
+      "slot": "nameplate",
+      "nameVi": "Thánh Đường Trăng Máu",
+      "descriptionVi": "Vầng huyết nguyệt chiếu rọi vòm kính hoa hồng và tháp sắt Gothic.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 700,
+        "gem": 35
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_huyetnguyet.webp",
+      "cssVars": {
+        "--np": "#e84862",
+        "--np-img": "url('/assets/platform/hub/packs/plate_huyetnguyet.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_pop_huyetnguyet",
+      "slot": "profile_effect",
+      "nameVi": "Thánh Tích Huyết Nguyệt",
+      "descriptionVi": "Đôi cánh sắt đen ôm tim hồng ngọc và hoa hồng gai bật lên khỏi thẻ.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1500,
+        "gem": 75
+      },
+      "previewImage": "/assets/platform/hub/packs/pop_huyetnguyet.webp",
+      "cssVars": {
+        "--img-pop": "url('/assets/platform/hub/packs/pop_huyetnguyet.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_mini_huyetnguyet",
+      "slot": "mini_profile",
+      "nameVi": "Khung Sắt Thánh Đường",
+      "descriptionVi": "Khung sắt rèn nhọn góc gắn hoa hồng đỏ thẫm và đá ruby phát sáng.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 2250,
+        "gem": 112
+      },
+      "previewImage": "/assets/platform/hub/packs/card_huyetnguyet.webp",
+      "cssVars": {
+        "--img-mini-profile": "url('/assets/platform/hub/packs/card_huyetnguyet.webp')",
+        "--img-mini-frame": "url('/assets/platform/hub/packs/frame_huyetnguyet.webp')",
+        "--mini-accent": "#ffb8c4"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_cover_huyetnguyet",
+      "slot": "profile_cover",
+      "nameVi": "Đêm Huyết Nguyệt",
+      "descriptionVi": "Lâu đài Gothic chìm trong sương đen dưới ánh trăng đỏ rực.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 900,
+        "gem": 45
+      },
+      "previewImage": "/assets/platform/hub/packs/cover_huyetnguyet.webp",
+      "cssVars": {
+        "--img-cover": "url('/assets/platform/hub/packs/cover_huyetnguyet.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_scene_huyetnguyet",
+      "slot": "hall_scene",
+      "nameVi": "Cánh Hồng Huyết Ngọc",
+      "descriptionVi": "Cánh hồng nhung đỏ và mảnh tinh thể ruby rơi nhẹ giữa sảnh.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1300,
+        "gem": 65
+      },
+      "previewImage": "/assets/platform/hub/packs/card_huyetnguyet.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "huyetnguyet"
+      }
+    },
+    {
+      "id": "tb_wave_huyetnguyet",
+      "slot": "voice_wave",
+      "nameVi": "Huyết Nguyệt",
+      "descriptionVi": "Ngọn lửa đỏ thẫm sắc lạnh bùng lên theo tiếng nói.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1000,
+        "gem": 50
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_huyetnguyet.webp",
+      "cssVars": {
+        "--vw-1": "#e83858",
+        "--vw-2": "#6a1228"
+      },
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "huyetnguyet"
+      }
+    },
+    {
+      "id": "tb_frame_sonmai",
+      "slot": "avatar_frame",
+      "nameVi": "Vành Khảm Trai Sơn Mài",
+      "descriptionVi": "Sơn mài đen-son bóng gương khảm cánh hạc xà cừ và hoa sen dát vàng.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 1800,
+        "gem": 90
+      },
+      "previewImage": "/assets/platform/hub/packs/av_sonmai.webp",
+      "cssVars": {
+        "--av-out": "14%",
+        "--av-round": "50%"
+      },
+      "assetOverrides": {
+        "frame": "/assets/platform/hub/packs/av_sonmai.webp"
+      },
+      "gacha": false
+    },
+    {
+      "id": "tb_plate_sonmai",
+      "slot": "nameplate",
+      "nameVi": "Sơn Mài Hạc Vũ",
+      "descriptionVi": "Chim hạc khảm trai sải cánh trên đầm sen vàng dưới vầng trăng son.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 700,
+        "gem": 35
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_sonmai.webp",
+      "cssVars": {
+        "--np": "#f2c864",
+        "--np-img": "url('/assets/platform/hub/packs/plate_sonmai.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_pop_sonmai",
+      "slot": "profile_effect",
+      "nameVi": "Kim Hạc Khảm Trai",
+      "descriptionVi": "Chim hạc dát vàng khảm xà cừ bung cánh rực rỡ trên thẻ hồ sơ.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1500,
+        "gem": 75
+      },
+      "previewImage": "/assets/platform/hub/packs/pop_sonmai.webp",
+      "cssVars": {
+        "--img-pop": "url('/assets/platform/hub/packs/pop_sonmai.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_mini_sonmai",
+      "slot": "mini_profile",
+      "nameVi": "Khung Tranh Sơn Mài",
+      "descriptionVi": "Khung sơn mài viền vàng lá khảm hoa sen, mây cổ và cánh hạc.",
+      "rarity": "legendary",
+      "status": "live",
+      "price": {
+        "gold": 2250,
+        "gem": 112
+      },
+      "previewImage": "/assets/platform/hub/packs/card_sonmai.webp",
+      "cssVars": {
+        "--img-mini-profile": "url('/assets/platform/hub/packs/card_sonmai.webp')",
+        "--img-mini-frame": "url('/assets/platform/hub/packs/frame_sonmai.webp')",
+        "--mini-accent": "#fff0b8"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_cover_sonmai",
+      "slot": "profile_cover",
+      "nameVi": "Đêm Sơn Mài Dát Vàng",
+      "descriptionVi": "Nền sơn mài đen sâu lấp lánh bụi vàng cùng hạc và sen ngọc trai.",
+      "rarity": "rare",
+      "status": "live",
+      "price": {
+        "gold": 900,
+        "gem": 45
+      },
+      "previewImage": "/assets/platform/hub/packs/cover_sonmai.webp",
+      "cssVars": {
+        "--img-cover": "url('/assets/platform/hub/packs/cover_sonmai.webp')"
+      },
+      "assetOverrides": {},
+      "gacha": false
+    },
+    {
+      "id": "tb_scene_sonmai",
+      "slot": "hall_scene",
+      "nameVi": "Sen Ngọc Khảm Trai",
+      "descriptionVi": "Cánh sen xà cừ và mây dát vàng bay nhẹ khắp sảnh.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1300,
+        "gem": 65
+      },
+      "previewImage": "/assets/platform/hub/packs/card_sonmai.webp",
+      "cssVars": {},
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "sonmai"
+      }
+    },
+    {
+      "id": "tb_wave_sonmai",
+      "slot": "voice_wave",
+      "nameVi": "Ánh Khảm Trai",
+      "descriptionVi": "Dải sóng vàng kim và đỏ son mềm mại dâng theo tiếng nói.",
+      "rarity": "epic",
+      "status": "live",
+      "price": {
+        "gold": 1000,
+        "gem": 50
+      },
+      "previewImage": "/assets/platform/hub/packs/plate_sonmai.webp",
+      "cssVars": {
+        "--vw-1": "#f2c864",
+        "--vw-2": "#c92e2e"
+      },
+      "assetOverrides": {},
+      "gacha": false,
+      "fx": {
+        "kind": "sonmai"
+      }
+    }
+  ],
+  "packs": [
+    {
+      "id": "pack_sonmai",
+      "nameVi": "Hạc Vàng Sơn Mài",
+      "descriptionVi": "Chất liệu sơn mài truyền thống đen-son bóng sâu, dát vàng tấm và khảm ốc xà cừ óng ánh.",
+      "tone": "ruby",
+      "off": 20,
+      "items": [
+        "tb_frame_sonmai",
+        "tb_plate_sonmai",
+        "tb_pop_sonmai",
+        "tb_mini_sonmai",
+        "tb_cover_sonmai",
+        "tb_scene_sonmai",
+        "tb_wave_sonmai"
+      ]
+    },
+    {
+      "id": "pack_huyetnguyet",
+      "nameVi": "Huyết Nguyệt Thánh Điện",
+      "descriptionVi": "Chất liệu sắt rèn đen Dark Fantasy Gothic, bạc xước, hoa hồng nhung gai và hồng ngọc đỏ máu.",
+      "tone": "ruby",
+      "off": 20,
+      "items": [
+        "tb_frame_huyetnguyet",
+        "tb_plate_huyetnguyet",
+        "tb_pop_huyetnguyet",
+        "tb_mini_huyetnguyet",
+        "tb_cover_huyetnguyet",
+        "tb_scene_huyetnguyet",
+        "tb_wave_huyetnguyet"
+      ]
+    },
+    {
+      "id": "pack_thuymac",
+      "nameVi": "Bạch Hổ Thủy Mặc",
+      "descriptionVi": "Chất liệu tranh thủy mặc mực tàu cọ khô trên giấy tuyên, vẩy vàng lá và ấn triện son đỏ.",
+      "tone": "emerald",
+      "off": 20,
+      "items": [
+        "tb_frame_thuymac",
+        "tb_plate_thuymac",
+        "tb_pop_thuymac",
+        "tb_mini_thuymac",
+        "tb_cover_thuymac",
+        "tb_scene_thuymac",
+        "tb_wave_thuymac"
+      ]
+    },
+    {
+      "id": "pack_luongtu",
+      "nameVi": "Điệp Viên Lượng Tử",
+      "descriptionVi": "Chất liệu titan phay xước, mảnh kính hologram tán sắc và mạch sáng Cyberpunk Noir.",
+      "tone": "sapphire",
+      "off": 20,
+      "items": [
+        "tb_frame_luongtu",
+        "tb_plate_luongtu",
+        "tb_pop_luongtu",
+        "tb_mini_luongtu",
+        "tb_cover_luongtu",
+        "tb_scene_luongtu",
+        "tb_wave_luongtu"
+      ]
+    },
+    {
+      "id": "pack_phale",
+      "nameVi": "Bướm Pha Lê Ánh Trăng",
+      "descriptionVi": "Chất liệu kính màu nhà thờ Art Nouveau viền đồng thau dát vàng phong cách Alphonse Mucha.",
+      "tone": "amethyst",
+      "off": 20,
+      "items": [
+        "tb_frame_phale",
+        "tb_plate_phale",
+        "tb_pop_phale",
+        "tb_mini_phale",
+        "tb_cover_phale",
+        "tb_scene_phale",
+        "tb_wave_phale"
+      ]
+    },
+    {
+      "id": "pack_thanhhoa",
+      "nameVi": "Thanh Long Sứ Cổ",
+      "descriptionVi": "Chất liệu gốm sứ men rạn trắng xanh Thanh Hoa vẽ tay kết hợp đường hàn vàng Kintsugi.",
+      "tone": "sapphire",
+      "off": 20,
+      "items": [
+        "tb_frame_thanhhoa",
+        "tb_plate_thanhhoa",
+        "tb_pop_thanhhoa",
+        "tb_mini_thanhhoa",
+        "tb_cover_thanhhoa",
+        "tb_scene_thanhhoa",
+        "tb_wave_thanhhoa"
+      ]
+    },
+    {
+      "id": "pack_dongho",
+      "nameVi": "Thợ Đồng Hồ Thời Gian",
+      "descriptionVi": "Chất liệu cơ khí đồng thau Victoria, bánh răng lồng khớp, thấu kính và ống đèn hổ phách.",
+      "tone": "amber",
+      "off": 20,
+      "items": [
+        "tb_frame_dongho",
+        "tb_plate_dongho",
+        "tb_pop_dongho",
+        "tb_mini_dongho",
+        "tb_cover_dongho",
+        "tb_scene_dongho",
+        "tb_wave_dongho"
+      ]
+    },
+    {
+      "id": "pack_trungco",
+      "nameVi": "Hiệp Sĩ Vàng Cổ Điển",
+      "descriptionVi": "Chất liệu sơn dầu Trung Cổ, giấy da sepia, đồng cổ chạm khắc và gia huy sư tử vàng.",
+      "tone": "amber",
+      "off": 20,
+      "items": [
+        "tb_frame_trungco",
+        "tb_plate_trungco",
+        "tb_pop_trungco",
+        "tb_mini_trungco",
+        "tb_cover_trungco",
+        "tb_scene_trungco",
+        "tb_wave_trungco"
+      ]
+    },
+    {
+      "id": "pack_vuctham",
+      "nameVi": "Thủy Quái Vực Thẳm",
+      "descriptionVi": "Chất liệu sứa thủy tinh phát quang sinh học xanh lân tinh cùng cổ vật vàng chìm đáy biển.",
+      "tone": "sapphire",
+      "off": 20,
+      "items": [
+        "tb_frame_vuctham",
+        "tb_plate_vuctham",
+        "tb_pop_vuctham",
+        "tb_mini_vuctham",
+        "tb_cover_vuctham",
+        "tb_scene_vuctham",
+        "tb_wave_vuctham"
+      ]
+    },
+    {
+      "id": "pack_duongpho",
+      "nameVi": "Vua Đường Phố",
+      "descriptionVi": "Chất liệu chrome lỏng, mực truyện tranh Manga, hạt halftone và sơn xịt graffiti bùng nổ.",
+      "tone": "amber",
+      "off": 20,
+      "items": [
+        "tb_frame_duongpho",
+        "tb_plate_duongpho",
+        "tb_pop_duongpho",
+        "tb_mini_duongpho",
+        "tb_cover_duongpho",
+        "tb_scene_duongpho",
+        "tb_wave_duongpho"
+      ]
+    },
+    {
+      "id": "pack_soi",
+      "nameVi": "Sói Lam Hỏa",
+      "descriptionVi": "Sói mang bờm lửa xanh gầm dưới trăng trên đỉnh núi tuyết.",
+      "tone": "sapphire",
+      "off": 20,
+      "items": [
+        "tb_frame_soi",
+        "tb_plate_soi",
+        "tb_pop_soi",
+        "tb_mini_soi",
+        "tb_cover_soi",
+        "tb_scene_soi",
+        "tb_wave_soi"
+      ]
+    },
+    {
+      "id": "pack_cuphep",
+      "nameVi": "Cú Pháp Sư",
+      "descriptionVi": "Thư viện phép thuật về đêm, sách tự bay và nến lơ lửng.",
+      "tone": "amethyst",
+      "off": 20,
+      "items": [
+        "tb_frame_cuphep",
+        "tb_plate_cuphep",
+        "tb_pop_cuphep",
+        "tb_mini_cuphep",
+        "tb_cover_cuphep",
+        "tb_scene_cuphep",
+        "tb_wave_cuphep"
+      ]
+    },
+    {
+      "id": "pack_keo",
+      "nameVi": "Tiệm Kẹo Gấu",
+      "descriptionVi": "Gấu hồng đội lớp kem, ôm chiếc bánh vòng giữa xứ kẹo.",
+      "tone": "ruby",
+      "off": 20,
+      "items": [
+        "tb_frame_keo",
+        "tb_plate_keo",
+        "tb_pop_keo",
+        "tb_mini_keo",
+        "tb_cover_keo",
+        "tb_scene_keo",
+        "tb_wave_keo"
+      ]
+    },
+    {
+      "id": "pack_nam",
+      "nameVi": "Rừng Nấm",
+      "descriptionVi": "Tinh linh nấm cầm đèn đom đóm đi giữa rừng già.",
+      "tone": "emerald",
+      "off": 20,
+      "items": [
+        "tb_frame_nam",
+        "tb_plate_nam",
+        "tb_pop_nam",
+        "tb_mini_nam",
+        "tb_cover_nam",
+        "tb_scene_nam",
+        "tb_wave_nam"
+      ]
+    },
+    {
+      "id": "pack_neon",
+      "nameVi": "Robot Neon",
+      "descriptionVi": "Thành phố đêm rực đèn neon, chú robot đeo tai nghe bật nhạc.",
+      "tone": "amethyst",
+      "off": 20,
+      "items": [
+        "tb_frame_neon",
+        "tb_plate_neon",
+        "tb_pop_neon",
+        "tb_mini_neon",
+        "tb_cover_neon",
+        "tb_scene_neon",
+        "tb_wave_neon"
+      ]
+    },
+    {
+      "id": "pack_cavoi",
+      "nameVi": "Cá Voi Mây",
+      "descriptionVi": "Cá voi bơi giữa biển mây, diều giấy bay ngang hòn đảo nhỏ.",
+      "tone": "sapphire",
+      "off": 20,
+      "items": [
+        "tb_frame_cavoi",
+        "tb_plate_cavoi",
+        "tb_pop_cavoi",
+        "tb_mini_cavoi",
+        "tb_cover_cavoi",
+        "tb_scene_cavoi",
+        "tb_wave_cavoi"
+      ]
+    },
+    {
+      "id": "pack_lan",
+      "nameVi": "Múa Lân",
+      "descriptionVi": "Trống nổi lên, lân bước ra giữa pháo hoa, đèn lồng và hoa mai.",
+      "tone": "ruby",
+      "off": 20,
+      "items": [
+        "tb_frame_lan",
+        "tb_plate_lan",
+        "tb_pop_lan",
+        "tb_mini_lan",
+        "tb_cover_lan",
+        "tb_scene_lan",
+        "tb_wave_lan"
+      ]
+    },
+    {
+      "id": "pack_bingo",
+      "nameVi": "Hội Bí Ngô",
+      "descriptionVi": "Đêm hội bí ngô dưới trăng vàng, dơi bay và kẹo rơi.",
+      "tone": "amber",
+      "off": 20,
+      "items": [
+        "tb_frame_bingo",
+        "tb_plate_bingo",
+        "tb_pop_bingo",
+        "tb_mini_bingo",
+        "tb_cover_bingo",
+        "tb_scene_bingo",
+        "tb_wave_bingo"
+      ]
+    },
+    {
+      "id": "pack_meovutru",
+      "nameVi": "Mèo Phi Hành",
+      "descriptionVi": "Chú mèo đi lạc giữa các vì sao, vẫy tay chào từ bề mặt trăng.",
+      "tone": "sapphire",
+      "off": 20,
+      "items": [
+        "tb_frame_meovutru",
+        "tb_plate_meovutru",
+        "tb_pop_meovutru",
+        "tb_mini_meovutru",
+        "tb_cover_meovutru",
+        "tb_scene_meovutru",
+        "tb_wave_meovutru"
+      ]
+    },
+    {
+      "id": "pack_holy",
+      "nameVi": "Hồ Ly Tây Hồ",
+      "descriptionVi": "Hồ ly chín đuôi ngồi bên hồ lúc chiều tím, lửa hồ ly bay quanh tháp cổ.",
+      "tone": "ruby",
+      "off": 20,
+      "items": [
+        "tb_frame_holy",
+        "tb_plate_holy",
+        "tb_pop_holy",
+        "tb_mini_holy",
+        "tb_cover_holy",
+        "tb_scene_holy",
+        "tb_wave_holy"
+      ]
+    },
+    {
+      "id": "pack_thong",
+      "nameVi": "Đêm Thông Đỏ",
+      "descriptionVi": "Rừng thông phủ tuyết, căn nhà gỗ sáng đèn và chiếc nơ đỏ chờ người mở quà.",
+      "tone": "ruby",
+      "off": 25,
+      "until": "2027-01-06",
+      "items": [
+        "tb_frame_thong",
+        "tb_plate_thong",
+        "tb_mini_thong",
+        "tb_cover_thong",
+        "tb_scene_thong",
+        "tb_wave_thong"
+      ]
+    },
+    {
+      "id": "pack_ho",
+      "nameVi": "Hổ Giấy",
+      "descriptionVi": "Chú hổ con bước ra từ tranh dân gian, trốn sau rặng tre lúc mặt trời lặn.",
+      "tone": "amber",
+      "off": 20,
+      "items": [
+        "tb_frame_ho",
+        "tb_plate_ho",
+        "tb_mini_ho",
+        "tb_cover_ho",
+        "tb_scene_ho",
+        "tb_wave_ho"
+      ]
+    },
+    {
+      "id": "pack_sen",
+      "nameVi": "Sen Đêm",
+      "descriptionVi": "Ao sen dưới trăng, chuồn chuồn đậu trên nụ và đom đóm lập lòe.",
+      "tone": "emerald",
+      "off": 20,
+      "items": [
+        "tb_frame_sen",
+        "tb_plate_sen",
+        "tb_mini_sen",
+        "tb_cover_sen",
+        "tb_scene_sen",
+        "tb_wave_sen"
+      ]
+    },
+    {
+      "id": "pack_trang",
+      "nameVi": "Trăng Cuội",
+      "descriptionVi": "Cây đa, thỏ ngọc và biển mây trên cung trăng, theo tích chú Cuội.",
+      "tone": "amethyst",
+      "off": 20,
+      "items": [
+        "tb_frame_trang",
+        "tb_plate_trang",
+        "tb_mini_trang",
+        "tb_cover_trang",
+        "tb_scene_trang",
+        "tb_wave_trang"
+      ]
+    },
+    {
+      "id": "pack_rong",
+      "nameVi": "Long Cung",
+      "descriptionVi": "Cổng cung điện dưới đáy biển, san hô đỏ và ngọc trai trong vỏ sò.",
+      "tone": "sapphire",
+      "off": 20,
+      "items": [
+        "tb_frame_rong",
+        "tb_plate_rong",
+        "tb_mini_rong",
+        "tb_cover_rong",
+        "tb_scene_rong",
+        "tb_wave_rong"
+      ]
     }
   ]
 }

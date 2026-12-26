@@ -7,7 +7,7 @@ import {
 export const name = 'table';
 const SCENES = [['waiting', 'Phòng chờ'], ['opening', 'Chia vai'], ['turn', 'Lượt của mình'], ['board', 'Bảng kéo'], ['response', 'Bị bắn'], ['over', 'Tổng kết']];
 const DEVICES = [['phone', 'Điện thoại', 390, 844], ['wide', 'Xoay ngang', 844, 390], ['desktop', 'Máy tính', 1440, 860]];
-const ui = { device: 'desktop', scene: 'turn', players: 7, tab: 'images' };
+const ui = { device: window.innerWidth < 760 ? 'phone' : 'desktop', scene: 'turn', players: 7, tab: 'images' };
 const GROUP_NOTE = { frames: '<a href="#/loan-bien/la-bai">Xem trên lá thật</a>', boxes: 'Hiện khi chọn gói mở rộng lúc tạo bàn' };
 const seg = (key, label, options) => `<div class="seg" role="group" aria-label="${label}">${options.map(([id, text]) => `<button type="button" data-set="${key}" data-value="${id}">${text}</button>`).join('')}</div>`;
 
@@ -18,7 +18,7 @@ export function mount(el) {
         ${seg('scene', 'Cảnh', SCENES)}
         <label class="players">Số người <select data-ref="players">${[4, 5, 6, 7, 8].map((n) => `<option ${n === ui.players ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
       </div>
-      <div class="frame-wrap is-device" data-ref="wrap"><iframe data-ref="frame" src="/stage/table-stage.html" title="Bàn chơi, chạy bằng chính mã game" tabindex="-1"></iframe><p class="frame-note" data-ref="note" role="status">Đang mở bàn mẫu</p></div>
+      <div class="frame-wrap is-device" data-ref="wrap"><iframe data-ref="frame" src="stage/table-stage.html" title="Bàn chơi, chạy bằng chính mã game" tabindex="-1"></iframe><p class="frame-note" data-ref="note" role="status">Đang mở bàn mẫu</p></div>
       <div class="preview-bar is-foot">
         ${seg('device', 'Màn hình', DEVICES)}
         <button type="button" class="btn quiet hold" data-ref="compare">Giữ để xem bản trong game</button>

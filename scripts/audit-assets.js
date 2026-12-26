@@ -17,6 +17,8 @@ const ROOT = path.resolve(__dirname, '..');
 const ASSETS_ROOT = path.join(ROOT, 'web-preview', 'assets');
 const MANIFEST_PATH = path.join(ASSETS_ROOT, 'manifest.json');
 const MAX_RECOMMENDED_KB = 250;
+const MAX_PNG_KB = 30;
+const MAX_GIF_KB = 200;
 
 const IMAGE_EXTS = new Set(['.png', '.webp', '.gif', '.svg', '.jpg', '.jpeg']);
 
@@ -24,7 +26,7 @@ function walk(dir, relBase = '') {
   const out = [];
   if (!fs.existsSync(dir)) return out;
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === 'uploads' && relBase === '') continue;
+    if ((entry.name === 'uploads' || entry.name === 'eco') && relBase === '') continue;
     const full = path.join(dir, entry.name);
     const rel = relBase ? `${relBase}/${entry.name}` : entry.name;
     if (entry.isDirectory()) {
@@ -50,6 +52,8 @@ const fileSet = new Set(files.map((f) => f.url));
 const groups = {};
 let totalBytes = 0;
 const oversized = [];
+const largePng = [];
+const largeGif = [];
 const badNames = [];
 
 for (const f of files) {
@@ -61,6 +65,12 @@ for (const f of files) {
 
   if (f.sizeKB > MAX_RECOMMENDED_KB && f.ext !== '.gif') {
     oversized.push(f);
+  }
+  if (f.ext === '.png' && f.sizeKB > MAX_PNG_KB) {
+    largePng.push(f);
+  }
+  if (f.ext === '.gif' && f.sizeKB > MAX_GIF_KB) {
+    largeGif.push(f);
   }
   const base = parts[parts.length - 1];
   if (!/^[a-z0-9_.-]+$/.test(base)) {
@@ -124,6 +134,12 @@ for (const cf of codeFiles) {
 // Âm thanh: file được dùng trong sounds.json phải có thật, đúng tên và đủ nhẹ
 const MAX_SOUND_KB = 600;
 const badSounds = [];
+const musicDir = path.join(ASSETS_ROOT, 'platform', 'audio'); // nhạc nền dài nên được nặng hơn tiếng trong trận
+const MAX_MUSIC_KB = 700;
+for (const f of fs.existsSync(musicDir) ? fs.readdirSync(musicDir) : []) {
+  if (!/^[a-z0-9_]+\.(?:mp3|m4a)$/.test(f)) badSounds.push(`platform/${f}: tên hoặc định dạng không hợp lệ`);
+  if (fs.statSync(path.join(musicDir, f)).size > MAX_MUSIC_KB * 1024) badSounds.push(`platform/${f}: nặng hơn ${MAX_MUSIC_KB} KB`);
+}
 for (const game of fs.readdirSync(path.join(ROOT, 'web-preview', 'games'))) {
   const audioDir = path.join(ASSETS_ROOT, 'games', game, 'audio');
   const onDisk = fs.existsSync(audioDir) ? fs.readdirSync(audioDir).filter((f) => !f.startsWith('.')) : [];
@@ -138,10 +154,31 @@ for (const game of fs.readdirSync(path.join(ROOT, 'web-preview', 'games'))) {
   }
 }
 
+// Kiểm tra eco-manifest.json (mọi đường dẫn phải tồn tại dưới assets/eco/)
+const ecoManifestPath = path.join(ASSETS_ROOT, 'eco-manifest.json');
+let ecoInfo = null;
+const brokenEco = [];
+if (fs.existsSync(ecoManifestPath)) {
+  ecoInfo = JSON.parse(fs.readFileSync(ecoManifestPath, 'utf8'));
+  for (const p of ecoInfo.paths || []) {
+    const ecoFile = path.join(ASSETS_ROOT, 'eco', p.replace(/^\/assets\//, ''));
+    if (!fs.existsSync(ecoFile)) brokenEco.push(p);
+  }
+}
+
 console.log(`=== Tụ Bàn Asset Audit ===`);
 console.log(`Manifest updated: web-preview/assets/manifest.json (${files.length} files, ${manifest.totalKB} KB)`);
+if (ecoInfo) {
+  console.log(`Eco variants: ${ecoInfo.count} files, ${ecoInfo.origKB} KB -> ${ecoInfo.ecoKB} KB (saved ${ecoInfo.savedKB} KB, VRAM ${ecoInfo.vramOrigMB} MB -> ${ecoInfo.vramEcoMB} MB)`);
+}
 console.log(`Oversized (> ${MAX_RECOMMENDED_KB} KB non-GIF): ${oversized.length}`);
 for (const o of oversized) console.log(`  [WARN] ${o.path} (${o.sizeKB} KB)`);
+console.log(`Large PNG (> ${MAX_PNG_KB} KB): ${largePng.length}`);
+for (const p of largePng) console.log(`  [WARN] ${p.path} (${p.sizeKB} KB)`);
+console.log(`Large GIF (> ${MAX_GIF_KB} KB): ${largeGif.length}`);
+for (const g of largeGif) console.log(`  [WARN] ${g.path} (${g.sizeKB} KB)`);
+console.log(`Broken eco variants: ${brokenEco.length}`);
+for (const b of brokenEco) console.log(`  [ERR] ${b}`);
 console.log(`Invalid filenames: ${badNames.length}`);
 for (const b of badNames) console.log(`  [WARN] ${b}`);
 console.log(`Legacy path refs: ${legacyRefs.length}`);
@@ -151,6 +188,6 @@ for (const b of brokenRefs) console.log(`  [ERR] ${b}`);
 console.log(`Sound problems: ${badSounds.length}`);
 for (const b of badSounds) console.log(`  [ERR] ${b}`);
 
-if (legacyRefs.length > 0 || brokenRefs.length > 0 || badSounds.length > 0) {
+if (legacyRefs.length > 0 || brokenRefs.length > 0 || brokenEco.length > 0 || badSounds.length > 0) {
   process.exit(1);
 }

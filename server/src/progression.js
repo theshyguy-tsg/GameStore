@@ -73,7 +73,7 @@ export function addPlayTime(hub, userId, gameId, seconds) {
   user.play = { ...user.play, [gameId]: Math.round(((user.play?.[gameId] || 0) + seconds) * 10) / 10 };
   dayOf(hub, user, gameId).seconds += seconds;
   const { level } = playLevel(user.play[gameId]);
-  if (level > before) hub.addNotification(userId, { kind: 'level', title: `${gameName(gameId)} lên cấp ${level}`, body: `Bạn đã chơi ${Math.floor(user.play[gameId] / 3600)} giờ trò này.` });
+  if (level > before) hub.addNotification(userId, { kind: 'level', title: `${gameName(gameId)} lên cấp ${level}`, body: `Bạn đã chơi ${Math.floor(user.play[gameId] / 3600)} giờ trò này.`, data: { gameId, level, hours: Math.floor(user.play[gameId] / 3600) } });
   evaluateAchievements(hub, userId);
   hub._save();
   return level;
@@ -143,7 +143,7 @@ function questsOf(hub, userId) {
   const dateKey = vnDay();
   const ctx = {
     userId,
-    today: userId ? matchesOf(hub, userId).filter((m) => vnDay(m.endedAt) === dateKey) : [],
+    today: userId ? matchesOf(hub, userId).filter((m) => !m.short && vnDay(m.endedAt) === dateKey) : [],
     claimedToday: hub.db.dailyClaims.some((c) => c.userId === userId && c.dateKey === dateKey),
   };
   return getContent('missions').quests.map((q) => {
@@ -178,7 +178,7 @@ export function evaluateAchievements(hub, userId) {
   for (const a of unlocked) {
     hub.db.userAchievements.push({ userId, achievementId: a.id, rewardCoins: a.rewardCoins, unlockedAt: new Date().toISOString() });
     pay(hub, user, a.rewardCoins, `Thành tựu: ${a.title}`, a.id);
-    hub.addNotification(userId, { kind: 'achievement', title: `Mở khóa thành tựu: ${a.title}`, body: `+${a.rewardCoins} vàng` });
+    hub.addNotification(userId, { kind: 'achievement', title: `Mở khóa thành tựu: ${a.title}`, body: a.desc || a.description || 'Phần thưởng đã vào ví của bạn.', data: { coins: a.rewardCoins, achievement: a.title } });
   }
   return unlocked;
 }
@@ -230,27 +230,57 @@ export function isRankedMatch(hub, players) {
   return members.size >= getContent('ranks').minRanked;
 }
 
-export function rewardMatch(hub, user, won, { id: matchId, gameId, ranked = true }) {
+/**
+ * Đấu tay đôi: thắng người mạnh hơn được nhiều, thắng người yếu hơn được ít, hòa thì nhích về phía người yếu hơn.
+ * Người này được bao nhiêu thì người kia mất bấy nhiêu, nên đánh qua đánh lại với bạn không cày được điểm. Trả về { mã người trong trận: điểm }.
+ */
+const DUEL_K = 32;
+const DUEL_GAMES = new Set(['co_caro', 'tac_ke', 'ban_tau']); // điểm tùy sức đối thủ
+export function duelShift(hub, match) {
+  const [a, b] = match.players;
+  const elo = (p) => rankOf(hub.db.users.find((u) => u.id === p.userId), match.gameId).elo;
+  const score = a.won ? 1 : b.won ? 0 : 0.5;
+  const d = Math.round(DUEL_K * (score - 1 / (1 + 10 ** ((elo(b) - elo(a)) / 400))));
+  return { [a.id]: d, [b.id]: -d };
+}
+
+/**
+ * Trò nhiều người, mỗi người một phe: so từng cặp người thật theo thứ hạng về đích rồi lấy trung bình, nên về nhì vẫn hơn về bét.
+ * Tổng điểm cả bàn cộng lại xấp xỉ 0. Máy không tính.
+ */
+export function placeShift(hub, match) {
+  const list = match.players.filter((p) => !p.isBot && p.userId).map((p) => ({ p, elo: rankOf(hub.db.users.find((u) => u.id === p.userId), match.gameId).elo }));
+  return Object.fromEntries(list.map(({ p, elo }) => {
+    const sum = list.reduce((n, x) => (x.p === p ? n : n + (p.place < x.p.place ? 1 : p.place > x.p.place ? 0 : 0.5) - 1 / (1 + 10 ** ((x.elo - elo) / 400))), 0);
+    return [p.id, Math.round((DUEL_K * sum) / Math.max(1, list.length - 1))];
+  }));
+}
+
+/** `pay`: phần xu và kinh nghiệm được nhận (1 là đủ). `draw`: ván hòa. `shift`: điểm hạng thay đổi, bỏ trống thì tính theo mức chung. */
+export function rewardMatch(hub, user, won, { id: matchId, gameId, ranked = true }, { pay: part = 1, draw = false, shift = null } = {}) {
+  if (!part) return { coins: 0, draw, xp: 0, elo: null, unranked: 'short', levelUp: null, bonus: 0 }; // ván bỏ dở quá sớm: không tính vào gì cả, kể cả số trận
   const m = getContent('missions').match;
   const before = { xp: user.xp || 0, level: user.level || 1 };
   const old = rankOf(user, gameId);
-  const coins = won ? m.winCoins : m.lossCoins;
+  const by = (win, loss) => Math.round((draw ? (win + loss) / 2 : won ? win : loss) * part);
+  const base = by(m.winCoins, m.lossCoins);
+  const coins = base + Math.round((base * (hub.vipBonus?.(user.id) || 0)) / 100); // VIP được thêm xu, không thêm điểm hạng hay kinh nghiệm
   user.gamesPlayed = (user.gamesPlayed || 0) + 1;
   if (won) user.wins = (user.wins || 0) + 1;
-  user.xp = before.xp + (won ? m.winXp : m.lossXp);
+  user.xp = before.xp + by(m.winXp, m.lossXp);
   user.level = levelOf(user.xp);
   let elo = null; // null: trận này không tính hạng
   if (ranked && isMember(user)) {
-    const now = { elo: Math.max(m.minElo, old.elo + (won ? m.winElo : -m.lossElo)), wins: old.wins + (won ? 1 : 0), gamesPlayed: old.gamesPlayed + 1 };
+    const now = { elo: Math.max(m.minElo, old.elo + (shift ?? (won ? m.winElo : -m.lossElo))), wins: old.wins + (won ? 1 : 0), gamesPlayed: old.gamesPlayed + 1 };
     user.ranks = { ...user.ranks, [gameId]: now };
     elo = now.elo - old.elo;
   }
   const day = dayOf(hub, user, gameId);
   day.matches += 1;
   if (won) day.wins += 1;
-  pay(hub, user, coins, `${won ? 'Thắng' : 'Hoàn thành'} trận ${gameName(gameId)}${elo === null ? '' : ` (${elo >= 0 ? '+' : ''}${elo} điểm hạng)`}`, matchId);
+  if (coins > 0) pay(hub, user, coins, `${won ? 'Thắng' : draw ? 'Hòa' : 'Hoàn thành'} trận ${gameName(gameId)}${elo === null ? '' : ` (${elo >= 0 ? '+' : ''}${elo} điểm hạng)`}`, matchId);
   const bonus = evaluateAchievements(hub, user.id).reduce((sum, a) => sum + a.rewardCoins, 0);
-  return { coins, xp: user.xp - before.xp, elo, unranked: elo !== null ? null : isMember(user) ? 'bots' : 'guest', levelUp: user.level > before.level ? user.level : null, bonus };
+  return { coins, draw, xp: user.xp - before.xp, elo, unranked: elo !== null ? null : isMember(user) ? 'bots' : 'guest', levelUp: user.level > before.level ? user.level : null, bonus };
 }
 
 /* ---------- Xếp hạng ---------- */
@@ -278,9 +308,12 @@ export function leaderboard(hub, { gameId = 'loan_bien', viewerId = null, friend
     .map(([u]) => u);
   const viewer = viewerId && hub.db.users.find((u) => u.id === viewerId);
   const at = viewer ? ranked.indexOf(viewer) : -1;
+  const count = {}; for (const u of ranked) { const id = tierOf(rankOf(u, gameId).elo).id; count[id] = (count[id] || 0) + 1; }
+  const { winElo, lossElo, minElo } = getContent('missions').match;
   return {
     gameId,
-    tiers: getContent('ranks').tiers,
+    tiers: getContent('ranks').tiers.map((t) => ({ ...t, people: count[t.id] || 0 })), // people: đang có bao nhiêu người ở bậc này
+    points: { win: winElo, loss: lossElo, floor: minElo, duel: DUEL_GAMES.has(gameId) ? DUEL_K : 0 }, // cách tính điểm, để màn Xếp hạng giải thích
     entries: ranked.slice(0, limit).map((u, i) => row(u, i + 1)),
     ranked: ranked.length,
     waiting: pool.length - ranked.length,

@@ -9,14 +9,19 @@ import { createStatic } from './staticFiles.js';
 import { DesignSync } from './designSync.js';
 import { RoomManager } from './roomManager.js';
 import { Realtime } from './realtime.js';
+import { watchModeration } from './moderation.js';
+import { sepay, vipEvents } from './shop/shopService.js';
 import { store } from './db/store.js';
 import { AVATAR_UPLOAD_DIR } from './storage/avatarFiles.js';
+import { sweepVoiceNotes } from './storage/voiceNotes.js';
+import { backups } from './storage/backups.js';
 import { createApi } from './api/router.js';
 import { connectSocket } from './api/socket.js';
 import { hubStore } from './db/hubStore.js';
 import { shopService } from './shop/shopService.js';
 import { logger, rotateLog } from './logger.js';
 import { Traffic } from './traffic.js';
+import { studioGate } from './studioGate.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ENV_FILE = path.resolve(__dirname, '../.env');
@@ -73,6 +78,7 @@ const server = http.createServer(async (req, res) => {
 
   if (pathname.startsWith('/api/') || pathname === '/health') return api(req, res, url);
 
+  if (studioGate(req, res, url)) return;
   if (await serveStatic(req, res, pathname).catch(() => false)) return;
   if (res.headersSent) return;
   res.statusCode = 404;
@@ -84,6 +90,10 @@ attachWebSocket(server, connectSocket({ rooms, designSync }));
 const restoredRooms = rooms.restore();
 if (restoredRooms.length) logger.info('room', 'rooms_restored', { codes: restoredRooms });
 realtime.watchContent();
+setInterval(() => sepay.catchUp(), 60_000).unref(); // bù đơn nạp khi tin báo của SePay không tới được
+setTimeout(() => sepay.catchUp({ force: true }), 5000).unref();
+vipEvents.changed = () => rooms.broadcastAll({ type: 'vip_updated' });
+watchModeration(rooms);
 
 keepAlive(() => rooms.clients);
 
@@ -113,12 +123,11 @@ const mergedGold = shopService.mergeLegacyGold();
 if (mergedGold.length) logger.info('shop', 'legacy_gold_merged', { accounts: mergedGold.length });
 
 server.listen(PORT, () => {
-  // Phase 3 Automation: initial cleanup + daily backup snapshot if none yet
   try {
     const clean = hubStore.cleanupExpired();
-    const bInfo = hubStore.getBackupInfo();
-    if (bInfo.count === 0) hubStore.createBackupSnapshot('boot');
-    logger.info('ops', 'startup_maintenance', { removedSessions: clean.removedSessions, backups: hubStore.getBackupInfo().count });
+    sweepVoiceNotes();
+    backups.tick('boot'); // chỉ chụp khi bản gần nhất đã quá 6 giờ, xem db/backup.js
+    logger.info('ops', 'startup_maintenance', { removedSessions: clean.removedSessions, backups: backups.info().count });
   } catch (err) {
     logger.info('ops', 'startup_maintenance_error', { error: err.message });
   }
@@ -132,17 +141,14 @@ server.listen(PORT, () => {
       rotateLog();
       const clean = hubStore.cleanupExpired();
       const orphans = hubStore.cleanupOrphanAvatars(AVATAR_UPLOAD_DIR);
-      if (clean.removedSessions > 0 || orphans.removed > 0) {
-        logger.info('ops', 'auto_cleanup', { ...clean, orphanAvatars: orphans.removed });
+      const voice = sweepVoiceNotes();
+      hubStore.sweepVanished();
+      if (clean.removedSessions > 0 || orphans.removed > 0 || voice.removed > 0) {
+        logger.info('ops', 'auto_cleanup', { ...clean, orphanAvatars: orphans.removed, voiceNotes: voice });
       }
     } catch {}
   }, 60 * 60 * 1000).unref();
-  setInterval(() => {
-    try {
-      const b = hubStore.createBackupSnapshot('daily');
-      logger.info('ops', 'auto_backup', b);
-    } catch {}
-  }, 24 * 60 * 60 * 1000).unref();
+  setInterval(() => backups.tick(), 10 * 60_000).unref();
 
   hubStore.announceLaunches(gameModules);
   logger.info('hub', 'server_started', { port: PORT, games: gameModules.length });

@@ -6,7 +6,7 @@
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",
-    "test": "node src/selfTest.js && node src/rulesTest.js && node src/roomTest.js && node src/roomActionsTest.js && node src/linkTest.js && node src/missionsTest.js && node src/accountsTest.js && node src/apiTest.js && node src/liveTest.js"
+    "test": "node src/selfTest.js && node src/themeTest.js && node src/guideTest.js && node src/rulesTest.js && node src/roomTest.js && node src/roomActionsTest.js && node src/linkTest.js && node src/missionsTest.js && node src/accountsTest.js && node src/socialTest.js && node src/caroTest.js && node src/tacKeTest.js && node src/banTauTest.js && node src/botsTest.js && node src/looksTest.js && node src/gachaTest.js && node src/vipTest.js && node src/sepayTest.js && node src/netTest.js && node src/crowdTest.js && node src/studioGateTest.js && node src/apiTest.js && node src/liveTest.js"
   },
   "engines": {
     "node": ">=18.0.0"

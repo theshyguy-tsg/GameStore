@@ -7,6 +7,7 @@
  */
 import { hubStore } from './db/hubStore.js';
 import { logger } from './logger.js';
+import { muteText } from './moderation.js';
 
 export const MAX_VOICE = 16; // mỗi người nói gửi tiếng tới từng người nghe, nên phải có trần
 const MAX_SIGNAL_BYTES = 24_000;
@@ -27,6 +28,7 @@ export class VoiceChannels {
   }
 
   _where(client) {
+    if (client.call) return { info: { code: client.call.code, playerId: client.userId }, room: client.call };
     const info = this.rooms.clientRoom.get(client);
     const room = info && this.rooms.rooms.get(info.code);
     return room ? { info, room } : null;
@@ -38,9 +40,10 @@ export class VoiceChannels {
 
   /** Người chơi luôn nghe và nói được. Người xem theo cài đặt của bàn. */
   _rights(room, id) {
-    if (room.players.some((p) => p.id === id)) return { hear: true, speak: true };
+    const free = !muteText(id); // đang bị khóa chat thì vẫn nghe được, không nói được
+    if (room.players.some((p) => p.id === id)) return { hear: true, speak: free };
     const hear = room.settings.spectatorsHearVoice !== false;
-    return { hear, speak: hear && room.settings.spectatorsSpeak === true };
+    return { hear, speak: hear && room.settings.spectatorsSpeak === true && free };
   }
 
   setState(client, { on, mic, can }) {
@@ -60,7 +63,7 @@ export class VoiceChannels {
     else {
       const old = list.get(id)?.client === client ? list.get(id) : null;
       if (!old && !list.has(id) && list.size >= MAX_VOICE) return this._refuse(client, `Kênh thoại đã đủ ${MAX_VOICE} người.`);
-      if (mic && !rights.speak) client.sendJson({ type: 'voice_refused', what: 'mic', message: 'Người xem ở bàn này chỉ được nghe.' });
+      if (mic && !rights.speak) client.sendJson({ type: 'voice_refused', what: 'mic', message: muteText(id) || 'Người xem ở bàn này chỉ được nghe.' });
       list.set(id, { client, mic: Boolean(mic) && rights.speak, sid: old?.sid || this.nextSid++, can: CAN.has(can) ? can : null, want: old?.want || new Set(), feed: old?.feed || '', to: [] });
     }
     this.refresh(room);
@@ -85,6 +88,7 @@ export class VoiceChannels {
     const key = JSON.stringify([all, [...here.keys()]]);
     if (this.sent.get(room) === key) return;
     this.sent.set(room, key);
+    for (const p of here.values()) if (p.userId) this.onEars?.(p.userId); // bạn bè ngoài sảnh thấy ai vừa mở hay tắt loa
     for (const p of here.values()) {
       const members = all.filter((m) => !this._blocked(p.userId, m.userId)).map(({ id, sid, mic, relay }) => ({ id, sid, mic, relay }));
       p.client.sendJson({ type: 'voice_members', roomCode: room.code, youId: p.id, rights: this._rights(room, p.id), members });
@@ -140,6 +144,8 @@ export class VoiceChannels {
   recheck() {
     this.sent = new WeakMap();
     for (const room of this.rooms.rooms.values()) this.refresh(room);
+    this.rooms.calls.recheck();
+    for (const call of this.rooms.calls.live.values()) this.refresh(call);
   }
 
   _blocked(a, b) {

@@ -2,12 +2,15 @@
  * Sóng nói: ai mở mic thì khung người đó có mặt biển xanh gợn nhẹ, nói to tới đâu sóng dâng, bọt vỡ và hạt sáng bắn tới đó.
  *  - Phòng chờ: sóng chạy suốt cả hàng ghế, nằm dưới chữ và trên nền thẻ, không đụng khung tên mua ở cửa hàng.
  *  - Trong trận: sóng ôm quanh khung ảnh thuyền trưởng.
+ * Kiểu sóng là một món `voice_wave` trong cửa hàng của sảnh: sea mặt biển (mặc định), ribbon dải sáng, bars cột nhạc; màu ở --vw-1, --vw-2.
+ * Chỗ nào có data-voice-id là có sóng, nên phòng chờ của trò mới tự có theo.
  * Vàng: chưa nghe được người này. Xám: mình đã tắt tiếng họ.
  * Vân nước và bọt là hình liền mạch (tools/fx/voice_sea.py). Mỗi khung giữ một <canvas class="vw">; phòng chờ vẽ lại thì gắn cái mới,
  * nhịp sóng và hạt nằm ngoài canvas nên không giật.
  */
-import { sure } from '../components/image-guard.js?v=20270119m';
-import { isCalm, isEco } from '../motion/level.js?v=20270119m';
+import { PACK_WAVES } from './voice-packs.js?v=20270131w';
+import { sure } from '../components/image-guard.js?v=20270131w';
+import { isCalm, isEco } from '../motion/level.js?v=20270131w';
 
 const TONE = { talk: null, wait: '#e2a93c', mute: '#8d97a5' }; // null: giữ màu gốc của nước
 const GLOW = { talk: '92,255,186', wait: '255,212,120', mute: '190,198,210' };
@@ -48,7 +51,13 @@ function load(ver) {
   }));
 }
 
-export function createVoiceWave({ level }) {
+/** Màu của dải sáng và cột nhạc theo tình trạng. */
+const PAINT = { wait: ['#f6d27a', '#e2a93c'], mute: ['#c3cad4', '#8d97a5'] };
+/** Tiếng nói giả cho ô xem thử trong cửa hàng: câu dài, câu ngắn, nghỉ lấy hơi. */
+const fakeTalk = (t) => (Math.sin(t * 0.9) > -0.55 ? 0.34 + 0.34 * Math.abs(Math.sin(t * 5.3)) * Math.abs(Math.sin(t * 2.1 + 1)) + 0.22 * Math.abs(Math.sin(t * 9.7)) : 0);
+
+/** `styleOf(mã người)`: { kind, colors } của món người đó đang dùng. */
+export function createVoiceWave({ level, styleOf = () => null }) {
   const live = new Map(); // mã người -> { el, canvas, tone, now, bits }
   let frameId = 0;
   let drawnAt = 0;
@@ -71,7 +80,7 @@ export function createVoiceWave({ level }) {
         el.prepend(canvas);
       }
       const was = live.get(id);
-      live.set(id, { el, canvas, tone, now: was?.now || 0, bits: was?.bits || [], ring: el.classList.contains('cap-seat') });
+      live.set(id, { el, canvas, tone, now: was?.now || 0, bits: was?.bits || [], ring: el.classList.contains('cap-seat'), style: styleOf(id) || { kind: 'sea' } });
     }
     for (const id of [...live.keys()]) if (!want.has(id) || !live.get(id).canvas.isConnected) live.delete(id);
     if (live.size && !frameId) frameId = requestAnimationFrame(tick);
@@ -96,7 +105,79 @@ export function createVoiceWave({ level }) {
     drawnAt = t;
     last = t;
     const s = isCalm() ? 0 : t / 1000;
-    for (const w of live.values()) (w.ring ? drawRing : drawSea)(w, s, dt);
+    for (const w of live.values()) paint(w, s, dt);
+  }
+
+  function paint(w, s, dt) {
+    const free = w.style.kind === 'sea';
+    if (w.ring) return (free ? drawRing : drawHalo)(w, s, dt);
+    return (free ? drawSea : w.style.kind === 'bars' ? drawBars : PACK_WAVES[w.style.kind] ? drawPack : drawRibbon)(w, s, dt);
+  }
+  const inkOf = (w) => PAINT[w.tone] || [w.style.colors?.[0] || '#5ff0c0', w.style.colors?.[1] || '#4aa3dc'];
+
+  /** Nhạt bớt phía có ảnh và tên để chữ vẫn đọc rõ. */
+  function clearText(c, W, H) { const g = c.createLinearGradient(0, 0, W, 0); g.addColorStop(0, 'rgba(0,0,0,0.62)'); g.addColorStop(0.3, 'rgba(0,0,0,0.5)'); g.addColorStop(0.58, 'rgba(0,0,0,0)'); c.globalAlpha = 1; c.globalCompositeOperation = 'destination-out'; c.fillStyle = g; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'source-over'; }
+
+  /** Dải sáng: bốn dải lụa đan nhau, tiếng to thì dải nở và uốn mạnh. */
+  function drawRibbon(w, s) {
+    const { canvas, now: L } = w; const W = canvas.clientWidth; const H = canvas.clientHeight; if (!W || !H) return;
+    const c = fit(canvas, W, H); const [a, b] = inkOf(w); const step = isEco() ? 10 : 6;
+    for (let k = 0; k < 4; k += 1) {
+      const mid = H * (0.80 - 0.10 * k - 0.16 * L); const amp = H * (0.035 + L * (0.20 + 0.05 * k)); const thick = H * (0.05 + L * (0.20 - 0.03 * k));
+      const y = (x) => { const u = x / W; const side = 0.35 + 0.65 * Math.min(1, u * 2.2); return mid + amp * side * (0.65 * Math.sin(u * (6 + k * 1.7) + s * (1.5 + k * 0.35) * (k % 2 ? -1 : 1) + k) + 0.35 * Math.sin(u * 14 - s * 2.6 + k * 2)); };
+      const g = c.createLinearGradient(0, 0, W, 0); g.addColorStop(0, k % 2 ? b : a); g.addColorStop(0.5, k % 2 ? a : b); g.addColorStop(1, k % 2 ? b : a);
+      c.globalAlpha = 0.20 + 0.30 * L; c.fillStyle = g; c.beginPath(); c.moveTo(0, y(0)); for (let x = 0; x <= W + step; x += step) c.lineTo(x, y(x)); for (let x = W + step; x >= 0; x -= step) c.lineTo(x, y(x) + thick * (0.6 + 0.4 * Math.sin(x / W * 9 + s + k))); c.closePath(); c.fill();
+      c.globalAlpha = 0.45 + 0.5 * L; c.strokeStyle = g; c.lineWidth = 1.2 + L; if (!isEco() && L > 0.05) { c.shadowColor = a; c.shadowBlur = 10 * L; } c.beginPath(); for (let x = 0; x <= W + step; x += step) c[x ? 'lineTo' : 'moveTo'](x, y(x)); c.stroke(); c.shadowBlur = 0;
+    }
+    clearText(c, W, H);
+  }
+
+  /** Sóng của năm gói họa tiết: mỗi gói một hàm trong voice-packs.js, ở đây chỉ lo khung vẽ và chừa chỗ cho chữ. */
+  function drawPack(w, s, dt) {
+    const { canvas } = w; const W = canvas.clientWidth; const H = canvas.clientHeight; if (!W || !H) return;
+    const c = fit(canvas, W, H); PACK_WAVES[w.style.kind]({ c, W, H, L: w.now, s, dt, bits: w.bits, ink: inkOf(w), dull: w.tone !== 'talk', eco: isEco(), calm: isCalm() }); clearText(c, W, H); clearText(c, W, H);
+  }
+
+  /** Cột nhạc mọc từ đáy hàng ghế, giữa cao hai bên thấp. */
+  function drawBars(w, s) {
+    const { canvas, now: L } = w; const W = canvas.clientWidth; const H = canvas.clientHeight; if (!W || !H) return;
+    const c = fit(canvas, W, H); const [a, b] = inkOf(w); const gap = isEco() ? 12 : 9; const n = Math.floor(W / gap); const g = c.createLinearGradient(0, H, 0, H * 0.15); g.addColorStop(0, b); g.addColorStop(1, a); c.fillStyle = g;
+    for (let i = 0; i < n; i += 1) { const u = i / n; const beat = 0.35 + 0.65 * Math.abs(Math.sin(i * 1.9 + s * (4.2 + (i % 5) * 0.8)) * Math.sin(i * 0.37 - s * 1.7)); const h = 3 + H * 0.74 * L * beat * (0.45 + 0.55 * Math.sin(Math.min(1, u * 1.25) * Math.PI)); c.globalAlpha = 0.42 + 0.4 * L; c.fillRect(i * gap + 2, H - h, gap - 4, h); c.globalAlpha = 0.5 + 0.5 * L; c.fillRect(i * gap + 2, H - h - 3, gap - 4, 2); }
+    clearText(c, W, H);
+  }
+
+  /** Trong trận: quầng hai màu ôm khung ảnh, cho mọi kiểu không phải biển. */
+  function drawHalo(w, s) {
+    const plate = w.el.querySelector('.cap-plate'); if (!plate) return;
+    const pw = plate.offsetWidth; const ph = plate.offsetHeight; const W = pw + EDGE * 2; const H = ph + EDGE * 2; const L = w.now;
+    Object.assign(w.canvas.style, { left: `${plate.offsetLeft - EDGE}px`, top: `${plate.offsetTop - EDGE}px`, width: `${W}px`, height: `${H}px` });
+    const c = fit(w.canvas, W, H); const [a, b] = inkOf(w); const bars = w.style.kind === 'bars'; const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, a); g.addColorStop(1, b); c.strokeStyle = g; c.lineCap = 'round';
+    for (let k = 0; k < 3; k += 1) {
+      const out = 2 + k * 2.5 + L * (4 + k * 4.5) * (0.75 + 0.25 * Math.sin(s * 5 + k * 1.6)); c.globalAlpha = (0.85 - 0.22 * k) * (0.45 + 0.55 * L); c.lineWidth = bars ? 3.4 : 2.6 - k * 0.5; c.setLineDash(bars ? [5, 6] : []); c.lineDashOffset = -s * 22 * (k % 2 ? -1 : 1);
+      if (!isEco() && L > 0.05) { c.shadowColor = a; c.shadowBlur = 11 * L; }
+      c.beginPath(); c.roundRect(EDGE - out, EDGE - out, pw + out * 2, ph + out * 2, 10 + out); c.stroke(); c.shadowBlur = 0;
+    }
+    c.setLineDash([]); c.globalAlpha = 1;
+  }
+
+  /* Ô xem thử trong cửa hàng: tự nói tự dâng sóng, rời trang là dừng. */
+  const demos = new Map(); let demoId = 0; let demoAt = 0;
+  function demo() {
+    demoId = 0;
+    const over = document.querySelector('.sp-over'); const phone = document.documentElement.dataset.device === 'mobile';
+    const all = [...(over || document).querySelectorAll('canvas[data-wave]')]; const cells = all.filter((el) => !demos.has(el) || demos.get(el).drawn < 6 || (over ? el.closest('.tr-room, .sp-big') : !phone || el.closest('.pc'))); // ô nhỏ vẽ một hình rồi đứng yên
+    if (!all.length || document.hidden) { demos.clear(); return; }
+    if (!cells.length) return;
+    demoId = requestAnimationFrame(demo);
+    const at = performance.now(); if (at - demoAt < 30) return;
+    const dt = Math.min(0.05, (at - demoAt) / 1000); demoAt = at;
+    load(new URL(import.meta.url).searchParams.get('v') || '1');
+    for (const el of demos.keys()) if (!el.isConnected) demos.delete(el);
+    for (const canvas of cells) {
+      const seen = demos.get(canvas); if (seen && !(over ? canvas.closest('.tr-room, .sp-big') : !phone || canvas.closest('.pc'))) { if (at - seen.last < 280) continue; seen.last = at; seen.drawn += 1; } // hình sóng tải dần, nên vẽ lại vài lần rồi thôi
+      const style = JSON.parse(canvas.dataset.wave); const w = demos.get(canvas) || { canvas, tone: 'talk', now: 0.4, bits: [], drawn: 0, last: 0 }; demos.set(canvas, w); w.style = style;
+      const goal = fakeTalk(at / 1000); w.now += (goal - w.now) * (goal > w.now ? 0.3 : 0.1); paint(w, isCalm() ? 0 : at / 1000, dt);
+    }
   }
 
   function fit(canvas, w, h) {
@@ -277,5 +358,5 @@ export function createVoiceWave({ level }) {
     stepBits(c, bits, tone, dt, null);
   }
 
-  return { sync };
+  return { sync, demo: () => { if (!demoId) demoId = requestAnimationFrame(demo); } };
 }

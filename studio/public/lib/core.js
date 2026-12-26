@@ -1,4 +1,6 @@
 /** Tiện ích dùng chung cho mọi khu trong Studio. */
+/** Mở từ xa thì Studio nằm dưới /studio/ của game (server/src/studioGate.js); mở trên máy này thì ở gốc. */
+export const BASE = window.location.pathname.startsWith('/studio/') ? '/studio' : '';
 export const $ = (id) => document.getElementById(id);
 export const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -15,7 +17,7 @@ export function toast(text, isError = false) {
 }
 
 export async function api(path, body) {
-  const res = await fetch(path, body && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const res = await fetch(BASE + path, body && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   const json = await res.json();
   if (!json.ok) throw new Error(json.error || 'Studio không phản hồi đúng');
   return json;
@@ -46,6 +48,14 @@ export function on(root, type, selector, fn) {
     const el = e.target.closest?.(selector);
     if (el && root.contains(el)) fn(el, e);
   });
+}
+
+/** Đọc tên ô nhập cho người dùng trình đọc màn hình: lấy chữ của nhãn đứng cùng khối. */
+export function nameFields(root) {
+  for (const box of root.querySelectorAll('.text-field, .field')) {
+    const text = box.querySelector('label, span')?.textContent.trim();
+    for (const x of box.querySelectorAll('input, select, textarea')) if (text && !x.labels?.length && !x.getAttribute('aria-label')) x.setAttribute('aria-label', text);
+  }
 }
 
 /** Chờ iframe xem trước nạp xong CSS của game rồi trả về API của nó. */

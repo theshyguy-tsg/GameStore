@@ -1,6 +1,6 @@
 /** Chỉnh lá: chữ, tranh, bố cục của lá bài, lá nhân vật, lá vai trò và mặt lưng. */
-import { SMALL_TIER_MAX_PX, layoutToCss, normalizeLayout } from '/game/games/loan-bien/card/card-layout.js';
-import { cleanText } from '/game/games/loan-bien/card/card-content.js';
+import { SMALL_TIER_MAX_PX, layoutToCss, normalizeLayout } from '../game/games/loan-bien/card/card-layout.js';
+import { cleanText } from '../game/games/loan-bien/card/card-content.js';
 import { IMAGE_TYPES, clone, esc, fold, on, pickFile, readFile, same, toast, whenStageReady } from '../lib/core.js';
 import {
   CARD_LAYOUT, CONTENT_FIELDS, GROUP_LABEL, KIND_LABEL, approve, cardGroup, db, discard, draftOf, flush, isBorrowed, isRejected, itemName, itemOf,
@@ -62,7 +62,7 @@ export function mount(el, params, ctx) {
         <div class="seg" data-ref="devices"><button type="button" data-device="390">Điện thoại</button><button type="button" data-device="1180">Máy tính</button></div>
         <button type="button" class="btn quiet hold" data-ref="compare">Giữ để xem bản trong game</button>
       </div>
-      <div class="frame-wrap" data-ref="wrap"><iframe data-ref="frame" src="/stage/card-stage.html" title="Lá bài hiển thị như trong game"></iframe></div>
+      <div class="frame-wrap" data-ref="wrap"><iframe data-ref="frame" src="stage/card-stage.html" title="Lá bài hiển thị như trong game"></iframe></div>
       <p class="hint" data-ref="hint"></p>
     </section>
     <aside class="inspector" aria-label="Nội dung và bố cục">

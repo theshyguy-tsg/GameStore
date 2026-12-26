@@ -477,92 +477,6 @@
 /* Real-time avatar sync highlight pulse */
 
 /* Character Card Inspect Modal (32-bit Character Art lives strictly inside Cards!) */
-.char-card-modal {
-  width: min(360px, 92vw);
-  border-radius: 14px;
-  background: linear-gradient(180deg, var(--c-21170f, #21170f) 0%, var(--c-120d09, #120d09) 100%);
-  border: 2px solid var(--c-c9993c, #c9993c);
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(var(--r-ffe8a8, 255, 232, 168), 0.35);
-  padding: 16px;
-  color: var(--c-f4ebd4, #f4ebd4);
-}
-.char-card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-.char-card-player-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
-.char-card-player-av {
-  width: 48px;
-  height: 48px;
-  border-radius: 6px;
-  overflow: visible;
-  flex-shrink: 0;
-  background: transparent;
-}
-.char-card-stage {
-  display: grid;
-  grid-template-columns: 104px 1fr;
-  gap: 12px;
-  align-items: center;
-  padding: 12px;
-  border-radius: 11px;
-  background: radial-gradient(circle at 28% 35%, rgba(var(--r-2c485c, 44, 72, 92), 0.45), rgba(var(--r-0d131c, 13, 19, 28), 0.88));
-  border: 1.5px solid rgba(var(--r-c9993c, 201, 153, 60), 0.48);
-  margin-bottom: 12px;
-}
-.char-card-art-box {
-  width: 104px;
-  height: 118px;
-  border-radius: 9px;
-  background: linear-gradient(180deg, var(--c-2c1e12, #2c1e12) 0%, var(--c-160f0a, #160f0a) 100%);
-  border: 2px solid var(--c-d8a948, #d8a948);
-  display: grid;
-  place-items: center;
-  position: relative;
-  overflow: hidden;
-}
-.char-card-art-box img {
-  width: 84px;
-  height: 84px;
-  object-fit: contain;
-}
-.char-card-art-tag {
-  position: absolute;
-  bottom: 4px;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 1px 6px;
-  background: rgba(var(--r-0c1016, 12, 16, 22), 0.88);
-  border: 1px solid rgba(var(--r-d8a948, 216, 169, 72), 0.6);
-  font-size: 9px;
-  font-weight: 800;
-  color: var(--c-f6cf6c, #f6cf6c);
-  white-space: nowrap; border-radius: 3px; }
-.char-card-meta h4 {
-  margin: 0 0 4px;
-  font-size: 16px;
-  color: var(--c-ffe28a, #ffe28a);
-}
-.char-card-ability {
-  font-size: 12px;
-  line-height: 1.45;
-  color: var(--c-e4dac4, #e4dac4);
-  margin-top: 6px;
-}
-.char-card-actions {
-  display: flex;
-  gap: 8px;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-}
 
 @media (max-width: 720px) {
   .tb-orbit-controls {
@@ -583,19 +497,10 @@
 }
 
 /* Upgrade Character Inspect Modal Stage for 32-bit Living Portrait */
-.char-card-art-box img {
-  width: 94px !important;
-  height: 94px !important;
-  object-fit: contain !important;
-  image-rendering: auto !important;
-  animation: lbSpriteAlive 3.2s ease-in-out infinite;
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.75));
-}
+
 
 @media (prefers-reduced-motion: reduce) {
-  .char-card-art-box img {
-    animation: none !important;
-  }
+  
 }
 
 /* ==========================================================================
@@ -857,34 +762,8 @@
 
 /* 3. Target Lock-On Crosshair Reticle & Nautical Distance Pill */
 
-/* 5. Card Zoom / Inspector Modal (#lb-card-zoom-modal) */
-.lb-zoom-backdrop {
-  z-index: 210 !important;
-  backdrop-filter: blur(4px);
-}
-.lb-zoom-shell {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding: 14px;
-}
 
-.lb-zoom-state { box-sizing: border-box; width: min(300px, 84vw); margin: -4px 0 0; padding: 8px 14px 9px; border-radius: 8px; background: #12382a; box-shadow: inset 0 0 0 1.5px var(--c-34d399, #34d399); color: #d9ffee; font: 600 14px/1.45 var(--font-body); text-align: center; text-wrap: pretty; }
-.lb-zoom-state.is-wait { background: #40290d; box-shadow: inset 0 0 0 1.5px var(--c-f3c86b, #f3c86b); color: #ffeec4; }
-.lb-zoom-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: min(380px, 92vw); }
-.lb-zoom-row small { flex-basis: 100%; text-align: center; color: var(--c-e6d5b2, #e6d5b2); font: 600 13px/1.4 var(--font-body); }
-.lb-zoom-row button { width: 48px; height: 48px; padding: 3px; border: 0; border-radius: 9px; background: rgb(0 0 0 / 0.35); cursor: pointer; }
-.lb-zoom-row button.is-on { background: rgb(243 200 107 / 0.22); box-shadow: inset 0 0 0 2px var(--c-f3c86b, #f3c86b); }
-.lb-zoom-row img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .tb-expanded-arena button, .cap-seat { touch-action: manipulation; }
-.lb-zoom-hint {
-  text-align: center;
-  font-size: 11.5px;
-  font-weight: 700;
-  color: var(--c-e6d5b2, #e6d5b2);
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
-}
 
 /* ==========================================================================
  * 29. DIRECTIONAL INWARD-FACING EQUIPMENT COLUMN (.seat-inplay-col)
@@ -930,23 +809,9 @@
   .tb-expanded-arena .dt-btn {
     filter: none !important;
   }
-  .lb-zoom-backdrop {
-    backdrop-filter: none !important;
-    background: rgba(var(--r-06090e, 6, 9, 14), 0.86) !important;
-  }
 }
 
 [data-perf="eco"] .tb-expanded-arena .dt-btn {
   filter: none !important;
 }
-[data-perf="eco"] .lb-zoom-backdrop {
-  backdrop-filter: none !important;
-  background: rgba(var(--r-06090e, 6, 9, 14), 0.86) !important;
-}
 
-/* Màn thấp (điện thoại xoay ngang): lá bên trái, thông tin bên phải, không bị cắt trên dưới */
-@media (min-width: 560px) and (max-height: 560px) {
-  .lb-zoom-shell { display: grid; grid-template-columns: auto minmax(0, 330px); grid-auto-rows: min-content; align-content: center; column-gap: 22px; row-gap: 9px; max-height: 100dvh; box-sizing: border-box; }
-  .lb-zoom-face { grid-column: 1; grid-row: 1 / span 6; align-self: center; width: min(264px, calc((100dvh - 36px) * 0.74)); }
-  .lb-zoom-shell > :not(.lb-zoom-face) { grid-column: 2; width: 100%; box-sizing: border-box; }
-}

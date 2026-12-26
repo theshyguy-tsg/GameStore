@@ -9,8 +9,9 @@
  *          tap(uid) → ngón tay vừa chạm một lá, drop(uid, seatId) → true nếu đã đánh, cancel(),
  *          targetRect?(uid, seatId) → khung đích thay cho chồng bỏ (trang bị bay vào ô trang bị) }
  */
-import { Assets } from '../../assets-registry.js?v=20270119m';
-import { isCalm as calm } from '../../motion/level.js?v=20270119m';
+import { Assets } from '../../assets-registry.js?v=20270131w';
+import { drawToHand, takeFrom } from './draw-fx.js?v=20270131w';
+import { isCalm as calm } from '../../motion/level.js?v=20270131w';
 const HOLD_MOVE = 7;
 const TAP_MOVE = 22; // ngón tay run chừng này vẫn là chạm
 const TAP_MS = 600;
@@ -251,14 +252,8 @@ export function createHandPlay(hooks) {
       }
       if (!was && !deal) return;
       if (!deck?.width) return;
-      const body = el.querySelector('.hc-body');
-      const s = Math.min(1, deck.width / (body.offsetWidth || 100));
-      body.animate([
-        { transform: `translate(${deck.left + deck.width / 2 - r.left - body.offsetWidth / 2}px,${deck.top + deck.height / 2 - r.top - body.offsetHeight / 2}px) scale(${s}) rotate(-10deg)`, opacity: 0 },
-        { opacity: 1, offset: 0.2 },
-        { transform: 'translate(0,-16px) scale(1.04) rotate(2deg)', opacity: 1, offset: 0.78 },
-        { transform: 'translate(0,calc(var(--fan-y) * 1)) rotate(var(--fan-deg))', opacity: 1 },
-      ], { duration: 520, delay: k * 95, easing: 'cubic-bezier(0.25, 0.8, 0.3, 1)', fill: 'backwards' });
+      const { box, shown } = deal ? { box: deck, shown: false } : takeFrom(el.dataset.card, deck);
+      drawToHand(el.querySelector('.hc-body'), box, { delay: k * (deal ? 95 : 190), shown, onStart: () => hooks.drew?.(box === deck) });
       k += 1;
     });
     if (drag && !cardEl(drag.uid)) finish(false); // lá đang cầm vừa bị lấy mất

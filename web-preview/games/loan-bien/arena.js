@@ -2,8 +2,9 @@
  * Loạn Biển — Các khối hiển thị của bàn chơi: ghế quanh bàn, dòng hướng dẫn, lúc bị loại, màn kết thúc.
  * Chỉ nhận dữ liệu và trả về HTML, không giữ trạng thái. Kiểu dáng: themes/games/loan-bien/arena.css
  */
-import { luckOf } from './luck.js?v=20270120c';
-import { captainName, cardName, roleName, roleShortName } from './card/card-content.js?v=20270119m';
+import { vipTag } from '../../features/vip-tag.js?v=20270131w';
+import { luckOf } from './luck.js?v=20270131w';
+import { captainName, cardName, roleName, roleShortName } from './card/card-content.js?v=20270131w';
 
 const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 /** Tên lá có sẵn dấu than (Khai Hỏa!, Bẻ Lái!), nên bỏ dấu câu dư ngay sau nó. */
@@ -45,16 +46,23 @@ export function linkLabel({ link = 'here', auto = false } = {}) {
   return { away: 'Tạm rời', lost: 'Mất mạng' }[link] || '';
 }
 
-export function renderSeat(p, { x, y, artSrc, avatar = null, status = null, presence = null, idle = false, bubble = '', seatStyle = '', hpOn = null, self = null, statusIcon, byWeight, Assets }) {
+/** Tên thuyền trưởng ở ghế xếp hai tầng: tên gọi nhỏ ở trên, biệt danh to ở dưới ("Bart" / "Vỏ Sắt"), nên tên nào cũng vừa khung. */
+function captainPlate(name) {
+  const [first, ...rest] = String(name || 'Ẩn').split(' '); const nick = rest.join(' ');
+  return `<span class="cap-name ${nick ? 'is-two' : ''} ${nick.length > 9 ? 'is-long' : ''}">${nick ? `<small>${esc(first)}</small>` : ''}${esc(nick || first)}</span>`;
+}
+
+export function renderSeat(p, { x, y, artSrc, avatar = null, status = null, presence = null, idle = false, seatStyle = '', hpOn = null, self = null, statusIcon, byWeight, Assets }) {
   const isMarshal = p.role === 'marshal';
-  const showRole = Boolean(self) || isMarshal || (!p.alive && p.role !== 'hidden');
+  // Đô Đốc công khai nên ai cũng thấy. Vai của chính mình thì tùy Cài đặt: `self.secret` là đang úp (role-peek.js)
+  const showRole = (isMarshal && p.alive) || (Boolean(self) && !(self.secret && p.alive)) || (!p.alive && p.role !== 'hidden');
   const aiming = status?.kind === 'target' || status?.kind === 'blocked';
   const over = self && p.hand.length > self.handLimit;
-  const cls = ['cap-seat', isMarshal && 'is-marshal', x > 50.5 && 'is-right', self && 'is-me', status && `is-${status.kind}`, status?.kind === 'target' && 'targetable', !p.alive && 'is-dead', idle && 'is-idle'].filter(Boolean).join(' ');
+  const jailed = p.alive && p.inPlay.some((c) => c.id === 'stockade');
+  const cls = ['cap-seat', isMarshal && 'is-marshal', jailed && 'is-jailed', x > 50.5 && 'is-right', self && 'is-me', status && `is-${status.kind}`, status?.kind === 'target' && 'targetable', !p.alive && 'is-dead', idle && 'is-idle'].filter(Boolean).join(' ');
   const gone = p.alive && !self ? linkLabel(presence || {}) : '';
   return `
-    <div class="${cls}${gone ? ' is-gone' : ''}" data-seat="${esc(p.id)}" data-voice-id="${esc(p.id)}" ${hpOn ? `data-hp-on="${esc(hpOn)}"` : ''} role="button" tabindex="0" style="left:${x}%;top:${y}%" aria-label="${esc(`${p.name}, ${p.character?.name || 'thuyền trưởng'}, ${p.hp}/${p.maxHp} máu, ${p.handCount} lá`)}">
-      ${bubble ? `<div class="cap-bubble">${esc(bubble)}</div>` : ''}
+    <div class="${cls}${gone ? ' is-gone' : ''}" data-seat="${esc(p.id)}" data-voice-id="${esc(p.id)}" ${hpOn ? `data-hp-on="${esc(hpOn)}"` : ''} role="button" tabindex="0" style="left:${x}%;top:${y}%" aria-label="${esc(`${p.name}, ${p.character?.name || 'thuyền trưởng'}, ${p.hp}/${p.maxHp} máu, ${p.handCount} lá${jailed ? ', đang bị nhốt' : ''}`)}">
       <span class="cap-stats">
         <span class="cap-chip is-hand ${over ? 'is-over' : ''}">${ICON_HAND}<b>${self ? `${p.hand.length}/${self.handLimit}` : p.handCount}</b></span>
         <span class="cap-chip is-range">${ICON_RANGE}<b>${p.range}</b></span>
@@ -65,12 +73,13 @@ export function renderSeat(p, { x, y, artSrc, avatar = null, status = null, pres
           ${p.alive ? '' : '<span class="cap-sunk">ĐÃ CHÌM</span>'}
           ${gone ? `<span class="cap-gone is-${presence.link}">${presence.link === 'lost' ? NO_SIGNAL : `<img src="${Assets.icon('moon')}" alt="" />`}<b>${gone}</b></span>` : ''}
         </div>
-        ${showRole ? `<span class="cap-role is-${ROLE_TEAM[p.role]}${isMarshal ? ' is-marshal' : ''}">${isMarshal ? `<img class="cap-role-ico" src="${esc(Assets.icon('crown'))}" alt="" />` : ''}${esc(roleName(p.role))}</span>` : ''}
-        ${status && !aiming ? `<b class="cap-name cap-status">${esc(status.text)}</b>` : `<span class="cap-name">${esc(p.character?.name || 'Ẩn')}</span>`}
+        ${jailed ? '<i class="cap-bars" aria-hidden="true"></i>' : ''}
+        ${showRole ? `<span class="cap-role is-${ROLE_TEAM[p.role]}">${isMarshal ? '<i class="cap-crest" aria-hidden="true"></i>' : ''}${esc(roleName(p.role))}</span>` : ''}
+        ${status && !aiming ? `<b class="cap-name cap-status ${status.text.length > 8 ? 'is-long' : ''}">${esc(status.text)}</b>` : captainPlate(p.character?.name)}
         ${avatar ? `<span class="cap-av ${avatar.cls}"><img data-seat-av class="${avatar.isPixel ? 'is-pixel' : ''}" src="${esc(avatar.src)}" alt="" /></span>` : ''}
       </div>
       <span class="cap-head">
-        ${aiming ? '' : `<span class="cap-player">${self ? 'Bạn' : esc(p.name)}</span>`}
+        ${aiming ? '' : `<span class="cap-player"><span class="cap-nick">${self ? 'Bạn' : esc(p.name)}</span>${vipTag(p.id, { small: true })}</span>`}
         ${aiming ? `<b class="cap-status">${esc(status.text)}</b>` : ''}
       </span>
       ${hpPips(p, Assets, hpOn)}
@@ -109,6 +118,8 @@ export function describeTurn({ g, me, isSpectator, isMyTurn, isMyResponse, it, c
       case 'duel': return { tone: 'danger', title: `${attacker} ra ${cardName('duel')} với bạn!`, sub: answer(shot, 'đáp trả') };
       case 'save_death': return { tone: 'danger', title: 'Tàu của bạn sắp chìm!', sub: `Cần hồi ${pend.needed || 1} máu ngay để sống sót.` };
       case 'trading_post': return { tone: 'turn', title: `${cardName('trading_post')}: chọn 1 lá`, sub: 'Chạm một lá để xem, rồi bấm Lấy lá này.' };
+      case 'draw_start': return { tone: 'turn', title: `${captainName(pend.skill)}: rút ${pend.n} lá`, sub: me.character.abilityVi };
+      case 'claim': return { tone: 'turn', title: pend.kind === 'draw' ? `${pend.skill ? captainName(pend.skill) : 'Phần thưởng'}: rút ${pend.n} lá` : captainName(pend.skill), sub: pend.label };
       case 'draw_carl': return { tone: 'turn', title: captainName('base_sharp_carl'), sub: 'Chọn 1 lá trả lên đỉnh chồng bài.' };
       case 'draw_pedro': return { tone: 'turn', title: captainName('base_vulture_pedro'), sub: 'Chọn rút từ chồng bỏ hay chồng bài.' };
       case 'draw_jesse': return { tone: 'turn', title: captainName('base_pickpocket_jesse'), sub: 'Chọn nơi rút lá đầu tiên.' };
@@ -137,6 +148,7 @@ export function describeTurn({ g, me, isSpectator, isMyTurn, isMyResponse, it, c
       save_death: `Tàu của ${target} sắp chìm`,
       trading_post: `${cardName('trading_post')}: ${target} đang chọn`,
       luck: `${target} sắp rút bài`,
+      claim: `${target} đang lấy bài`,
     };
     return { tone: 'wait', title: titles[pend.type] || `${target} đang rút bài`, sub: pend.type === 'trading_post' ? 'Sắp tới lượt bạn chọn.' : pend.type === 'luck' ? `${pend.source}. ${luckOf(pend.luckCard).why}` : `Chờ ${target} phản hồi.` };
   }

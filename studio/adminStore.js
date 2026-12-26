@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
-import { itemErrors, normalizeItem } from '../server/src/shop/catalogSchema.js';
+import { FX_KINDS, FX_MOVES, itemErrors, normalizeItem } from '../server/src/shop/catalogSchema.js';
 import { cleanDoc, docOf } from '../server/src/content/hubSchema.js';
 import { SKIN_SLOTS } from '../web-preview/games/loan-bien/skin-slots.js';
 import { packImage, writeAtomic } from './designStore.js';
@@ -22,7 +22,15 @@ const CHARACTERS_FILE = path.join(ROOT, 'shared/data/characters.json');
 const ASSETS = path.join(ROOT, 'web-preview/assets');
 const DB_FILE = process.env.TUBAN_DB || path.join(ROOT, 'server/data/tuban.sqlite');
 /** Bảng ô nhập riêng của từng game. Game chưa có bảng thì chỉ sửa tên, giá, trạng thái và ảnh đại diện. */
-const HALL_SLOTS = { mini_profile: { images: [{ css: '--img-mini-profile', labelVi: 'Tranh nền', size: [720, 456] }] } };
+const HALL_SLOTS = {
+  avatar_frame: { images: [{ asset: 'frame', labelVi: 'Khung vuông, giữa khoét trong suốt', size: [256, 256], alpha: true }] },
+  nameplate: { previewImage: '/assets/platform/hub/shelf/plate.webp', colors: [{ css: '--np', labelVi: 'Màu biển tên', value: '#8ea8c6' }], images: [{ css: '--np-img', labelVi: 'Họa tiết nền, không bắt buộc', size: [720, 128], optional: true }] },
+  mini_profile: { colors: [{ css: '--mini-accent', labelVi: 'Màu nút', value: '#f3c86b' }, { css: '--mini-ink', labelVi: 'Màu tên', value: '#fff1cf' }], images: [{ css: '--img-mini-profile', labelVi: 'Tranh nền', size: [720, 456] }, { css: '--img-mini-frame', labelVi: 'Khung thẻ, giữa khoét trong suốt, không bắt buộc', size: [512, 512], alpha: true, optional: true }] },
+  profile_effect: { images: [{ css: '--img-pop', preview: true, labelVi: 'Nhân vật nền trong suốt', size: [560, 560] }] },
+  profile_cover: { images: [{ css: '--img-cover', labelVi: 'Ảnh bìa, chủ thể nằm bên phải', size: [1600, 500] }] },
+  hall_scene: { fx: { kinds: FX_KINDS.hall_scene, moves: FX_MOVES, first: 'sprite' }, images: [{ preview: true, labelVi: 'Ảnh trên kệ', size: [420, 300] }, { fx: 'sprite', labelVi: 'Hình của một hạt, nền trong suốt', size: [160, 160], alpha: true, only: 'sprite' }] },
+  voice_wave: { fx: { kinds: FX_KINDS.voice_wave, first: 'ribbon' }, previewImage: '/assets/platform/hub/shelf/wave_aurora.webp', colors: [{ css: '--vw-1', labelVi: 'Màu thứ nhất', value: '#5ff0c0' }, { css: '--vw-2', labelVi: 'Màu thứ hai', value: '#8f7bff' }] },
+};
 const SLOT_SPECS = { 'loan-bien': SKIN_SLOTS, 'tu-ban': HALL_SLOTS };
 
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -80,11 +88,14 @@ export function saveItem(slug, raw) {
     ...(raw?.characterId ? { characterId: String(raw.characterId) } : {}),
     cssVars: raw?.cssVars,
     assetOverrides: raw?.assetOverrides,
+    free: raw?.free === true,
+    fx: raw?.fx,
   }, slug);
   const { slots, rarities } = readJson(path.join(SHOP_DIR, 'currencies.json'));
   const errors = itemErrors(item, { slots, rarities, characterIds: slug === 'loan-bien' ? new Set(captains().map((c) => c.id)) : null });
   if (item.status !== 'draft' && !item.isDefault) {
     for (const img of SLOT_SPECS[slug]?.[item.slot]?.images || []) {
+      if (img.optional || img.preview || img.fx) continue; // ảnh trên kệ và hình hạt đã kiểm ở itemErrors
       const has = img.css ? item.cssVars[img.css] : item.assetOverrides[img.asset.replace('{captain}', item.characterId)];
       if (!has) errors.push(`Thiếu ảnh: ${img.labelVi}.`);
     }
@@ -124,7 +135,7 @@ export function saveSkinImage(slug, { slot, index = 0, dataUrl }) {
   catalogFile(slug);
   const spec = SLOT_SPECS[slug]?.[slot]?.images?.[index] || { size: [480, 480], alpha: true };
   const name = `${String(slot).replace(/[^a-z_]/g, '')}_${Date.now().toString(36)}.webp`;
-  const rel = slug === 'tu-ban' ? `platform/hub/mini/${name}` : `games/${slug}/skins/${name}`;
+  const rel = slug === 'tu-ban' ? `platform/hub/${slot === 'mini_profile' ? 'mini' : 'cosmetics'}/${name}` : `games/${slug}/skins/${name}`;
   const out = path.join(ASSETS, rel);
   packImage(dataUrl, out, (src) => ['-c', PACK_SKIN, src, out, spec.size.join(','), spec.alpha ? '1' : '0']);
   return { url: `/assets/${rel}` };
@@ -149,14 +160,15 @@ export function saveNews(items) {
 }
 
 /* ---------- Nội dung sảnh: nhiệm vụ, bậc hạng, bộ khung giao diện, hướng dẫn ---------- */
-const stampOf = (file) => fs.statSync(file).mtimeMs;
+const stampOf = (file) => fs.statSync(file, { throwIfNoEntry: false })?.mtimeMs ?? 0;
 
 export function getDoc(name) {
   const doc = docOf(name);
   const file = path.join(HUB_DIR, doc.file);
-  if (!fs.existsSync(file)) throw new Error('Game này chưa có nội dung ở mục này.');
+  const have = fs.existsSync(file);
+  if (!have && !doc.local) throw new Error('Game này chưa có nội dung ở mục này.');
   const { labelVi, noteVi, fields } = doc;
-  return { doc: { name, labelVi, noteVi, fields }, data: readJson(file), stamp: stampOf(file) };
+  return { doc: { name, labelVi, noteVi, fields }, data: have && !doc.local ? readJson(file) : cleanDoc(name, have ? readJson(file) : {}), stamp: stampOf(file) };
 }
 
 /** `stamp` là bản người dùng đang sửa; có ai lưu trước đó thì dừng, không đè lên. */

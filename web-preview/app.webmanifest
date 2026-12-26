@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "Tụ Bàn",
+  "short_name": "Tụ Bàn",
+  "description": "Kho board game chơi cùng bạn bè: Loạn Biển, Cờ Caro và nhiều trò khác.",
+  "lang": "vi",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0d1030",
+  "theme_color": "#0d1030",
+  "categories": ["games", "social"],
+  "icons": [
+    { "src": "/assets/platform/brand/icon_app_192.png?h=6a109663", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/platform/brand/icon_app_512.png?h=af322c5c", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/platform/brand/icon_app_maskable.png?h=720eb2e0", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -4,16 +4,71 @@
  * tối ưu định dạng (.webp/.png/.gif) và cập nhật cache-bust tại 1 chỗ duy nhất.
  */
 
-import { resolveSkinnedAsset } from './themes/skin-engine.js?v=20270119m';
-import { artPath } from './games/loan-bien/card/card-content.js?v=20270119m';
-import { themeImage } from './games/loan-bien/theme/theme-tokens.js?v=20270119m';
+import { resolveSkinnedAsset } from './themes/skin-engine.js?v=20270131w';
+import { artPath } from './games/loan-bien/card/card-content.js?v=20270131w';
+import { brandUrl, iconUrl, markUrl } from './themes/hub/look.js?v=20270131w';
+import { themeImage } from './games/loan-bien/theme/theme-tokens.js?v=20270131w';
 
-export const ASSET_VERSION = '20270119m';
+export const ASSET_VERSION = '20270131w';
 
-const withVer = (p) => `${p}${p.includes('?') ? '&' : '?'}v=${ASSET_VERSION}`;
+let ecoPaths = new Set();
+let ecoPromise = null;
+
+/** Bật bộ ảnh nhẹ cho máy yếu (`data-perf="eco"`), chế độ Nhẹ (`data-fx="lite"`), hoặc chế độ Tiết kiệm dữ liệu. */
+export function useEcoAssets() {
+  if (typeof document === 'undefined') return false;
+  const { dataset } = document.documentElement;
+  return dataset.perf === 'eco' || dataset.fx === 'lite' || Boolean(navigator.connection?.saveData);
+}
+
+/** Tải danh sách ảnh nhẹ đã sinh sẵn (`eco-manifest.json`) để không bao giờ yêu cầu file thiếu (0% 404). */
+export function loadEcoManifest() {
+  if (ecoPromise) return ecoPromise;
+  ecoPromise = fetch(`/assets/eco-manifest.json?v=${ASSET_VERSION}`)
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (Array.isArray(data?.paths)) ecoPaths = new Set(data.paths);
+      return ecoPaths;
+    })
+    .catch(() => ecoPaths);
+  return ecoPromise;
+}
+
+const ecoRoute = (rawPath) => {
+  if (!useEcoAssets() || ecoPaths.size === 0) return rawPath;
+  const clean = String(rawPath || '');
+  const qIdx = clean.indexOf('?');
+  const base = qIdx >= 0 ? clean.slice(0, qIdx) : clean;
+  if (!ecoPaths.has(base)) return rawPath;
+  const query = qIdx >= 0 ? clean.slice(qIdx) : '';
+  return `${base.replace(/^\/assets\//, '/assets/eco/')}${query}`;
+};
+
+const withVer = (p) => {
+  const routed = ecoRoute(p);
+  return `${routed}${routed.includes('?') ? '&' : '?'}v=${ASSET_VERSION}`;
+};
+
+const withVerFull = (p) => `${p}${p.includes('?') ? '&' : '?'}v=${ASSET_VERSION}`;
+
+const RANK_ART = { loan_bien: '/assets/games/loan-bien/ranks' };
 
 export const Assets = {
+  /** Nhạc nền: lớp 'sanh' và lớp 'tran', cùng nhịp cùng độ dài. */
+  music(layer) {
+    return withVer(`/assets/platform/audio/quan_ven_bien_${layer}.m4a`);
+  },
   version: ASSET_VERSION,
+  /** Tranh nhỏ trong hộp hỏi: seat (ghế còn giữ), door (rời đi). */
+  choice(name) { return withVer(`/assets/platform/hub/choices/${name}.webp`); },
+  /** Bộ hạng riêng của từng trò: huy hiệu bậc và khung hạng 1, 2, 3. Trò chưa có bộ riêng trả về '' thì màn xếp hạng dùng biểu tượng chung. Thêm trò mới: vẽ ảnh rồi thêm một dòng vào RANK_ART. */
+  rank(gameId, name) { return RANK_ART[gameId] ? withVer(`${RANK_ART[gameId]}/${name}.webp`) : ''; },
+
+  /** Luôn trả về ảnh gốc độ phân giải cao (dùng khi phóng to lá bài/nhân vật). */
+  full(relPath) {
+    const clean = String(relPath || '').replace(/^\/+/, '');
+    return withVerFull(`/assets/${clean}`);
+  },
 
   url(relPath) {
     const clean = String(relPath || '').replace(/^\/+/, '');
@@ -25,22 +80,13 @@ export const Assets = {
     return withVer(path);
   },
 
-  brand(file = 'platform_mascot_dice.gif') {
+  /** Chữ thương hiệu: wordmark_*.webp. */
+  brand(file) {
     return withVer(`/assets/platform/brand/${file}`);
   },
 
-  mascot(variant = 'base', animated = true) {
-    const ext = animated ? 'gif' : 'png';
-    const map = {
-      base: `platform_mascot_dice.${ext}`,
-      xmas: `platform_mascot_dice_xmas.${ext}`,
-      'loan-bien': `mascot_loan_bien.${ext}`,
-      loan_bien: `mascot_loan_bien.${ext}`,
-      'ma-soi': `mascot_ma_soi.${ext}`,
-      ma_soi: `mascot_ma_soi.${ext}`,
-    };
-    return withVer(`/assets/platform/brand/${map[variant] || map.base}`);
-  },
+  /** Logo sao khế theo theme sảnh. `size`: cỡ hiện trên màn, từ 72 px trở xuống nhận bản nhỏ. */
+  brandMark(size = 72) { return brandUrl(size <= 72); },
 
   gameBox(gameKey, variant = 'base', availableVariants = null) {
     const slugs = {
@@ -58,12 +104,24 @@ export const Assets = {
       'co-ty-phu': 'co-ty-phu',
       ban_tau: 'ban-tau',
       'ban-tau': 'ban-tau',
+      tac_ke: 'tac-ke',
+      'tac-ke': 'tac-ke',
     };
     const slug = slugs[gameKey];
     if (!slug) return null;
     const want = ['base', 'hot', 'new', 'soon'].includes(variant) ? variant : 'base';
     const resolved = Array.isArray(availableVariants) && !availableVariants.includes(want) ? 'base' : want;
     return withVer(`/assets/platform/hub/boxes/${slug}/box_${resolved}.webp`);
+  },
+
+  /** Hình của Bắn Tàu: tàu, biển, thuyền trưởng. Tên file ở games/ban-tau/art.js. */
+  banTau(file) {
+    return withVer(`/assets/games/ban-tau/${file}`);
+  },
+
+  /** Hình của Tắc Kè: lá bài, con tắc kè, mẹt tre. Tên file ở games/tac-ke/art.js. */
+  tacKe(file) {
+    return withVer(`/assets/games/tac-ke/${file}`);
   },
 
   gamePlaque(gameKey) {
@@ -78,7 +136,8 @@ export const Assets = {
 
   wordmark(key, locale = 'vi') {
     if (locale !== 'vi') return null;
-    if (key === 'tu-ban') return withVer('/assets/platform/brand/wordmark_tu_ban_vi.webp');
+    if (['kho-game', 'tu-hop', 'goc-giai-tri'].includes(key) && markUrl('headings', true) === false) return null;
+    if (key === 'tu-ban') { const base = '/assets/platform/brand/wordmark_tu_ban_vi.webp'; const url = markUrl('wordmark', base); return url === base ? withVer(url) : url; }
     if (key === 'loan-bien' || key === 'loan_bien') return withVer(themeImage('hud/wordmark_loan_bien_vi.webp'));
     if (key === 'ma-soi' || key === 'ma_soi') return withVer('/assets/games/ma-soi/hud/wordmark_ma_soi_vi.webp');
     if (key === 'kho-game') return withVer('/assets/platform/hub/header_kho_game_tu_ban_vi.webp');
@@ -99,20 +158,19 @@ export const Assets = {
     return withVer('/assets/platform/hub/ui_badge_new.webp');
   },
 
-  heroBannerDesktop(gameKey) {
-    if (gameKey === 'ma_soi' || gameKey === 'ma-soi') return withVer('/assets/platform/hub/hero_ma_soi_desktop.webp');
-    return withVer('/assets/platform/hub/hero_loan_bien_desktop.webp');
-  },
-
   currency(kind = 'gold') {
     const file = (kind === 'gem' || kind === 'sapphire' || kind === 'diamond')
       ? 'currency_sapphire_diamond.webp'
       : 'currency_gold_coin.webp';
-    return withVer(`/assets/platform/hub/currencies/${file}`);
+    const base = `/assets/platform/hub/currencies/${file}`;
+    const url = markUrl(file.includes('gold') ? 'gold' : 'gem', base);
+    return url === base ? withVer(url) : url;
   },
 
   menuButton() {
-    return withVer('/assets/platform/hub/buttons/ui_btn_menu_wood.webp');
+    const base = '/assets/platform/hub/buttons/ui_btn_menu_wood.webp';
+    const url = markUrl('menu', base);
+    return url === base ? withVer(url) : url;
   },
 
   collapseChevron() {
@@ -131,17 +189,13 @@ export const Assets = {
     return withVer('/assets/platform/hub/buttons/ui_seat_host_plate.webp');
   },
 
-  heroBanner(gameKey) {
-    if (gameKey === 'ma_soi' || gameKey === 'ma-soi') return withVer('/assets/platform/hub/hero_ma_soi.webp');
-    return withVer('/assets/platform/hub/hero_loan_bien.webp');
-  },
-
   shopChains() {
     return withVer('/assets/platform/hub/ui_shop_chains.webp');
   },
 
   icon(name) {
-    return withVer(`/assets/platform/icons/${name}.png`);
+    const url = iconUrl(name); // theo theme của sảnh (themes/hub/)
+    return url.includes('?') ? url : withVer(url);
   },
 
   hub(file) {
@@ -192,7 +246,23 @@ export const Assets = {
     },
     character(charId, opts = {}) {
       const id = String(charId || '').replace(/\.(gif|png|webp)$/i, '');
-      return resolveSkinnedAsset(opts.skinSlot || `character_skin:${id}`, withVer(artPath('captain', id)));
+      const packPortraits = {
+        medieval: new Set(['base_ace_jack', 'base_dust_stranger']),
+        dark_gothic: new Set(['base_crow_sam', 'base_pickpocket_jesse']),
+      };
+      const pack = String(
+        opts.skinPack
+        || (typeof document !== 'undefined'
+          ? (document.documentElement.dataset.lbCaptainPack || getComputedStyle(document.documentElement).getPropertyValue('--lbk-captain-pack').trim().replace(/['"]/g, ''))
+          : '')
+      ).toLowerCase();
+      let baseUrl = withVer(artPath('captain', id));
+      if (pack && pack !== 'default' && packPortraits[pack]?.has(id)) {
+        baseUrl = pack === 'medieval'
+          ? withVer(`/assets/games/loan-bien/characters/medieval/${id}.webp`)
+          : withVer(`/assets/games/loan-bien/skins/${pack}/characters/${id}.webp`);
+      }
+      return resolveSkinnedAsset(opts.skinSlot || `character_skin:${id}`, baseUrl);
     },
     hpPlank(active = true) {
       const key = active ? 'hp_plank_on' : 'hp_plank_off';

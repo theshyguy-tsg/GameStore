@@ -1,0 +1,108 @@
+/* ==========================================================================
+ * Tụ Bàn — Chế độ tối ưu GPU & Pin cho máy yếu (html[data-perf="eco"] / html[data-fx="lite"])
+ * Tự động kích hoạt khi detectPerfTier() xếp hạng máy yếu hoặc người chơi chọn Hiệu ứng: Nhẹ.
+ * Không làm mất thông tin gameplay; chỉ tắt blur, drop-shadow chồng lớp và hoạt ảnh nền lặp vô hạn.
+ * ========================================================================== */
+
+:is(html[data-perf="eco"], html[data-fx="lite"]) :is(
+  .mobile-nav-backdrop,
+  .tb-modal-bg,
+  .pg-sheet-bg,
+  .lb-weather-banner-wrap,
+  .world-edge-tab,
+  .world-dock
+) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Đổi các lớp phủ nền tối sang đặc hơn một chút để vẫn đọc rõ chữ khi bỏ blur */
+:is(html[data-perf="eco"], html[data-fx="lite"]) .mobile-nav-backdrop {
+  background: rgba(4, 9, 16, 0.84) !important;
+}
+
+/* Bỏ filter: blur(20px / 9px) rất tốn GPU trên Android giá rẻ & WebView cũ */
+:is(html[data-perf="eco"], html[data-fx="lite"]) :is(.gc-art::before, .hb-box::before, .pile-block::before) {
+  filter: none !important;
+  opacity: 0 !important;
+}
+:is(html[data-perf="eco"], html[data-fx="lite"]) .pile-block::before {
+  opacity: 0.45 !important;
+  background: rgba(0, 0, 0, 0.42) !important;
+}
+
+/* Giảm drop-shadow lồng nhau trên danh sách cuộn & thẻ lặp lại nhiều lần */
+:is(html[data-perf="eco"], html[data-fx="lite"]) :is(
+  .gc-art img,
+  .hb-box img,
+  .gm-shelf img,
+  .ht-list li > img,
+  .pg-ico,
+  .ms-medal img,
+  .ms-days img,
+  .tb-box-item img,
+  .gc-title,
+  .gc-name,
+  .tb-wordmark-img,
+  .tb-hero-wordmark-img
+) {
+  filter: none !important;
+}
+
+/* Tắt hiệu ứng vệt sáng / lướt màu GPU mix-blend-mode trên hộp game */
+:is(html[data-perf="eco"], html[data-fx="lite"]) .gc-art::after {
+  animation: none !important;
+  display: none !important;
+}
+
+/* Dừng các hoạt ảnh trang trí vô hạn (giữ nguyên tín hiệu gameplay: net-spin, urgency, call-btn) */
+:is(html[data-perf="eco"], html[data-fx="lite"]) :is(
+  .tb-box-item,
+  .tb-hero-float,
+  .si-plate::after,
+  .me-live::after,
+  .ht-gem::after,
+  .cap-seat.is-marshal::before,
+  .wx-mist,
+  .wx-rain,
+  .wx-lightning,
+  .mr-helm,
+  .mr-sheen,
+  .mr-mist,
+  .tb-chain-settle,
+  .lb-sprite-alive
+) {
+  animation: none !important;
+}
+:is(html[data-perf="eco"], html[data-fx="lite"]) .hr-slide .hb-scene {
+  transform: none !important;
+  transition: none !important;
+}
+
+/* Tối ưu tốc độ vẽ các khối nặng ngoài màn hình khi cuộn trên CPU yếu */
+:is(html[data-perf="eco"], html[data-fx="lite"]) :is(.gc, .gd-grid, .sp-grid) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+
+/* Bỏ hiệu ứng chuyển cảnh blur / will-change thừa trên thẻ game */
+:is(html[data-perf="eco"], html[data-fx="lite"]) :is(.gc-art, .tb-box-item, .lb-card) {
+  will-change: auto !important;
+}
+/* ---------- Điện thoại: hình nhấp nháy chỉ chạy vài nhịp rồi nghỉ ----------
+ * Chỉ cần MỘT hình còn chạy mãi là màn hình phải vẽ lại 60 tới 120 lần mỗi giây suốt cả trận, dù không ai làm gì.
+ * Báo hiệu vẫn đủ: nhấp nháy lúc vừa hiện ra, sau đó còn màu viền, nhãn chữ và mũi tên. Hình mới có `infinite` trong trận thì thêm vào đây. */
+html[data-device='mobile'] {
+  & .dial-hand::before, & .dial-hand::after { animation-iteration-count: 3 !important; }
+  & .lb-range-line.is-attack.is-twist { animation-iteration-count: 8 !important; }
+  & .cap-seat.is-target .cap-plate, & .gear .is-trap img { animation-iteration-count: 3 !important; }
+  & :is(.pile.is-call .pile-block, .pile.is-call .pile-top, .dt-btn.is-call, .sim-modal-card.is-dying, .cap-seat.is-jailed .cap-bars) { animation-iteration-count: 8 !important; }
+  & .gear .gear-badge.is-call { animation-iteration-count: 10 !important; }
+  & :is(.weather-fx, .weather-fx::before, .weather-fx::after, [class*='wx-']) { animation-iteration-count: 2 !important; }
+  & :is(.me-live::after, .ht-gem::after, .mr-sheen, .mr-mist) { animation-iteration-count: 3 !important; } & :is(.mr-helm, .mr-helm-ring) { animation-iteration-count: 1 !important; }
+}
+/* ---------- Chế độ Tiết kiệm pin: màn OLED càng tối càng ít tốn điện ---------- */
+html[data-saver='on'] .tb-expanded-arena > .table-oval::after { content: ''; position: absolute; inset: 0; z-index: 0; width: auto; height: auto; transform: none; background: rgb(0 0 0 / 0.55); pointer-events: none; }
+html[data-saver='on'] .hand-tray { background: linear-gradient(#1a100a, #0f0906) !important; }
+html[data-saver='on'] :is(.lb-range-line.is-attack.is-twist, .dial-hand, .cap-plate, .mt-btn) { filter: none !important; }
+html[data-saver='on'] *, html[data-saver='on'] *::before, html[data-saver='on'] *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }

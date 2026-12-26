@@ -1,0 +1,93 @@
+{
+  "_ghiChu": "Avatar mặc định. people: người chơi chọn và được cấp khi tạo tài khoản. bots: máy chơi. Hình: web-preview/assets/platform/avatars/<id>.webp, vẽ bằng tools/avatars/draw.mjs.",
+  "people": [
+    {
+      "id": "av_meo",
+      "nameVi": "Mèo Mướp"
+    },
+    {
+      "id": "av_cao",
+      "nameVi": "Cáo Tinh Nghịch"
+    },
+    {
+      "id": "av_cu",
+      "nameVi": "Cú Đêm"
+    },
+    {
+      "id": "av_gau",
+      "nameVi": "Gấu Yếm Xanh"
+    },
+    {
+      "id": "av_tho",
+      "nameVi": "Thỏ Nơ Tím"
+    },
+    {
+      "id": "av_ech",
+      "nameVi": "Ếch Hoàng Tử"
+    },
+    {
+      "id": "av_canhcut",
+      "nameVi": "Cánh Cụt"
+    },
+    {
+      "id": "av_ho",
+      "nameVi": "Hổ Con"
+    },
+    {
+      "id": "av_gautruc",
+      "nameVi": "Gấu Trúc"
+    },
+    {
+      "id": "av_shiba",
+      "nameVi": "Shiba Vui Vẻ"
+    },
+    {
+      "id": "av_khunglong",
+      "nameVi": "Khủng Long"
+    },
+    {
+      "id": "av_camap",
+      "nameVi": "Cá Mập"
+    },
+    {
+      "id": "av_ma",
+      "nameVi": "Ma Nhỏ"
+    },
+    {
+      "id": "av_phihanh",
+      "nameVi": "Phi Hành Gia"
+    },
+    {
+      "id": "av_rong",
+      "nameVi": "Rồng Con"
+    },
+    {
+      "id": "av_kylan",
+      "nameVi": "Kỳ Lân"
+    },
+    {
+      "id": "av_ninja",
+      "nameVi": "Ninja"
+    },
+    {
+      "id": "av_phuthuy",
+      "nameVi": "Phù Thủy"
+    },
+    {
+      "id": "av_vit",
+      "nameVi": "Vịt Đeo Kính"
+    },
+    {
+      "id": "av_meothan",
+      "nameVi": "Mèo Thần Đêm"
+    }
+  ],
+  "bots": [
+    "av_may_1",
+    "av_may_2",
+    "av_may_3",
+    "av_may_4",
+    "av_may_5",
+    "av_may_6"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "noel2026",
+  "nameVi": "Mùa Thông Đỏ",
+  "from": "2026-12-25",
+  "to": "2027-01-06",
+  "pack": "pack_thong",
+  "noteVi": "Mỗi ngày ghé một lần, mở một ô quà. Mười ô, không cần liền ngày.",
+  "gifts": [
+    {
+      "gold": 80
+    },
+    {
+      "gold": 100
+    },
+    {
+      "item": "tb_plate_thong"
+    },
+    {
+      "gold": 120
+    },
+    {
+      "gold": 150
+    },
+    {
+      "item": "tb_wave_thong"
+    },
+    {
+      "gold": 180
+    },
+    {
+      "gold": 200
+    },
+    {
+      "gold": 250
+    },
+    {
+      "item": "tb_frame_thong"
+    }
+  ],
+  "more": [
+    "lb_fx_candy",
+    "tb_scene_noel",
+    "tb_scene_snow"
+  ]
+}

@@ -7,7 +7,7 @@ import { mock } from 'node:test';
 
 process.env.TUBAN_DB = ':memory:';
 const { loadCatalog } = await import('./dataLoader.js');
-const { RoomManager } = await import('./roomManager.js');
+const { RoomManager, guestSeatId } = await import('./roomManager.js');
 const { hubStore } = await import('./db/hubStore.js');
 const catalog = loadCatalog();
 mock.timers.enable({ apis: ['setTimeout', 'setInterval', 'Date'], now: Date.now() });
@@ -120,6 +120,23 @@ const tests = {
     assert.equal(b.box.filter((m) => m.type === 'room_interaction').length, 1);
     assert.equal(room.code, host.res.code);
   },
+  'Mã ghế của khách hiện trong bàn không dùng để vào lại ghế được'() {
+    const secret = 'g_aaaabbbbcccc1111'; const seat = guestSeatId(secret);
+    assert.match(seat, /^g_[a-f0-9]{24}$/);
+    assert.equal(guestSeatId(secret), seat); // cùng máy thì về đúng ghế cũ
+    assert.notEqual(guestSeatId(seat), seat); // người khác gửi lại mã nhìn thấy thì ra một ghế khác
+    assert.equal(guestSeatId('linh tinh'), null);
+  },
+  'Hồ sơ mini: trận, MVP, danh hiệu đếm đúng từ trận đã lưu'() {
+    const a = hubStore.findOrCreateGuest('Mai').account.user; const b = hubStore.findOrCreateGuest('Nam').account.user;
+    const seat = (u, role, dealt) => ({ id: u.id, userId: u.id, name: u.username, role, character: { id: 'base_wild_willy', name: 'W' }, alive: dealt > 0, hp: dealt ? 3 : 0, maxHp: 4, tally: { dealt, fired: dealt } });
+    const match = hubStore.recordMatch({ roomCode: 'TEST', gameId: 'loan_bien', expansions: ['base'], winnerTeam: 'law', winnerLabel: '', rounds: 3, players: [seat(a, 'marshal', 6), seat(b, 'bandit', 0)] });
+    const { gameStats: g, total } = hubStore.getUserContextSummary(a.id, { scope: 'game', gameId: 'loan_bien' });
+    assert.deepEqual([g.matches, g.wins, total.winRate, g.roles[0].role, g.characters[0].characterId], [1, 1, 100, 'marshal', 'base_wild_willy']);
+    const mvp = match.players.find((p) => p.isMvp); assert.equal(g.mvpCount, mvp?.userId === a.id ? 1 : 0); assert.ok(mvp);
+    assert.equal(hubStore.getAwardsLeaderboard({}).find((r) => r.userId === mvp.userId)?.count, 1);
+    assert.equal(g.topAwards.length, match.players[0].awards.length);
+  },
   'Chủ phòng rời bàn thì người khác lên thay'() {
     const { rooms, host, guests: [b], room } = lobby(3);
     rooms.handleAction(host, { type: 'leave_room' });
@@ -181,7 +198,7 @@ const tests = {
     const { rooms, room, e, me } = match(4); e.players.filter((p) => p !== me).forEach((p) => { p.isBot = true; room.players.find((x) => x.id === p.id).isBot = true; });
     e.turnIndex = e.players.findIndex((p) => p !== me); e._drawCheck(e.currentPlayer, () => true, 'Thử'); const n = e.fx.at(-1).n;
     rooms._driveBots(room); mock.timers.tick(e.fx.at(-1).ms); const before = [e.turnSeq, e.fx.at(-1).n];
-    assert.deepEqual(before, [e.turnSeq, n]); mock.timers.tick(1500); assert.ok(e.turnSeq > before[0] || e.fx.at(-1).n > n || e.phase !== 'play');
+    assert.deepEqual(before, [e.turnSeq, n]); mock.timers.tick(4500); assert.ok(e.turnSeq > before[0] || e.fx.at(-1).n > n || e.phase !== 'play');
   },
   'Người mới vào xem được mời qua lời mời bạn'() {
     const { rooms, host, room } = lobby(1); const { user } = hubStore.findOrCreateGuest('Mời').account;

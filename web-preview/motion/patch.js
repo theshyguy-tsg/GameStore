@@ -38,7 +38,7 @@ function sync(live, next) {
     } else live.setAttribute(name, value);
     if (name === 'checked') live.checked = true;
   }
-  for (const name of Object.keys(was)) if (!(name in now)) live.removeAttribute(name);
+  for (const name of Object.keys(was)) if (!(name in now)) { live.removeAttribute(name); if (name === 'checked') live.checked = false; }
   drawn.set(live, now);
   const only = next.childNodes.length === 1 && next.firstChild.nodeType === 3 ? next.firstChild.nodeValue : null;
   if (only !== null && !live.firstElementChild) { // chữ có thể đã được đồng hồ ghi đè, nên so với chữ đang hiện

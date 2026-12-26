@@ -144,6 +144,70 @@ async function run() {
   fails(le.id, { username: 'khachquen' }, 'username');
   console.log('✓ Luật tên, mã @, ảnh đại diện; một ô sai thì không ô nào bị đổi');
 
+  // Tạo người chơi: Gmail không lộ ra ngoài, một ô sai thì không ghi gì, chỉ làm được một lần
+  const moi = google('tran.thi.moi@gmail.com', { name: 'Trần Thị Mới' });
+  const tam = hub.getAccount(moi.id);
+  assert.deepEqual([tam.user.setup.name, /^nguoi_choi_\d+$/.test(tam.user.username), tam.profile.displayName.startsWith('Người chơi ')], ['Trần Thị Mới', true, true]);
+  assert.equal(JSON.stringify([tam.user.username, tam.profile]).includes('moi'), false, 'tên hoặc Gmail lộ ra trước khi người chơi chọn');
+  assert.equal(hub.checkIdentity(moi.id, { displayName: 'An Nhiên' }).username, undefined);
+  const seen = hub.checkIdentity(moi.id, { displayName: 'An Nhiên', username: '' }).username;
+  assert.match(seen.error, /@an_nhien đã có người dùng/); assert.equal(seen.suggest.length, 3);
+  assert.equal(hub.checkIdentity(moi.id, { username: seen.suggest[0] }).username.value, seen.suggest[0]);
+  const half = JSON.stringify(hub.getAccount(moi.id));
+  for (const [body, field] of [
+    [{ displayName: 'Mới', username: 'an_nhien' }, 'username'], [{ displayName: 'Mới' }, 'username'], [{ displayName: 'địt', username: 'moi_9' }, 'displayName'],
+    [{ displayName: { a: 1 }, username: 'moi_9' }, 'displayName'], [{ displayName: 'Mới', username: 'moi_9', avatarId: 'custom:/x.png' }, 'avatarId'],
+  ]) assert.equal(hub.completeSetup(moi.id, body).field, field, JSON.stringify(body));
+  assert.equal(JSON.stringify(hub.getAccount(moi.id)), half);
+  assert.equal(hub.completeSetup(moi.id, { displayName: ' Mới  Toanh ', username: '@Moi_9', avatarId: 'base_iron_bart' }).user.username, 'moi_9');
+  assert.deepEqual([hub.getAccount(moi.id).profile.displayName, hub.getAccount(moi.id).user.setup], ['Mới Toanh', undefined]);
+  assert.match(hub.completeSetup(moi.id, { displayName: 'Lần hai', username: 'moi_10' }).error, /đã tạo xong/);
+  assert.equal(hub.updateProfile(moi.id, { username: 'moi_11' }).user?.username, 'moi_11', 'lần chọn đầu không tính vào hạn 14 ngày');
+  assert.equal(google('tran.thi.moi@gmail.com').id, moi.id);
+  assert.equal(hub.getAccount(moi.id).user.setup, undefined, 'người cũ vào lại mà bị hỏi tên');
+  assert.equal(new Set(Array.from({ length: 60 }, () => guest('Đông').username)).size, 60);
+  assert.deepEqual(['Lon Ton', 'Du Mèo', 'Edit Me', 'Buổi Sáng'].map(ok), Array(4).fill(true));
+  assert.deepEqual(['Đ ị t', 'f.u.c.k', 'xXfuckXx', 'Óc Chó'].map(ok), Array(4).fill(false));
+  console.log('✓ Tạo người chơi: kiểm hết rồi mới ghi, gợi ý mã còn trống, không lộ Gmail');
+
+  // Avatar mặc định: hai mươi người mới là hai mươi mặt khác nhau, máy dùng bộ riêng, ảnh cũ vẫn giữ được
+  { const { PEOPLE, BOTS, pickFace } = await import('./profile/avatars.js'); const fs2 = await import('node:fs'); assert.equal(PEOPLE.length, 20); assert.equal(new Set([...PEOPLE.map((p) => p.id), ...BOTS]).size, 26);
+    for (const id of [...PEOPLE.map((p) => p.id), ...BOTS]) assert.ok(fs2.existsSync(new URL(`../../web-preview/assets/platform/avatars/${id}.webp`, import.meta.url)), id);
+    const used = []; for (let i = 0; i < 40; i += 1) used.push(pickFace(used)); assert.equal(new Set(used.slice(0, 20)).size, 20); assert.equal(new Set(used.slice(20)).size, 20);
+    const a = guest('Mặt Mới'); assert.ok(PEOPLE.some((p) => p.id === hub.getAccount(a.id).profile.avatarId)); assert.equal(hub.updateProfile(a.id, { avatarId: 'av_rong' }).error, undefined); assert.equal(hub.updateProfile(a.id, { avatarId: 'av_navy_01' }).error, undefined); assert.equal(hub.updateProfile(a.id, { avatarId: 'av_khong_co' }).field, 'avatarId'); }
+  // Đồ đang mặc: chỉ ai đeo khung hay biển tên khác đồ phát sẵn mới có trong bảng gửi cho mọi máy
+  assert.equal(hub.lookOf({ frameId: 'fr_teal_wave', nameplateId: 'np_default' }), null); assert.deepEqual(hub.lookOf({ frameId: 'tb_frame_trang' }), { frame: 'tb_frame_trang', plate: '' }); assert.ok(hub.looksRoster());
+  console.log('✓ Avatar mặc định khác nhau, người và máy không lẫn');
+
+  // Lệnh từ Studio có tác dụng thật, mỗi việc chỉ làm một lần
+  const { applyModerationAction: order, getPlayersOverview } = await import('../../studio/moderationStore.js');
+  const { barOf, muteText, sync } = await import('./moderation.js');
+  const of = (id) => getPlayersOverview().players.find((x) => x.id === id);
+  const push = (body) => { store.saveAll(); order(body); sync(); store.saveAll(); };
+  const had = moi.coins;
+  const adjust = (currency, delta) => push({ action: 'adjust_currency', userId: moi.id, currency, delta, reason: 'Thử' });
+  adjust('gold', 300); adjust('gem', 5); adjust('sapphire', 2); adjust('gold', -999999);
+  push({ action: 'warn', userId: moi.id, reason: 'Nói lời hay' });
+  assert.deepEqual([of(moi.id).coins, of(moi.id).gem, of(moi.id).sapphire], [had + 300, 5, 2]);
+  assert.deepEqual(of(moi.id).adjusts.map((x) => x.state), ['Số dư không đủ.', 'ok', 'ok', 'ok']);
+  assert.equal(hub.getNotifications(moi.id).filter((n) => n.body === 'Nói lời hay').length, 1);
+  push({ action: 'mute', userId: moi.id, duration: '1h', reason: 'Ồn' }); assert.match(muteText(moi.id), /khóa chat.*Ồn/);
+  push({ action: 'unmute', userId: moi.id }); assert.equal(muteText(moi.id), '');
+  push({ action: 'ban', userId: moi.id, duration: '7d', reason: 'Thử' }); assert.equal(barOf({ userId: moi.id }).reason, 'Thử');
+  push({ action: 'unban', userId: moi.id }); assert.equal(barOf({ userId: moi.id }), null);
+  push({ action: 'ban_ip', ip: '203.0.113.9', duration: 'perm', reason: 'Thử' });
+  assert.deepEqual([barOf({ ip: '203.0.113.9' }).kind, barOf({ ip: '127.0.0.1' })], ['ip', null]);
+  push({ action: 'rename', userId: moi.id, reason: 'Tên giả danh' });
+  assert.deepEqual([hub.getAccount(moi.id).user.setup.nameOnly, of(moi.id).setup, of(moi.id).rename.state], [true, 'rename', 'ok']);
+  assert.equal(hub.completeSetup(moi.id, { displayName: 'Tên Lành', username: 'bi_bo_qua' }).user.username, 'moi_11', 'đặt lại tên thì mã @ giữ nguyên');
+  assert.equal(moi.coins, had + 300, 'lệnh cũ bị làm lại');
+  assert.throws(() => order({ action: 'ban', userId: 'khong-co', reason: 'x' }), /Không tìm thấy/);
+  const quanLy = google('quanly@example.com'); quanLy.role = 'admin'; store.saveAll();
+  assert.throws(() => order({ action: 'ban', userId: quanLy.id, reason: 'x' }), /chủ sở hữu/);
+  hub.recordLoginAudit(moi.id, 'google', { ip: '203.0.113.20', userAgent: 'may thu' }); store.saveAll();
+  assert.equal(of(moi.id).lastIp, '203.0.113.20');
+  console.log('✓ Cấm, khóa chat, nhắc nhở, cộng trừ tiền, đặt lại tên từ Studio có tác dụng và không làm hai lần');
+
   // Trang Người dùng trong Studio đọc đúng các dòng vừa ghi, không lộ email
   store.saveAll();
   const a = getAudience({ days: 7 }).report;

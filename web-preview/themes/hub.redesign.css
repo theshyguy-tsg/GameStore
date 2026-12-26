@@ -885,69 +885,6 @@ body::before {
   transform: translateY(-8px) scale(1.03) !important;
 }
 
-/* === Cinematic Game Portal Transition Overlay === */
-.tb-portal-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 999;
-  pointer-events: none;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(circle at 50% 50%, var(--portal-glow, rgba(223, 169, 63, 0.28)) 0%, rgba(7, 11, 18, 0.96) 66%);
-  opacity: 0;
-  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.tb-portal-overlay.phase-in {
-  opacity: 1;
-  pointer-events: auto;
-}
-.tb-portal-overlay.phase-out {
-  opacity: 0;
-  transition: opacity 0.28s ease-out;
-}
-
-.tb-portal-fly-box {
-  position: fixed;
-  margin: 0;
-  z-index: 1001;
-  object-fit: contain;
-  will-change: transform, opacity;
-  filter: drop-shadow(0 24px 44px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 28px var(--portal-glow, rgba(243, 200, 107, 0.65)));
-  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
-}
-
-.tb-portal-center-badge {
-  position: relative;
-  z-index: 1002;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  margin-top: 230px;
-  text-align: center;
-  opacity: 0;
-  transform: translateY(14px) scale(0.94);
-  transition: opacity 0.22s ease 0.1s, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
-}
-.tb-portal-overlay.phase-in .tb-portal-center-badge {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-.tb-portal-title {
-  font-size: clamp(24px, 4vw, 34px);
-  font-weight: 900;
-  letter-spacing: 1.2px;
-  color: #fff2cc;
-  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.85);
-}
-.tb-portal-sub {
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 0.8px;
-  color: #cddaf0;
-  text-transform: uppercase;
-}
-
 /* === Dedicated Per-Game Detail Page (Entered via Portal Transition) === */
 .tb-game-page {
   display: flex;
@@ -967,7 +904,7 @@ body::before {
   border-radius: 15px;
   padding: 24px;
   display: grid;
-  grid-template-columns: 180px minmax(0, 1fr) auto;
+  grid-template-columns: 180px minmax(0, 1fr);
   gap: 22px;
   align-items: center;
   background:
@@ -1009,14 +946,6 @@ body::before {
   max-width: 640px;
 }
 
-.tb-game-hero-mascot {
-  width: 96px;
-  height: 96px;
-  object-fit: contain;
-  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.72));
-  animation: tb-hero-float 3s ease-in-out infinite;
-}
-
 .tb-game-detail-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr);
@@ -1031,12 +960,11 @@ body::before {
   }
   .tb-game-hero-box { width: 132px; }
   .tb-game-hero-meta .tb-hero-actions { justify-content: center; }
-  .tb-game-hero-mascot { display: none; }
   .tb-game-detail-grid { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tb-box-item, .tb-game-hero-box, .tb-game-hero-mascot {
+  .tb-box-item, .tb-game-hero-box {
     animation: none !important;
   }
 }
@@ -1815,10 +1743,7 @@ body::before {
   padding: 0 !important;
 }
 
-.av-sq-box > .av-sq-well > .av-sq-img,
-.rail-avatar-corner .av-sq-img,
-.tb-tabbar-avatar-corner .av-sq-img,
-.char-card-player-av .av-sq-img {
+.av-sq-box > .av-sq-well > .av-sq-img, .rail-avatar-corner .av-sq-img, .tb-tabbar-avatar-corner .av-sq-img {
   position: static !important;
   width: 100% !important;
   height: 100% !important;
@@ -1834,10 +1759,7 @@ body::before {
   image-rendering: auto !important;
 }
 
-.av-sq-box > .av-sq-frame-art,
-.rail-avatar-corner .av-sq-frame-art,
-.tb-tabbar-avatar-corner .av-sq-frame-art,
-.char-card-player-av .av-sq-frame-art {
+.av-sq-box > .av-sq-frame-art, .rail-avatar-corner .av-sq-frame-art, .tb-tabbar-avatar-corner .av-sq-frame-art {
   position: absolute !important;
   inset: 0 !important;
   width: 100% !important;
@@ -2120,9 +2042,7 @@ body::before {
 }
 
 /* Smooth Spring Pop for Modals & Quick Cards (gated to initial open to prevent re-render flash!) */
-.tb-create-modal.tb-anim-enter,
-.char-card-modal.tb-anim-enter,
-.auth-prompt-card.tb-anim-enter {
+.tb-create-modal.tb-anim-enter, .auth-prompt-card.tb-anim-enter {
   animation: tbSpringPop 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @keyframes tbSpringPop {
@@ -2142,10 +2062,7 @@ body::before {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tb-box-item,
-  .tb-create-modal,
-  .char-card-modal,
-  .auth-prompt-card {
+  .tb-box-item, .tb-create-modal, .auth-prompt-card {
     animation: none !important;
     transition: none !important;
   }

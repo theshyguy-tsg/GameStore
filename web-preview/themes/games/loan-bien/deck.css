@@ -77,10 +77,40 @@ button.pile:hover .pile-block { transform: translateY(5px) rotateX(31deg) rotate
 .me-role.is-drifter { --tone: #6d3e88; }
 .me-role:hover { filter: brightness(1.12); }
 .me-role:focus-visible { outline: 3px solid var(--c-f3c86b, #f3c86b); outline-offset: 3px; border-radius: 11px; }
-.hand-tray:has(.me-role) { display: grid; grid-template: 'role head' auto 'hand hand' auto 'act act' auto / auto minmax(0, 1fr); column-gap: 9px; }
+/* Vai đang úp: giữ mới lật (role-peek.js) */
+.rp { position: relative; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer; } .rp img { pointer-events: none; }
+.rp > :is(.rp-down, .rp-up) { display: grid; justify-items: center; grid-area: 1 / 1; transition: transform 170ms ease, opacity 90ms 60ms; backface-visibility: hidden; } .rp > .rp-up { transform: rotateY(90deg); opacity: 0; }
+.is-role-peek .rp > .rp-down { transform: rotateY(-90deg); opacity: 0; } .is-role-peek .rp > .rp-up { transform: none; opacity: 1; }
+/* Mặt dây chuyền giấu vai: chạm thì nắp bật lên có đà, lóe sáng, chân dung hiện ra; chạm nữa thì đóng sập. Hình: tools/packs/locket.mjs */
+.lk:focus-visible { outline: 0; } .lk:focus-visible .lk-box { border-radius: 50%; box-shadow: 0 0 0 3px #f3c86b; }
+.lk { touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.lk-box { position: relative; display: block; width: 74px; height: 74px; perspective: 300px; transition: transform 110ms ease; } .lk:hover { filter: none; }
+.me-role.lk img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 0; background: none; box-shadow: none; object-fit: contain; pointer-events: none; }
+.me-role.lk .lk-case { filter: drop-shadow(0 5px 7px rgb(0 0 0 / 0.6)); }
+.me-role.lk .lk-face { inset: 20% 18% 16%; width: 64%; height: 64%; border-radius: 50%; object-fit: cover; object-position: top; transform: scale(0.55); opacity: 0; transition: transform 160ms ease, opacity 100ms ease; }
+.lk-lid { position: absolute; inset: 0; transform-origin: 50% 9%; transform-style: preserve-3d; transition: transform 170ms cubic-bezier(0.5, 0, 0.9, 0.6); animation: lk-tease 700ms 1.4s 2 ease-in-out; } .lk-lid img { backface-visibility: hidden; -webkit-backface-visibility: hidden; } .lk-lid img + img { transform: rotateX(180deg); }
+@media (hover: hover) { .lk:hover .lk-lid { transform: rotateX(13deg); } }
+@keyframes lk-tease { 40% { transform: rotateX(20deg); } 70% { transform: rotateX(4deg); } }
+.lk-glow { position: absolute; inset: -46%; border-radius: 50%; background: radial-gradient(circle, rgb(255 236 170 / 0.95) 18%, rgb(255 196 84 / 0.5) 38%, transparent 66%), repeating-conic-gradient(rgb(255 222 140 / 0.6) 0 7deg, transparent 7deg 24deg); -webkit-mask: radial-gradient(circle, #000 34%, transparent 68%); mask: radial-gradient(circle, #000 34%, transparent 68%); transform: scale(0.3); opacity: 0; transition: transform 200ms ease, opacity 160ms ease; pointer-events: none; }
+.lk-spark { position: absolute; top: 50%; left: 50%; width: 5px; height: 5px; margin: -2px; border-radius: 50%; opacity: 0; pointer-events: none; }
+.me-role.lk b { margin-top: -9px; z-index: 1; } .me-role.lk .lk-hint { font-size: 11.5px; padding-inline: 7px; background: #2b1c0e; box-shadow: 0 0 0 1px #a87a34; color: #ffe6ac; } .me-role.lk .lk-role { display: none; }
+.is-role-peek .lk-box { animation: lk-pop 420ms cubic-bezier(0.2, 0.9, 0.3, 1.2); } @keyframes lk-pop { 0% { transform: scale(0.88); } 45% { transform: scale(1.09); } }
+.is-role-peek .lk .lk-lid { transform: rotateX(124deg); transition: transform 460ms cubic-bezier(0.2, 1.75, 0.4, 1); animation: none; }
+.is-role-peek .lk .lk-face { transform: none; opacity: 1; transition: transform 380ms 70ms cubic-bezier(0.2, 1.6, 0.4, 1), opacity 120ms 60ms; }
+.is-role-peek .lk-glow { transform: none; opacity: 1; animation: lk-turn 9s linear infinite; } @keyframes lk-turn { to { rotate: 360deg; } }
+.is-role-peek .lk-spark { animation: lk-burst 620ms ease-out; } @keyframes lk-burst { from { opacity: 1; box-shadow: 0 0 0 1px #fff6d0, 0 0 #ffe08a, 0 0 #fff, 0 0 #ffc45a, 0 0 #ffe08a, 0 0 #fff, 0 0 #ffc45a, 0 0 #ffe08a; } to { opacity: 0; box-shadow: 0 0 0 1px transparent, 58px -22px 0 -1px #ffe08a, 40px -58px 0 -1px #fff, -4px -72px 0 -1px #ffc45a, -46px -52px 0 -1px #ffe08a, -62px -10px 0 -1px #fff, -44px 34px 0 -1px #ffc45a, 48px 30px 0 -1px #ffe08a; } }
+.is-role-peek .me-role.lk .lk-hint { display: none; } .is-role-peek .me-role.lk .lk-role { display: block; animation: lk-pop 300ms 90ms backwards; }
+.lk em { opacity: 0; transform: translateY(8px); transition: opacity 120ms, transform 160ms; } .is-role-peek .lk em { opacity: 1; transform: none; transition-delay: 160ms; }
+/* Đang xem vai: mục tiêu của vai phải đọc được trọn, thứ khác trên bàn tránh đi */
+.is-role-peek .hand-tray { z-index: 45; } .is-role-peek .me-role.lk { z-index: 60; } .is-role-peek :is(.mt-news, #edge-bar) { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .lk *, .lk { animation: none !important; transition: none !important; } }
+.me-role.is-secret em { position: absolute; z-index: 3; bottom: calc(100% + 46px); left: 0; width: 220px; box-sizing: border-box; padding: 9px 12px 10px; border-radius: 9px; background: #f1e4c3; box-shadow: 0 8px 20px rgb(0 0 0 / 0.6); color: #2b1608; font: 600 13.5px/1.4 var(--font-body); font-style: normal; text-align: left; pointer-events: none; }
+.op-cards .rp { display: grid; } .op-cards .rp-down { position: relative; width: 100%; } .op-cards .rp-down > .lbk { width: 100%; } .op-cards .rp-down b { position: absolute; bottom: 12%; padding: 5px 14px 6px; border-radius: 99px; background: rgb(12 8 4 / 0.86); color: #ffe6ac; font: 700 15px/1.3 var(--font-body); } .op-cards .rp-up, .op-cards .rp-up > * { width: 100%; }
+@media (prefers-reduced-motion: reduce) { .rp > :is(.rp-down, .rp-up) { transition: none; } }
+.hand-tray:has(.me-role) { display: grid; grid-template: 'head head' auto 'hand hand' auto 'role act' auto / auto minmax(0, 1fr); column-gap: 9px; } /* màn hẹp: nút xem vai nằm hàng dưới cùng, đúng tầm ngón cái, cạnh Hết lượt */
 .me-role { grid-area: role; } .hand-tray > .tray-head { grid-area: head; } .hand-tray > .hand-scroll { grid-area: hand; min-width: 0; } .hand-tray > .hand-action-bar { grid-area: act; justify-self: center; }
 @media (min-width: 1000px) { .hand-tray:has(.me-role) { grid-template: 'role hand head' 1fr 'role hand act' auto / 84px minmax(0, 1fr) 400px; column-gap: 20px; } }
 @media (max-width: 680px) {
-  .me-role { width: 56px; } .me-role img { width: 44px; height: 44px; border-width: 2px; border-radius: 9px; }
-  .me-role b { margin-top: -9px; padding: 0 5px 1px; font-size: 11.5px; }
+  .me-role { width: 54px; } .me-role img { width: 40px; height: 40px; border-width: 2px; border-radius: 9px; }
+  .me-role b { margin-top: -9px; padding: 0 5px 1px; font-size: 11.5px; } .lk-box { width: 46px; height: 46px; } .me-role.lk b { margin-top: -8px; } .me-role.lk .lk-hint { font-size: 10.5px; padding: 0 5px 1px; } .me-role.is-secret em { bottom: calc(100% + 30px); width: min(270px, 74vw); font-size: 14.5px; }
 }

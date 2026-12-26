@@ -23,11 +23,18 @@ export const TABLES = {
   blockedUsers: { table: 'blocked_users', key: ['id'], index: ['userId', 'targetUserId'] },
   chatMessages: { table: 'chat_messages', key: ['id'], index: ['scope', 'roomCode'] },
   directMessages: { table: 'direct_messages', key: ['id'], index: ['fromUserId', 'toUserId'] },
+  /** Góc hẹn hò của hai người bạn (social/pairs.js). */
+  dmPairs: { table: 'dm_pairs', key: ['key'], index: ['userA', 'userB'] },
+  /** Địa chỉ nhận thông báo đẩy của từng máy (social/webPush.js). */
+  pushSubs: { table: 'push_subs', key: ['endpoint'], index: ['userId'] },
   matches: { table: 'matches', key: ['id'], index: ['gameId', 'roomCode', 'endedAt'] },
   rooms: { table: 'rooms', key: ['code'], index: ['gameId', 'status', 'hostId'] },
   walletLedger: { table: 'wallet_ledger', key: ['id'], index: ['userId', 'refId'] },
   shopUsers: { table: 'shop_users', key: ['userId'] },
   shopLedger: { table: 'shop_ledger', key: ['txId'], index: ['userId', 'skinId'] },
+  /** Đơn nạp Kim Cương Sapphire (shop/vip.js). */
+  payOrders: { table: 'pay_orders', key: ['id'], index: ['userId', 'code', 'status'] },
+  bankTx: { table: 'bank_tx', key: ['id'], index: ['orderId'] },
   userInventory: { table: 'user_inventory', key: ['userId', 'itemId'], index: ['userId'] },
   dailyClaims: { table: 'daily_claims', key: ['userId', 'dateKey'], index: ['userId'] },
   questClaims: { table: 'quest_claims', key: ['userId', 'dateKey', 'questId'], index: ['userId'] },
@@ -35,6 +42,12 @@ export const TABLES = {
   giftCodes: { table: 'gift_codes', key: ['code'] },
   notifications: { table: 'notifications', key: ['id'], index: ['userId'] },
   clans: { table: 'clans', key: ['id'] },
+  /** Nhóm chat. Tin của nhóm và hội nằm ở chatMessages, scope là group hoặc clan, roomCode là mã nhóm. */
+  chatGroups: { table: 'chat_groups', key: ['id'] },
+  /** Ai thích hồ sơ của ai. Mỗi người một lượt cho mỗi hồ sơ, bấm lại là bỏ. */
+  profileLikes: { table: 'profile_likes', key: ['userId', 'targetUserId'], index: ['targetUserId'] },
+  /** Mỗi người đã đọc tới lúc nào ở từng kênh nhóm. */
+  chatReads: { table: 'chat_reads', key: ['userId', 'channel'], index: ['userId'] },
   roomPresets: { table: 'room_presets', key: ['id'], index: ['userId'] },
   avatarUploads: { table: 'avatar_uploads', key: ['id'], index: ['userId'] },
   loginAuditLogs: { table: 'login_audit_logs', key: ['id'], index: ['userId'] },
@@ -44,6 +57,16 @@ export const TABLES = {
   /** Đỉnh người trực tuyến của từng giờ. */
   trafficHours: { table: 'traffic_hours', key: ['hour'], index: ['hour'] },
   reports: { table: 'reports', key: ['id'], index: ['status'] },
+  /** Báo cáo đồ họa/GPU/FPS do người chơi gửi từ mục Kiểm tra đồ họa. */
+  deviceReports: { table: 'device_reports', key: ['code'], index: ['userId', 'status', 'createdAt'] },
+  /** Tin tức / thông báo chung toàn sảnh (Hòm thư). */
+  announcements: { table: 'announcements', key: ['id'], index: ['status', 'date'] },
+  /** Lệnh cấm tài khoản hoặc IP (Admin moderation). */
+  bans: { table: 'bans', key: ['id'], index: ['type', 'target', 'active'] },
+  /** Nhắc nhở / cảnh cáo người chơi (Admin moderation). */
+  warnings: { table: 'warnings', key: ['id'], index: ['userId', 'createdAt'] },
+  /** Bảng chuẩn hóa danh hiệu & MVP theo từng trận để query BXH nhanh bằng SQL. */
+  matchAwards: { table: 'match_awards', key: ['matchId', 'userId', 'awardId'], index: ['userId', 'awardId', 'gameId', 'endedAt'] },
 };
 
 const keyOf = (def, row) => def.key.map((k) => String(row[k])).join('|');

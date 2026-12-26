@@ -2,52 +2,170 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8" />
+  <script>
+    // Mở bằng http:// thì chuyển ngay sang https://. Trang không bảo mật không cài được lên máy, không dùng được mic, không đăng nhập Google được.
+    // Hai địa chỉ có kho lưu riêng, nên mang theo thẻ khách và theme ở phần sau dấu # (không gửi lên máy chủ), chỉ nhận khi đúng là từ chính trang này chuyển sang.
+    (() => {
+      const keys = ['lb_token', 'lb_guest_id', 'tb_hub_look', 'tb_locale'];
+      const at = location;
+      try {
+        if (at.protocol === 'http:' && at.hostname.includes('.') && !/^[\d.]+$|\.local$/.test(at.hostname)) {
+          const bag = {};
+          for (const k of keys) { const v = localStorage.getItem(k); if (v) bag[k] = v; }
+          at.replace(`https://${at.host}${at.pathname}${at.search}${Object.keys(bag).length ? `#tb-qua=${encodeURIComponent(JSON.stringify(bag))}` : at.hash}`);
+        } else if (at.hash.startsWith('#tb-qua=')) {
+          const bag = JSON.parse(decodeURIComponent(at.hash.slice(8)));
+          history.replaceState(null, '', at.pathname + at.search);
+          if (document.referrer.startsWith(`http://${at.host}/`) && !localStorage.getItem('lb_token') && !localStorage.getItem('lb_guest_id')) for (const k of keys) if (typeof bag[k] === 'string') localStorage.setItem(k, bag[k]);
+        }
+      } catch { /* chặn lưu trữ hay địa chỉ hỏng thì cứ mở trang như thường */ }
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="color-scheme" content="dark only" />
   <meta name="supported-color-schemes" content="dark only" />
   <meta name="theme-color" content="#0e1117" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <title>Tụ Bàn — Kho Board Game & Loạn Biển</title>
-  <link rel="icon" type="image/png" href="/assets/platform/brand/platform_mascot_dice.png?v=20261222f" />
+  <link rel="icon" type="image/png" href="/assets/platform/brand/icon_tab.png?v=20270131w" />
+  <link rel="apple-touch-icon" href="/assets/platform/brand/icon_app_ios.png?v=20270131w" />
+  <meta name="apple-mobile-web-app-title" content="Tụ Bàn" />
+  <link rel="manifest" href="/app.webmanifest?v=20270131w" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@800&family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Philosopher:wght@700&family=Playfair+Display:wght@700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/themes/platform.tokens.css?v=20270119m" />
-  <link rel="stylesheet" href="/themes/typography.tokens.css?v=20270119m" />
-  <link rel="stylesheet" href="/styles.css?v=20270119m" />
-  <link rel="stylesheet" href="/themes/hub.redesign.css?v=20270119m" />
-  <link rel="stylesheet" href="/themes/platform.unified.css?v=20270119m" />
-  <link rel="stylesheet" href="/themes/games/loan-bien/theme.css?v=20270120c" data-theme-href="/themes/games/loan-bien/theme.css" />
-  <link rel="stylesheet" href="/themes/games/loan-bien/theme.tokens.css?v=20270119m" />
-  <link rel="stylesheet" href="/themes/games/loan-bien/tabletop.css?v=20270119m" data-theme-href="/themes/games/loan-bien/tabletop.css" />
-  <link rel="stylesheet" href="/themes/games/loan-bien/arena.css?v=20270120a" />
-  <link rel="stylesheet" href="/themes/games/loan-bien/card.tokens.css?v=20270119m" />
-  <link rel="stylesheet" href="/themes/games/loan-bien/card.css?v=20270120b" />
-  <link rel="stylesheet" href="/themes/pages.css?v=20270120a" />
-  <link rel="stylesheet" href="/themes/room-menu.css?v=20270119m" />
-  <link rel="stylesheet" href="/themes/talk.css?v=20270119m" />
-  <link rel="stylesheet" href="/themes/lobby.css?v=20270119m" />
-  <link rel="stylesheet" href="/themes/profile.css?v=20270119m" />
-  <link rel="stylesheet" href="/themes/sign-in.css?v=20270119m" />
-  <link rel="stylesheet" href="/themes/new-table.css?v=20270119m" />
-  <link rel="stylesheet" href="/themes/rail.css?v=20270119m" />
-  <link rel="stylesheet" href="/themes/me.css?v=20270119m" />
-  <link rel="stylesheet" href="/themes/features.css?v=20270119m" />
-  <link rel="stylesheet" href="/themes/games/loan-bien/match.css?v=20270120b" />
-  <link rel="stylesheet" href="/themes/games/loan-bien/seats.css?v=20270120b" />
-  <link rel="stylesheet" href="/themes/games/loan-bien/deck.css?v=20270119m" />
-  <link rel="stylesheet" href="/themes/games/loan-bien/hand.css?v=20270119m" />
-  <link rel="stylesheet" href="/themes/games/loan-bien/combat.css?v=20270119m" />
-  <link rel="stylesheet" href="/themes/games/loan-bien/summary.css?v=20270120e" />
-  <link rel="stylesheet" href="/themes/games/loan-bien/plaque.css?v=20270119m" />
+  <!-- Phông tải sau, không bắt trang chờ: máy chủ phông chậm thì trang vẫn mở, chữ đổi kiểu khi phông về -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@800&family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Philosopher:wght@700&family=Playpen+Sans:wght@500;700&family=Playfair+Display:wght@700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" media="print" onload="this.media='all'" />
+  <!-- Màn tải game. Kiểu dáng nằm tại đây để hiện ngay, không chờ các file CSS ở dưới. Lúc mở cửa: motion/boot.js -->
+  <style>
+    html, body { margin: 0; background: #0b0d13; }
+    #boot { --on: 0.06; position: fixed; inset: 0; z-index: 5000; overflow: hidden; perspective: 1500px; font: 600 15px/1.5 'Be Vietnam Pro', system-ui, sans-serif; color: #f1dfb8; user-select: none; -webkit-user-select: none; }
+    #boot * { box-sizing: border-box; }
+    #boot .bt-dark { position: absolute; inset: 0; }
+    /* Lúc vào sảnh: tấm nền thủng một lỗ nhỏ đúng dáng ngôi sao khế rồi cả tấm phóng to. Chỉ phóng to và làm mờ nên card hình tự lo, máy bận tải game cũng không khựng */
+    #boot .bt-dark { transform-origin: 50% 46%; will-change: transform; }
+    #boot .bt-dark.is-burst { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, calc(50% + 6.00vmin) calc(46% + 0.00vmin), calc(50% + 2.50vmin) calc(46% + 1.82vmin), calc(50% + 1.85vmin) calc(46% + 5.71vmin), calc(50% + -0.95vmin) calc(46% + 2.94vmin), calc(50% + -4.85vmin) calc(46% + 3.53vmin), calc(50% + -3.09vmin) calc(46% + 0.00vmin), calc(50% + -4.85vmin) calc(46% + -3.53vmin), calc(50% + -0.95vmin) calc(46% + -2.94vmin), calc(50% + 1.85vmin) calc(46% + -5.71vmin), calc(50% + 2.50vmin) calc(46% + -1.82vmin), calc(50% + 6.00vmin) calc(46% + 0.00vmin)); }
+    #boot .bt-ring { position: absolute; top: 46%; left: 50%; width: 40vmin; height: 40vmin; margin: -20vmin; opacity: 0; pointer-events: none; will-change: transform; background: var(--ring, #ffe08a); clip-path: polygon(evenodd, 100.0% 50.0%, 70.8% 65.1%, 65.5% 97.6%, 42.0% 74.5%, 9.5% 79.4%, 24.2% 50.0%, 9.5% 20.6%, 42.0% 25.5%, 65.5% 2.4%, 70.8% 34.9%, 100.0% 50.0%, 93.0% 50.0%, 67.9% 63.0%, 63.3% 90.9%, 43.2% 71.1%, 15.2% 75.3%, 27.9% 50.0%, 15.2% 24.7%, 43.2% 28.9%, 63.3% 9.1%, 67.9% 37.0%, 93.0% 50.0%); }
+    #boot .bt-flash { position: absolute; top: 46%; left: 50%; width: 60vmin; height: 60vmin; margin: -30vmin; opacity: 0; pointer-events: none; background: radial-gradient(closest-side, #fff 0 12%, rgb(255 226 140 / 0.85) 26%, rgb(255 176 60 / 0.35) 52%, transparent); }
+    #boot .bt-bit { position: absolute; top: 46%; left: 50%; width: 5vmin; height: 5vmin; margin: -2.5vmin; opacity: 0; pointer-events: none; background: #ffe9a8; clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%); }
+    #boot .bt-door { position: absolute; top: 0; bottom: 0; width: 50.05%; transform-style: preserve-3d; backface-visibility: hidden; }
+    #boot .bt-door::before, #boot .bt-door::after { content: ''; position: absolute; inset: 0; }
+    #boot .bt-glow { position: absolute; inset: 0; opacity: var(--on); transition: opacity 500ms; }
+    #boot .is-l { left: 0; --side: 100%; transform-origin: 0 50%; } #boot .is-r { right: 0; --side: 0%; transform-origin: 100% 50%; }
+    #boot .bt-seam { position: absolute; top: 0; bottom: 0; left: 50%; width: 22px; margin-left: -11px; opacity: calc(0.15 + var(--on) * 0.85); transition: opacity 500ms; }
+    #boot .bt-mid { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 2vmin; padding: 0 24px 4vmin; }
+    /* Logo khối: .bt-pet giữ chỗ và phối cảnh, .bt-sway đung đưa lúc chờ, .bt-spin ghép và xoay. b là các lớp tạo bề dày, i là bốn mảnh mặt trước, .bt-k là ba nét của chữ K.
+       Mỗi phần tử chỉ một chuyển động, và chỉ đổi transform với opacity: khác đi là trình duyệt vẽ lại từng khung bằng bộ xử lý chính, lúc đang bận tải game thì khựng */
+    #boot .bt-pet { position: relative; z-index: 2; width: clamp(216px, 48vmin, 330px); aspect-ratio: 1; margin-bottom: 1vmin; perspective: 900px; }
+    #boot :is(.bt-sway, .bt-spin) { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 46% 50%; }
+    #boot .bt-spin > * { position: absolute; inset: 0; }
+    #boot .bt-spin > b { background: var(--side-img) center / 100% 100% no-repeat; transform: translateZ(calc(var(--d) * -2.8px)); }
+    #boot .bt-spin > i { background: var(--parts) var(--cell) / 200% 200% no-repeat; transform-origin: 41.3% 50%; }
+    #boot .p1 { --x: -1; --y: 0; --cell: 0 0; } #boot .p2 { --x: 0.35; --y: -1; --cell: 100% 0; } #boot .p3 { --x: 1; --y: 0; --cell: 0 100%; } #boot .p4 { --x: 0.35; --y: 1; --cell: 100% 100%; }
+    #boot .bt-k { transform: translateZ(1px); opacity: calc(0.8 + var(--on) * 0.2); transition: opacity 400ms; }
+    #boot .bt-k u { position: absolute; left: 41.3%; top: 50%; width: 30.6%; height: var(--line); margin-top: calc(var(--line) / -2); border-radius: 9px; background: var(--ink); transform-origin: 0 50%; transform: rotate(var(--r)); }
+    #boot .bt-k u:nth-child(1) { --r: 90deg; top: 22%; width: 56%; } #boot .bt-k u:nth-child(2) { --r: -33deg; } #boot .bt-k u:nth-child(3) { --r: 33deg; }
+    /* Chờ ảnh logo tải và giải nén xong mới diễn, để không thiếu mảnh nào giữa chừng */
+    #boot.is-first:not(.is-ready) :is(*, *::before, *::after) { animation-play-state: paused !important; }
+    /* Cửa còn đóng thì sảnh ở dưới chưa cần vẽ */
+    #boot:not(.is-open) ~ :is(#app, #snow-canvas) { visibility: hidden; }
+    #boot .bt-name { width: clamp(200px, 44vmin, 340px); aspect-ratio: 510 / 180; background: var(--word) center / contain no-repeat; }
+    #boot .bt-by { opacity: 0.8; font-size: 14px; letter-spacing: 0.02em; }
+    #boot .bt-foot { display: grid; justify-items: center; gap: 12px; min-height: 86px; margin-top: 1vmin; text-align: center; }
+    #boot .bt-bar { width: clamp(190px, 44vmin, 320px); height: 16px; padding: 3px; }
+    #boot .bt-bar i { display: block; height: 100%; transform: scaleX(var(--on)); transform-origin: 0 50%; transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+    #boot .bt-help { display: none; } #boot.is-slow .bt-help { display: grid; justify-items: center; gap: 8px; } #boot.is-slow .bt-bar { display: none; } #boot .bt-help p { margin: 0; text-shadow: 0 1px 4px #000; }
+    #boot .bt-help button { min-height: 44px; padding: 0 22px; border: 2px solid #d9a548; border-radius: 7px; background: #3a2212; color: #ffe9b8; font: inherit; cursor: pointer; }
+    #boot.is-first .bt-foot { animation: bt-show 0.3s 0.9s both; }
+    #boot.is-open :is(.bt-name, .bt-seam) { animation: none !important; transition: none; }
+    @keyframes bt-show { from { opacity: 0; } }
+    @media (max-height: 480px) { #boot .bt-pet { width: 132px; } #boot .bt-foot { min-height: 50px; gap: 6px; } }
+    @media (prefers-reduced-motion: reduce) { #boot *, #boot *::before, #boot *::after { animation: none !important; } }
+  </style>
+  <script>
+    // Theme sảnh phải biết trước lần vẽ đầu và đứng sau khung chung ở trên để ghi đè được, xem themes/hub/look.js. Màn mở đầu của mỗi theme nằm ở themes/hub/<mã>/intro.css
+    (() => {
+      let id = 'sao';
+      try { id = localStorage.getItem('tb_hub_look') || localStorage.getItem('tb_hub_base') || id; } catch { /* trình duyệt chặn lưu trữ */ }
+      if (!/^[a-z0-9_]+$/.test(id)) id = 'sao';
+      document.documentElement.dataset.hub = id;
+      document.write(`<link rel="stylesheet" href="/themes/hub/${id}/intro.css?v=20270131w" onerror="this.onerror=null;this.href='/themes/hub/sao/intro.css?v=20270131w'" />`);
+    })();
+  </script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
+  <div id="boot" class="is-first">
+    <div class="bt-dark"></div>
+    <div class="bt-door is-l"><b class="bt-glow"></b><span class="bt-pull"></span></div><div class="bt-door is-r"><b class="bt-glow"></b><span class="bt-pull"></span></div>
+    <div class="bt-seam"></div>
+    <div class="bt-mid">
+      <div class="bt-pet"><div class="bt-sway"><div class="bt-spin"><b style="--d:6"></b><b style="--d:5"></b><b style="--d:4"></b><b style="--d:3"></b><b style="--d:2"></b><b style="--d:1"></b><div class="bt-k"><u></u><u></u><u></u></div><i class="p1"></i><i class="p2"></i><i class="p3"></i><i class="p4"></i></div></div></div>
+      <div class="bt-name" role="img" aria-label="Tụ Bàn"></div>
+      <div class="bt-foot"><div class="bt-bar" role="progressbar" aria-label="Đang tải Tụ Bàn" aria-valuemin="0" aria-valuemax="100" aria-valuenow="6"><i></i></div><span class="bt-by">Khesta</span><div class="bt-help" role="alert"><p>Mạng đang chậm, chưa tải xong.</p><button type="button" onclick="location.reload()">Tải lại</button></div></div>
+    </div>
+    <i class="bt-ring"></i><i class="bt-flash"></i>
+  </div>
+  <script>
+    (() => { // tải lại trang trong cùng thẻ: bỏ màn chào, chỉ chờ xong là mở. Quá 12 giây thì hiện nút tải lại
+      const b = document.getElementById('boot');
+      try { if (sessionStorage.getItem('tb_boot')) b.classList.remove('is-first'); } catch {}
+      const art = ['parts', 'edge'].map((n) => { const i = new Image(); i.src = `/assets/platform/themes/${document.documentElement.dataset.hub}/brand/${n}.webp?v=20270131w`; return i.decode().catch(() => {}); });
+      b.ready = Promise.race([Promise.all(art), new Promise((r) => setTimeout(r, 1800))]).then(() => { b.dataset.at = performance.now(); b.classList.add('is-ready'); });
+      setTimeout(() => { if (document.getElementById('boot') && !b.classList.contains('is-open')) b.classList.add('is-slow'); }, 12000);
+    })();
+  </script>
+  <!-- Các file kiểu dáng đặt sau màn tải, nếu để ở đầu trang thì trình duyệt không vẽ gì cho tới khi tải đủ -->
+  <link rel="stylesheet" href="/themes/platform.tokens.css?v=20270131w" /><link rel="stylesheet" href="/themes/hub/go/tokens.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/hub/sao/tokens.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/typography.tokens.css?v=20270131w" />
+  <link rel="stylesheet" href="/styles.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/hub.redesign.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/platform.unified.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/games/loan-bien/theme.css?v=20270131w" data-theme-href="/themes/games/loan-bien/theme.css" />
+  <link rel="stylesheet" href="/themes/games/loan-bien/theme.tokens.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/games/loan-bien/tabletop.css?v=20270131w" data-theme-href="/themes/games/loan-bien/tabletop.css" />
+  <link rel="stylesheet" href="/themes/games/loan-bien/arena.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/games/loan-bien/card.tokens.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/games/loan-bien/card.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/pages.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/guide-read.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/settings.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/room-menu.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/talk.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/social.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/messenger.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/room.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/transitions.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/lobby.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/profile.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/sign-in.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/new-table.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/rail.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/me.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/features.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/shop.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/games/loan-bien/match.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/games/loan-bien/seats.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/games/loan-bien/table-preview.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/games/loan-bien/deck.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/games/loan-bien/hand.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/games/loan-bien/combat.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/games/loan-bien/summary.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/games/loan-bien/plaque.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/games/loan-bien/draw.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/games/loan-bien/seat-card.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/shop-packs.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/skin-pop.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/vip.css?v=20270131w" />
+  <link rel="stylesheet" href="/gacha/gacha.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/hub/sao/recolor.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/hub/sao/style.css?v=20270131w" />
+  <link rel="stylesheet" href="/themes/eco-perf.css?v=20270131w" />
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
   <div id="app" class="phone-shell"></div>
-  <p class="net-bar" role="status"><span>Mất kết nối, đang nối lại. Chỗ của bạn vẫn được giữ.</span><span>Máy chủ đang khởi động lại, bàn của bạn vẫn được giữ.</span></p>
-  <script type="module" src="/app.js?v=20270120c"></script>
+  <div class="net-bar" role="status"><span></span><button type="button" hidden>Thử ngay</button></div>
+  <script type="module" src="/app.js?v=20270131w"></script>
 </body>
 </html>

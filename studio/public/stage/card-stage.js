@@ -2,12 +2,12 @@
  * Khung xem trước lá bài (chạy trong iframe): dùng CSS và hàm vẽ lá của chính game,
  * nên những gì thấy ở đây là những gì người chơi thấy.
  */
-import { setCardContent } from '/game/games/loan-bien/card/card-content.js';
-import { layoutToCss } from '/game/games/loan-bien/card/card-layout.js';
+import { setCardContent } from '../game/games/loan-bien/card/card-content.js';
+import { layoutToCss } from '../game/games/loan-bien/card/card-layout.js';
 import {
   handLayout, renderCaptainCard, renderCardBack, renderHandCard, renderPlayCard, renderRoleCard,
-} from '/game/games/loan-bien/card/card-template.js';
-import { hydrateCaptainSprites } from '/game/games/loan-bien/card/sprite-player.js';
+} from '../game/games/loan-bien/card/card-template.js';
+import { hydrateCaptainSprites } from '../game/games/loan-bien/card/sprite-player.js';
 import { loadGameStyles } from './game-styles.js';
 
 const STAGE_CSS = `

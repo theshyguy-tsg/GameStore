@@ -9,7 +9,7 @@
  *    ZERO corner bleed, and pixel-flush alignment across all sizes (44px → 140px).
  */
 
-import { ASSET_VERSION } from '../assets-registry.js?v=20270119m';
+import { ASSET_VERSION } from '../assets-registry.js?v=20270131w';
 
 const withVer = (p) => `${p}?v=${ASSET_VERSION}`;
 
@@ -51,6 +51,11 @@ export const SQUARE_AVATAR_FRAMES = {
     imgUrl: withVer('/assets/platform/hub/frames/av_frame_admiral.webp'),
   },
 };
+
+/** Khung thêm từ Studio: món `avatar_frame` trong cửa hàng của sảnh, hình ở assetOverrides.frame. */
+export function addFrames(items) {
+  for (const x of items) if (!SQUARE_AVATAR_FRAMES[x.id]) SQUARE_AVATAR_FRAMES[x.id] = { id: x.id, nameVi: x.nameVi, cls: `av-sq-shop${x.cssVars?.['--av-out'] ? ' is-out' : ''}${x.cssVars?.['--av-round'] ? ' is-round' : ''}`, imgUrl: withVer(x.assetOverrides.frame || x.previewImage) };
+}
 
 export function resolveSquareFrame(frameId, role = 'hidden') {
   if (frameId && SQUARE_AVATAR_FRAMES[frameId]) return SQUARE_AVATAR_FRAMES[frameId];

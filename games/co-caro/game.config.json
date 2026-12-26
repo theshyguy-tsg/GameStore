@@ -4,9 +4,37 @@
   "name": "Cờ Caro",
   "category": "classic",
   "categoryVi": "Cổ điển",
-  "accentColor": "#c08a4a",
+  "tagline": "Năm quân liền trên giấy ô ly, đấu tay đôi với bạn bè hoặc với máy.",
   "minPlayers": 2,
   "maxPlayers": 2,
-  "isPlayable": false,
-  "tagline": "Năm ô liên tiếp trên bàn gỗ."
+  "accentColor": "#c9924b",
+  "isPlayable": true,
+  "version": "1.1.0",
+  "features": [
+    "duel",
+    "solo",
+    "spectators",
+    "voice_chat",
+    "ranked"
+  ],
+  "solo": [
+    {
+      "id": "de",
+      "ico": "smile",
+      "title": "Dễ",
+      "text": "Máy hay bỏ sót. Hợp để làm quen với bàn cờ."
+    },
+    {
+      "id": "vua",
+      "ico": "swords",
+      "title": "Vừa",
+      "text": "Biết chặn và biết tấn công. Phải tính trước vài nước."
+    },
+    {
+      "id": "kho",
+      "ico": "crown",
+      "title": "Khó",
+      "text": "Nhìn trước và ép liên tục. Sơ hở một nước là thua."
+    }
+  ]
 }

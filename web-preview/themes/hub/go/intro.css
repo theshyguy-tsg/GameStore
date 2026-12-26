@@ -1,0 +1,49 @@
+/* Màn mở đầu của theme "Quán Gỗ": cánh tủ gỗ đóng kín, bốn khối gỗ óc chó lật vào rồi gõ khít nhau như ráp mộng, mảnh bên phải là cái nêm chốt sau cùng. Ánh đèn trong tủ lọt qua khe thành chữ K, ngôi sao xoay nặng một vòng.
+ * Lúc vào sảnh: ngôi sao vặn như chìa khóa, cửa tủ mở, bốn khối tách ra hai bên.
+ * Khung chung và lúc mở cửa: index.html (#boot) và motion/boot.js. File này nạp trước lần vẽ đầu nên phải nhẹ. */
+#boot { --parts: url('/assets/platform/themes/go/brand/parts.webp?v=20270131w'); --side-img: url('/assets/platform/themes/go/brand/edge.webp?v=20270131w'); --word: url('/assets/platform/brand/wordmark_tu_ban_vi.webp?v=20270131w'); }
+#boot .bt-dark { position: absolute; inset: 0; background: radial-gradient(circle at 50% 46%, #fff2c4 0 3vmin, rgb(255 196 96 / 0.75) 12vmin, transparent 46vmin), repeating-conic-gradient(from 4deg at 50% 46%, rgb(255 200 110 / 0.2) 0 7deg, transparent 7deg 18deg), radial-gradient(90% 80% at 50% 46%, #a8641f, #3a1d0b 62%, #150c07); }
+#boot .bt-door { position: absolute; top: 0; bottom: 0; width: 50.05%; border: clamp(30px, 7vmin, 66px) solid transparent; border-image: url('/assets/platform/hub/ui_cabinet_frame_9s.webp') 100 fill stretch; background: #2c1a10; transform-style: preserve-3d; backface-visibility: hidden; }
+#boot .bt-door::before { content: ''; position: absolute; inset: calc(clamp(30px, 7vmin, 66px) * -0.42); z-index: -1; background: linear-gradient(rgb(16 9 5 / 0.3), rgb(16 9 5 / 0.55)), url('/assets/platform/hub/hub_walnut_grain_h.webp') center / cover #3a2114; }
+#boot .bt-door::after { content: ''; position: absolute; inset: calc(clamp(30px, 7vmin, 66px) * -1); background: radial-gradient(120% 90% at var(--side) 46%, transparent 40%, rgb(0 0 0 / 0.62)); }
+#boot .bt-glow { inset: calc(clamp(30px, 7vmin, 66px) * -1); background: radial-gradient(110% 60% at var(--side) 46%, rgb(255 190 96 / 0.42), transparent 60%); }
+#boot .bt-pull { position: absolute; top: calc(50% + 33vmin); width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #ffe6a6, #c08a35 42%, #6b4312 78%); box-shadow: 0 5px 9px rgb(0 0 0 / 0.7), 0 0 0 5px #3a2411, 0 0 0 7px #9a6c2b; }
+#boot .is-l .bt-pull { right: calc(clamp(30px, 7vmin, 66px) * -0.12); } #boot .is-r .bt-pull { left: calc(clamp(30px, 7vmin, 66px) * -0.12); }
+#boot .bt-seam { position: absolute; top: 0; bottom: 0; left: 50%; width: 22px; margin-left: -11px; opacity: calc(0.15 + var(--on) * 0.85); background: linear-gradient(90deg, transparent, rgb(255 176 74 / 0.55) 40%, #fff3cf 50%, rgb(255 176 74 / 0.55) 60%, transparent); transition: opacity 500ms; }
+#boot .bt-bar { width: clamp(190px, 44vmin, 320px); height: 20px; padding: 3px; border: 2px solid #b98a3e; border-radius: 4px; background: #150c07; box-shadow: 0 0 0 2px #2a1409, 0 4px 10px rgb(0 0 0 / 0.6); }
+#boot .bt-bar i { display: block; height: 100%; background: linear-gradient(#ffeeb4, #e8a93c 60%, #a9691b); transform: scaleX(var(--on)); transform-origin: 0 50%; transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+#boot { --door: 520ms; --ring: linear-gradient(#ffe9b0, #d79a3f 50%, #7a4517); }
+#boot .bt-pet::before { content: ''; position: absolute; inset: 2% -2% -8% 4%; background: radial-gradient(closest-side, rgb(0 0 0 / 0.62) 45%, transparent); }
+#boot .bt-pet::after { content: ''; position: absolute; inset: -12%; opacity: 0; background: linear-gradient(35deg, #d9a05a, #8a5426) 12% 22% / 14px 6px, linear-gradient(120deg, #e8bc7c, #9a6230) 84% 16% / 10px 9px, linear-gradient(70deg, #c98a45, #7a4517) 92% 58% / 16px 6px, linear-gradient(#f0cd93, #a46a34) 74% 90% / 8px 13px, linear-gradient(20deg, #d9a05a, #8a5426) 22% 84% / 15px 7px, linear-gradient(#e8bc7c, #9a6230) 4% 54% / 8px 12px, linear-gradient(#c98a45, #7a4517) 48% 3% / 8px 5px, linear-gradient(#f0cd93, #a46a34) 50% 98% / 9px 4px; background-repeat: no-repeat; }
+#boot .bt-k { --line: 3.4%; --ink: linear-gradient(#ffdf9a, #ffb546); }
+#boot .bt-name { filter: drop-shadow(0 8px 9px rgb(0 0 0 / 0.75)); }
+/* Chờ tải: tấm gỗ đung đưa nặng như biển hiệu treo */
+#boot .bt-sway { animation: go-sway 3.4s ease-in-out infinite alternate; } #boot.is-first .bt-sway { animation-delay: 2.1s; }
+#boot.is-first .bt-spin { animation: go-turn 2.23s both; }
+#boot.is-first .bt-spin > i { animation: go-knock 0.32s cubic-bezier(0.55, 0, 0.85, 0.5) both; }
+#boot .p1 { --tip: rotateX(70deg) rotateZ(-90deg); } #boot .p2 { --tip: rotateY(-80deg) rotateZ(60deg); animation-delay: 0.18s !important; } #boot .p4 { --tip: rotateY(80deg) rotateZ(-60deg); animation-delay: 0.36s !important; } #boot .p3 { --tip: rotateX(-180deg); animation-delay: 0.56s !important; }
+#boot.is-first .bt-spin > b { animation: go-thick 1ms 0.88s both; }
+#boot.is-first .bt-k u { animation: go-draw 0.3s 0.88s ease-out both; } #boot.is-first .bt-k u + u { animation-delay: 1.06s; }
+#boot.is-first .bt-pet::before { animation: go-thick 0.3s 0.5s both; }
+#boot.is-first .bt-pet::after { animation: go-chips 0.55s 0.87s cubic-bezier(0.1, 0.7, 0.4, 1) both; }
+#boot.is-first .bt-name { animation: go-stamp 0.32s 1.25s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+/* Vào sảnh: lùi một chút lấy đà rồi vặn trọn vòng như chìa khóa. --out là lúc cửa bùng ra, do motion/boot.js đặt */
+#boot.is-open .bt-spin { animation: go-key var(--out) both; }
+#boot.is-open .bt-spin > b { animation: go-gone 1ms calc(var(--out) - 60ms) both; }
+#boot.is-open .bt-spin > i { animation: go-part 0.62s cubic-bezier(0.4, 0, 0.8, 0.7) both; animation-delay: calc(var(--out) - 60ms) !important; }
+#boot.is-open .bt-k { animation: go-out var(--out) both; } #boot.is-open .bt-k u { animation: none; } #boot.is-open .bt-pet::before { animation: go-gone 0.3s both; }
+#boot .bt-bit { width: 6vmin; height: 2.2vmin; margin: -1.1vmin -3vmin; border-radius: 40% 10%; background: linear-gradient(90deg, #e8bc7c, #8a5426); clip-path: none; }
+@keyframes go-knock { from { opacity: 0; transform: translate3d(calc(var(--x) * 70%), calc(var(--y) * 70%), 240px) var(--tip); } 25% { opacity: 1; } 68% { transform: translate3d(calc(var(--x) * 16%), calc(var(--y) * 16%), 0) rotateX(0deg); animation-timing-function: cubic-bezier(0.7, 0, 1, 0.6); } }
+/* Bốn lần gõ rồi lấy đà xoay, gộp một chuyển động */
+@keyframes go-turn { from, 13.6% { transform: none; } 15.3% { transform: translate(5px, 0) rotate(0.8deg); } 18.6%, 21.9% { transform: none; } 23.5% { transform: translate(-1px, 6px) rotate(-1deg); } 26.8%, 30.5% { transform: none; } 31.8% { transform: translate(-1px, -6px) rotate(1deg); } 35%, 39.2% { transform: none; } 41.3% { transform: translate(-9px, 0) scale(0.97); } 44% { transform: rotateY(0deg); animation-timing-function: ease-in-out; } 51% { transform: rotateY(-16deg); animation-timing-function: cubic-bezier(0.45, 0, 0.35, 1); } 90% { transform: rotateY(372deg); animation-timing-function: ease-in-out; } to { transform: rotateY(360deg); } }
+@keyframes go-sway { from { transform: rotateY(0deg) rotateZ(0deg); } 50% { transform: rotateY(-8deg) rotateZ(-1.4deg); } to { transform: rotateY(9deg) rotateZ(1.4deg); } }
+@keyframes go-thick { from { opacity: 0; } }
+@keyframes go-gone { to { opacity: 0; } }
+@keyframes go-out { from, 94% { opacity: 1; } to { opacity: 0; } }
+@keyframes go-draw { from { transform: rotate(var(--r)) scaleX(0); } }
+@keyframes go-chips { from { opacity: 0; transform: scale(0.45); } 15% { opacity: 1; } to { opacity: 0; transform: translateY(26px) scale(1.25) rotate(14deg); } }
+@keyframes go-stamp { from { opacity: 0; transform: scale(1.4); } }
+@keyframes go-key { from { transform: rotateY(0deg); } 18% { transform: rotateZ(-22deg) scale(0.94); animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1); } 52% { transform: rotateZ(130deg) scale(0.9); animation-timing-function: cubic-bezier(0.5, 0, 0.6, 1); } to { transform: rotateZ(360deg) scale(0.68); } }
+@keyframes go-part { 75% { opacity: 1; } to { opacity: 0; transform: translate3d(calc(var(--x) * 88vmax), calc(var(--y) * 88vmax), 0) rotate3d(var(--y), var(--x), 0, 120deg) scale(3); } }
+@media (orientation: portrait) { #boot .bt-pull { top: calc(50% + 46vmin); } }
+@media (max-height: 480px) { #boot .bt-pull { display: none; } }

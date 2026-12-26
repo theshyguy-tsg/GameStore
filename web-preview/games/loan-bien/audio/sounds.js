@@ -44,7 +44,10 @@ export const SOUND_EVENTS = [
   ev('poke_tomato', 'ui', 'Ném cà chua', 'cannon', { vibrate: true }),
   ev('poke_rum', 'ui', 'Cụng ly rum', 'chime'),
   ev('poke_rose', 'ui', 'Tặng hoa', 'chime'),
-  ev('poke_cannon', 'ui', 'Pháo trêu', 'cannon', { vibrate: true }),
+  ev('poke_cannon', 'ui', 'Ném bom', 'cannon', { vibrate: true }),
+  ev('poke_slipper', 'ui', 'Phi dép', 'hit', { vibrate: true }),
+  ev('poke_fish', 'ui', 'Ném xương cá', 'splash'),
+  ev('poke_shell', 'ui', 'Ném vỏ trứng', 'card'),
   ev('poke_egg', 'ui', 'Ném trứng', 'card'),
   ev('poke_cheer', 'ui', 'Cổ vũ', 'chime'),
 ];

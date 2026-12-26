@@ -1,0 +1,213 @@
+{
+  "_about": "Bản đồ mảng. scripts/workflow.mjs đọc file này để biết mỗi file thuộc mảng nào. Mẫu cụ thể hơn thắng mẫu rộng hơn. Thêm file mới mà lệnh check báo 'chưa có mảng' thì khai báo ở đây.",
+  "areas": {
+    "thoai-ban": {
+      "name": "Thoại trong bàn, mic và lọc ồn",
+      "files": ["web-preview/features/voice.js", "web-preview/features/voice-relay.js", "web-preview/features/voice-worklet.js", "web-preview/features/voice-polish.js", "web-preview/features/voice-check.js", "web-preview/features/voice-keep.js", "server/src/voice.js", "server/src/voiceTest.js"],
+      "tests": ["voice", "live"],
+      "affects": { "goi-ban-be": "Cuộc gọi riêng dùng lại chính đường thoại này", "cai-dat": "Trang Thoại đọc mức lọc ồn và nút Thử mic" },
+      "try": ["Hai máy vào một bàn, nghe được nhau", "Cắt mạng 5 giây giữa lúc nói rồi nối lại", "Đổi mức lọc ồn lúc đang nói", "Gọi riêng một người bạn"]
+    },
+    "goi-ban-be": {
+      "name": "Gọi riêng, gọi nhóm và chuông",
+      "files": ["web-preview/features/calls.js", "web-preview/features/ringer.js", "web-preview/features/call-glyphs.js", "server/src/social/calls.js", "tools/audio/**"],
+      "tests": ["social", "voice"],
+      "try": ["Gọi, nhận, từ chối, gác máy ở cả hai đầu", "Đang gọi thì vào bàn rồi ra", "Chuông tắt khi đầu kia đã nhận"]
+    },
+    "song-giong": {
+      "name": "Hình sóng giọng và lời nói cạnh ghế",
+      "files": ["web-preview/features/voice-wave.js", "web-preview/features/voice-packs.js", "web-preview/features/say.js", "web-preview/assets/platform/voice/**"],
+      "try": ["Sóng hiện ở phòng chờ, trong trận và thẻ gọi", "Sáu người cùng nói dài trên màn 390px"]
+    },
+    "am-thanh-game": {
+      "name": "Nhạc và tiếng trong game",
+      "files": ["web-preview/features/music.js", "web-preview/games/loan-bien/audio/**", "web-preview/assets/platform/audio/**", "web-preview/assets/games/loan-bien/audio/**", "tools/music/**", "studio/public/views/sounds.js"],
+      "try": ["Nhạc nhỏ lại khi có người nói", "Hai lớp nhạc trong trận không to gấp đôi sảnh"]
+    },
+    "nhan-tin": {
+      "name": "Chat, tin riêng, nhóm, hội, hòm thư, thông báo",
+      "files": ["web-preview/features/chat.js", "web-preview/features/dm.js", "web-preview/features/talk.js", "web-preview/features/talk-hub.js", "web-preview/features/groups.js", "web-preview/features/room-chat.js", "web-preview/features/voice-note.js", "web-preview/features/inbox.js", "web-preview/features/push.js", "web-preview/themes/talk.css", "web-preview/themes/messenger.css", "server/src/api/chat.js", "server/src/api/groups.js", "server/src/api/clans.js", "server/src/social/groups.js", "server/src/social/pairs.js", "server/src/social/webPush.js", "server/src/storage/voiceNotes.js", "shared/data/hub/inbox.json", "studio/public/views/news.js"],
+      "tests": ["social", "api"],
+      "try": ["Gửi và nhận ở hai máy", "Đang gõ, đã xem", "Bàn phím điện thoại mở không che ô nhập"]
+    },
+    "ban-be": {
+      "name": "Bạn bè và bảng cá nhân",
+      "files": ["web-preview/features/friends.js", "web-preview/features/desk.js", "web-preview/features/edge-bar.js", "web-preview/features/poke-fx.js", "web-preview/themes/social.css", "web-preview/assets/platform/pokes/**", "server/src/api/friends.js", "server/src/socialTest.js"],
+      "tests": ["social", "api"],
+      "try": ["Mời, nhận lời, hủy kết bạn", "Mời vào bàn"]
+    },
+    "cua-hang": {
+      "name": "Cửa hàng: giao diện",
+      "files": ["web-preview/features/shop.js", "web-preview/features/gacha.js", "web-preview/features/season.js", "web-preview/gacha/**", "web-preview/themes/shop.css", "web-preview/themes/shop-packs.css", "web-preview/assets/platform/hub/shop/**", "web-preview/assets/platform/hub/gacha/**", "docs/CAU_TRUC_CUA_HANG.md", "docs/mockups/shop-structure/**"],
+      "tests": ["looks", "gacha", "vip", "api"],
+      "affects": { "do-trang-tri": "Hình xem thử của món đồ vẽ bằng cùng mã với chỗ mặc thật" },
+      "try": ["Mở từng thẻ, mở một món, thử, mua, mặc, tháo", "Không đủ xu, khách chưa đăng nhập, món đã có, món sắp bán", "Hai theme Đêm Sao và Quán Gỗ", "390x844, 844x390, 1366x820"]
+    },
+    "do-trang-tri": {
+      "name": "Đồ trang trí hiện trên người chơi: khung, biển tên, bìa, cảnh sảnh",
+      "files": ["web-preview/features/skin-tag.js", "web-preview/features/pack-scenes.js", "web-preview/features/mini-profile.js", "web-preview/features/player-card.js", "web-preview/themes/skin-pop.css", "web-preview/themes/skin-engine.js", "web-preview/components/avatar-frame.js", "web-preview/components/nameplate-catalog.js", "web-preview/assets/platform/hub/frames/**", "web-preview/assets/platform/hub/packs/**", "web-preview/assets/games/*/skins/**", "tools/packs/**"],
+      "tests": ["looks"],
+      "affects": { "cua-hang": "Kệ hàng dùng lại hình xem thử", "nhan-tin": "Khung và biển tên hiện trong chat", "ban-loan-bien": "Khung ghế và ảnh trong trận" },
+      "try": ["Mặc một món rồi xem ở sảnh, chat, bạn bè, phòng chờ, trong trận và bảng xếp hạng"]
+    },
+    "tien-gia": {
+      "name": "Tiền, giá, ví, quay thưởng, VIP, nạp",
+      "ask": "Đổi giá, tỉ lệ, quà hay ví đều phải hỏi chủ game trước.",
+      "files": ["server/src/shop/**", "server/src/api/shop.js", "server/src/gachaTest.js", "server/src/vipTest.js", "server/src/sepayTest.js", "server/src/looksTest.js", "shared/data/shop/**", "shared/data/hub/shopfront.json", "shared/data/hub/season.json", "shared/data/hub/vip.json", "web-preview/features/vip.js", "web-preview/features/vip-tag.js", "web-preview/features/qr.js", "web-preview/themes/vip.css", "studio/vipStore.js", "studio/public/views/shop.js", "studio/public/views/vip.js", "docs/HUONG_DAN_SEPAY.md", "docs/BACKLOG_VIP_PAYMENT.md"],
+      "tests": ["looks", "gacha", "vip", "sepay", "api"],
+      "try": ["Mua hai lần liên tiếp chỉ trừ một lần", "Rớt mạng giữa lúc mua"]
+    },
+    "ho-so": {
+      "name": "Hồ sơ, avatar, nhiệm vụ, xếp hạng, cấp độ",
+      "files": ["web-preview/features/profile.js", "web-preview/features/missions.js", "web-preview/features/ranking.js", "web-preview/features/play-level.js", "web-preview/themes/profile.css", "web-preview/themes/me.css", "web-preview/assets/platform/avatars/**", "server/src/profile/**", "server/src/api/profile.js", "server/src/api/missions.js", "server/src/progression.js", "server/src/awards.js", "server/src/missionsTest.js", "shared/data/hub/avatars.json", "shared/data/hub/levels.json", "shared/data/hub/missions.json", "shared/data/hub/ranks.json", "tools/avatars/**", "docs/PROGRESSION.md"],
+      "tests": ["missions", "accounts", "api"],
+      "try": ["Đổi avatar, khung, tên", "Bấm vào bậc hạng để xem chi tiết"]
+    },
+    "cai-dat": {
+      "name": "Cài đặt và kiểm tra máy",
+      "files": ["web-preview/features/settings.js", "web-preview/features/device-check.js", "web-preview/features/install.js", "web-preview/themes/settings.css"],
+      "try": ["Mở từng trang, đổi từng mục, Đặt lại, tải lại trang vẫn nhớ", "Mở Cài đặt ở sảnh, phòng chờ và trong trận"]
+    },
+    "tai-khoan": {
+      "name": "Đăng nhập, tài khoản, bảo mật",
+      "ask": "Mọi thay đổi ở đăng nhập và quyền phải nói trước với chủ game.",
+      "files": ["web-preview/features/sign-in.js", "web-preview/themes/sign-in.css", "server/src/api/account.js", "server/src/accountsTest.js", "server/src/linkTest.js", "server/src/mail/**", "server/src/security/**", "server/src/studioGate.js", "server/src/studioGateTest.js", "server/src/moderation.js", "shared/data/hub/accounts.json"],
+      "tests": ["accounts", "link", "api", "studioGate"],
+      "try": ["Khách, đăng nhập Google, đăng xuất, đổi máy"]
+    },
+    "sanh": {
+      "name": "Sảnh, trang trò, thanh điều hướng, cảnh nền, theme",
+      "files": ["server/src/themeTest.js", "tools/themes/**", "web-preview/features/lobby.js", "web-preview/features/hero.js", "web-preview/features/games.js", "web-preview/features/hall-fx.js", "web-preview/themes/lobby.css", "web-preview/themes/rail.css", "web-preview/themes/hub.redesign.css", "web-preview/themes/hub/**", "web-preview/assets/platform/themes/**", "web-preview/assets/platform/hub/**", "web-preview/motion/boot.js", "web-preview/transitions/**", "web-preview/themes/transitions.css", "shared/data/hub/box-variants.json", "tools/themes/**"],
+      "tests": ["theme"],
+      "try": ["Hai theme, ba khổ màn hình", "Tải lại trang lần đầu và lần hai"]
+    },
+    "phong-cho": {
+      "name": "Phòng chờ và tạo bàn",
+      "files": ["web-preview/features/new-table.js", "web-preview/features/room-menu.js", "web-preview/features/room-settings.js", "web-preview/features/ready-fx.js", "web-preview/features/kick-fx.js", "web-preview/features/solo.js", "web-preview/themes/new-table.css", "web-preview/themes/room.css", "web-preview/themes/room-menu.css", "server/src/api/rooms.js", "server/src/roomTest.js", "server/src/roomActionsTest.js"],
+      "tests": ["room", "roomActions"],
+      "try": ["Tạo bàn, vào bằng mã, sẵn sàng, mời ra, đổi luật, đếm ngược"]
+    },
+    "ban-loan-bien": {
+      "name": "Loạn Biển: bàn chơi, lá bài, hiệu ứng",
+      "files": ["web-preview/games/loan-bien/**", "web-preview/themes/games/loan-bien/**", "web-preview/assets/games/loan-bien/**", "studio/public/views/cards.js", "studio/public/views/table.js"],
+      "e2e": true,
+      "try": ["Chơi hết một ván với máy", "Bị bắn, né, hầm giam, mìn, chợ nổi", "Bàn 4 và 8 người, ba khổ màn hình"]
+    },
+    "luat-loan-bien": {
+      "name": "Loạn Biển: luật, máy chơi, dữ liệu lá bài",
+      "ask": "Đổi luật hay chỉ số lá bài phải hỏi chủ game.",
+      "files": ["server/src/gameEngine.js", "server/src/botAI.js", "server/src/rules/**", "server/src/games/loan-bien.js", "server/src/rulesTest.js", "server/src/selfTest.js", "server/src/simulator.js", "games/loan-bien/**", "shared/data/cards.json", "shared/data/characters.json", "shared/data/events.json", "shared/data/expansions.json", "shared/data/legends.json", "shared/data/roles.json", "shared/data/train.json", "docs/LOAN_BIEN_BANG_CARD_MAP.md"],
+      "tests": ["self", "rules", "room", "live"],
+      "e2e": true,
+      "try": ["Chơi hết một ván với máy"]
+    },
+    "ban-tau": {
+      "name": "Bắn Tàu: luật, máy chơi, bàn, phòng chờ, tàu và biển",
+      "files": ["server/src/games/ban-tau/**", "server/src/banTauTest.js", "games/ban-tau/**", "shared/data/hub/guide.ban-tau.json", "web-preview/games/ban-tau/**", "web-preview/themes/games/ban-tau/**", "web-preview/assets/games/ban-tau/**", "web-preview/assets/platform/hub/boxes/ban-tau/**", "web-preview/transitions/scenes/ban-tau.js", "tools/render3d/bantau.mjs", "tools/fx/bantau.py", "docs/BACKLOG_BAN_TAU.md", "docs/workflow/GOP_Y_BAN_TAU.md"],
+      "tests": ["banTau", "api", "missions"],
+      "try": ["Kéo và xoay tàu ở 390x844, 360x640, 844x390, 1366x768", "Bắn trượt, bắn trúng, chìm tàu, sáu tuyệt kỹ", "Hai máy đấu nhau, tải lại trang giữa trận"]
+    },
+    "tac-ke": {
+      "name": "Tắc Kè: luật, máy chơi, bàn, phòng chờ, lá bài",
+      "files": ["server/src/games/tac-ke/**", "server/src/tacKeTest.js", "games/tac-ke/**", "shared/data/hub/guide.tac-ke.json", "web-preview/games/tac-ke/**", "web-preview/themes/games/tac-ke/**", "web-preview/assets/games/tac-ke/**", "web-preview/assets/platform/hub/boxes/tac-ke/**", "web-preview/transitions/scenes/tac-ke.js", "tools/render3d/tacke.mjs", "tools/fx/tacke_*.py", "docs/games/TAC_KE.md"],
+      "tests": ["tacKe", "api", "missions"],
+      "try": ["Bàn 2, 5 và 8 người ở 390x844, 360x640, 844x390, 1366x768", "Đổi màu, Quà Tặng, Cộng Bốn rồi nghi ngờ", "Kéo đổi chỗ lá bài, đổi tab rồi quay lại", "Tay hơn 20 lá", "Tiếng Anh không tràn nút"]
+    },
+    "co-caro": {
+      "name": "Cờ Caro",
+      "files": ["web-preview/games/co-caro/**", "web-preview/themes/games/co-caro/**", "games/co-caro/**", "server/src/games/co-caro.js", "server/src/caroTest.js", "shared/data/hub/guide.co-caro.json"],
+      "tests": ["caro"],
+      "try": ["Một ván hai người, hết giờ, xin hòa, đầu hàng"]
+    },
+    "tro-khac": {
+      "name": "Các trò chưa mở và khuôn cho trò mới",
+      "files": ["games/**", "web-preview/games/**", "web-preview/themes/games/**", "web-preview/assets/games/**", "docs/LOAN_BIEN_LOBBY_BLUEPRINT.md"],
+      "try": ["Đọc mục J trong docs/DESIGN_AND_ANIMATION_MEMORY.md trước khi thêm trò"]
+    },
+    "huong-dan": {
+      "name": "Hướng dẫn chơi",
+      "files": ["web-preview/features/guide.js", "web-preview/themes/guide-read.css", "server/src/guideTest.js", "web-preview/assets/platform/guides/**", "shared/data/hub/guide.loan-bien.json", "web-preview/games/loan-bien/guide-kit.js", "web-preview/games/loan-bien/quick-rules.js", "web-preview/themes/games/loan-bien/guide.css"],
+      "tests": ["guide"],
+      "try": ["Lật từng chương của cả bốn trò trên điện thoại", "Mở cẩm nang trong phòng chờ của từng trò", "Hai theme"]
+    },
+    "ket-noi": {
+      "name": "Kết nối, phòng trên máy chủ, tốc độ",
+      "files": ["web-preview/features/link.js", "web-preview/features/net-bar.js", "web-preview/features/resend.js", "web-preview/sw.js", "web-preview/offline.html", "web-preview/app.webmanifest", "web-preview/themes/eco-perf.css", "web-preview/motion/level.js", "web-preview/motion/saver.js", "server/src/wsServer.js", "server/src/realtime.js", "server/src/roomManager.js", "server/src/traffic.js", "server/src/playClock.js", "server/src/staticFiles.js", "server/src/netTest.js", "server/src/liveTest.js", "scripts/run-online.mjs", "scripts/tunnel-watch.mjs"],
+      "tests": ["net", "live", "room", "roomActions", "voice"],
+      "try": ["Cắt mạng giữa trận rồi nối lại", "Hai máy cùng một tài khoản"]
+    },
+    "may-chu": {
+      "name": "Máy chủ: khung API, kho dữ liệu, sao lưu",
+      "ask": "Đổi cấu trúc dữ liệu người chơi phải hỏi và sao lưu trước.",
+      "files": ["server/**", "backend-rust/**", "database/**", "docs/API.md", "docs/BACKEND_AND_DATABASE.md", "scripts/backup.mjs", "scripts/api-docs.mjs", "Cargo.*", "Dockerfile", "docker-compose.yml", ".dockerignore", ".env.example", "vercel.json"],
+      "tests": ["api", "accounts", "backup", "live"],
+      "try": ["Khởi động lại máy chủ thử, dữ liệu còn nguyên"]
+    },
+    "studio": {
+      "name": "Studio quản trị (8081)",
+      "files": ["studio/**"],
+      "tests": ["looks", "studioGate"],
+      "try": ["Sửa một mục ở Studio thử, trang game tự đổi theo"]
+    },
+    "ve-hinh": {
+      "name": "Công cụ vẽ và hình dùng chung",
+      "files": ["tools/**", "web-preview/assets/platform/icons/**", "web-preview/assets/platform/brand/**", "scripts/audit-assets.js", "scripts/optimize-assets.py", "scripts/tokenize-colors.mjs", "web-preview/assets/eco/**", "web-preview/assets/eco-manifest.json"],
+      "try": ["node scripts/audit-assets.js phải ra 0 ở cả bốn dòng"]
+    },
+    "tai-lieu": {
+      "name": "Tài liệu và quy trình",
+      "files": ["docs/**", ".agents/**", "*.md", "scripts/workflow.mjs", "scripts/workflow/**", "scripts/sync_shared_data.js", "app/**", ".github/**", ".gitignore"],
+      "try": ["node scripts/workflow.mjs map"]
+    }
+  },
+  "shared": {
+    "web-preview/app.js": "Vỏ của cả app. Sửa ở đây là mọi màn có thể đổi: thử sảnh, phòng chờ, trong trận.",
+    "web-preview/index.html": "Trang duy nhất của app, giữ thứ tự nạp CSS.",
+    "web-preview/styles.css": "CSS nền cũ, nhiều màn còn dựa vào.",
+    "web-preview/assets-registry.js": "Danh sách đường dẫn hình cho mọi màn.",
+    "web-preview/features/page-kit.js": "Nút, khung, bảng dùng ở hơn 35 file.",
+    "web-preview/themes/pages.css": "Kiểu dáng của page-kit, mọi màn ở sảnh đều dùng.",
+    "web-preview/themes/features.css": "Kiểu dáng nhiều phần nhỏ của sảnh.",
+    "web-preview/themes/platform.tokens.css": "Màu, cỡ, khoảng cách của cả nền tảng.",
+    "web-preview/themes/platform.unified.css": "Kiểu dáng chung của nền tảng.",
+    "web-preview/themes/typography.tokens.css": "Phông chữ của cả nền tảng.",
+    "web-preview/themes/theme-manager.js": "Đổi theme cho mọi trò.",
+    "web-preview/motion/**": "Vẽ lại màn và mức hiệu ứng, mọi màn đều dùng.",
+    "web-preview/components/**": "Mảnh ghép dùng ở nhiều màn.",
+    "web-preview/i18n/**": "Chữ của cả app.",
+    "shared/data/hub/ui.json": "Màu và khung chung, Studio cũng ghi vào.",
+    "server/src/index.js": "Điểm khởi động máy chủ.",
+    "server/src/api/router.js": "Mọi đường API đi qua đây.",
+    "server/src/api/socket.js": "Mọi tin WebSocket đi qua đây.",
+    "server/src/db/**": "Kho dữ liệu người chơi.",
+    "server/src/content/**": "Khuôn dữ liệu của Studio và sảnh.",
+    "server/package.json": "Danh sách bài thử và thư viện.",
+    "docs/workflow/areas.json": "Bản đồ này: thêm file mới thì khai báo ở đây.",
+    "docs/workflow/KINH_NGHIEM.md": "Sổ kinh nghiệm, việc nào xong cũng ghi vào.",
+    "docs/DESIGN_AND_ANIMATION_MEMORY.md": "Sổ tay kỹ thuật chung, mảng nào cũng được ghi thêm bài học."
+  },
+  "free": ["docs/workflow/areas.json", "docs/workflow/KINH_NGHIEM.md", "docs/DESIGN_AND_ANIMATION_MEMORY.md"],
+  "generated": ["web-preview/themes/hub/*/recolor.css", "web-preview/assets/manifest.json", "docs/API.md"],
+  "locked": {
+    ".env": "Mã bí mật",
+    ".env.local": "Mã bí mật",
+    ".env.production": "Mã bí mật",
+    "**/*.sqlite*": "Dữ liệu người chơi",
+    "server/data/**": "Dữ liệu người chơi",
+    "shared/data/hub/login.json": "Mã đăng nhập Google của bản chạy",
+    "shared/data/hub/payment.json": "Tài khoản nhận tiền, chỉ chủ game tự nhập ở Studio",
+    "web-preview/assets/uploads/**": "Ảnh người chơi tải lên",
+    ".cloudflared/**": "Khóa đường hầm",
+    "studio/drafts/**": "Bản nháp của chủ game",
+    "studio/assets/**": "Hình đang chờ duyệt của chủ game",
+    "studio/specs/asset_reviews.json": "Kết quả duyệt hình của chủ game",
+    "web-preview/games/loan-bien/design/**": "Studio xuất ra, đừng sửa tay",
+    "web-preview/games/loan-bien/card/design/**": "Studio xuất ra, đừng sửa tay",
+    "web-preview/themes/games/loan-bien/theme.tokens.css": "Studio xuất ra, đừng sửa tay",
+    "web-preview/themes/games/loan-bien/card.tokens.css": "Studio xuất ra, đừng sửa tay",
+    "web-preview/assets/games/loan-bien/characters/**": "Tranh thuyền trưởng, chủ game đang giữ",
+    "web-preview/assets/platform/hub/banners/**": "Tranh đang tạm dừng",
+    "shared/data/hub/banners.json": "Tranh đang tạm dừng"
+  },
+  "ignore": ["**/node_modules/**", ".git/**", ".git", ".claude/**", ".work/**", "**/__pycache__/**", "target/**", "**/target/**", "server/logs/**", "**/*.log", "**/*.jsonl", "docs/mockups/**", "docs/requests/**", "docs/workflow/NHAT_KY.md", "tools/agent-sprite-forge/**", ".vscode/**", ".idea/**", "app/build/**", "app/.dart_tool/**"]
+}

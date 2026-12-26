@@ -2,7 +2,7 @@
   {
     "id": "base_iron_bart",
     "expansion": "base",
-    "name": "Vỏ Sắt (Bart)",
+    "name": "Bart Vỏ Sắt",
     "maxHp": 4,
     "abilityVi": "Mỗi lần mất 1 máu tàu, lập tức rút 1 lá từ chồng bài.",
     "tags": [
@@ -14,7 +14,7 @@
   {
     "id": "base_ace_jack",
     "expansion": "base",
-    "name": "Át Chủ (Jack)",
+    "name": "Jack Bài Át",
     "maxHp": 4,
     "abilityVi": "Pha rút bài, lật lá thứ 2; nếu là Cơ hoặc Rô được rút thêm 1 lá.",
     "tags": [
@@ -25,7 +25,7 @@
   {
     "id": "base_twin_janet",
     "expansion": "base",
-    "name": "Song Thương (Janet)",
+    "name": "Janet Hai Nòng",
     "maxHp": 4,
     "abilityVi": "Dùng lá Khai Hỏa! như Bẻ Lái! và ngược lại.",
     "tags": [
@@ -37,7 +37,7 @@
   {
     "id": "base_dust_stranger",
     "expansion": "base",
-    "name": "Mị Sương (Selene)",
+    "name": "Selene Sương Mù",
     "maxHp": 3,
     "abilityVi": "Mỗi lần mất máu do bài người khác, rút ngẫu nhiên 1 lá trên tay họ.",
     "tags": [
@@ -49,7 +49,7 @@
   {
     "id": "base_pickpocket_jesse",
     "expansion": "base",
-    "name": "Kẻ Móc Túi (Jesse)",
+    "name": "Jesse Móc Túi",
     "maxHp": 4,
     "abilityVi": "Pha rút bài, có thể rút lá đầu tiên ngẫu nhiên từ tay thuyền trưởng khác.",
     "tags": [
@@ -61,7 +61,7 @@
   {
     "id": "base_ironclad_jules",
     "expansion": "base",
-    "name": "Giáp Thép (Jules)",
+    "name": "Jules Giáp Thép",
     "maxHp": 4,
     "abilityVi": "Luôn có hiệu ứng Vỏ Tàu Bọc Thép (bị bắn được lật kiểm tra, ra Cơ là né).",
     "tags": [
@@ -73,7 +73,7 @@
   {
     "id": "base_sharp_carl",
     "expansion": "base",
-    "name": "Hoa Tiêu (Carl)",
+    "name": "Carl Hoa Tiêu",
     "maxHp": 4,
     "abilityVi": "Pha rút bài, xem 3 lá đầu chồng bài, giữ 2 và trả 1 lá lên đỉnh.",
     "tags": [
@@ -84,7 +84,7 @@
   {
     "id": "base_lucky_earl",
     "expansion": "base",
-    "name": "Thần Tài (Chloe)",
+    "name": "Chloe Lắm Lộc",
     "maxHp": 4,
     "abilityVi": "Mỗi khi phải lật kiểm tra, lật 2 lá và chọn 1 kết quả.",
     "tags": [
@@ -95,7 +95,7 @@
   {
     "id": "base_ghost_paul",
     "expansion": "base",
-    "name": "Đô Đốc Ma (Paul)",
+    "name": "Paul Tàu Ma",
     "maxHp": 3,
     "abilityVi": "Tàu khác luôn thấy bạn ở khoảng cách +1 hải lý.",
     "tags": [
@@ -106,7 +106,7 @@
   {
     "id": "base_vulture_pedro",
     "expansion": "base",
-    "name": "Kẻ Nhặt Xác (Pedro)",
+    "name": "Pedro Nhặt Đồ",
     "maxHp": 4,
     "abilityVi": "Pha rút bài, có thể rút lá đầu tiên từ trên cùng chồng bài bỏ.",
     "tags": [
@@ -117,7 +117,7 @@
   {
     "id": "base_hawk_rose",
     "expansion": "base",
-    "name": "Mắt Ưng (Rose)",
+    "name": "Rose Mắt Ưng",
     "maxHp": 4,
     "abilityVi": "Luôn nhìn thấy mọi tàu khác ở khoảng cách -1 hải lý.",
     "tags": [
@@ -128,7 +128,7 @@
   {
     "id": "base_doc_sid",
     "expansion": "base",
-    "name": "Quân Y (Sid)",
+    "name": "Sid Quân Y",
     "maxHp": 4,
     "abilityVi": "Bất cứ lúc nào, bỏ 2 lá trên tay để vá/hồi 1 máu.",
     "tags": [
@@ -139,7 +139,7 @@
   {
     "id": "base_heavy_slab",
     "expansion": "base",
-    "name": "Pháo Nặng (Slab)",
+    "name": "Slab Pháo Nặng",
     "maxHp": 4,
     "abilityVi": "Mục tiêu cần 2 lá Bẻ Lái! để né phát Khai Hỏa! của bạn.",
     "tags": [
@@ -150,7 +150,7 @@
   {
     "id": "base_empty_suzy",
     "expansion": "base",
-    "name": "Phi Yến (Suzy)",
+    "name": "Suzy Tay Trắng",
     "maxHp": 4,
     "abilityVi": "Ngay khi hết sạch bài trên tay, rút ngay 1 lá từ chồng bài.",
     "tags": [
@@ -161,7 +161,7 @@
   {
     "id": "base_crow_sam",
     "expansion": "base",
-    "name": "Quạ Đen (Sera)",
+    "name": "Sera Quạ Đen",
     "maxHp": 4,
     "abilityVi": "Khi có chiến hạm bị đánh chìm, lấy toàn bộ bài trên tay và trước mặt họ.",
     "tags": [
@@ -172,7 +172,7 @@
   {
     "id": "base_wild_willy",
     "expansion": "base",
-    "name": "Kẻ Điên Loạn (Willy)",
+    "name": "Willy Lì Lợm",
     "maxHp": 4,
     "abilityVi": "Có thể bắn không giới hạn số lá Khai Hỏa! trong lượt.",
     "tags": [
@@ -184,7 +184,7 @@
     "id": "dc_canyon_kid",
     "art": "characters/dc_canyon_kid.webp",
     "expansion": "dodge_city",
-    "name": "San Hô (Coral)",
+    "name": "Coral San Hô",
     "maxHp": 3,
     "abilityVi": "Miễn nhiễm với lá chất Rô do tàu khác đánh vào bạn.",
     "tags": [
@@ -196,7 +196,7 @@
     "id": "dc_bella_dusk",
     "art": "characters/dc_bella_dusk.webp",
     "expansion": "dodge_city",
-    "name": "Hoàng Hôn (Bella)",
+    "name": "Bella Hoàng Hôn",
     "maxHp": 4,
     "abilityVi": "Trong lượt của bạn, mọi trang bị trước mặt tàu khác bị vô hiệu hóa.",
     "tags": [
@@ -208,7 +208,7 @@
     "id": "dc_blank_bill",
     "art": "characters/dc_blank_bill.webp",
     "expansion": "dodge_city",
-    "name": "Sẹo Biển (Bill)",
+    "name": "Bill Sẹo Biển",
     "maxHp": 4,
     "abilityVi": "Pha rút bài, rút 1 lá cộng thêm số máu tàu bạn đang mất.",
     "tags": [
@@ -220,7 +220,7 @@
     "id": "dc_gambler_chuck",
     "art": "characters/dc_gambler_chuck.webp",
     "expansion": "dodge_city",
-    "name": "Liều Mạng (Chuck)",
+    "name": "Chuck Chơi Liều",
     "maxHp": 4,
     "abilityVi": "Trong lượt, có thể tự mất 1 máu để rút 2 lá.",
     "tags": [
@@ -232,7 +232,7 @@
     "id": "dc_doc_holiday",
     "art": "characters/dc_doc_holiday.webp",
     "expansion": "dodge_city",
-    "name": "Móc Sắt (Doc)",
+    "name": "Doc Móc Sắt",
     "maxHp": 4,
     "abilityVi": "Mỗi lượt 1 lần, bỏ 2 lá trên tay để bắn 1 phát Khai Hỏa!.",
     "tags": [
@@ -244,7 +244,7 @@
     "id": "dc_mirage_elena",
     "art": "characters/dc_mirage_elena.webp",
     "expansion": "dodge_city",
-    "name": "Ảo Ảnh (Elena)",
+    "name": "Elena Ảo Ảnh",
     "maxHp": 3,
     "abilityVi": "Mọi lá bài trên tay đều có thể dùng làm Bẻ Lái!.",
     "tags": [
@@ -256,7 +256,7 @@
     "id": "dc_gravedigger_greg",
     "art": "characters/dc_gravedigger_greg.webp",
     "expansion": "dodge_city",
-    "name": "Trục Vớt (Greg)",
+    "name": "Greg Trục Vớt",
     "maxHp": 4,
     "abilityVi": "Mỗi khi một tàu bị chìm, hồi 2 máu.",
     "tags": [
@@ -269,7 +269,7 @@
     "id": "dc_tracker_herb",
     "art": "characters/dc_tracker_herb.webp",
     "expansion": "dodge_city",
-    "name": "Săn Xác (Herb)",
+    "name": "Herb Săn Xác",
     "maxHp": 4,
     "abilityVi": "Mỗi khi một tàu bị chìm, rút 2 lá.",
     "tags": [
@@ -282,7 +282,7 @@
     "id": "dc_merchant_jose",
     "art": "characters/dc_merchant_jose.webp",
     "expansion": "dodge_city",
-    "name": "Thương Nhân (Jose)",
+    "name": "Jose Thương Hồ",
     "maxHp": 4,
     "abilityVi": "Mỗi lượt 2 lần, bỏ 1 lá viền xanh từ tay để rút 2 lá.",
     "tags": [
@@ -294,7 +294,7 @@
     "id": "dc_steady_molly",
     "art": "characters/dc_steady_molly.webp",
     "expansion": "dodge_city",
-    "name": "Vững Lái (Molly)",
+    "name": "Molly Vững Lái",
     "maxHp": 4,
     "abilityVi": "Ngoài lượt, mỗi khi dùng hoặc bỏ 1 lá thì rút 1 lá.",
     "tags": [
@@ -307,7 +307,7 @@
     "id": "dc_scout_pat",
     "art": "characters/dc_scout_pat.webp",
     "expansion": "dodge_city",
-    "name": "Trinh Sát (Pat)",
+    "name": "Pat Trinh Sát",
     "maxHp": 4,
     "abilityVi": "Pha rút bài, có thể lấy 1 lá đang đặt trước mặt tàu bất kỳ.",
     "tags": [
@@ -320,7 +320,7 @@
     "id": "dc_nimble_pete",
     "art": "characters/dc_nimble_pete.webp",
     "expansion": "dodge_city",
-    "name": "Nhanh Nhẹn (Petra)",
+    "name": "Petra Ba Lá",
     "maxHp": 3,
     "abilityVi": "Pha rút bài, luôn rút 3 lá thay vì 2.",
     "tags": [
@@ -332,7 +332,7 @@
     "id": "dc_hoarder_sean",
     "art": "characters/dc_hoarder_sean.webp",
     "expansion": "dodge_city",
-    "name": "Khoang Hàng (Sean)",
+    "name": "Sean Ôm Trọn",
     "maxHp": 3,
     "abilityVi": "Cuối lượt được giữ tối đa 10 lá trên tay.",
     "tags": [
@@ -344,7 +344,7 @@
     "id": "dc_brawler_joe",
     "art": "characters/dc_brawler_joe.webp",
     "expansion": "dodge_city",
-    "name": "Nghiện Rum (Joe)",
+    "name": "Joe Nghiện Rum",
     "maxHp": 4,
     "abilityVi": "Mỗi lần uống Rượu Rum hồi 2 máu thay vì 1.",
     "tags": [
@@ -356,7 +356,7 @@
     "id": "dc_mirror_vera",
     "art": "characters/dc_mirror_vera.webp",
     "expansion": "dodge_city",
-    "name": "Gương Biển (Vera)",
+    "name": "Vera Gương Biển",
     "maxHp": 3,
     "abilityVi": "Đầu lượt, sao chép kỹ năng của 1 thuyền trưởng còn sống cho đến lượt sau.",
     "tags": [
@@ -368,7 +368,7 @@
     "id": "wws_colossus",
     "art": "characters/wws_colossus.webp",
     "expansion": "wild_west_show",
-    "name": "Khổng Lồ (Titan)",
+    "name": "Titan Khổng Lồ",
     "maxHp": 9,
     "abilityVi": "Máu tối đa cực cao (9), nhưng bắt đầu ván với 0 lá trên tay.",
     "tags": [
@@ -380,7 +380,7 @@
     "id": "wws_flint_west",
     "art": "characters/wws_flint_west.webp",
     "expansion": "wild_west_show",
-    "name": "Đổi Chác (Flint)",
+    "name": "Flint Đổi Chác",
     "maxHp": 4,
     "abilityVi": "Trong lượt, đổi 1 lá trên tay lấy 2 lá ngẫu nhiên của tàu khác.",
     "tags": [
@@ -392,7 +392,7 @@
     "id": "wws_looter_gary",
     "art": "characters/wws_looter_gary.webp",
     "expansion": "wild_west_show",
-    "name": "Vét Biển (Gina)",
+    "name": "Gina Vét Cả",
     "maxHp": 5,
     "abilityVi": "Lấy mọi lá bài mà tàu khác phải bỏ vì vượt giới hạn tay.",
     "tags": [
@@ -404,7 +404,7 @@
     "id": "wws_mask_greg",
     "art": "characters/wws_mask_greg.webp",
     "expansion": "wild_west_show",
-    "name": "Hai Cờ (Grace)",
+    "name": "Grace Hai Cờ",
     "maxHp": 4,
     "abilityVi": "Đầu lượt, rút 2 thuyền trưởng ngẫu nhiên và dùng cả 2 kỹ năng.",
     "tags": [
@@ -416,7 +416,7 @@
     "id": "wws_iron_pain",
     "art": "characters/wws_iron_pain.webp",
     "expansion": "wild_west_show",
-    "name": "Tướng Sắt (Paine)",
+    "name": "Paine Tướng Sắt",
     "maxHp": 4,
     "abilityVi": "Khi có người lật kiểm tra, nếu tay bạn dưới 6 lá thì lấy lá đó.",
     "tags": [
@@ -428,7 +428,7 @@
     "id": "wws_lee_swift",
     "art": "characters/wws_lee_swift.webp",
     "expansion": "wild_west_show",
-    "name": "Sóng Thần (Leona)",
+    "name": "Leona Sóng Thần",
     "maxHp": 4,
     "abilityVi": "Bỏ 1 lá Khai Hỏa! để lặp lại hiệu ứng lá viền nâu vừa đánh.",
     "tags": [
@@ -440,7 +440,7 @@
     "id": "wws_undying_terry",
     "art": "characters/wws_undying_terry.webp",
     "expansion": "wild_west_show",
-    "name": "Bất Tử (Tessa)",
+    "name": "Tessa Bất Tử",
     "maxHp": 3,
     "abilityVi": "Khi sắp chìm, lật kiểm tra: không phải Bích thì nổi lại với 1 máu và rút 1 lá.",
     "tags": [
@@ -452,7 +452,7 @@
     "id": "wws_barber_youl",
     "art": "characters/wws_barber_youl.webp",
     "expansion": "wild_west_show",
-    "name": "Thuế Quan (Youl)",
+    "name": "Youl Thu Thuế",
     "maxHp": 4,
     "abilityVi": "Trước pha rút bài, ai cầm nhiều bài hơn bạn phải nộp bạn 1 lá.",
     "tags": [
@@ -464,7 +464,7 @@
     "id": "gr_lucky_bell",
     "art": "characters/gr_lucky_bell.webp",
     "expansion": "gold_rush",
-    "name": "Chuông Vàng (Bell)",
+    "name": "Bell Chuông Vàng",
     "maxHp": 4,
     "abilityVi": "Cuối lượt lật kiểm tra: không phải Bích thì được thêm 1 lượt.",
     "tags": [
@@ -476,7 +476,7 @@
     "id": "gr_dutch_gold",
     "art": "characters/gr_dutch_gold.webp",
     "expansion": "gold_rush",
-    "name": "Thợ Lặn Vàng (Dutch)",
+    "name": "Dutch Lặn Vàng",
     "maxHp": 4,
     "abilityVi": "Pha rút bài, lật 2 lá, bỏ 1 lá và nhận 1 đồng vàng.",
     "tags": [
@@ -488,7 +488,7 @@
     "id": "gr_jacky_gold",
     "art": "characters/gr_jacky_gold.webp",
     "expansion": "gold_rush",
-    "name": "Pháo Vàng (Jacky)",
+    "name": "Jacky Pháo Vàng",
     "maxHp": 4,
     "abilityVi": "Mỗi lượt 1 lần, tiêu 2 đồng vàng để bắn 1 phát Khai Hỏa!.",
     "tags": [
@@ -501,7 +501,7 @@
     "id": "gr_josh_shop",
     "art": "characters/gr_josh_shop.webp",
     "expansion": "gold_rush",
-    "name": "Môi Giới (Josh)",
+    "name": "Josh Môi Giới",
     "maxHp": 4,
     "abilityVi": "Có thể mua lá trên cùng kho trang bị tàu với giá 2 đồng vàng.",
     "tags": [
@@ -514,7 +514,7 @@
     "id": "gr_madam_y",
     "art": "characters/gr_madam_y.webp",
     "expansion": "gold_rush",
-    "name": "Chủ Quán (Yvette)",
+    "name": "Yvette Chủ Quán",
     "maxHp": 4,
     "abilityVi": "Mỗi khi có người uống Rượu Rum, bạn rút 1 lá.",
     "tags": [
@@ -526,7 +526,7 @@
     "id": "gr_luzena",
     "art": "characters/gr_luzena.webp",
     "expansion": "gold_rush",
-    "name": "Mặc Cả (Luzena)",
+    "name": "Luzena Mặc Cả",
     "maxHp": 4,
     "abilityVi": "Mỗi lượt 1 lần, mua trang bị tàu rẻ hơn 1 đồng vàng.",
     "tags": [
@@ -539,7 +539,7 @@
     "id": "gr_raddie_s",
     "art": "characters/gr_raddie_s.webp",
     "expansion": "gold_rush",
-    "name": "Rắn Biển (Raddie)",
+    "name": "Raddie Rắn Biển",
     "maxHp": 4,
     "abilityVi": "Mỗi lượt 1 lần, bỏ 1 đồng vàng để cướp 1 lá ngẫu nhiên từ tàu khác.",
     "tags": [
@@ -552,7 +552,7 @@
     "id": "gr_simeon_p",
     "art": "characters/gr_simeon_p.webp",
     "expansion": "gold_rush",
-    "name": "Đãi Vàng (Simeon)",
+    "name": "Simeon Đãi Vàng",
     "maxHp": 4,
     "abilityVi": "Mỗi khi mất 1 máu tàu, nhận 1 đồng vàng.",
     "tags": [
@@ -565,7 +565,7 @@
     "id": "vos_black_rose",
     "art": "characters/vos_black_rose.webp",
     "expansion": "valley_of_shadows",
-    "name": "Hoa Đen (Violet)",
+    "name": "Violet Hoa Đen",
     "maxHp": 4,
     "abilityVi": "Mỗi lượt 1 lần, dùng 1 lá chất Tép làm phát Đơn Đấu.",
     "tags": [
@@ -577,7 +577,7 @@
     "id": "vos_colorado_b",
     "art": "characters/vos_colorado_b.webp",
     "expansion": "valley_of_shadows",
-    "name": "Đạn Đen (Bill)",
+    "name": "Bill Đạn Đen",
     "maxHp": 4,
     "abilityVi": "Khi bắn Khai Hỏa!, lật kiểm tra: ra Bích thì không thể né.",
     "tags": [
@@ -589,7 +589,7 @@
     "id": "vos_burst_spot",
     "art": "characters/vos_burst_spot.webp",
     "expansion": "valley_of_shadows",
-    "name": "Liên Hoàn (Ruby)",
+    "name": "Ruby Liên Hoàn",
     "maxHp": 4,
     "abilityVi": "Mỗi lượt 1 lần, dùng 1 lá Khai Hỏa! làm Loạt Pháo Mạn.",
     "tags": [
@@ -601,7 +601,7 @@
     "id": "vos_evelyn_s",
     "art": "characters/vos_evelyn_s.webp",
     "expansion": "valley_of_shadows",
-    "name": "Bóng Đêm (Evelyn)",
+    "name": "Evelyn Bóng Đêm",
     "maxHp": 4,
     "abilityVi": "Rút ít hơn 1 lá trong pha 1 để bắn Khai Hỏa! ở tầm 1 hải lý.",
     "tags": [
@@ -613,7 +613,7 @@
     "id": "vos_henry_b",
     "art": "characters/vos_henry_b.webp",
     "expansion": "valley_of_shadows",
-    "name": "Gan Lì (Henry)",
+    "name": "Henry Gan Lì",
     "maxHp": 4,
     "abilityVi": "Ai cướp hoặc bỏ bài của bạn sẽ bị bắn trả 1 phát Khai Hỏa!.",
     "tags": [
@@ -625,7 +625,7 @@
     "id": "vos_lemon_jim",
     "art": "characters/vos_lemon_jim.webp",
     "expansion": "valley_of_shadows",
-    "name": "Chanh Muối (Jamie)",
+    "name": "Jamie Chanh Muối",
     "maxHp": 4,
     "abilityVi": "Khi tàu khác uống Rum, bỏ 1 lá trên tay để hồi 1 máu.",
     "tags": [
@@ -637,7 +637,7 @@
     "id": "vos_mick_d",
     "art": "characters/vos_mick_d.webp",
     "expansion": "valley_of_shadows",
-    "name": "Khiên Gỗ (Mick)",
+    "name": "Mick Khiên Gỗ",
     "maxHp": 4,
     "abilityVi": "Dùng 1 lá Bẻ Lái! để chặn hiệu ứng lá viền nâu nhắm vào mình.",
     "tags": [
@@ -649,7 +649,7 @@
     "id": "vos_tuco_f",
     "art": "characters/vos_tuco_f.webp",
     "expansion": "valley_of_shadows",
-    "name": "Tu Sĩ (Tuco)",
+    "name": "Tuco Tu Sĩ",
     "maxHp": 5,
     "abilityVi": "Pha rút bài, nếu không có trang bị xanh trước mặt thì rút thêm 2 lá.",
     "tags": [
@@ -661,7 +661,7 @@
     "id": "aad_al_p",
     "art": "characters/aad_al_p.webp",
     "expansion": "armed_and_dangerous",
-    "name": "Cha Xứ (Al)",
+    "name": "Al Cha Xứ",
     "maxHp": 4,
     "abilityVi": "Khi tàu khác đặt lá xanh/cam, bỏ 1 lá để rút 1 lá.",
     "tags": [
@@ -673,7 +673,7 @@
     "id": "aad_bass_g",
     "art": "characters/aad_bass_g.webp",
     "expansion": "armed_and_dangerous",
-    "name": "Kho Đạn (Bass)",
+    "name": "Bass Kho Đạn",
     "maxHp": 4,
     "abilityVi": "Mỗi lượt 1 lần, bỏ 1 lá để nạp 2 token Thuốc Súng lên bất kỳ lá nào.",
     "tags": [
@@ -685,7 +685,7 @@
     "id": "aad_crimson_mary",
     "art": "characters/aad_crimson_mary.webp",
     "expansion": "armed_and_dangerous",
-    "name": "Huyết Hồng (Mary)",
+    "name": "Mary Huyết Hồng",
     "maxHp": 4,
     "abilityVi": "Mỗi khi mất 1 máu từ nguồn không phải tự gây ra, rút 1 lá.",
     "tags": [
@@ -697,7 +697,7 @@
     "id": "aad_frankie_c",
     "art": "characters/aad_frankie_c.webp",
     "expansion": "armed_and_dangerous",
-    "name": "Chốt Pháo (Frankie)",
+    "name": "Frankie Chốt Pháo",
     "maxHp": 4,
     "abilityVi": "Mỗi lượt 1 lần, lấy 1 token Thuốc Súng từ lá bất kỳ trên bàn.",
     "tags": [
@@ -709,7 +709,7 @@
     "id": "aad_julie_c",
     "art": "characters/aad_julie_c.webp",
     "expansion": "armed_and_dangerous",
-    "name": "Kiếm Bạc (Julie)",
+    "name": "Julie Kiếm Bạc",
     "maxHp": 4,
     "abilityVi": "Khi mất máu do tàu khác, lật kiểm tra: ra Cơ/Rô thì bắn trả lại họ.",
     "tags": [
@@ -721,7 +721,7 @@
     "id": "aad_mex_kid",
     "art": "characters/aad_mex_kid.webp",
     "expansion": "armed_and_dangerous",
-    "name": "Pháo Thủ (Mateo)",
+    "name": "Mateo Pháo Thủ",
     "maxHp": 4,
     "abilityVi": "Mỗi lượt 1 lần, tiêu 2 token Thuốc Súng để bắn 1 phát Khai Hỏa!.",
     "tags": [
@@ -734,7 +734,7 @@
     "id": "aad_ms_abigail",
     "art": "characters/aad_ms_abigail.webp",
     "expansion": "armed_and_dangerous",
-    "name": "Quý Cô (Abigail)",
+    "name": "Abigail Quý Cô",
     "maxHp": 4,
     "abilityVi": "Bỏ qua hiệu ứng các lá nâu giá trị J đến A nhắm vào bạn.",
     "tags": [
@@ -746,7 +746,7 @@
     "id": "aad_red_ringo",
     "art": "characters/aad_red_ringo.webp",
     "expansion": "armed_and_dangerous",
-    "name": "Súng Đỏ (Ringo)",
+    "name": "Ringo Súng Đỏ",
     "maxHp": 5,
     "abilityVi": "Bắt đầu với 4 token Thuốc Súng; tiêu 2 token để chuyển giữa các lá.",
     "tags": [
@@ -758,7 +758,7 @@
     "id": "gtr_benny_b",
     "art": "characters/gtr_benny_b.webp",
     "expansion": "great_train_robbery",
-    "name": "Thủy Thủ (Benny)",
+    "name": "Benny Thủy Thủ",
     "maxHp": 4,
     "abilityVi": "Bỏ 1 lá trên tay để đẩy đoàn thuyền hàng tiến 1 quân cảng.",
     "tags": [
@@ -770,7 +770,7 @@
     "id": "gtr_evan_b",
     "art": "characters/gtr_evan_b.webp",
     "expansion": "great_train_robbery",
-    "name": "Đổi Hướng (Eva)",
+    "name": "Eva Đổi Hướng",
     "maxHp": 4,
     "abilityVi": "Khi bị bắn Khai Hỏa!, bỏ 1 lá cùng chất để chuyển sang tàu ở tầm 1.",
     "tags": [
@@ -783,7 +783,7 @@
     "id": "gtr_jimmy_t",
     "art": "characters/gtr_jimmy_t.webp",
     "expansion": "great_train_robbery",
-    "name": "Hạm Trưởng (Jimmy)",
+    "name": "Jimmy Hạm Trưởng",
     "maxHp": 4,
     "abilityVi": "Đầu lượt đẩy đoàn thuyền tiến 1 cảng rồi rút 1 lá.",
     "tags": [
@@ -795,7 +795,7 @@
     "id": "gtr_manuelita",
     "art": "characters/gtr_manuelita.webp",
     "expansion": "great_train_robbery",
-    "name": "Hoa Cảng (Lita)",
+    "name": "Lita Hoa Cảng",
     "maxHp": 4,
     "abilityVi": "Mỗi khi đoàn thuyền cập cảng cuối, rút 2 lá.",
     "tags": [
@@ -808,7 +808,7 @@
     "id": "gtr_sancho",
     "art": "characters/gtr_sancho.webp",
     "expansion": "great_train_robbery",
-    "name": "Cướp Tàu (Sancho)",
+    "name": "Sancho Cướp Tàu",
     "maxHp": 3,
     "abilityVi": "Mỗi lượt 1 lần, cướp 1 tàu hàng tại cảng hiện tại miễn phí.",
     "tags": [
@@ -820,7 +820,7 @@
     "id": "gtr_sgt_blaze",
     "art": "characters/gtr_sgt_blaze.webp",
     "expansion": "great_train_robbery",
-    "name": "Trung Sĩ Lửa (Blaze)",
+    "name": "Blaze Bão Lửa",
     "maxHp": 5,
     "abilityVi": "Khi đánh lá tác động nhiều tàu, có thể bỏ qua 1 tàu bất kỳ.",
     "tags": [
@@ -832,7 +832,7 @@
     "id": "gtr_shade_o",
     "art": "characters/gtr_shade_o.webp",
     "expansion": "great_train_robbery",
-    "name": "Bóng Mờ (Shade)",
+    "name": "Shade Bóng Mờ",
     "maxHp": 4,
     "abilityVi": "Mỗi lượt 1 lần, khi ai lấy tàu hàng thì bạn rút 1 lá.",
     "tags": [
@@ -845,7 +845,7 @@
     "id": "gtr_zippy_roy",
     "art": "characters/gtr_zippy_roy.webp",
     "expansion": "great_train_robbery",
-    "name": "Nhanh Gọn (Roxy)",
+    "name": "Roxy Nhanh Gọn",
     "maxHp": 4,
     "abilityVi": "Khi đánh lá cướp tàu hàng, rút thêm 1 lá.",
     "tags": [
@@ -857,7 +857,7 @@
     "id": "pro_annie_v",
     "art": "characters/pro_annie_v.webp",
     "expansion": "promo",
-    "name": "Đại Bác (Annie)",
+    "name": "Annie Đại Bác",
     "maxHp": 4,
     "abilityVi": "Dùng bất kỳ lá nào làm Khai Hỏa! (không giới hạn tầm nếu là lá đỏ).",
     "tags": [
@@ -869,7 +869,7 @@
     "id": "pro_claus",
     "art": "characters/pro_claus.webp",
     "expansion": "promo",
-    "name": "Băng Giá (Claus)",
+    "name": "Claus Băng Giá",
     "maxHp": 3,
     "abilityVi": "Pha rút bài, rút thêm 1 lá mỗi tàu sống, giữ 2 và chia đều phần còn lại.",
     "tags": [
@@ -881,7 +881,7 @@
     "id": "pro_emiliano",
     "art": "characters/pro_emiliano.webp",
     "expansion": "promo",
-    "name": "Kiến Tạo (Emilia)",
+    "name": "Emilia Tỉ Mỉ",
     "maxHp": 4,
     "abilityVi": "Mỗi khi phát Khai Hỏa! của bạn bị né, lấy lá Bẻ Lái! đó lên tay.",
     "tags": [
@@ -894,7 +894,7 @@
     "id": "pro_johnny_k",
     "art": "characters/pro_johnny_k.webp",
     "expansion": "promo",
-    "name": "Sóng Vang (Jenny)",
+    "name": "Jenny Sóng Vang",
     "maxHp": 4,
     "abilityVi": "Mỗi khi bạn trang bị 1 lá trước mặt, phá mọi bản sao cùng tên trên bàn.",
     "tags": [
@@ -906,7 +906,7 @@
     "id": "pro_uncle_will",
     "art": "characters/pro_uncle_will.webp",
     "expansion": "promo",
-    "name": "Chợ Nổi (Will)",
+    "name": "Will Chợ Nổi",
     "maxHp": 4,
     "abilityVi": "Mỗi lượt 1 lần, đánh bất kỳ lá nào như Chợ Nổi.",
     "tags": [
@@ -918,7 +918,7 @@
     "id": "hc_mai_chart",
     "art": "characters/hc_mai_chart.webp",
     "expansion": "hidden_chart",
-    "name": "Hải Đồ (Mai)",
+    "name": "Mai Hải Đồ",
     "maxHp": 4,
     "abilityVi": "Chỉ cần 1 Mảnh Hải Đồ là đào được kho báu.",
     "tags": [
@@ -930,7 +930,7 @@
     "id": "hc_cook_shovel",
     "art": "characters/hc_cook_shovel.webp",
     "expansion": "hidden_chart",
-    "name": "Xẻng Vàng (Cook)",
+    "name": "Cook Xẻng Vàng",
     "maxHp": 4,
     "abilityVi": "Mỗi khi tàu khác đào được kho báu, bạn rút 1 lá.",
     "tags": [
@@ -943,7 +943,7 @@
     "id": "hc_dice_rolls",
     "art": "characters/hc_dice_rolls.webp",
     "expansion": "hidden_chart",
-    "name": "Xúc Xắc (Daisy)",
+    "name": "Daisy Xúc Xắc",
     "maxHp": 4,
     "abilityVi": "Mỗi lượt 1 lần, bỏ 1 lá rồi lật kiểm tra: ra Cơ hoặc Rô thì rút 2 lá.",
     "tags": [
@@ -956,7 +956,7 @@
     "id": "hc_stella_widow",
     "art": "characters/hc_stella_widow.webp",
     "expansion": "hidden_chart",
-    "name": "Góa Phụ (Stella)",
+    "name": "Stella Góa Phụ",
     "maxHp": 4,
     "abilityVi": "Mỗi khi mất máu do tàu khác, lấy 1 lá trước mặt họ.",
     "tags": [
@@ -969,7 +969,7 @@
     "id": "hc_finn_hands",
     "art": "characters/hc_finn_hands.webp",
     "expansion": "hidden_chart",
-    "name": "Tay Nhanh (Finn)",
+    "name": "Finn Tay Nhanh",
     "maxHp": 3,
     "abilityVi": "Mỗi khi tàu khác lấy hoặc phá 1 lá của bạn, rút 1 lá.",
     "tags": [
@@ -982,7 +982,7 @@
     "id": "hc_barrow_keeper",
     "art": "characters/hc_barrow_keeper.webp",
     "expansion": "hidden_chart",
-    "name": "Quản Kho (Barrow)",
+    "name": "Barrow Quản Kho",
     "maxHp": 4,
     "abilityVi": "Cuối lượt được giữ nhiều hơn số máu 2 lá.",
     "tags": [
@@ -994,7 +994,7 @@
     "id": "sm_nam_diver",
     "art": "characters/sm_nam_diver.webp",
     "expansion": "sea_monsters",
-    "name": "Thợ Lặn (Nam)",
+    "name": "Nam Thợ Lặn",
     "maxHp": 4,
     "abilityVi": "Kết thúc lượt mà chưa bắn phát nào thì rút 1 lá.",
     "tags": [
@@ -1006,7 +1006,7 @@
     "id": "sm_lorelei",
     "art": "characters/sm_lorelei.webp",
     "expansion": "sea_monsters",
-    "name": "Giọng Ru (Lorelei)",
+    "name": "Lorelei Giọng Ru",
     "maxHp": 3,
     "abilityVi": "Mỗi khi bạn né được, kẻ bắn phải bỏ 1 lá ngẫu nhiên trên tay.",
     "tags": [
@@ -1019,7 +1019,7 @@
     "id": "sm_ahab",
     "art": "characters/sm_ahab.webp",
     "expansion": "sea_monsters",
-    "name": "Săn Cá Voi (Ahab)",
+    "name": "Ahab Săn Cá Voi",
     "maxHp": 4,
     "abilityVi": "Bắn tàu nhiều máu hơn bạn thì họ cần 2 lá Bẻ Lái! để né.",
     "tags": [
@@ -1031,7 +1031,7 @@
     "id": "sm_otto",
     "art": "characters/sm_otto.webp",
     "expansion": "sea_monsters",
-    "name": "Tám Tay (Octavia)",
+    "name": "Octavia Tám Tay",
     "maxHp": 4,
     "abilityVi": "Đầu lượt, nếu có từ 2 lá trước mặt thì rút thêm 1 lá.",
     "tags": [
@@ -1043,7 +1043,7 @@
     "id": "sm_dong_tide",
     "art": "characters/sm_dong_tide.webp",
     "expansion": "sea_monsters",
-    "name": "Thủy Triều (Nga)",
+    "name": "Nga Thủy Triều",
     "maxHp": 4,
     "abilityVi": "Không chịu tác hại của thời tiết và thủy quái.",
     "tags": [
@@ -1055,7 +1055,7 @@
     "id": "sm_jonah",
     "art": "characters/sm_jonah.webp",
     "expansion": "sea_monsters",
-    "name": "Bụng Cá (Jonah)",
+    "name": "Jonah Bụng Cá",
     "maxHp": 3,
     "abilityVi": "Lần đầu sắp chìm trong trận, nổi lại với 2 máu.",
     "tags": [

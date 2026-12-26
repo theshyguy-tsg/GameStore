@@ -1,8 +1,13 @@
 /**
  * Loạn Biển — Lightweight Frame-by-Frame Character Card Sprite Player
  * Phát hoạt ảnh sprite sheet (.webp + animation.json) ngay trên lá nhân vật (.lbk-captain .lbk-portrait).
- * Tối ưu pin & 60/90/120 FPS: tự tạm dừng khi lá bài khuất khỏi màn hình hoặc tab ẩn.
+ * Tối ưu pin & 60/90/120 FPS: tự tạm dừng khi lá bài khuất khỏi màn hình hoặc tab ẩn,
+ * và tự giữ chân dung tĩnh trên máy yếu (`isEco()` / `isCalm()` / `saveData`).
  */
+import { isCalm, isEco } from '../../../motion/level.js?v=20270131w';
+
+const saveData = () => Boolean(navigator.connection?.saveData);
+const skipSprites = () => isCalm() || isEco() || saveData();
 
 const manifestCache = new Map();
 const imageCache = new Map();
@@ -102,6 +107,7 @@ export class CardSpritePlayer {
   }
 
   async start() {
+    if (skipSprites()) return false;
     const clip = this.manifest.clips?.[this.action];
     if (!clip) return false;
     const img = await this._getClipImage(this.action);
@@ -215,10 +221,23 @@ export class CardSpritePlayer {
   }
 }
 
+/** Kiểm tra lá bài có đang dùng tranh full-bleed / skin pack (Medieval, Dark Gothic) không -> tránh sprite cũ đè lên. */
+function isSkinStaticPortrait(card) {
+  if (!card) return false;
+  if (card.dataset.skinPortrait === '1') return true;
+  if (typeof getComputedStyle !== 'function') return false;
+  const css = getComputedStyle(card);
+  const pack = css.getPropertyValue('--lbk-captain-pack').trim().replace(/['"]/g, '');
+  if (pack && pack !== 'default') return true;
+  return css.getPropertyValue('--lbk-portrait-fit').trim() === 'cover';
+}
+
 /** Tự động gắn hoạt ảnh cho mọi lá thuyền trưởng .lbk-captain[data-captain-id] trong một khung DOM. */
 export async function hydrateCaptainSprites(root = document, gameSlug = 'loan-bien') {
+  if (skipSprites()) return;
   const nodes = [...root.querySelectorAll('.lbk-captain[data-captain-id]')];
   await Promise.all(nodes.map(async (card) => {
+    if (isSkinStaticPortrait(card)) return;
     const charId = card.dataset.captainId;
     const portrait = card.querySelector('.lbk-portrait');
     if (!charId || !portrait) return;

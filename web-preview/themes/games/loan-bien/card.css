@@ -197,20 +197,20 @@
 
 /* --- Thuyền trưởng và vai trò --- */
 .lbk-captain .lbk-face {
-  --portrait-top: var(--lbk-captain-large-portrait-top);
-  --portrait-height: var(--lbk-captain-large-portrait-height);
-  --portrait-inset: var(--lbk-captain-large-portrait-inset);
-  --name-top: var(--lbk-captain-large-name-top);
-  --name-height: var(--lbk-captain-large-name-height);
-  --name-size: var(--lbk-captain-large-name-size);
-  --name-font: var(--lbk-captain-large-name-font);
+  --portrait-top: var(--lbk-cap-portrait-top, var(--lbk-captain-large-portrait-top));
+  --portrait-height: var(--lbk-cap-portrait-height, var(--lbk-captain-large-portrait-height));
+  --portrait-inset: var(--lbk-cap-portrait-inset, var(--lbk-captain-large-portrait-inset));
+  --name-top: var(--lbk-cap-name-top, var(--lbk-captain-large-name-top));
+  --name-height: var(--lbk-cap-name-height, var(--lbk-captain-large-name-height));
+  --name-size: var(--lbk-cap-name-size, var(--lbk-captain-large-name-size));
+  --name-font: var(--lbk-cap-name-font, var(--lbk-captain-large-name-font));
   --name-fit: var(--fit-large);
-  --text-top: var(--lbk-captain-large-text-top);
-  --text-bottom: var(--lbk-captain-large-text-bottom);
-  --text-inset: var(--lbk-captain-large-text-inset);
-  --text-size: var(--lbk-captain-large-text-size);
-  --tag-top: var(--lbk-captain-large-tag-top);
-  --tag-size: var(--lbk-captain-large-tag-size);
+  --text-top: var(--lbk-cap-text-top, var(--lbk-captain-large-text-top));
+  --text-bottom: var(--lbk-cap-text-bottom, var(--lbk-captain-large-text-bottom));
+  --text-inset: var(--lbk-cap-text-inset, var(--lbk-captain-large-text-inset));
+  --text-size: var(--lbk-cap-text-size, var(--lbk-captain-large-text-size));
+  --tag-top: var(--lbk-cap-tag-top, var(--lbk-captain-large-tag-top));
+  --tag-size: var(--lbk-cap-tag-size, var(--lbk-captain-large-tag-size));
 }
 .lbk-role .lbk-face {
   --portrait-top: var(--lbk-role-large-portrait-top);
@@ -237,7 +237,13 @@
   z-index: 2;
 }
 .lbk-role .lbk-portrait { border-radius: 36% 36% 4px 4px / 14% 14% 4px 4px; }
-.lbk-portrait img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.lbk-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: var(--lbk-portrait-fit, contain);
+  object-position: var(--lbk-portrait-pos, center);
+}
 .lbk-text {
   top: var(--text-top);
   bottom: var(--text-bottom);
@@ -282,20 +288,6 @@
 /* --- Mặt lưng --- */
 .lbk-back img { inset: 0; width: 100%; height: 100%; }
 
-/* Soi lá trong trận */
-.lb-zoom-face { width: min(264px, 72vw); filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.8)); }
-.lb-zoom-desc {
-  width: min(300px, 84vw);
-  margin: 0;
-  padding: 10px 14px;
-  border-radius: 8px;
-  background: #f1e4c3;
-  color: #2b1608;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.48;
-  text-align: center;
-}
 
 /* --- Lá Thời Tiết / Thủy Quái / Sự Kiện: khớp đúng ruy-băng & ô chữ của card_frame_captain.webp --- */
 .lbk-ev-badge {

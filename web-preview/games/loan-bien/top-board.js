@@ -1,14 +1,15 @@
 /**
- * Biển Loạn Biển ở đầu bàn: kéo xuống (hoặc chạm) để mở bảng thông tin trận, kéo lên để cất.
- * Mọi nút ít dùng nằm trong bảng, mặt bàn chỉ còn tấm biển.
+ * Mũi tên ở đầu bàn: kéo xuống (hoặc chạm) để mở bảng thông tin trận, kéo lên để cất.
+ * Mọi nút ít dùng nằm trong bảng, mặt bàn chỉ còn mũi tên, bánh răng Cài đặt và nút hướng dẫn.
+ * Hai lối ra nằm riêng một hàng, mỗi nút nói rõ ghế của mình ra sao: `data-leave="minimize"` về sảnh, `data-leave="quit"` thoát hẳn (app.js).
  */
-import { esc } from '../../features/page-kit.js?v=20270119m';
-import { linkLabel } from './arena.js?v=20270120c';
-import { markIcon, renderLogTurns } from './battle-log.js?v=20270119m';
-import { roleName } from './card/card-content.js?v=20270119m';
+import { esc } from '../../features/page-kit.js?v=20270131w';
+import { linkLabel } from './arena.js?v=20270131w';
+import { markIcon, renderLogTurns } from './battle-log.js?v=20270131w';
+import { roleName } from './card/card-content.js?v=20270131w';
 
 const SLOP = 7; // xê dịch dưới chừng này vẫn là chạm
-const tool = (id, mark, label, { cls = '', title = label, extra = '' } = {}) => `<button type="button" class="tb-tool ${cls}" id="${id}" title="${esc(title)}" ${extra}><img src="${esc(markIcon(mark))}" alt="" /><span>${esc(label)}</span></button>`;
+const tool = (id, mark, label, { cls = '', title = label, extra = '', src = markIcon(mark) } = {}) => `<button type="button" class="tb-tool ${cls}" id="${id}" title="${esc(title)}" ${extra}><img src="${esc(src)}" alt="" /><span>${esc(label)}</span></button>`;
 const TABS = [['log', 'Nhật ký'], ['score', 'Tình hình'], ['rules', 'Luật'], ['crew', 'Trong phòng']];
 const COLS = [['dealt', 'Gây'], ['taken', 'Mất'], ['dodged', 'Né'], ['healed', 'Hồi'], ['played', 'Bài']];
 const COL_TIP = { dealt: 'Máu lấy của tàu khác', taken: 'Máu đã mất', dodged: 'Số đòn né hoặc đỡ được', healed: 'Máu đã hồi', played: 'Số lá đã đánh' };
@@ -49,7 +50,7 @@ function crew({ g, room, youId, avatarOf, portraitOf }) {
     <button type="button" class="dt-btn ghost tc-check" data-vs="open">Kiểm tra loa và mic</button>`;
 }
 
-export function renderTopBoard({ g, room, open, tab = 'log', who = null, wordmark, icon, soundOn, offline, portraitOf, avatarOf, rules }) {
+export function renderTopBoard({ g, room, open, tab = 'log', who = null, icon, soundOn, offline, portraitOf, avatarOf, rules }) {
   const watching = room.isSpectator;
   const youId = room.youId;
   const people = (room.players?.length || 0) + (room.spectators?.length || 0);
@@ -68,16 +69,19 @@ export function renderTopBoard({ g, room, open, tab = 'log', who = null, wordmar
           ${tool('btn-table-crew', 'eye', `${people} người`, { cls: on === 'crew' ? 'is-on' : '', title: `${room.players?.length || 0} người chơi, ${room.spectators?.length || 0} người xem`, extra: 'data-tb-tab="crew"' })}
           ${tool('btn-sound-toggle', 'horn', soundOn ? 'Tắt tiếng' : 'Bật tiếng', { cls: soundOn ? '' : 'is-off' })}
           ${tool('btn-fullscreen-toggle', 'expand', 'Toàn màn', { title: 'Toàn màn hình' })}
-          ${tool('btn-table-back', 'leave', 'Rời bàn', { cls: 'is-danger' })}
+          ${tool('btn-table-settings', '', 'Cài đặt', { src: icon('gear'), title: 'Âm thanh, thoại, hiển thị' })}
         </div>
         ${watching ? `<div class="tb-orbit"><button type="button" id="btn-orbit-ccw"><img src="${icon('chevron')}" alt="" />Xoay trái</button><button type="button" id="btn-orbit-reset">Góc nhìn đầu</button><button type="button" id="btn-orbit-cw" class="is-flip">Xoay phải<img src="${icon('chevron')}" alt="" /></button></div>` : ''}
         <div class="tb-tabs" role="group" aria-label="Nội dung bảng">${TABS.map(([id, label]) => `<button type="button" data-tb-tab="${id}" aria-pressed="${id === on}">${label}</button>`).join('')}</div>
         <div class="tb-pane" data-key="pane-${on}">${open ? body() : ''}</div>
+        <div class="tb-exits">
+          ${watching ? '' : `<button type="button" class="tb-exit" data-leave="minimize"><img src="${icon('play')}" alt="" /><span><b>Về sảnh</b><small>Giữ ghế, quay lại lúc nào cũng được</small></span></button>`}
+          <button type="button" class="tb-exit is-danger" data-leave="${watching ? 'go' : 'quit'}"><img src="${esc(markIcon('leave'))}" alt="" /><span><b>${watching ? 'Thôi xem' : 'Thoát trận'}</b><small>${watching ? 'Rời bàn này' : 'Bỏ ghế, máy đánh thay'}</small></span></button>
+        </div>
       </div>
       <button type="button" class="tb-shut" data-board-grip aria-label="Cất bảng"><i></i></button>
     </section>
-    <button type="button" class="mt-sign ${open ? 'is-open' : ''}" data-board-grip aria-expanded="${open}" aria-controls="tb-board" title="Kéo xuống để xem thông tin trận">
-      ${wordmark ? `<img src="${wordmark}" alt="Loạn Biển" />` : '<b class="pg-carve">Loạn Biển</b>'}
+    <button type="button" class="mt-sign ${open ? 'is-open' : ''}" data-board-grip aria-expanded="${open}" aria-controls="tb-board" aria-label="${open ? 'Cất bảng thông tin' : 'Mở bảng thông tin trận'}" title="Kéo xuống để xem thông tin trận">
       <i class="mt-pull" aria-hidden="true"></i>
       ${offline ? '<em class="mt-down">Mất mạng</em>' : ''}
     </button>`;
@@ -95,7 +99,8 @@ export function bindTopBoard({ isOpen, setOpen, setTab, setWho }) {
   });
   document.addEventListener('pointermove', (e) => {
     if (!drag || e.pointerId !== drag.id) return;
-    const dy = e.clientY - drag.y;
+    const zoom = board()?.currentCSSZoom || 1; // màn lớn thì bảng được phóng to (--ui-k)
+    const dy = (e.clientY - drag.y) / zoom;
     if (!drag.moved) {
       if (Math.abs(dy) < SLOP) return;
       drag.moved = true;

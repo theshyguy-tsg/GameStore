@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e1117" />
+  <title>Tụ Bàn: chưa vào được</title>
+  <!-- sw.js giữ sẵn trang này và hai hình gỗ, nên mất mạng vẫn hiện đủ. Không nạp gì thêm từ ngoài. -->
+  <style>
+    html { background: #0b0d13; color-scheme: dark only; }
+    body { display: grid; min-height: 100dvh; margin: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom)); place-items: center; background: radial-gradient(70% 60% at 50% 42%, rgb(168 100 31 / 0.45), transparent 70%), linear-gradient(rgb(16 9 5 / 0.5), rgb(16 9 5 / 0.78)), url('/assets/platform/hub/hub_walnut_grain_h.webp') center / cover #2c1a10; color: #f1dfb8; font: 500 16px/1.55 'Be Vietnam Pro', system-ui, sans-serif; text-align: center; }
+    main { width: min(100%, 420px); box-sizing: border-box; border: 34px solid transparent; border-image: url('/assets/platform/hub/ui_cabinet_frame_9s.webp') 100 fill stretch; padding: 8px 6px 12px; }
+    img { width: 150px; height: 150px; margin: 4px 0 6px; filter: drop-shadow(0 12px 10px rgb(0 0 0 / 0.6)); }
+    h1 { margin: 10px 0 6px; font: 700 24px/1.3 'Be Vietnam Pro', system-ui, sans-serif; color: #ffe2a0; text-wrap: balance; }
+    p { margin: 0 0 18px; text-wrap: pretty; }
+    button { min-height: 50px; padding: 0 30px; border: 0; border-radius: 8px; background: linear-gradient(#f8dc98, #d9a544 55%, #b57f2b); color: #2a1a0b; font-family: inherit; font-size: 17px; font-weight: 700; box-shadow: inset 0 1px 0 #fff3cf, 0 4px 0 #6d4716, 0 9px 16px rgb(0 0 0 / 0.5); cursor: pointer; }
+    button:active { transform: translateY(3px); box-shadow: inset 0 1px 0 #fff3cf, 0 1px 0 #6d4716; } button:focus-visible { outline: 3px solid #fff3cf; outline-offset: 3px; }
+    small { display: block; min-height: 1.6em; margin-top: 14px; font-size: 14px; color: #d8c08e; }
+  </style>
+</head>
+<body>
+  <main>
+    <img id="pet" alt="" width="150" height="150" />
+    <h1 id="title">Tụ Bàn chưa mở được cửa</h1>
+    <p id="text">Máy chủ đang bật lại hoặc đường mạng vừa đứt. Thường chỉ mất khoảng một phút.</p>
+    <button type="button" id="again">Thử lại</button>
+    <small id="note" role="status">Có mạng lại là tự vào.</small>
+  </main>
+  <script>
+    (function () {
+      var note = document.getElementById('note');
+      document.getElementById('pet').src = '/assets/platform/themes/sao/brand/logo.webp?v=20270131w';
+      function words() {
+        var off = !navigator.onLine;
+        document.getElementById('title').textContent = off ? 'Máy bạn đang mất mạng' : 'Tụ Bàn chưa mở được cửa';
+        document.getElementById('text').textContent = off ? 'Kiểm tra Wi-Fi hoặc dữ liệu di động rồi thử lại.' : 'Máy chủ đang bật lại hoặc đường mạng vừa đứt. Thường chỉ mất khoảng một phút.';
+      }
+      function look(byHand) {
+        if (byHand) note.textContent = 'Đang thử…';
+        return fetch('/health', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; location.reload(); }).catch(function () { words(); if (byHand) note.textContent = 'Vẫn chưa vào được. Tụ Bàn sẽ tự thử lại.'; });
+      }
+      words();
+      document.getElementById('again').onclick = function () { look(true); };
+      window.addEventListener('online', function () { words(); look(); }); window.addEventListener('offline', words);
+      setInterval(function () { if (!document.hidden) look(); }, 7000);
+    })();
+  </script>
+</body>
+</html>

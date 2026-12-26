@@ -1,0 +1,4 @@
+/** Tờ xem mười cảnh: node tools/packs/preview.mjs <thư mục tạm> */
+import path from 'node:path'; import { CAST } from './cast.mjs'; import { BITS, SCENE } from './scenes.mjs'; import { shot } from './shot.mjs';
+export const actor = (c, x, y, h) => { const [vx, vy, vw, vh] = c.vb.split(' ').map(Number); const s = h / vh; return `<g transform="translate(${x - (vw * s) / 2} ${y - h}) scale(${s}) translate(${-vx} ${-vy})">${c.full()}</g>`; };
+shot(path.resolve(process.argv[2]), 'canh', 1700, 1400, Object.entries(CAST).map(([k, c], i) => `<svg class="at" style="left:${(i % 2) * 850}px;top:${Math.floor(i / 2) * 280}px" width="840" height="262" viewBox="0 0 1600 500">${SCENE[k](1600)}${actor(c, 1300, 496, 430)}${BITS[k].map((b, n) => `<g transform="translate(${20 + n * 130} 20) scale(.6)">${b()}</g>`).join('')}</svg>`).join(''));

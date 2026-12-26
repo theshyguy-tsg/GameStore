@@ -31,7 +31,7 @@ rooms.handleAction(an, { type: 'opening_ready' });
 rooms.handleAction(binh, { type: 'opening_ready' });
 assert.equal(room.opening, null);
 
-const chi = link(user('Chi')); // người thứ ba, vào chỗ một máy để có hai người bỏ phiếu
+const chi = link(user('Chi')); // người thứ ba, vào chỗ một máy
 const P = (id) => room.players.find((p) => p.id === id);
 const chiSeat = room.players.find((p) => p.id.startsWith('bot_'));
 const oldId = chiSeat.id;
@@ -64,8 +64,21 @@ assert.equal(room.engine.askLuck, true);
 jailed(binhId);
 assert.deepEqual([room.engine.pending?.type, room.engine.pending?.targetId, Boolean(room.responseTimer)], ['luck', binhId, true]);
 rooms.handleAction(binh, { type: 'draw_luck' });
+if (room.engine.pending?.pair) rooms.handleAction(binh, { type: 'draw_luck', pick: 0 }); // thuyền trưởng lật hai lá thì còn phải chọn một
 assert.notEqual(room.engine.pending?.type, 'luck');
 assert.equal(P(binhId).idle || 0, 0);
+{ // Thuyền trưởng lật hai lá: bấm lần đầu thấy hai lá, bấm lần nữa mới chọn
+  const e = room.engine; const p = e.players.find((x) => x.id === binhId); const old = p.character;
+  p.character = e.catalog.characters.find((c) => c.id === 'base_lucky_earl');
+  jailed(binhId);
+  rooms.handleAction(binh, { type: 'draw_luck' });
+  assert.equal(e.pending?.pair?.length, 2);
+  rooms.handleAction(binh, { type: 'draw_luck', pick: 1 });
+  assert.notEqual(e.pending?.type, 'luck');
+  rooms.setAway(binh, true); jailed(binhId);
+  assert.notEqual(e.pending?.type, 'luck', 'vắng thì lật và chọn hộ luôn');
+  rooms.setAway(binh, false); p.character = old;
+}
 rooms.setAway(binh, true);
 jailed(binhId);
 assert.notEqual(room.engine.pending?.type, 'luck', 'vắng thì không bắt cả bàn chờ bấm rút');
@@ -75,21 +88,49 @@ console.log('✓ Hầm giam: ngồi đó thì tự rút, đang vắng thì rút 
 
 rooms.setAway(binh, true);
 const steps = room.engine.log.length;
+assert.deepEqual([wait().phase, room.engine.log.length, P(binhId).isBot], ['back', steps, false], 'chưa hết giờ chờ thì máy chưa đụng vào');
 await sleep(380);
-assert.deepEqual([wait().phase, wait().need, wait().voters.length, room.engine.log.length], ['vote', 2, 2, steps]);
-rooms.voteAbsent(an, true);
-assert.deepEqual([P(binhId).isBot, wait().votes[anId]], [false, true]);
-rooms.voteAbsent(chi, false);
-await sleep(400);
-assert.deepEqual([P(binhId).isBot, wait().phase, room.engine.log.length], [false, 'vote', steps], 'không đủ phiếu thì treo');
-rooms.voteAbsent(binh, true);
-assert.equal(P(binhId).isBot, false, 'người vắng không được tự bỏ phiếu');
-rooms.voteAbsent(chi, true);
-assert.deepEqual([P(binhId).isBot, seat(an, binhId).auto, wait()], [true, true, null]);
+assert.deepEqual([P(binhId).isBot, seat(an, binhId).auto, wait()], [true, true, null], 'hết giờ thì máy đi hộ, không cần ai bỏ phiếu');
 assert.equal(seat(an, binhId).isBot, false, 'người vắng vẫn là người, không biến thành máy');
+assert.ok(room.botTimer || room.engine.currentPlayer.id !== binhId, 'ván phải chạy tiếp');
+turnOf(chi.userId); turnOf(binhId);
+assert.equal(wait(), null, 'đang được đi hộ thì các lượt sau không bắt cả bàn chờ nữa');
 rooms.setAway(binh, false);
 assert.deepEqual([seat(an, binhId).link, seat(an, binhId).auto], ['here', false]);
-console.log('✓ Hết giờ chờ thì bỏ phiếu: thiếu phiếu thì treo, quá nửa mới có máy chơi hộ, về là cầm lại lái');
+console.log('✓ Hết giờ chờ thì máy đi hộ ngay, lượt sau khỏi chờ, về là cầm lại lái');
+
+// Máy tính chỉ đổi tab: vẫn ngồi ở bàn, giữ đủ giờ, máy không đi hộ
+turnOf(anId);
+rooms.setAway(binh, true, false, true);
+assert.equal(seat(an, binhId).link, 'here');
+turnOf(binhId);
+assert.deepEqual([wait(), Boolean(room.turnTimer), P(binhId).isBot], [null, true, false]);
+await sleep(380);
+assert.deepEqual([P(binhId).isBot, room.engine.currentPlayer.id], [false, binhId], 'đổi tab thì không ai đi hộ');
+rooms.setAway(an, true, false, true); rooms.setAway(chi, true, false, true); // cả bàn cùng ở tab khác, đang tới lượt Bình
+await sleep(250);
+assert.equal(room.held, true, 'không ai nhìn thì đứng chờ, Bình không mất lượt');
+rooms.setAway(binh, false);
+assert.deepEqual([room.held, Boolean(room.turnTimer)], [false, true]);
+rooms.setAway(binh, true, false, true); room.engine.players.find((p) => p.id.startsWith('bot_')) && turnOf(room.engine.players.find((p) => p.id.startsWith('bot_')).id);
+await sleep(200);
+assert.equal(room.held || false, false, 'lượt của máy thì vẫn chạy để còn gọi người về');
+for (const c of [an, binh, chi]) rooms.setAway(c, false);
+console.log('✓ Đổi tab trên máy tính: giữ nguyên ghế và đủ giờ lượt');
+
+// Bấm "Về sảnh, giữ ghế": trang vẫn mở nhưng người không nhìn vào bàn
+turnOf(anId);
+rooms.setAway(binh, false, true);
+assert.deepEqual([seat(an, binhId).link, seat(an, binhId).hub, wait()], ['away', true, null], 'chưa tới lượt thì cả bàn chơi bình thường');
+turnOf(binhId);
+assert.deepEqual([wait().id, wait().phase], [binhId, 'back']);
+await sleep(380);
+assert.deepEqual([wait(), seat(an, binhId).auto], [null, true]);
+rooms.setAway(binh, true, true); rooms.setAway(binh, false, true); // khóa máy rồi mở lại, vẫn đang ở sảnh
+assert.deepEqual([seat(an, binhId).link, seat(an, binhId).auto], ['away', true]);
+rooms.setAway(binh, false, false);
+assert.deepEqual([seat(an, binhId).link, seat(an, binhId).hub, seat(an, binhId).auto], ['here', false, false]);
+console.log('✓ Ra sảnh giữ ghế: không làm cả bàn dừng, về bàn là chơi tiếp');
 
 turnOf(binhId);
 rooms._timedOut(room, binhId);
@@ -109,11 +150,9 @@ rooms.resumeSeat(binh);
 assert.deepEqual([seat(an, binhId).link, wait()], ['here', null]);
 binh.terminate();
 await sleep(380);
-assert.deepEqual([seat(an, binhId).auto, wait().phase], [false, 'vote']);
+assert.deepEqual([seat(an, binhId).auto, wait()], [true, null]);
 rooms.removeClient(chi, true);
-rooms.voteAbsent(an, true);
-assert.equal(seat(an, binhId).auto, true);
-console.log('✓ Rớt mạng cũng vậy: vào lại kịp thì không mất lượt, còn một người thì người đó quyết');
+console.log('✓ Rớt mạng cũng vậy: vào lại kịp thì không mất lượt, không kịp thì máy đi hộ');
 
 rooms.setAway(an, true);
 await sleep(250);
@@ -156,4 +195,30 @@ again.registerClient(an2);
 again.resumeSeat(an2);
 assert.equal(back.held, false);
 console.log('✓ Máy chủ khởi động lại: trận chờ người về rồi mới chạy tiếp');
+
+// Một người chơi với máy: lỡ bấm thoát thì trận còn đó, người lạ không thấy, vào lại là đánh tiếp. Hai máy cùng tài khoản: máy mới cầm ghế, máy cũ được báo
+{
+  const lam = user('Lam');
+  let one = link(lam);
+  const solo = rooms.createRoom(one, { userId: lam, name: 'Lam', enabledExpansions: ['base'] }).code;
+  for (let i = 0; i < 3; i += 1) rooms.addBot(one);
+  assert.deepEqual(rooms.startGame(one), { ok: true });
+  rooms.handleAction(one, { type: 'opening_ready' });
+  const mine = (id) => rooms.listRooms('all', id).find((r) => r.code === solo);
+  rooms.handleAction(one, { type: 'leave_room' });
+  assert.deepEqual([rooms.rooms.has(solo), mine(lam)?.viewerSeat, mine(user('Khách lạ'))], [true, 'rejoin', undefined]);
+  assert.equal(rooms.resumeSeat(link(lam)), null, 'đã tự bấm thoát thì không tự kéo vào');
+  await sleep(200);
+  assert.equal(rooms.rooms.get(solo).held, true, 'không ai xem thì trận đứng yên');
+  assert.equal(rooms.joinRoom(one, solo, { userId: lam }).code, solo);
+  assert.deepEqual([rooms.rooms.get(solo).held, rooms.rooms.get(solo).players.find((p) => p.id === lam).isBot], [false, false]);
+  const two = link(lam);
+  assert.equal(mine(lam).viewerSeat, 'active');
+  rooms.joinRoom(two, solo, { userId: lam });
+  assert.deepEqual(one.inbox.filter((m) => m.type === 'left_room').at(-1), { type: 'left_room', moved: true, code: solo });
+  rooms.handleAction(one, { type: 'leave_room' }); // máy cũ bấm gì cũng không đá được máy mới
+  one.terminate();
+  assert.equal(rooms.rooms.get(solo).players.find((p) => p.id === lam).client, two);
+  console.log('✓ Thoát nhầm thì vào lại được, hai máy cùng tài khoản không tranh ghế');
+}
 process.exit(0);

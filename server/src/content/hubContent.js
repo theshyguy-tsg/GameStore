@@ -14,7 +14,9 @@ export function getContent(name) {
   const stamp = fs.statSync(file, { throwIfNoEntry: false })?.mtimeMs ?? 0;
   if (last?.stamp === stamp) return last.data;
   try {
-    const data = cleanDoc(name, JSON.parse(fs.readFileSync(file, 'utf8')));
+    // File riêng của từng máy chủ (mã đăng nhập) không nằm trong kho mã: chưa có thì coi như để trống
+    const text = !stamp && docOf(name).local ? '{}' : fs.readFileSync(file, 'utf8');
+    const data = cleanDoc(name, JSON.parse(text));
     cache.set(name, { stamp, data });
     return data;
   } catch (err) {

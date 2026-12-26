@@ -1,10 +1,11 @@
 /** Màn Nhiệm vụ: điểm danh, việc trong ngày, thành tựu, mã quà. Dữ liệu là `state.missions`, máy chủ tự đẩy khi đổi. */
-import { button, cabinet, coins, delegate, esc, icon, num, page, panel, progress, until } from './page-kit.js?v=20270119m';
+import { markUrl } from '../themes/hub/look.js?v=20270131w';
+import { button, cabinet, coins, delegate, esc, icon, num, page, panel, progress, until } from './page-kit.js?v=20270131w';
 
 const KIND_ICON = { play: 'swords', win: 'rank', daily: 'daily', captains: 'profile', streak: 'fire', coins: 'chest', level: 'crown', friends: 'friends', google: 'check' };
 const BADGES_FIRST = 6; // số thành tựu hiện trước khi bấm xem thêm
 const medal = (kind, on) => `<span class="ms-medal ${on ? 'is-on' : ''}">${icon(KIND_ICON[kind] || 'anchor', 32)}</span>`;
-const COIN = '/assets/platform/hub/currencies/currency_gold_coin.webp';
+const coinImg = () => markUrl('gold', '/assets/platform/hub/currencies/currency_gold_coin.webp');
 const stamp = (text) => `<span class="ms-stamp">${text}</span>`;
 const prize = (n) => `<span class="ms-prize">${coins(n)}</span>`;
 /** Việc đếm được trên đầu ngón tay thì mỗi lần là một nấc, nhiều hơn thì là một thanh. */
@@ -60,7 +61,7 @@ export function createMissions({ state, api, notify, render, sfx, isGuest, openA
     return `
     <li class="is-${d.state} ${last ? 'is-last' : ''}" aria-label="Ngày ${d.day}: ${num(d.coins)} xu${d.state === 'done' ? ', đã nhận' : ''}">
       <small>${small ? d.day : `Ngày ${d.day}`}</small>
-      ${last ? icon('chest', small ? 32 : size) : `<img src="${COIN}" width="${size}" height="${size}" alt="" />`}
+      ${last ? icon('chest', small ? 32 : size) : `<img src="${coinImg()}" width="${size}" height="${size}" alt="" />`}
       ${small ? '' : `<b>${num(d.coins)}</b>`}
       ${d.state === 'done' ? `<span class="ms-tick">${icon('check', small ? 24 : 40)}</span>` : ''}
     </li>`;

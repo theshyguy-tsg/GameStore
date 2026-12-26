@@ -119,37 +119,72 @@ def muzzle(H=144, W=288, N=8):
         fr.append(rgba(ramp(heat, FIRE), a))
     sheet(fr, 2, 'fx_muzzle.webp', 82)
 
-def splash(S=208, N=16):
-    """Dan roi xuong nuoc: vanh nuoc dung len roi do xuong, kem giot ban."""
-    r = np.random.default_rng(5); fr = []; H = S * 2
-    M = 420; th = r.uniform(0, 2 * np.pi, M); out = r.normal(.30, .10, M); up = np.abs(r.normal(1.15, .42, M)); size = r.gamma(2.2, 1.25, M) + 1.3
-    col = np.concatenate([np.zeros(90), np.ones(M - 90)]); up[:90] = r.uniform(.9, 2.05, 90); out[:90] = r.normal(0, .055, 90)
-    yy, xx = np.mgrid[0:H, 0:H].astype(float); base = H * .80
+# ---------- Chất lỏng: nước và máu ----------
+# Mỗi khung là một đám hạt; hạt gần nhau hoà thành sợi, xa nhau thì đứt thành giọt. Bề dày của đám hạt cho ra độ cong, từ đó tính bóng sáng.
+WATER = dict(deep=(12, 74, 112), body=(58, 164, 206), thin=(168, 234, 250), rim=(6, 46, 74), back=(196, 246, 255), foam=(244, 253, 255), glass=.80)
+BLOOD = dict(deep=(92, 3, 10), body=(178, 12, 20), thin=(226, 40, 38), rim=(38, 0, 6), back=(255, 96, 74), foam=(255, 214, 200), glass=.97)
+def pour(S, drops):
+    """Trường bề dày của các hạt (x, y, r, dài, góc), cộng dồn kiểu bóng nước."""
+    f = np.zeros((S, S))
+    for x, y, r, L, a in drops:
+        R = r * 2.0 + L; x0, x1, y0, y1 = int(max(0, x - R)), int(min(S, x + R + 1)), int(max(0, y - R)), int(min(S, y + R + 1))
+        if x1 <= x0 or y1 <= y0 or r < .35: continue
+        yy, xx = np.mgrid[y0:y1, x0:x1]; dx, dy = xx - x, yy - y; u, v = dx * np.cos(a) + dy * np.sin(a), -dx * np.sin(a) + dy * np.cos(a)
+        u = np.sign(u) * np.maximum(np.abs(u) - L, 0) if L else u; q = np.clip(1 - (u * u + v * v) / (r * 2.0) ** 2, 0, 1); f[y0:y1, x0:x1] += q ** 3 * min(1.6, .55 + r / 14)
+    return f
+def wet(f, T, fade=1., seed=0, foam=0.):
+    """Tô chất lỏng: rìa sẫm, ruột sâu, vệt sáng gắt phía đèn, ánh hắt ngược ở mép dưới."""
+    S = f.shape[0]; body = smooth(np.clip((f - .19) / .11, 0, 1)); rip = np.random.default_rng(seed + 9).random((26, 26)); rip = np.asarray(Image.fromarray((rip * 255).astype('uint8')).resize((S, S), Image.BICUBIC)).astype(float) / 255; fine = np.random.default_rng(seed // 4 + 3).random((58, 58)); fine = np.asarray(Image.fromarray((fine * 255).astype('uint8')).resize((S, S), Image.BICUBIC)).astype(float) / 255
+    h = np.log1p(np.clip(f - .15, 0, None) * 2.6) * .62; big = np.clip((f - .7) / 1.4, 0, 1); h = blur(h + (rip * .34 + fine * .13) * big, 2); gy, gx = np.gradient(h * S * .058); n = 1 / np.sqrt(1 + gx * gx + gy * gy); nx, ny = -gx * n, -gy * n
+    key = np.clip(nx * -.50 + ny * -.66 + n * .56, 0, 1); thick = np.clip(h / 1.25, 0, 1)[..., None]; col = np.array(T['thin'], float) * (1 - thick) + np.array(T['body'], float) * thick; deep = np.clip((thick - .55) / .45, 0, 1); col = col * (1 - deep * .75) + np.array(T['deep'], float) * deep * .75
+    col *= (.62 + .62 * key)[..., None]; edge = np.clip((.46 - f) / .24, 0, 1)[..., None] * body[..., None]; col = col * (1 - edge * .62) + np.array(T['rim'], float) * edge * .62
+    back = np.clip(nx * .52 + ny * .62 - .10, 0, 1) ** 1.5 * np.clip((f - .24) / .2, 0, 1); col += np.array(T['back'], float) * (back * .62)[..., None]
+    spec = np.clip((key - .90) / .055, 0, 1) * np.clip((f - .26) / .1, 0, 1); col = col * (1 - spec[..., None] * .92) + 255 * spec[..., None] * .92; glow = np.clip((key - .72) / .3, 0, 1) ** 2; col += np.array(T['foam'], float) * (glow * .20)[..., None]
+    if foam: g = np.random.default_rng(seed + 5).random((S // 3, S // 3)); g = np.asarray(Image.fromarray((g * 255).astype('uint8')).resize((S, S), Image.BICUBIC)).astype(float) / 255; k = np.clip((g - .62) / .2, 0, 1) * np.clip((.52 - f) / .3, 0, 1) * foam; col = col * (1 - k[..., None]) + np.array(T['foam'], float) * k[..., None]
+    a = body * (T['glass'] + (1 - T['glass']) * np.clip(np.maximum(spec, edge[..., 0]), 0, 1)) * fade; return np.clip(col, 0, 255), a
+def liquid(name, T, S, N, cols, jets, q=88):
+    """jets(t) -> các hạt ở thời điểm t (0..1) trên khung cỡ 1. Vẽ gấp đôi rồi thu lại cho mép mịn."""
+    frames = []; Z = S * 2
     for i in range(N):
-        t = (i + .6) / N; field = np.zeros((H, H))
-        for trail in range(5):
-            tt = max(0, t - trail * .018)
-            px = H / 2 + np.cos(th) * (out * tt * 1.15 + .05) * H * .95; pz = np.sin(th) * (out * tt + .05) * H * .22
-            h = up * tt - 1.55 * tt * tt; py = base + pz - np.maximum(h, 0) * H * .92; alive = h > 0
-            for k in range(M):
-                if not alive[k]: continue
-                s = size[k] * (1.35 - trail * .17) * (1 - .3 * t) * H / 416; R = int(s * 3) + 1; cx, cy = px[k], py[k]
-                x0, x1, y0, y1 = max(0, int(cx) - R), min(H, int(cx) + R + 1), max(0, int(cy) - R), min(H, int(cy) + R + 1)
-                if x0 >= x1 or y0 >= y1: continue
-                field[y0:y1, x0:x1] += np.exp(-((xx[y0:y1, x0:x1] - cx) ** 2 + (yy[y0:y1, x0:x1] - cy) ** 2) / (s * s * 1.1)) * .8
-        rr = np.hypot((xx - H / 2) / 1, (yy - base) / .3) / H; ring = np.exp(-((rr - .10 - .32 * t) / (.018 + .02 * t)) ** 2) * (1 - t) * 1.1
-        pool = np.clip(1 - rr / (.10 + .30 * t), 0, 1) * (1 - t) * .8
-        f = field; thick = np.log1p(f * 1.1); soft = np.asarray(Image.fromarray(np.clip(thick * 70, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2))) / 70.
-        gy, gx = np.gradient(soft); foam = fbm(Noise3(88), xx / H * 13, yy / H * 6 + t * 5, .3 + t, 5)
-        lit = np.clip(.46 - (gx * .5 + gy * .8) * 7 + foam * .75 + np.clip(.9 - thick, 0, 1) * .5, 0, 1)
-        shade = np.clip(thick / 1.7, 0, 1)[..., None]
-        c = ramp(lit, [(0, (22, 74, 98)), (.35, (64, 146, 174)), (.65, (160, 218, 232)), (1, (252, 255, 255))])
-        a = np.clip((f - .16) * 3.2, 0, 1) * (.95 - .35 * shade[..., 0] * (t > .6)) * np.clip((1 - t) * 3.2, 0, 1)
-        w = np.clip(ring + pool, 0, 1) * .8; tot = np.clip(a + w * (1 - a), 0, 1)
-        c = (c * a[..., None] + np.array([206, 240, 246]) * (w * (1 - a))[..., None]) / np.maximum(tot, 1e-3)[..., None]
-        im = Image.fromarray(np.clip(rgba(c, tot), 0, 255).astype(np.uint8), 'RGBA').resize((S, S), Image.LANCZOS)
-        fr.append(np.asarray(im).astype(float))
-    sheet(fr, 4, 'fx_splash.webp', 80)
+        t = i / (N - 1); drops, fade, foam = jets(t); rgb, a = wet(pour(Z, [(x * Z, y * Z, r * Z, L * Z, g) for x, y, r, L, g in drops]), T, fade, i, foam); im = np.dstack([rgb * a[..., None], a[..., None] * 255]); im = im.reshape(S, 2, S, 2, 4).mean((1, 3)); al = im[..., 3:] / 255; frames.append(np.dstack([im[..., :3] / np.maximum(al, 1e-3), im[..., 3]]).clip(0, 255))
+    sheet(frames, cols, name, q)
+def splash(S=240, N=20):
+    """Cột nước hình vương miện: màng nước dựng lên, tách thành tia, đầu tia tròn lại thành giọt rồi rơi."""
+    rng = np.random.default_rng(12); J = [(a, rng.uniform(.80, 1.18), rng.uniform(.8, 1.25), rng.random()) for a in np.linspace(0, 2 * np.pi, 15, endpoint=False) + rng.uniform(-.12, .12, 15)]; M = [(rng.uniform(0, 6.28), rng.uniform(.5, 1.5), rng.uniform(.6, 1.5), rng.uniform(.5, 1.)) for _ in range(30)]
+    def jets(t):
+        out = []; s = t * .92; base = .74; pool = np.clip(t * 5, 0, 1) * np.clip((1 - t) * 2.2, 0, 1)
+        for a, v, w, z in J:
+            c, d = np.cos(a), np.sin(a)
+            for k in range(25):
+                u = k / 24; vy, vr = 1.62 * v * (.30 + .70 * u), .30 * (.55 + .45 * u) * (1 + .3 * u); y = -vy * s + 2.15 * s * s; r0 = .070 + .05 * min(1, t * 4)
+                if y > .02 and t > .2: continue
+                x = .5 + c * (r0 + vr * s); yy = base + d * (r0 + vr * s) * .30 + y; thin = np.clip(1.15 - t * (1.5 - .9 * (k == 24)) - .25 * np.sin(k * 1.9 + a * 5) * t, 0, 1); r = (.026 - .016 * u + (.010 if k == 24 else 0)) * w * (.55 + .45 * thin) * (1 if t > .06 else t / .06); vx, vyy = c * vr, -vy + 4.3 * s; out.append((x, yy, r * (1 if k == 24 else thin), .012 + .010 * (k == 24), np.arctan2(vyy, vx)))
+        for a, v, w, z in M:
+            y = -1.5 * v * s + 2.15 * s * s
+            if t > .08 and y < .03: vx = np.cos(a) * .46 * w; out.append((.5 + vx * s * 1.1, base + np.sin(a) * .1 * s + y, .0095 * z, .004, np.arctan2(-1.5 * v + 4.3 * s, vx)))
+        for a in np.linspace(0, 6.28, 74, endpoint=False): R = (.06 + .30 * (1 - (1 - t) ** 2)) * (1 + .035 * np.sin(a * 5 + 1)); out.append((.5 + np.cos(a) * R, base + np.sin(a) * R * .28, .0135 * pool * (1 - t * .6) * (1 + .35 * np.sin(a * 7 + 2)), .010, np.arctan2(np.cos(a) * .28, -np.sin(a))))
+        return out, np.clip((1 - t) * 4.5, 0, 1), .55
+    liquid('fx_splash.webp', WATER, S, N, 5, jets)
+def gore(S=240, N=16):
+    """Máu bắn từ chỗ trúng đòn: khối đặc bung ra thành sợi, sợi đứt thành giọt nặng rơi theo vòng cung."""
+    rng = np.random.default_rng(31); J = [(a + rng.uniform(-.24, .24), rng.uniform(.30, 1.25) * (1.12 if abs(np.cos(a)) > .5 else .82), rng.uniform(.55, 1.45)) for a in np.linspace(-np.pi, np.pi, 21, endpoint=False)]; M = [(rng.uniform(-np.pi, np.pi), rng.uniform(.4, 1.45), rng.uniform(.4, 1.)) for _ in range(34)]
+    def jets(t):
+        out = []; e = 1 - (1 - t) ** 2.4; s = t * .75
+        for a, v, w in J:
+            for k in range(30):
+                u = k / 29; R = (.03 + .40 * v * e * (.16 + .84 * u)); x, y = .5 + np.cos(a) * R, .47 + np.sin(a) * R * .92 + (.55 + .3 * u) * s * s; thin = np.clip(1.25 - t * (1.6 - 1.0 * (k == 29)) - .32 * np.sin(k * 1.3 + a * 7) * t, 0, 1); r = (.029 - .020 * u + (.0105 if k == 29 else 0)) * w; out.append((x, y, r * (.6 + .4 * min(1, t * 9)) * (thin if k < 29 else .5 + .4 * thin), .013 + .012 * (k == 29), np.arctan2(np.sin(a) * .92 * (1 - t) + 1.7 * s, np.cos(a) * (1 - t) + 1e-3)))
+        for a, v, z in M: R = .05 + .44 * v * e; out.append((.5 + np.cos(a) * R, .47 + np.sin(a) * R * .9 + .8 * s * s, .0085 * z * min(1, t * 7) + .003, .006 * (1 - t), np.arctan2(np.sin(a) + 2 * s, np.cos(a))))
+        core = max(0, 1 - t * 2.3); out.append((.5, .47, .075 * core * min(1, t * 9 + .35), 0, 0)); return out, np.clip((1 - t) * 3.6, 0, 1), 0
+    liquid('fx_blood.webp', BLOOD, S, N, 4, jets)
+def stain(S=200, N=6):
+    """Vệt máu bám trên khung ảnh: đốm chính, giọt vệ tinh, vài dòng chảy. Sáu kiểu, mỗi lần dính chọn một."""
+    rng = np.random.default_rng(77); shapes = []
+    for _ in range(N):
+        d = [(.5 + rng.normal(0, .045), .34 + rng.normal(0, .035), rng.uniform(.045, .085), 0, 0) for _ in range(6)]
+        for _ in range(15): a, R, w0 = rng.uniform(0, 6.28), rng.uniform(.12, .34), rng.uniform(.007, .020); d += [(.5 + np.cos(a) * R * q, .34 + np.sin(a) * R * q * .85, w0 * (1.25 - q * .75), .010, a) for q in np.linspace(.42, 1., 11)]
+        for _ in range(4): x, L = .5 + rng.uniform(-.13, .13), rng.uniform(.18, .46); d += [(x + .004 * np.sin(k), .36 + L * k / 26, .0125 - .004 * k / 26, .010, 1.57) for k in range(27)] + [(x, .36 + L, .021, .006, 1.57)]
+        shapes.append(d)
+    k = iter(shapes); liquid('fx_stain.webp', BLOOD, S, N, 3, lambda t: (next(k), 1., 0))
 
 def ball(S=128):
     """Dan gang: khoi cau den co vet duc va anh lua hat o mep."""
@@ -321,12 +356,12 @@ def hurt():
 
 SHEETS = {
     'hurt': hurt,
-    'blast': blast, 'smoke': smoke, 'muzzle': muzzle, 'splash': splash, 'ball': ball, 'bullet': bullet, 'splinter': splinters,
+    'blast': blast, 'smoke': smoke, 'muzzle': muzzle, 'splash': splash, 'blood': gore, 'stain': stain, 'ball': ball, 'bullet': bullet, 'splinter': splinters,
     'blast_tide': lambda: blast(hot=TIDE, name='fx_blast_tide.webp', ash=(74, 116, 138)),
     'mist': lambda: smoke(tint=(66, 128, 142), name='fx_mist.webp'), 'slash': slash, 'cut': cut, 'aura': aura,
     'kraken': lambda: flesh('kraken', (640, 560), eyes=True, melt=.04),
     'tentacle': lambda: flesh('tentacle', (1024, 208)),
-    'mine': lambda: flesh('mine', (320, 320)), 'wreck': lambda: flesh('wreck', (512, 448)), 'helm': lambda: flesh('helm', (448, 448)), 'plank': lambda: flesh('plank', (96, 64)),
+    'mine': lambda: flesh('mine', (320, 320)), 'wreck': lambda: flesh('wreck', (512, 448)), 'helm': lambda: flesh('helm', (448, 448)), 'plank': lambda: flesh('plank', (96, 64)), 'axe': lambda: flesh('axe', (320, 320)), 'crate': lambda: flesh('crate', (352, 320)),
     'cage': lambda: grade('cage', FORGE, (150, 170, 190), (255, 128, 40), k=1, gamma=1.15, keep=70),
     'hook': lambda: grade('hook', FORGE, (150, 170, 190), (255, 128, 40), k=1, gamma=1.3),
 }

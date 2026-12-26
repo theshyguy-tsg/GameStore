@@ -8,11 +8,14 @@ import zlib from 'node:zlib';
 import { promisify } from 'node:util';
 
 const gzip = promisify(zlib.gzip);
+const brotli = promisify(zlib.brotliCompress);
+const BR_OPTS = { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 } };
 const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.gif': 'image/gif',
@@ -22,10 +25,10 @@ const MIME = {
   '.m4a': 'audio/mp4',
   '.wav': 'audio/wav',
 };
-const TEXT = new Set(['.html', '.css', '.js', '.json', '.svg']);
+const TEXT = new Set(['.html', '.css', '.js', '.json', '.webmanifest', '.svg']);
 
 export function createStatic(root) {
-  const packed = new Map(); // đường dẫn -> { tag, body } đã nén
+  const packed = new Map(); // `${enc}:${full}` -> { tag, body } đã nén
 
   return async function serve(req, res, pathname) {
     let name;
@@ -38,10 +41,10 @@ export function createStatic(root) {
     const ext = path.extname(full);
     const tag = `W/"${stat.size.toString(36)}-${Math.round(stat.mtimeMs).toString(36)}"`;
     res.setHeader('Content-Type', MIME[ext] || 'application/octet-stream');
-    // Hình và tiếng có số phiên bản: để Cloudflare giữ hộ 4 giờ, người chơi lấy ở trạm gần nhất chứ không phải chờ máy này.
+    // Hình và tiếng có số phiên bản (?v=): lưu bất biến 1 năm để không bao giờ hỏi lại máy chủ.
     // Script và CSS luôn hỏi lại để sửa là thấy ngay.
-    const keep = req.headers['cf-ray'] && !TEXT.has(ext) && /[?&]v=/.test(req.url || '');
-    res.setHeader('Cache-Control', keep ? 'public, max-age=14400' : 'no-cache');
+    const isVersionedAsset = !TEXT.has(ext) && /[?&]v=/.test(req.url || '');
+    res.setHeader('Cache-Control', isVersionedAsset ? 'public, max-age=31536000, immutable' : 'no-cache');
     res.setHeader('ETag', tag);
     if (String(req.headers['if-none-match'] || '').includes(tag.slice(2))) {
       res.statusCode = 304;
@@ -50,13 +53,17 @@ export function createStatic(root) {
     }
     if (TEXT.has(ext)) {
       res.setHeader('Vary', 'Accept-Encoding');
-      if (/\bgzip\b/.test(req.headers['accept-encoding'] || '') && stat.size > 1024) {
-        let hit = packed.get(full);
+      const accept = req.headers['accept-encoding'] || '';
+      const enc = stat.size > 1024 ? (/\bbr\b/.test(accept) ? 'br' : /\bgzip\b/.test(accept) ? 'gzip' : '') : '';
+      if (enc) {
+        const key = `${enc}:${full}`;
+        let hit = packed.get(key);
         if (hit?.tag !== tag) {
-          hit = { tag, body: await gzip(await fs.promises.readFile(full)) };
-          packed.set(full, hit);
+          const raw = await fs.promises.readFile(full);
+          hit = { tag, body: enc === 'br' ? await brotli(raw, BR_OPTS) : await gzip(raw) };
+          packed.set(key, hit);
         }
-        res.setHeader('Content-Encoding', 'gzip');
+        res.setHeader('Content-Encoding', enc);
         res.setHeader('Content-Length', hit.body.length);
         res.end(hit.body);
         return true;

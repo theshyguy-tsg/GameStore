@@ -4,6 +4,8 @@
  * - Real binary image magic-byte verification (prevents spoofed MIME uploads)
  * - Admin / owner check (via ADMIN_EMAILS env or default owner email)
  */
+import { OWNER_EMAIL } from '../profile/identity.js';
+
 const buckets = new Map();
 
 export function getClientIp(req) {
@@ -67,8 +69,7 @@ export function isAdminAccount(account) {
   if (!account?.user) return false;
   if (account.user.role === 'admin') return true;
   if (account.user.authProvider !== 'google' || !account.user.verifiedAt || !account.user.email) return false;
-  const raw = process.env.ADMIN_EMAILS || '';
-  if (!raw.trim()) return false;
+  const raw = process.env.ADMIN_EMAILS || OWNER_EMAIL; // chưa khai thì chỉ có chủ game
   const email = String(account.user.email).toLowerCase();
   const list = raw.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
   return list.includes(email);

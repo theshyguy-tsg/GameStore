@@ -3,8 +3,8 @@
  *  - Máy bật "Giảm chuyển động" thì hỏi một lần: xem đủ hiệu ứng hay giữ nhẹ.
  *  - Cài đặt, mục Kiểm tra đồ họa: đọc những gì ảnh hưởng tới hình và hiệu ứng, bấm Gửi thì mới gửi cho chủ game.
  */
-import { button, delegate, esc, sheet } from './page-kit.js?v=20270119m';
-import { isCalm, isEco, systemCalm } from '../motion/level.js?v=20270119m';
+import { button, delegate, esc, sheet } from './page-kit.js?v=20270131w';
+import { isCalm, isEco, systemCalm } from '../motion/level.js?v=20270131w';
 
 const ASKED = 'lb_calm_asked';
 const wait = (ms) => new Promise((r) => { setTimeout(r, ms); });
@@ -61,8 +61,19 @@ export async function readDevice() {
 export function createDeviceCheck({ state, render, api, notify, setLevel }) {
   let found = null;
   let busy = '';
-  const shouldAsk = () => systemCalm() && !localStorage.getItem(ASKED) && (document.documentElement.dataset.fx || 'auto') === 'auto';
-  const answer = (level) => { localStorage.setItem(ASKED, '1'); setLevel(level); render(); };
+  const shouldAsk = () => {
+    if (state.account?.settings?.calmAsked) return false;
+    return systemCalm() && !localStorage.getItem(ASKED) && (document.documentElement.dataset.fx || 'auto') === 'auto';
+  };
+  const answer = (level) => {
+    localStorage.setItem(ASKED, '1');
+    if (state.account?.user && state.account.user.authProvider !== 'guest') {
+      state.account.settings = { ...state.account.settings, calmAsked: true };
+      api('/api/settings', { method: 'PUT', body: JSON.stringify({ calmAsked: true }) }).catch(() => {});
+    }
+    setLevel(level);
+    render();
+  };
 
   delegate('dv', {
     full: () => { answer('full'); location.reload(); }, // tuyết và nền sảnh chỉ dựng lúc mở trang

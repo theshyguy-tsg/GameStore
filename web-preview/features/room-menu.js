@@ -2,7 +2,7 @@
  * Ngăn menu ở phòng chờ: đi xem mục khác của Tụ Bàn mà vẫn giữ chỗ trong bàn.
  * Cùng khung, nút gỗ và nút đóng với bảng Cài đặt (pages.css); room-menu.css chỉ lo chỗ đứng sát mép trái.
  */
-import { delegate, esc, icon } from './page-kit.js?v=20270119m';
+import { delegate, esc, icon } from './page-kit.js?v=20270131w';
 
 const PLACES = [
   { id: 'play', title: 'Sảnh Tụ Bàn', icon: 'play' },

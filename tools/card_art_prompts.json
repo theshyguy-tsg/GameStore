@@ -1,0 +1,182 @@
+{
+  "version": 2,
+  "updatedAt": "2026-12-24",
+  "aspectRatio": "3:4",
+  "outputFormat": "webp",
+  "maxWidth": 768,
+  "styles": {
+    "medieval": {
+      "nameVi": "Cổ Điển Medieval (Skin mặc định)",
+      "outputDir": "web-preview/assets/games/loan-bien/characters/medieval",
+      "frameFile": "web-preview/assets/games/loan-bien/cards/frames/frame_medieval_captain.webp",
+      "referenceCard": "left card (Classic Medieval)",
+      "promptBlock": "Traditional medieval fantasy oil painting combined with subtle antique ink etching/engraving crosshatching. Aged parchment-inspired palette: warm sepia, dark brown, muted bronze, antique gold, dusty slate, charcoal, dusty beige. Soft warm cinematic lighting, canvas grain, weathered paper texture. SOULFUL CLASSICAL HUMAN FACE (Rembrandt/Sargent portrait realism): natural slight facial asymmetry, weathered lived-in skin tone with warm undertones on nose/cheeks, faint crow's feet or fatigue lines, realistic moist eye catchlights, unposed genuine expression. Waist-up 3:4 portrait, centered, three-quarter angle, softly blurred medieval harbor/fortress background. NO text, NO border, NO card frame, NO anime, NO cartoon, NO plastic AI doll face."
+    },
+    "dark_gothic": {
+      "nameVi": "Dark Fantasy Gothic (Bộ Skin 2)",
+      "outputDir": "web-preview/assets/games/loan-bien/skins/dark_gothic/characters",
+      "frameFile": "web-preview/assets/games/loan-bien/cards/frames/frame_dark_gothic_captain.webp",
+      "referenceCard": "middle card (Dark Fantasy Gothic)",
+      "promptBlock": "Dramatic dark fantasy ink illustration combined with moody oil painting and heavy black crosshatching/engraving lines. Strict palette: obsidian black, ash charcoal, tarnished scratched silver, bone gray, and stark crimson blood-red accent banners/mist. High-contrast chiaroscuro lighting with deep shadows and crisp scratched-silver highlights. SOULFUL CLASSICAL HUMAN FACE (real European dark-fantasy portrait realism): natural slight asymmetry, pale weathered skin, subtle under-eye shadows, unplucked natural brows, zero modern makeup, haunting determined expressive eyes with realistic catchlights. Waist-up 3:4 portrait, centered, three-quarter angle, silhouetted gothic spires and torn crimson banner behind. NO text, NO border, NO card frame, NO anime, NO cartoon, NO Instagram-model face."
+    }
+  },
+  "frames": [
+    {
+      "id": "frame_medieval_captain",
+      "status": "done",
+      "file": "web-preview/assets/games/loan-bien/cards/frames/frame_medieval_captain.webp"
+    },
+    {
+      "id": "frame_dark_gothic_captain",
+      "status": "pending",
+      "file": "web-preview/assets/games/loan-bien/cards/frames/frame_dark_gothic_captain.webp",
+      "prompt": "Empty 2:3 vertical Dark Fantasy Gothic collectible trading card FRAME template copying the middle reference card: black wrought-iron spiked crest, scratched-silver filigree corners, subtle deep crimson blood-red accents, empty top spiked HP plaque, completely blank flat obsidian-black vertical portrait window, blank curved obsidian scroll ribbon banner, blank pitch-charcoal description box with bottom diamond finial. Strictly NO character, NO text, NO numbers."
+    }
+  ],
+  "captains": [
+    {
+      "id": "base_iron_bart",
+      "name": "Vỏ Sắt (Bart)",
+      "gender": "M",
+      "hp": 4,
+      "medieval": "pending",
+      "dark_gothic": "pending",
+      "subject": "Rugged bearded medieval pirate ironclad bruiser (mid 40s), dark bandana headscarf, scarred weathered face, thick trimmed dark beard, steadfast stoic grit, heavy riveted bronze-iron pauldron over dark slate naval coat, thick leather cross-belt, wooden shield rim slung behind shoulder."
+    },
+    {
+      "id": "base_ace_jack",
+      "name": "Át Chủ (Jack)",
+      "gender": "M",
+      "hp": 4,
+      "medieval": "done_v2",
+      "dark_gothic": "pending",
+      "subject": "Charismatic pirate card-sharper captain (early 30s), weathered leather tricorn hat, warm knowing half-smile, crinkled crow's feet, dusty slate-blue coat over brown leather vest and brass buckle strap, gloved hand holding a single antique parchment playing card near his chest."
+    },
+    {
+      "id": "base_twin_janet",
+      "name": "Song Thương (Janet)",
+      "gender": "F",
+      "hp": 4,
+      "medieval": "pending",
+      "dark_gothic": "pending",
+      "subject": "Fierce, agile female twin-gunner captain (late 20s), chestnut hair tied back with a worn ribbon, stray windblown locks, focused razor-sharp eyes, worn leather captain coat with double bandolier straps, holding a pair of antique flintlock pistols crossed lightly at chest height."
+    },
+    {
+      "id": "base_dust_stranger",
+      "name": "Mị Sương (Selene)",
+      "gender": "F",
+      "hp": 3,
+      "medieval": "done_v2",
+      "dark_gothic": "pending",
+      "subject": "Mysterious alluring sea-mist rogue captain (late 20s), dark wavy hair under a frayed dark-teal hooded cloak with antique bronze clasp, embroidered navy-and-brown leather corset coat, subtle enigmatic half-smile, swirling sea fog along harbor ramparts."
+    },
+    {
+      "id": "base_pickpocket_jesse",
+      "name": "Kẻ Móc Túi (Jesse)",
+      "gender": "M",
+      "hp": 4,
+      "medieval": "pending",
+      "dark_gothic": "done_v1",
+      "subject": "Rakish charismatic young street-pickpocket pirate (mid 20s), messy dark hair, light cheekbone scar, crooked genuine half-grin, watchful witty eyes, worn layered leather coat with fingerless gloves casually turning an antique coin between his fingers."
+    },
+    {
+      "id": "base_ironclad_jules",
+      "name": "Giáp Thép (Jules)",
+      "gender": "M",
+      "hp": 4,
+      "medieval": "pending",
+      "dark_gothic": "pending",
+      "subject": "Veteran armored ship-defender captain (late 40s), iron-gray short beard and temples, deep determined eyes, battered steel-and-bronze breastplate with riveted shoulder plates over thick naval gambeson, resting hand on a heavy iron ship shield emblem."
+    },
+    {
+      "id": "base_sharp_carl",
+      "name": "Hoa Tiêu (Carl)",
+      "gender": "M",
+      "hp": 4,
+      "medieval": "pending",
+      "dark_gothic": "pending",
+      "subject": "Keen-eyed seasoned navigator and tactician (late 30s), swept-back dark hair, thoughtful calculating gaze, fine beard stubble, weathered officer coat with brass buttons and leather satchel strap, holding an antique brass compass/sextant and rolled nautical chart."
+    },
+    {
+      "id": "base_lucky_earl",
+      "name": "Thần Tài (Chloe)",
+      "gender": "F",
+      "hp": 4,
+      "medieval": "pending",
+      "dark_gothic": "pending",
+      "subject": "Charming bold female fortune-hunter captain (mid 20s), warm curly auburn hair under a jaunty tilted bicorne/beret with brass pin, bright lively eyes, playful confident smile, velvet-trimmed brown leather coat with gold-coin pendant and holding aged bone dice or lucky coin."
+    },
+    {
+      "id": "base_ghost_paul",
+      "name": "Đô Đốc Ma (Paul)",
+      "gender": "M",
+      "hp": 3,
+      "medieval": "pending",
+      "dark_gothic": "pending",
+      "subject": "Eerie spectral veteran admiral (50s), gaunt aristocratic weathered face, pale haunting hollow-eyed gaze, silver-white mustache and hair beneath a battered antique admiral hat, salt-stained tattered long coat draped in drifting fog."
+    },
+    {
+      "id": "base_vulture_pedro",
+      "name": "Kẻ Nhặt Xác (Pedro)",
+      "gender": "M",
+      "hp": 4,
+      "medieval": "pending",
+      "dark_gothic": "pending",
+      "subject": "Cunning weathered sea-scavenger (late 30s), angular sharp features, sly observant eyes, patchy dark beard, layered tattered hooded coat draped with scavenged rope, brass trinkets, hooked satchel pouches, and salvaged iron clasps."
+    },
+    {
+      "id": "base_hawk_rose",
+      "name": "Mắt Ưng (Rose)",
+      "gender": "F",
+      "hp": 4,
+      "medieval": "pending",
+      "dark_gothic": "pending",
+      "subject": "Sharp-eyed female marksman captain (late 20s), dark braided hair resting over one shoulder, calm steady sniper gaze with slight squint, weathered green-slate leather jerkin, brass spyglass or long antique flintlock rifle resting against her shoulder."
+    },
+    {
+      "id": "base_doc_sid",
+      "name": "Quân Y (Sid)",
+      "gender": "M",
+      "hp": 4,
+      "medieval": "pending",
+      "dark_gothic": "pending",
+      "subject": "Compassionate exhausted ship surgeon (early 40s), gentle weary eyes behind subtle antique brass spectacles, tousled graying brown hair, rolled-sleeve linen shirt beneath worn dark leather apron coat strapped with glass tonic vials and rolled bandages."
+    },
+    {
+      "id": "base_heavy_slab",
+      "name": "Pháo Nặng (Slab)",
+      "gender": "M",
+      "hp": 4,
+      "medieval": "pending",
+      "dark_gothic": "pending",
+      "subject": "Massive broad-shouldered master gunner (late 30s), soot-smudged weathered face, shaved head or knotted headscarf, intense fierce grit, heavy scorched leather artillery vest over bare forearms, brass powder horn slung across chest beside a cannonball/matchcord."
+    },
+    {
+      "id": "base_empty_suzy",
+      "name": "Phi Yến (Suzy)",
+      "gender": "F",
+      "hp": 4,
+      "medieval": "pending",
+      "dark_gothic": "pending",
+      "subject": "Swift graceful female duelist courier (mid 20s), windblown dark shoulder-length hair, alert fearless eyes, warm natural expression, tailored weathered leather vest over loose ivory shirt, dark scarf fluttering slightly behind her neck, slim belt dagger."
+    },
+    {
+      "id": "base_crow_sam",
+      "name": "Quạ Đen (Sera)",
+      "gender": "F",
+      "hp": 4,
+      "medieval": "pending",
+      "dark_gothic": "done_v2",
+      "subject": "Commanding cold raven-captain (late 20s), long dark hair under a weathered spiked leather hood, sleepless haunting determined eyes, dark crow feathers layered over wrought-iron reinforced armor with crimson wax-seal ribbon."
+    },
+    {
+      "id": "base_wild_willy",
+      "name": "Kẻ Điên Loạn (Willy)",
+      "gender": "M",
+      "hp": 4,
+      "medieval": "pending",
+      "dark_gothic": "pending",
+      "subject": "Wild unhinged gunpowder buccaneer (early 30s), chaotic windblown dark hair, intense wide-awake eyes with fierce manic grin, soot streaks on cheek, tattered dark coat overflowing with crossed leather bandoliers and flintlock pistols."
+    }
+  ]
+}

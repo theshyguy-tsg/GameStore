@@ -51,14 +51,14 @@ const fromUlaw = (bytes, prev) => {
   return out;
 };
 
-const WORKLET = '/features/voice-worklet.js?v=20270119m';
+const WORKLET = '/features/voice-worklet.js?v=20270131w';
 export const addWorklet = (ctx) => (ctx.lbReady ??= ctx.audioWorklet.addModule(WORKLET));
 
 /** Máy này đi đường dự phòng được không, và nén kiểu gì. */
 export async function relaySkill() {
   if (!('AudioWorkletNode' in globalThis)) return null;
   try {
-    const [e, d] = await Promise.all([AudioEncoder.isConfigSupported({ ...OPUS_CONFIG, bitrate: 28_000 }), AudioDecoder.isConfigSupported(OPUS_CONFIG)]);
+    const [e, d] = await Promise.all([AudioEncoder.isConfigSupported({ ...OPUS_CONFIG, bitrate: 48_000 }), AudioDecoder.isConfigSupported(OPUS_CONFIG)]);
     if (e.supported && d.supported) return 'opus';
   } catch { /* chưa có WebCodecs */ }
   return 'ulaw';
@@ -89,7 +89,7 @@ export function createTalker({ send }) {
       output: (chunk) => { const b = new Uint8Array(chunk.byteLength); chunk.copyTo(b); frame(OPUS, b); },
       error: () => { encoder = null; },
     });
-    encoder.configure({ ...OPUS_CONFIG, bitrate: 28_000, opus: { frameDuration: 40_000, application: 'voip' } });
+    encoder.configure({ ...OPUS_CONFIG, bitrate: 48_000, opus: { frameDuration: 40_000, application: 'voip' } });
   }
   function ship(pcm) {
     if (feed.opus) {
@@ -129,7 +129,9 @@ export function createListener({ onBlocked }) {
   let volume = null;
   let sink = '';
   let gain = 1;
+  let still = null; // lần cuối thấy đồng hồ của phần phát nhích
   const lines = new Map(); // mã người nói -> đường tiếng
+  const loud = new Map(); // mã người nói -> âm lượng riêng 0 tới 1
 
   async function open() {
     if (!ctx) {
@@ -159,7 +161,7 @@ export function createListener({ onBlocked }) {
       if (lines.get(sid) !== l) return;
       l.node = new AudioWorkletNode(ctx, 'lb-play', { numberOfInputs: 0, outputChannelCount: [1] });
       l.node.port.onmessage = ({ data }) => { l.level = data.level; l.wait = data.wait; };
-      l.node.connect(volume);
+      l.gain = ctx.createGain(); l.gain.gain.value = loud.get(sid) ?? 1; l.node.connect(l.gain); l.gain.connect(volume);
       l.early.splice(0).forEach((x) => l.node.port.postMessage(x));
     }).catch(() => {});
     return l;
@@ -204,13 +206,22 @@ export function createListener({ onBlocked }) {
       if (!l) return;
       lines.delete(sid);
       l.node?.port.postMessage('stop');
-      l.node?.disconnect();
+      l.node?.disconnect(); l.gain?.disconnect();
       try { l.decoder?.close(); } catch { /* đã đóng */ }
     },
     level: (sid) => lines.get(sid)?.level || 0,
     wait: (sid) => lines.get(sid)?.wait || 0,
     setVolume(v) { gain = v; if (volume) volume.gain.value = v; },
+    /** Âm lượng riêng của một người nói. */
+    setLine(sid, v) { loud.set(sid, v); const g = lines.get(sid)?.gain; if (g) g.gain.value = v; },
     setSink,
+    /** Loa hay tai nghe vừa đổi mà phần phát đứng hình (máy vẫn báo đang chạy): bỏ đi dựng lại, gói tiếng kế tiếp tự mở đường mới. */
+    check(now) {
+      if (!ctx || !lines.size) { still = null; return; }
+      if (ctx.state !== 'running') { if (ctx.state !== 'closed') ctx.resume().catch(() => {}); still = null; return; }
+      if (!still || still.t !== ctx.currentTime) { still = { t: ctx.currentTime, at: now }; return; }
+      if (now - still.at > 1500) { still = null; this.close(); }
+    },
     resume: () => ctx?.resume().catch(() => {}),
     open,
     get out() { return volume; },

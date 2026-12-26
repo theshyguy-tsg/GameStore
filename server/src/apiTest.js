@@ -71,7 +71,7 @@ const paths = new Set([...code.matchAll(/['"`](\/api\/[\w/-]*)/g)].map((m) => m[
 for (const p of paths) assert.ok(routes.some((r) => r.path === p || (p.endsWith('/') && r.path.startsWith(`${p}:`))), `Máy khách gọi ${p} nhưng máy chủ không có`);
 const types = new Set([...code.matchAll(/(?:wsSend|\.send|\bsend)\(\{\s*type:\s*'(\w+)'/g)].map((m) => m[1]));
 for (const t of types) assert.ok(t === 'ping' || LOBBY[t] || IN_ROOM[t], `Máy khách gửi "${t}" nhưng máy chủ không có`);
-const engine = ['./roomManager.js', './voice.js'].map((f) => readFileSync(new URL(f, import.meta.url), 'utf8')).join('\n');
+const engine = ['./roomManager.js', './voice.js', './social/calls.js', './games/loan-bien.js', './games/co-caro/index.js', './games/tac-ke/index.js', './games/ban-tau/index.js'].map((f) => readFileSync(new URL(f, import.meta.url), 'utf8')).join('\n');
 for (const t of Object.keys(IN_ROOM)) assert.ok(engine.includes(`'${t}'`), `Bảng tin ghi "${t}" nhưng máy chủ không xử lý`);
 assert.deepEqual(Object.keys(LOBBY).filter((t) => IN_ROOM[t]), [], 'một loại tin nằm ở hai bảng');
 

@@ -20,5 +20,9 @@ export default {
       who: 'all', about: 'Bảng xếp hạng (game, scope=friends)',
       run: ({ me, query }) => leaderboard(hubStore, { gameId: query.get('game') || undefined, viewerId: me, friendsOnly: Boolean(me) && query.get('scope') === 'friends' }),
     },
+    'GET /api/leaderboard/awards': {
+      who: 'all', about: 'BXH danh hiệu & MVP (game, awardId=mvp|all|..., limit)',
+      run: ({ query }) => ({ items: hubStore.getAwardsLeaderboard({ gameId: query.get('game') || 'loan_bien', awardId: query.get('awardId') || 'mvp', limit: Number(query.get('limit') || 20) }) }),
+    },
   },
 };

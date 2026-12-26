@@ -33,6 +33,8 @@ button, input, select, textarea {
   object-fit: contain;
   display: block;
 }
+/* Avatar mặc định đời mới là hình vẽ nét trơn, không phải điểm ảnh: ở đâu cũng thu nhỏ mượt. */
+img[src*='/platform/avatars/av_'] { image-rendering: auto !important; }
 .px-icon { width: 22px; height: 22px; flex-shrink: 0; }
 .rail-btn .px-icon { width: 24px; height: 24px; }
 .lobby-chat-tab .px-icon { width: 15px; height: 15px; }
@@ -1379,30 +1381,6 @@ img.is-custom-av {
   display: grid; place-items: center; overflow: visible;
 }
 .pirate-seat-av img { border-radius: 6px; }
-/* Live Chat Bubble floating above player avatar */
-.avatar-chat-bubble {
-  position: absolute; bottom: calc(100% + 7px); left: 0; z-index: 30;
-  max-width: 190px; padding: 5px 9px; border-radius: 8px;
-  background: #f4f6fa; color: #11151d;
-  font-size: 11px; font-weight: 800; line-height: 1.25;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  border: 1.5px solid #0c0f16;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.48);
-  pointer-events: none;
-  animation: bubblePopFade 5.5s ease forwards;
-}
-.avatar-chat-bubble::after {
-  content: ""; position: absolute; top: 100%; left: 12px;
-  border-left: 5px solid transparent; border-right: 5px solid transparent;
-  border-top: 5px solid #f4f6fa;
-}
-
-@keyframes bubblePopFade {
-  0% { opacity: 0; transform: translateY(4px) scale(0.92); }
-  7% { opacity: 1; transform: translateY(0) scale(1); }
-  84% { opacity: 1; transform: translateY(0) scale(1); }
-  100% { opacity: 0; transform: translateY(-6px) scale(0.96); }
-}
 .pirate-seat-info { min-width: 0; }
 .pirate-seat-name { font-size: 13px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 6px; }
 .pirate-seat-sub { font-size: 11px; color: var(--muted); }

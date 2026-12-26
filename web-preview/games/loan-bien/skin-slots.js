@@ -12,6 +12,7 @@ export const SKIN_SLOTS = {
       .map(([id, label]) => ({ css: `--img-lb-card-${id}`, labelVi: `Khung ${label}`, size: [540, 720], alpha: true })),
   },
   hp_icon: { images: [{ asset: 'hp_plank_on', labelVi: 'Ván máu', size: [96, 72], alpha: true }] },
+  fx: { images: [{ asset: 'fx_bit', labelVi: 'Hình văng tung khi trúng đích, nền trong suốt', size: [96, 96], alpha: true }] },
   seat_frame: {
     colors: [
       { css: '--seat-line', labelVi: 'Viền', value: '#a9bccd' },

@@ -13,7 +13,7 @@
 | `hub-server/src/main.rs` dài 798 dòng & hard-code `loan_bien` | Tạo trait `GamePlugin` + `GameInstance` + `GameEvent` trong `hub-core`; tách `hub-server` thành `state`, `routes/{auth,hub,social}`, `ws`, `main` (~57 dòng) | ✅ Xong |
 | `loan-bien/src/lib.rs` dài 939 dòng (trộn RNG, catalog, rules, abilities, bot) | Xé tách thành `rng`, `catalog`, `state`, `rules/{mod,abilities,actions}`, `expansions/`, `bot`, `lib` | ✅ Xong |
 | `web-preview/app.js` (3.517 dòng) & `styles.css` (2.411 dòng) nguyên khối | Tách theo native ES Modules (`<script type="module">`) không cần bundler nặng | 🔜 Bước kế tiếp |
-| Song song 2 backend (`backend-rust/` và `server/` Node.js) | Chốt 1 backend chính (**Rust** cho hiệu năng & type-safety) và đóng băng/lưu trữ bản Node.js | 🔜 Chờ chốt |
+| Song song 2 backend (`backend-rust/` và `server/` Node.js) | Chốt **Node.js** (`server/`) là backend duy nhất. Bản Rust ngừng, giữ lại để tham khảo | ✅ Chốt 26/12/2026 |
 
 ---
 
@@ -85,5 +85,6 @@ web-preview/
    - Giữ `JsonRepository` cho chạy local không cần cài DB.
    - Bổ sung `PostgresRepository` (dùng `sqlx` nối thẳng với 5 migration trong `database/migrations/`).
    - Đổi giữa local và production chỉ bằng 1 biến môi trường `DATABASE_URL`.
-2. **Chốt 1 Backend duy nhất:**
-   - Sau khi cài Visual Studio C++ Build Tools (hoặc build trên Linux/Docker CI) để compile `hub-server` Rust, đóng băng thư mục `server/` (Node.js) để không phải code 2 lần mọi luật chơi và 9 bản mở rộng.
+2. **Backend duy nhất là Node.js (`server/`), chốt 26/12/2026:**
+   - Mọi luật và máy chơi chỉ viết ở `server/src/`. Không sửa luật trong `backend-rust/` hay `games/*/engine/`.
+   - Muốn đổi ngôn ngữ thì đợi luật đứng yên, cho hai bản chạy cùng một ván và so từng bước trước khi thay.

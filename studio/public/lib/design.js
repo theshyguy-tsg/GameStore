@@ -2,13 +2,13 @@
  * Trạng thái thiết kế Loạn Biển: bản đang chạy trong game, bản nháp, danh sách chờ duyệt.
  * Mọi khu trong Studio đọc và sửa qua đây nên số chờ duyệt và nút Duyệt luôn khớp nhau.
  */
-import { CARD_LAYOUT, normalizeLayout } from '/game/games/loan-bien/card/card-layout.js';
-import { cardGroup } from '/game/games/loan-bien/card/card-template.js';
-import { CONTENT_FIELDS, CONTENT_KINDS, applyContentText, roleCards, setCardContent } from '/game/games/loan-bien/card/card-content.js';
-import { SOUND_EVENTS, SOUND_PRESETS, defaultSound, setSoundUrl, setSounds } from '/game/games/loan-bien/audio/sounds.js';
-import { COLOR_FAMILIES, IMAGE_GROUPS, imageSlot, normalizeTheme, setTheme, themeToCss } from '/game/games/loan-bien/theme/theme-tokens.js';
-import { Assets } from '/game/assets-registry.js';
-import { api, clone, same, toast } from './core.js';
+import { CARD_LAYOUT, normalizeLayout } from '../game/games/loan-bien/card/card-layout.js';
+import { cardGroup } from '../game/games/loan-bien/card/card-template.js';
+import { CONTENT_FIELDS, CONTENT_KINDS, applyContentText, roleCards, setCardContent } from '../game/games/loan-bien/card/card-content.js';
+import { SOUND_EVENTS, SOUND_PRESETS, defaultSound, setSoundUrl, setSounds } from '../game/games/loan-bien/audio/sounds.js';
+import { COLOR_FAMILIES, IMAGE_GROUPS, imageSlot, normalizeTheme, setTheme, themeToCss } from '../game/games/loan-bien/theme/theme-tokens.js';
+import { Assets } from '../game/assets-registry.js';
+import { BASE, api, clone, same, toast } from './core.js';
 
 export { CARD_LAYOUT, COLOR_FAMILIES, CONTENT_FIELDS, IMAGE_GROUPS, SOUND_EVENTS, SOUND_PRESETS, cardGroup };
 export const GROUP_LABEL = { lenh: 'Lệnh', phao: 'Pháo', trangbi: 'Trang bị', muu: 'Mưu' };
@@ -64,7 +64,7 @@ export function previewContent() {
   for (const kind of CONTENT_KINDS) {
     for (const [id, { draftArt, ...text }] of Object.entries(db.live.drafts[kind])) {
       Object.assign((merged[kind][id] ??= {}), text); // lá mới thêm chưa có bản duyệt nào
-      if (draftArt) merged[kind][id].previewUrl = `/draft-art/${kind}_${id}.webp?r=${draftArt}`;
+      if (draftArt) merged[kind][id].previewUrl = `${BASE}/draft-art/${kind}_${id}.webp?r=${draftArt}`;
     }
   }
   return merged;
@@ -149,7 +149,7 @@ export const isImageDraft = (slot) => Object.hasOwn(db.live.draftTheme.images, s
 export function imageUrl(slot, { live = false } = {}) {
   const rev = shownTheme(live).images[slot];
   if (!rev && imageSlot(slot).from) return imageSlot(slot).from; // chưa có bản riêng, đang mượn của sảnh
-  return `/assets/games/loan-bien/${slot}${rev ? `?r=${rev}` : ''}`;
+  return `${rev ? BASE : ''}/assets/games/loan-bien/${slot}${rev ? `?r=${rev}` : ''}`;
 }
 export const replaceImage = (slot, dataUrl) => change('image', { slot, dataUrl });
 /** CSS màu và ảnh cho khung xem trước. `live` = đúng bản đang chạy trong game. */
@@ -284,7 +284,10 @@ export async function approve(changes) {
 
 /* ---------- Kết nối tới game (chỉ nghe) ---------- */
 function connectGame() {
-  const ws = new WebSocket(`ws://${window.location.hostname}:${db.gamePort}/ws?watch=design`);
+  // Từ xa: Studio nằm chung tên miền với game nên nối thẳng về đó, và trang https thì bắt buộc wss. Trên máy này: game ở cổng riêng.
+  const host = BASE ? window.location.host : `${window.location.hostname}:${db.gamePort}`;
+  let ws;
+  try { ws = new WebSocket(`${window.location.protocol === 'https:' ? 'wss' : 'ws'}://${host}/ws?watch=design`); } catch { setTimeout(connectGame, 10_000); return; } // chỉ là tin báo, hỏng thì Studio vẫn phải mở được
   ws.onmessage = (e) => {
     const msg = JSON.parse(e.data);
     if (msg.type !== 'design_updated') return;
@@ -305,7 +308,7 @@ export async function loadDesign() {
   const { cards, characters, expansions, reviews, gamePort, ...live } = await api('/api/design');
   base = { cards, characters };
   Object.assign(db, { expansions, reviews, gamePort });
-  setSoundUrl((file) => `/studio-audio/${file}`);
+  setSoundUrl((file) => `${BASE}/studio-audio/${file}`);
   takeDesign(live);
   connectGame();
 }

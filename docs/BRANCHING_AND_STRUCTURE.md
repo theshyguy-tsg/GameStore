@@ -34,11 +34,11 @@ gamestore/
 │   ├── bai-thu/game.config.json
 │   ├── ma-soi/game.config.json
 │   └── meo-no/game.config.json
-├── backend-rust/                        # Lõi Hub Backend bằng Rust (Axum + WebSocket)
+├── backend-rust/                        # ĐANG NGỪNG: bản Rust thử nghiệm, đừng chạy cho người chơi
 │   └── crates/
 │       ├── hub-core/                    # GameConfig, LogEnvelope, trait dùng chung
 │       └── hub-server/                  # Auth, Profile, Phòng chờ, WS, mount engine từ games/*
-├── server/                              # Backend Node.js (REST + WS + PostgreSQL client)
+├── server/                              # Máy chủ game duy nhất (Node.js): luật, máy chơi, API, WebSocket
 ├── web-preview/                         # Giao diện Web (màn hình dọc Modern Retro-Clean)
 ├── app/                                 # Flutter client (Web / iOS / Android) theo cấu trúc core/ + hub/ + games/
 ├── studio/                              # Xưởng vẽ & script sinh pixel art
@@ -65,4 +65,4 @@ gamestore/
 ### Quy tắc vàng khi thêm game mới
 1. **Không sửa code của game khác** và không sửa bảng lõi trong `database/migrations/` trừ khi thay đổi toàn Sảnh.
 2. Tạo nhánh `game/<ten-game>` từ `develop`.
-3. Tạo thư mục `games/<ten-game>/` gồm `game.config.json`, `data/`, `engine/` (thêm vào `Cargo.toml` gốc), `db/seed.sql` (tự động được `database/migrate.js` phát hiện), và `app/lib/games/<ten_game>/` kế thừa `HubGameModule`.
+3. Tạo thư mục `games/<ten-game>/` gồm `game.config.json`, `data/`, `db/seed.sql` (tự động được `database/migrate.js` phát hiện), và `app/lib/games/<ten_game>/` kế thừa `HubGameModule`. Luật và máy chơi viết ở `server/src/games/<ten-game>/`, theo `docs/MAY_CHOI.md`.

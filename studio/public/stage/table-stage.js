@@ -2,8 +2,9 @@
  * Khung xem trước Bàn chơi (chạy trong iframe): chính là game, nối với máy chủ giả (fake-server.js) và một phòng mẫu
  * do luật thật sinh ra (/api/design/sample-play). Game đổi thiết kế thì khung này đổi theo, không có gì phải chụp lại.
  */
+import { BASE } from '../lib/core.js';
 import { loadGameStyles } from './game-styles.js';
-import { setTheme as setGameTheme } from '/game/games/loan-bien/theme/theme-tokens.js';
+import { setTheme as setGameTheme } from '../game/games/loan-bien/theme/theme-tokens.js';
 
 const server = window.fakeServer;
 const themeCss = document.createElement('style');
@@ -15,7 +16,7 @@ own.textContent = `
 const app = document.getElementById('app');
 
 const loadSample = async (players) => {
-  const res = await fetch.real(`/api/design/sample-play?players=${players}`).then((r) => r.json());
+  const res = await fetch.real(`${BASE}/api/design/sample-play?players=${players}`).then((r) => r.json());
   if (!res.ok) throw new Error(res.error);
   return res;
 };
@@ -95,6 +96,7 @@ server.sample = await loadSample(now.players);
 samples.set(now.players, server.sample);
 await loadGameStyles(themeCss, own);
 document.querySelector('link[href*="/theme.tokens.css"]')?.remove(); // bản đang chạy và bản nháp đều đi qua setTheme
-await import('/game/app.js');
-while (!document.querySelector('#app > *')) await new Promise((r) => { setTimeout(r, 40); });
+await import('../game/app.js');
+// Game mở đường nối sau khi hỏi xong tài khoản. Gửi phòng mẫu trước lúc đó là mất tin, khung kẹt ở sảnh
+while (!document.querySelector('#app > *') || server.socket?.readyState !== 1 || !server.socket.onmessage) await new Promise((r) => { setTimeout(r, 40); });
 window.stageReady = true;

@@ -3,9 +3,9 @@
  * Máy chủ gửi `game.log` là danh sách { ts, text, by }, `by` là người đang có lượt lúc ghi.
  * Ở đây chọn hình cho từng việc, tô đậm tên người và gom theo từng lượt.
  */
-import { esc } from '../../features/page-kit.js?v=20270119m';
-import { Assets } from '../../assets-registry.js?v=20270119m';
-import { gearNamed } from './status-icons.js?v=20270119m';
+import { esc } from '../../features/page-kit.js?v=20270131w';
+import { Assets } from '../../assets-registry.js?v=20270131w';
+import { gearNamed } from './status-icons.js?v=20270131w';
 
 const LEAD = /^(\p{Extended_Pictographic}|\uFE0F|\u200D)+\s*/u;
 const SUIT = { spades: '♠', hearts: '♥', diamonds: '♦', clubs: '♣' };

@@ -9,6 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { store } from './db/store.js';
 import { hubStore } from './db/hubStore.js';
+import { groupsView } from './social/groups.js';
 import { shopService } from './shop/shopService.js';
 import { missionsView } from './progression.js';
 import { logger } from './logger.js';
@@ -29,10 +30,13 @@ export class Realtime {
   constructor(rooms) {
     this.rooms = rooms;
     this.queue = new Map(); // userId -> Set(phần cần gửi)
+    this.summaryUsers = new Set(); // userId cần đẩy thông báo cập nhật mini-profile realtime
+    this.summaryTimer = null;
     this.timer = null;
     this.shopRevision = Date.now();
     store.on('changes', (changes) => this._onChanges(changes));
     rooms.onPresence = (userId) => friendIds(userId).forEach((id) => this.mark(id, 'friends'));
+    rooms.voice.onEars = rooms.onPresence;
   }
 
   mark(userId, part) {
@@ -55,19 +59,40 @@ export class Realtime {
         this.mark(r.id, 'account');
         this.mark(r.id, 'loadout');
         this.mark(r.id, 'missions'); // xu, chuỗi ngày, cấp đều nằm trong dòng này
+        this._markSummary(r.id);
         if (JSON.stringify(before?.ranks) !== JSON.stringify(r.ranks)) this._rankChanged();
       } else if (name === 'profiles') {
         this.mark(r.userId, 'account');
+        this._markSummary(r.userId);
+        if (before?.frameId !== r.frameId || before?.nameplateId !== r.nameplateId) this.rooms.broadcastAll({ type: 'look_updated', userId: r.userId, look: row ? hubStore.lookOf(r) : null });
         friendIds(r.userId).forEach((id) => this.mark(id, 'friends'));
       } else if (name === 'shopUsers') {
         this.mark(r.userId, 'loadout');
         this.rooms.refreshCosmetics(r.userId);
+      } else if (name === 'chatGroups' || name === 'clans') {
+        for (const id of new Set([...(row?.memberIds || []), ...(before?.memberIds || [])])) this.mark(id, 'groups');
+      } else if (name === 'profileLikes') {
+        this._markSummary(r.targetUserId);
       } else if (name === 'notifications') {
         this.mark(r.userId, 'notifications');
       } else if (name === 'matches' && !before) {
-        for (const p of r.players) { this.mark(p.userId, 'matches'); this.mark(p.userId, 'friends'); }
+        for (const p of r.players) { this.mark(p.userId, 'matches'); this.mark(p.userId, 'friends'); this._markSummary(p.userId); }
+      } else if (name === 'matchAwards' && !before) {
+        this._markSummary(r.userId);
       }
     }
+  }
+
+  /** Báo nhẹ cho các client đang mở mini-profile của userId này để tự tải lại dữ liệu realtime. */
+  _markSummary(userId) {
+    if (!userId) return;
+    this.summaryUsers.add(userId);
+    this.summaryTimer ??= setTimeout(() => {
+      const userIds = [...this.summaryUsers];
+      this.summaryUsers.clear();
+      this.summaryTimer = null;
+      this.rooms.broadcastAll({ type: 'user_summary_updated', userIds });
+    }, 200);
   }
 
   /** Bảng xếp hạng giống nhau với mọi người nên chỉ báo một tiếng; màn nào đang mở thì tự tải lại. */
@@ -90,6 +115,7 @@ export class Realtime {
       if (parts.has('loadout')) msg.loadout = shopService.getUserLoadout(userId);
       if (parts.has('matches')) msg.matches = hubStore.getRecentMatches(userId, 10);
       if (parts.has('notifications')) msg.notifications = hubStore.getNotifications(userId);
+      if (parts.has('groups')) msg.groups = groupsView(userId);
       if (parts.has('missions')) msg.missions = missionsView(hubStore, userId);
       this.rooms.pushToUser(userId, msg);
     }

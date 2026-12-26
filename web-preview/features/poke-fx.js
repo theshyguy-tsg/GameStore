@@ -1,19 +1,26 @@
 /**
  * Trêu nhau trong bàn: mỗi món một màn diễn riêng, bay từ ảnh người trêu tới ảnh người bị trêu.
  * Hình ở assets/platform/pokes (dựng bằng tools/render3d/ui.mjs). Vẽ trên canvas chung của hiệu ứng trận nên dùng được cả ở phòng chờ lẫn trong trận.
- * Thêm một món: thêm hình `poke_<mã>`, một dòng ở POKES và một hàm ở SCENES.
+ * Thêm một món: thêm hình `poke_<mã>` (hoặc ghi tên hình khác ở `art`), một dòng ở POKES, một hàm ở SCENES, mã món ở POKES của
+ * server/src/roomManager.js và một tiếng `poke_<mã>` ở audio/sounds.js.
  */
-import { add, burst, easeOut, embers, extraImage, flash, frame, isCalm, isEco, play, preloadFx, ring, sparks, streaks } from '../games/loan-bien/fx/fx-stage.js?v=20270120c';
-import { drip } from '../games/loan-bien/fx/fx-props.js?v=20270120c';
+import { add, burst, easeOut, embers, extraImage, flash, frame, isCalm, isEco, play, preloadFx, ring, sparks, streaks } from '../games/loan-bien/fx/fx-stage.js?v=20270131w';
+import { drip } from '../games/loan-bien/fx/fx-props.js?v=20270131w';
 
 export const POKES = [
   { id: 'tomato', label: 'Ném cà chua', line: 'ném cà chua vào' },
   { id: 'egg', label: 'Ném trứng', line: 'ném trứng vào' },
-  { id: 'cannon', label: 'Pháo trêu', line: 'thả pháo trêu' },
+  { id: 'shell', label: 'Ném vỏ trứng', line: 'ném vỏ trứng vào', art: 'bit_shell' },
+  { id: 'cannon', label: 'Ném bom', line: 'ném bom vào' },
+  { id: 'slipper', label: 'Phi dép', line: 'phi dép vào' },
+  { id: 'fish', label: 'Ném xương cá', line: 'ném xương cá vào' },
   { id: 'rum', label: 'Cụng ly rum', line: 'cụng ly rum với' },
   { id: 'rose', label: 'Tặng hoa', line: 'tặng hoa cho' },
   { id: 'cheer', label: 'Cổ vũ', line: 'cổ vũ cho' },
 ];
+
+/** Tên hình của một món. */
+export const pokeImage = (id) => POKES.find((p) => p.id === id)?.art || `poke_${id}`;
 
 const LIQUID = {
   tomato: { dark: '#4a0a05', body: '#d8260f', light: '#ffb59c' },
@@ -33,9 +40,9 @@ export function createPokeFx({ url, fxUrl }) {
   /** Ảnh của một người, ở phòng chờ hoặc trong trận. */
   const spot = (id) => {
     const key = CSS.escape(id);
-    const el = document.querySelector(`[data-wr-seat="${key}"] .tb-wr-av-wrap, .cap-seat[data-seat="${key}"] .cap-plate`);
+    const el = document.querySelector(`[data-wr-seat="${key}"] .tb-wr-av-wrap, .cap-seat[data-seat="${key}"] .cap-plate, .cr-label[data-voice-id="${key}"] .cr-face`);
     const r = el?.getBoundingClientRect();
-    return r?.width ? { el: el.closest('[data-wr-seat], .cap-seat'), x: r.left + r.width / 2, y: r.top + r.height / 2, w: Math.min(110, Math.max(46, r.width)) } : null;
+    return r?.width ? { el: el.closest('[data-wr-seat], .cap-seat, .cr-label'), x: r.left + r.width / 2, y: r.top + r.height / 2, w: Math.min(110, Math.max(46, r.width)) } : null;
   };
   const jolt = (el, power, delay) => setTimeout(() => el?.animate?.([
     { transform: 'none' }, { transform: `translateX(${-power}px) rotate(-0.7deg)` }, { transform: `translateX(${power}px) rotate(0.7deg)` }, { transform: `translateX(${-power * 0.5}px)` }, { transform: 'none' },
@@ -134,6 +141,67 @@ export function createPokeFx({ url, fxUrl }) {
       spray(b.x, b.y, LIQUID.white, { n: 10, speed: 260, delay: fly, r: b.w * 0.05 });
       spray(b.x, b.y, LIQUID.yolk, { n: 6, speed: 220, delay: fly, r: b.w * 0.05 });
       jolt(b.el, 5, fly);
+    },
+    shell(a, b) { // cả nắm vỏ, bay lệch nhau, chạm là vỡ vụn
+      for (let i = 0; i < 5; i += 1) {
+        const fly = 520 + i * 40; const delay = i * 95; const to = { ...b, x: b.x + rnd(-0.3, 0.3) * b.w, y: b.y + rnd(-0.3, 0.3) * b.w };
+        toss('bit_shell', a, to, { ms: fly, size: b.w * rnd(0.36, 0.5), spin: rnd(8, 15) * (i % 2 ? -1 : 1), lift: rnd(40, 150), delay });
+        flutter('bit_shell', to.x, to.y, { n: 4, size: b.w * 0.2, spread: 210, up: 210, delay: fly + delay, fall: 430, ms: 1100 });
+        flash({ x: to.x, y: to.y, r: b.w * 0.5, ms: 140, delay: fly + delay, color: '255,250,230', alpha: 0.7 });
+        jolt(b.el, 3, fly + delay);
+      }
+    },
+    slipper(a, b) { // xoay tít, bốp một phát, dép bật ra còn người bị ném thì hoa mắt
+      const fly = 480; const id = art('poke_slipper'); const s = b.w * 0.95; const side = b.x < a.x ? -1 : 1; const orb = many(5, (i) => (i / 5) * Math.PI * 2);
+      toss('poke_slipper', a, b, { ms: fly, size: s, spin: side * 21 });
+      flash({ x: b.x, y: b.y, r: b.w * 1.3, ms: 230, delay: fly, color: '255,244,200', alpha: 0.95 });
+      streaks({ x: b.x, y: b.y, r: b.w * 1.15, n: 14, delay: fly }); ring({ x: b.x, y: b.y, r: b.w * 1.1, ms: 420, delay: fly, width: 7, color: '255,226,150' });
+      add({
+        ms: 1100, delay: fly, exact: true,
+        draw(c, t) { const k = t * 1.1; c.globalAlpha = clamp((1 - t) / 0.3); c.translate(b.x + side * 150 * k, b.y - 190 * k + 520 * k * k); c.rotate(side * (0.4 + 9 * k)); frame(c, id, 0, s, s); },
+      });
+      add({ // sao quay quanh đầu
+        ms: 1900, delay: fly + 80, exact: true,
+        draw(c, t) {
+          c.globalAlpha = Math.min(1, t * 8) * clamp((1 - t) / 0.2);
+          for (const o of orb) {
+            const k = o + t * 13; const back = Math.sin(k) < 0; const r = b.w * 0.115 * (back ? 0.72 : 1);
+            c.save(); c.translate(b.x + Math.cos(k) * b.w * 0.62, b.y - b.w * 0.5 + Math.sin(k) * b.w * 0.17); c.rotate(k * 2); c.beginPath();
+            for (let i = 0; i < 10; i += 1) { const q = i % 2 ? r * 0.46 : r; const g = (i * Math.PI) / 5 - Math.PI / 2; c.lineTo(Math.cos(g) * q, Math.sin(g) * q); }
+            c.closePath(); c.lineJoin = 'round'; c.lineWidth = r * 0.5; c.strokeStyle = '#4a2a06'; c.stroke(); c.fillStyle = back ? '#c98a24' : '#ffd75e'; c.fill(); c.restore();
+          }
+        },
+      });
+      jolt(b.el, 13, fly);
+    },
+    fish(a, b) { // dính trên mặt, đung đưa, bốc mùi
+      const fly = 640; const id = art('poke_fish'); const s = b.w * 1.15;
+      toss('poke_fish', a, b, { ms: fly, size: s, spin: -Math.PI * 4 });
+      add({
+        ms: 2500, delay: fly, exact: true,
+        draw(c, t) {
+          const drop = clamp((t - 0.8) / 0.2);
+          c.globalAlpha = 1 - drop; c.translate(b.x, b.y - b.w * 0.06 + 160 * drop * drop); c.rotate(Math.sin(t * 17) * 0.32 * (1 - t) + drop * 1.2);
+          const k = s * pop(t / 0.09); frame(c, id, 0, k, k);
+        },
+      });
+      const puffs = many(9, (i) => ({ x: rnd(-0.5, 0.5) * b.w, at: i * 0.075, r: b.w * rnd(0.17, 0.3), f: rnd(4, 8), p: rnd(0, 6) }));
+      add({
+        ms: 2700, delay: fly + 60, exact: true,
+        draw(c, t) {
+          for (const q of puffs) {
+            const k = (t - q.at) / 0.42; if (k <= 0 || k >= 1) continue;
+            const x = b.x + q.x + Math.sin(k * q.f + q.p) * 9; const y = b.y - b.w * (0.15 + 1.05 * k); const r = q.r * (0.5 + 0.9 * k);
+            const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(176,206,72,${0.62 * Math.sin(k * Math.PI)})`); g.addColorStop(0.6, `rgba(120,158,44,${0.34 * Math.sin(k * Math.PI)})`); g.addColorStop(1, 'rgba(96,130,34,0)');
+            c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+          }
+          for (let i = 0; i < 3; i += 1) { // ba con ruồi
+            const k = t * 15 + i * 2.1; const x = b.x + Math.cos(k) * b.w * (0.6 + 0.1 * i); const y = b.y - b.w * 0.25 + Math.sin(k * 1.4) * b.w * 0.34;
+            c.save(); c.globalAlpha = Math.min(1, t * 7) * clamp((1 - t) / 0.2); c.translate(x, y); c.fillStyle = 'rgba(225,238,255,0.75)'; c.beginPath(); c.ellipse(-2.4, -2.2, 3, 1.7, -0.6, 0, 7); c.ellipse(2.4, -2.2, 3, 1.7, 0.6, 0, 7); c.fill(); c.fillStyle = '#17131a'; c.beginPath(); c.ellipse(0, 0, 2, 2.7, 0, 0, 7); c.fill(); c.restore();
+          }
+        },
+      });
+      jolt(b.el, 6, fly);
     },
     cannon(a, b) {
       const fly = 700; const hiss = 620; const size = b.w * 0.86; const id = art('poke_cannon');
@@ -239,12 +307,12 @@ export function createPokeFx({ url, fxUrl }) {
   };
 
   return {
-    preload() { preloadFx(fxUrl); for (const n of ['poke_tomato', 'poke_egg', 'poke_rum', 'poke_rose', 'poke_cannon', 'poke_cheer', 'splat_tomato', 'splat_egg', 'bit_shell', 'bit_petal']) art(n); },
+    preload() { preloadFx(fxUrl); for (const n of ['poke_tomato', 'poke_egg', 'poke_rum', 'poke_rose', 'poke_cannon', 'poke_cheer', 'poke_slipper', 'poke_fish', 'splat_tomato', 'splat_egg', 'bit_shell', 'bit_petal']) art(n); },
     /** Diễn một lần trêu. Người trêu không có chỗ trên màn (người xem) thì vật bay xuống từ mép trên. */
     show({ actionId, fromId, targetId }) {
       const b = spot(targetId);
       if (!b || !SCENES[actionId] || document.hidden) return;
-      if (isCalm()) { const id = art(`poke_${actionId}`); add({ ms: 1300, exact: true, draw(c, t) { c.globalAlpha = Math.min(1, t * 6, (1 - t) * 4); c.translate(b.x, b.y); frame(c, id, 0, b.w, b.w); } }); return; }
+      if (isCalm()) { const id = art(pokeImage(actionId)); add({ ms: 1300, exact: true, draw(c, t) { c.globalAlpha = Math.min(1, t * 6, (1 - t) * 4); c.translate(b.x, b.y); frame(c, id, 0, b.w, b.w); } }); return; }
       const a = spot(fromId) || { el: null, x: b.x + (b.x > innerWidth / 2 ? -1 : 1) * 160, y: -30, w: b.w };
       SCENES[actionId](a, b);
     },

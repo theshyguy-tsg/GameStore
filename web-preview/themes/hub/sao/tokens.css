@@ -1,0 +1,36 @@
+/* ==========================================================================
+ * Theme sảnh "Đêm Sao": màu, chữ và hình. Đổi màu cả sảnh chỉ cần sửa khối đầu.
+ * Biến nào không có ở đây thì lấy của themes/hub/go/tokens.css. Kiểu từng mảng: style.css cạnh file này.
+ * Hình do tools/themes/sao/{scene.py, art.mjs, pack.py} vẽ ra.
+ * ========================================================================== */
+:root[data-hub='sao'] {
+  /* Màu: 60% trời đêm, 30% chàm sáng, 10% ánh sao */
+  --pg-ground: #0f1235; --pg-panel: #1c2056; --pg-raise: #2a3075; --pg-line: #3d4490;
+  --pg-ink: #f2f1ff; --pg-muted: #b3b9e4; --pg-title: #ebe7ff; --sao-mark: #c6bdff; --pg-accent: #ffd36e; --pg-accent-ink: #3a2206;
+  --pg-good: #6fe6c0; --pg-danger: #ff8f88; --pg-radius: 14px; --pg-text: 15px; --pg-edge: 14px;
+  --sao-panel: linear-gradient(rgb(35 40 104 / 0.86), rgb(23 27 76 / 0.90)); /* khung hơi trong để thấy sao phía sau */
+  --sao-line: rgb(178 188 255 / 0.15); --sao-shadow: 0 16px 36px rgb(6 7 28 / 0.42); --sao-round: 24px;
+
+  /* Chữ: Baloo 2 tròn, thân thiện, đủ dấu tiếng Việt */
+  --font-carved: "Baloo 2", "Be Vietnam Pro", system-ui, sans-serif; --font-heading: "Baloo 2", "Be Vietnam Pro", system-ui, sans-serif; --font-display: "Baloo 2", "Be Vietnam Pro", system-ui, sans-serif;
+  --pg-carve: linear-gradient(#ffffff, #cfc7ff); --pg-carve-edge: transparent;
+
+  /* Hình của theme */
+  --sao-btn-main: url('/assets/platform/themes/sao/ui/btn_main.webp?v=20270131w'); --sao-btn-night: url('/assets/platform/themes/sao/ui/btn_night.webp?v=20270131w'); --sao-btn-mint: url('/assets/platform/themes/sao/ui/btn_mint.webp?v=20270131w'); --sao-btn-coral: url('/assets/platform/themes/sao/ui/btn_coral.webp?v=20270131w');
+  --sao-plate: url('/assets/platform/themes/sao/ui/plate.webp?v=20270131w'); --sao-tile: url('/assets/platform/themes/sao/ui/tile.webp?v=20270131w'); --sao-tile-on: url('/assets/platform/themes/sao/ui/tile_on.webp?v=20270131w'); --sao-card: url('/assets/platform/themes/sao/ui/card.webp?v=20270131w'); --sao-card-main: url('/assets/platform/themes/sao/ui/card_main.webp?v=20270131w');
+  --img-btn-close-x: url('/assets/platform/themes/sao/ui/close.webp?v=20270131w'); --img-btn-menu-wood: url('/assets/platform/themes/sao/ui/menu.webp?v=20270131w');
+  --img-btn-rail-expand: url('/assets/platform/themes/sao/ui/rail_open.webp?v=20270131w'); --img-btn-rail-collapse: url('/assets/platform/themes/sao/ui/rail_shut.webp?v=20270131w');
+  --img-hub-bg-desktop: url('/assets/platform/themes/sao/scene/bg_desktop.webp?v=20270131w'); --img-hub-bg-mobile: url('/assets/platform/themes/sao/scene/bg_mobile.webp?v=20270131w'); --img-hub-table-scene: url('/assets/platform/themes/sao/scene/table.webp?v=20270131w');
+  --img-prof-banner-luxury: url('/assets/platform/themes/sao/scene/page_c.webp?v=20270131w'); --img-prof-banner: url('/assets/platform/themes/sao/scene/page_a.webp?v=20270131w');
+  --img-page-missions: url('/assets/platform/themes/sao/scene/page_a.webp?v=20270131w'); --img-page-guide: url('/assets/platform/themes/sao/scene/page_b.webp?v=20270131w'); --img-page-friends: url('/assets/platform/themes/sao/scene/page_c.webp?v=20270131w'); --img-page-friends-at: 50% 100%;
+
+  /* Chỗ từng là vân gỗ, nỉ, thép: thay bằng nền trơn */
+  --img-hub-walnut-bar: linear-gradient(#272d72, #1f2460); --img-hub-walnut-grain: linear-gradient(#272d72, #1f2460); --img-hub-walnut-rail: linear-gradient(#181c50, #12153f); --img-mat-ship-teak: linear-gradient(#242a6b, #1b2057); --img-mat-slate-brass: linear-gradient(#20255f, #191d50); --img-mat-parlor-felt: linear-gradient(#1e2359, #181c4b); --img-sidebar-wood-plank: linear-gradient(#1b1f58, #11143d); --img-sidebar-brass-rail: linear-gradient(transparent, transparent);
+  --img-ui-btn-gold: var(--sao-btn-main); --img-ui-btn-emerald: var(--sao-btn-mint); --img-ui-btn-walnut: var(--sao-btn-night); --img-ui-btn-crimson: var(--sao-btn-coral); --img-btn-start-gold: var(--sao-btn-main); --img-btn-invite-teal: var(--sao-btn-mint); --img-btn-slate-steel: var(--sao-btn-night); --img-btn-leave-crimson: var(--sao-btn-coral);
+  --img-nav-tab-idle: var(--sao-tile); --img-nav-tab-active: var(--sao-tile-on); --img-quick-primary: var(--sao-card-main); --img-quick-secondary: var(--sao-card); --img-seat-host-plate: var(--sao-plate); --img-wallet-capsule: var(--sao-plate); --img-pill-gold: var(--sao-btn-main); --img-pill-wood: var(--sao-btn-night);
+
+  /* Chất liệu dùng chung: lát cắt 56 trên hình 200, tức góc bo 14px */
+  --mat-btn-gold: var(--sao-btn-main) 56 56 64 fill / 14px 14px 16px stretch; --mat-btn-teal: var(--sao-btn-mint) 56 56 64 fill / 14px 14px 16px stretch; --mat-btn-steel: var(--sao-btn-night) 56 56 64 fill / 14px 14px 16px stretch; --mat-btn-crimson: var(--sao-btn-coral) 56 56 64 fill / 14px 14px 16px stretch; --mat-btn-wood: var(--sao-btn-night) 56 56 64 fill / 14px 14px 16px stretch;
+  --mat-plate: var(--sao-plate) 56 fill / 12px stretch; --mat-tile: var(--sao-tile) 60 fill / 15px stretch; --mat-tile-on: var(--sao-tile-on) 60 fill / 15px stretch; --mat-card: var(--sao-card) 64 fill / 16px stretch; --mat-card-wood: var(--sao-card-main) 64 fill / 16px stretch;
+  --mat-frame-walnut: none; --mat-frame-cabinet: none; --mat-frame-brass: none; --mat-beam-wood: none; --mat-head-walnut: none;
+}

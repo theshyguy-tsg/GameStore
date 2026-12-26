@@ -5,8 +5,8 @@
  *  - `luckDraw` diễn: lá bay từ chồng rút tới cạnh tàu của người đó, rung hồi hộp, lật ngửa, đóng dấu kết quả rồi rơi vào chồng bỏ.
  * Thêm lá mới: thêm một dòng ở LUCK.
  */
-import { renderCardBack, renderPlayCard } from './card/card-template.js?v=20270119m';
-import { embers, flash, play, ring, sparks, streaks } from './fx/fx-stage.js?v=20270120c';
+import { renderCardBack, renderPlayCard } from './card/card-template.js?v=20270131w';
+import { embers, flash, fxHome, play, ring, sparks, streaks } from './fx/fx-stage.js?v=20270131w';
 
 const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const SUIT = { hearts: '♥\uFE0E', diamonds: '♦\uFE0E', clubs: '♣\uFE0E', spades: '♠\uFE0E' };
@@ -18,7 +18,7 @@ const RED = ['hearts', 'diamonds'];
  * prop: hình diễn quanh tàu trong lúc chờ (fx-sea.js `stake`).
  */
 const LUCK = {
-  stockade: { ask: 'rút 1 lá để thoát', why: 'Ra ♥ thì thoát và chơi tiếp, không thì mất lượt.', need: 'Cần ♥', say: [null, null], prop: 'cage' },
+  stockade: { ask: 'rút 1 lá để thoát', why: 'Ra ♥ thì thoát và chơi tiếp, không thì mất lượt.', need: 'Cần ♥', say: [null, null] },
   powder_keg: { ask: 'rút 1 lá', why: 'Ra ♠ từ 2 tới 9 thì nổ, mất 3 máu. Lá khác thì mìn trôi sang tàu kế.', need: 'Tránh ♠ 2 tới 9', say: [null, null], prop: 'mine' },
   sm_bait: { ask: 'rút 1 lá để gỡ', why: 'Ra ♥ thì thoát, không thì mất 1 máu.', need: 'Cần ♥', say: ['Gỡ được rồi!', 'Cắn câu!'], prop: 'hook' },
   hc_compass: { ask: 'rút 1 lá', why: 'Ra lá đỏ thì lượt này được rút thêm 1 lá.', need: 'Cần ♥ hoặc ♦', say: ['Thêm 1 lá!', 'Không thêm lá'] },
@@ -27,16 +27,22 @@ const LUCK = {
   mo_whale: { ask: 'rút 1 lá', why: 'Ra ♠ thì mất 1 máu.', need: 'Tránh ♠', say: ['Thoát rồi!', null], prop: 'sea' },
   mo_siren: { ask: 'rút 1 lá', why: 'Ra ♥ thì hồi 1 máu, ra ♠ thì lượt này không bắn được.', need: 'Tránh ♠', say: ['Tỉnh táo!', null], prop: 'sea' },
   mo_dragon: { ask: 'rút 1 lá', why: 'Ra ♠ hoặc ♣ thì mất 1 máu.', need: 'Cần ♥ hoặc ♦', say: ['Thoát rồi!', null], prop: 'sea' },
+  base_ace_jack: { need: 'Lá thứ hai: đỏ thì được thêm', say: ['Lá đỏ!', 'Lá đen'] },
   dice: { need: 'Cần ♥ hoặc ♦', say: ['Trúng rồi!', 'Trượt rồi!'] },
 };
 const COMMON = { ask: 'rút 1 lá', why: '', need: '', say: ['Ổn rồi!', 'Xui rồi!'] };
 export const luckOf = (id) => LUCK[id] || COMMON;
 
+/** Lá này có phải lá tốt cho việc đang xin quẻ không. Mìn Biển chỉ nổ với Bích từ 2 tới 9 nên xét riêng. */
+export const goodFlip = (c, id, good) => (id === 'powder_keg' ? !(c.suit === 'spades' && /^[2-9]$/.test(c.rank)) : (good || ['hearts']).includes(c.suit));
+
 /** Mình đang phải (hoặc được) rút vì lá nào. null: không phải lúc rút. */
 export function luckCall(g, youId) {
   const p = g?.phase === 'awaiting_response' && g.pending?.targetId === youId ? g.pending : null;
   if (!p) return null;
+  if (p.pair) return null; // đã lật hai lá: chọn trên bảng (draw-panel.js)
   if (p.type === 'luck') return { card: p.luckCard, source: p.source, send: 'draw_luck', forced: true };
+  if (p.type === 'draw_start' || (p.type === 'claim' && p.kind === 'draw')) return { card: null, source: '', send: 'choose_draw', forced: true, text: `Rút ${p.n} lá` };
   if (p.barrelsLeft > 0 && ['attack', 'aoe_dodge'].includes(p.type)) return { card: 'iron_plate', source: '', send: 'barrel_check', forced: false };
   return null;
 }
@@ -68,7 +74,7 @@ export function luckDraw({ e, cards, deck, discard, plate, calm, sfx, onLift, on
   root.style.setProperty('--w', `${W}px`);
   root.innerHTML = `${cards.map((k) => `<div class="lk-card ${k.chosen ? '' : 'is-spare'}"><div class="lk-turn"><div class="fly-face">${renderPlayCard({ ...k.card, rank: k.rank, suit: k.suit })}</div><div class="fly-back">${renderCardBack()}</div></div></div>`).join('')}
     <div class="lk-tag" style="left:${spot.x}px;top:${spot.y + H / 2 + 5}px"><span class="lk-need">${esc(luckOf(e.card).need || e.source)}</span><span class="lk-got">${chip(e.rank, e.suit)}${e.origSuit ? `<small>${esc(e.weather || 'Thời tiết')} đổi từ ${SUIT[e.origSuit]}</small>` : ''}</span></div>`;
-  document.body.appendChild(root);
+  fxHome().appendChild(root);
 
   const at = (x, y, k, r = 0) => `translate(${x}px, ${y}px) translate(-50%, -50%) rotate(${r}deg) scale(${k})`;
   const opt = { duration: ms, fill: 'both', easing: 'linear' };

@@ -4,9 +4,9 @@
  * Trò mới tự lên kệ khi có games/<slug>/game.config.json (tên, câu giới thiệu, số người, `accentColor`) và ảnh hộp.
  * Tranh sân khấu lấy từ băng rôn `game_spotlight` của trò trong banners.json; chưa có thì dùng màu của trò.
  */
-import { Assets } from '../assets-registry.js?v=20270119m';
-import { getLocale } from '../i18n/i18n.js?v=20270119m';
-import { delegate, esc, pill } from './page-kit.js?v=20270119m';
+import { Assets } from '../assets-registry.js?v=20270131w';
+import { getLocale } from '../i18n/i18n.js?v=20270131w';
+import { delegate, esc, pill } from './page-kit.js?v=20270131w';
 
 const LOCAL = 'tb_hub_game';
 
@@ -39,33 +39,20 @@ export function createGames({ state, render, sfx, box, flatBox }) {
     if (id) { chosen = id; localStorage.setItem(LOCAL, id); }
   });
 
-  // Chuột kéo ngang được kệ. Kéo xong thì cú thả tay không tính là bấm chọn hộp.
-  let drag = null;
-  document.addEventListener('pointerdown', (e) => {
-    const el = e.pointerType === 'mouse' && e.button === 0 && e.target.closest?.('.gm-shelf, .gc-row');
-    drag = el ? { el, x: e.clientX, left: el.scrollLeft, moved: false } : null;
-  });
-  document.addEventListener('pointermove', (e) => {
-    if (!drag || !(e.buttons & 1)) return;
-    drag.moved ||= Math.abs(e.clientX - drag.x) > 5;
-    if (drag.moved) drag.el.scrollLeft = drag.left - (e.clientX - drag.x);
-  });
-  document.addEventListener('click', (e) => { if (drag?.moved && e.target.closest?.('.gm-shelf, .gc-row')) { e.stopPropagation(); e.preventDefault(); } drag = null; }, true);
-
   const shelf = () => {
     const now = current()?.id;
     return `<div class="gm-shelf" role="group" aria-label="Chọn trò chơi">${list().map((g) => `
       <button type="button" class="${g.isPlayable ? '' : 'is-soon'}" data-gm="pick" data-id="${esc(g.id)}" aria-pressed="${g.id === now}">
-        <img src="${esc(flatBox(g.id))}" alt="" draggable="false" /><span>${esc(g.name)}</span><small>${g.isPlayable ? 'Chơi được' : 'Sắp có'}</small>
+        <img src="${esc(flatBox(g.id))}" alt="" draggable="false" loading="lazy" decoding="async" /><span>${esc(g.name)}</span><small>${g.isPlayable ? 'Chơi được' : 'Sắp có'}</small>
       </button>`).join('')}</div>`;
   };
 
   const wordmark = (key, text, cls) => {
     const src = Assets.wordmark(key, getLocale());
-    return src ? `<img class="${cls}" src="${src}" alt="${esc(text)}" />` : `<span class="pg-carve">${esc(text)}</span>`;
+    return src ? `<img class="${cls}" src="${src}" alt="${esc(text)}" decoding="async" />` : `<span class="pg-carve">${esc(text)}</span>`;
   };
   /** Ảnh hộp có quầng sáng theo màu của trò và một vệt sáng quét qua khi rê chuột vào. Vệt sáng cắt đúng theo hình hộp. */
-  const glowArt = (src) => `<span class="gc-art" style="--box:url('${esc(src)}')"><img src="${esc(src)}" alt="" draggable="false" /></span>`;
+  const glowArt = (src) => `<span class="gc-art" style="--box:url('${esc(src)}')"><img src="${esc(src)}" alt="" draggable="false" loading="lazy" decoding="async" /></span>`;
   /** Một tầng tủ: bảng tên khắc, thẻ đếm, đồ đứng trên thanh kệ. */
   const tier = ({ key, text, unit, items, img, cls = '' }) => (items.length ? `
     <section class="gc-tier ${cls}">

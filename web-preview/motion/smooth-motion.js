@@ -6,7 +6,7 @@
  * driving pure GPU-composited transforms (`translate3d`, `rotateX/Y`, `scale`) and opacity.
  */
 
-import { isCalm as prefersReducedMotion } from './level.js?v=20270119m';
+import { isCalm as prefersReducedMotion } from './level.js?v=20270131w';
 
 const boxStates = new WeakMap();
 let activeBoxes = new Set();

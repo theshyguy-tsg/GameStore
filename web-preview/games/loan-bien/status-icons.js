@@ -3,8 +3,8 @@
  * Mỗi lá một ảnh WebP cùng tên ở assets/games/loan-bien/status/. Nền nói loại lá: thoi da đỏ là bẫy, tròn gỗ là vũ khí,
  * khiên da xanh là trang bị luôn có tác dụng, vuông nỉ rêu là lá dùng một lần. Bộ hình dựng 3D bằng tools/render3d/build.mjs icons.
  */
-import { Assets } from '../../assets-registry.js?v=20270119m';
-import { cardShortName } from './card/card-content.js?v=20270119m';
+import { Assets } from '../../assets-registry.js?v=20270131w';
+import { cardShortName } from './card/card-content.js?v=20270131w';
 
 const HAS = new Set(('stockade powder_keg sm_bait vos_bounty vos_rattlesnake frontier_six twin_iron long_repeater cavalry_carbine buffalo_rifle vos_lemat vos_shotgun hc_hunter_gun '
   + 'iron_plate brass_spyglass saddle_horse dc_hideout dc_silver_plate hc_compass sm_black_pearl vos_ghost dc_bible dc_canteen dc_derringer dc_howitzer dc_knife dc_pepperbox dc_pony_express '

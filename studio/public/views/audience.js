@@ -1,10 +1,10 @@
 /** Người dùng: lưu lượng mỗi ngày, giờ đông, giờ chơi từng trò, tỷ lệ quay lại. Tự tải lại khi game ghi dữ liệu. */
-import { api, esc, on } from '../lib/core.js';
+import { BASE, api, esc, on } from '../lib/core.js';
 import { bars, columns, num, table, tooltips } from '../lib/bars.js';
 
 export const name = 'audience';
-const BLUE = '#3b8fd0';
-const OCHRE = '#c98500';
+const BLUE = 'var(--viz-1)';
+const OCHRE = 'var(--viz-2)';
 const dayText = (d) => d.split('-').reverse().slice(0, 2).join('/');
 /** 5400 giây -> "1 giờ 30 phút" */
 const time = (s) => {
@@ -26,7 +26,7 @@ export function mount(el) {
   const untip = tooltips(el);
 
   function draw(r) {
-    const every = Math.ceil(r.series.length / 10);
+    const every = Math.ceil(r.series.length / (el.clientWidth < 600 ? 5 : 10));
     const people = r.accounts.google + r.accounts.guest;
     el.querySelector('#au-note').textContent = r.since ? `Bắt đầu đo từ ${dayText(r.since)}. Giờ Việt Nam.` : 'Chưa có ngày nào được đo. Số liệu bắt đầu ghi khi có người mở game.';
     body.innerHTML = `
@@ -84,7 +84,7 @@ export function mount(el) {
     el.querySelectorAll('[data-days]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     run();
   });
-  const source = new EventSource('/api/admin/live');
+  const source = new EventSource(`${BASE}/api/admin/live`);
   source.onmessage = run;
   return { destroy: () => { gone = true; source.close(); untip(); } };
 }

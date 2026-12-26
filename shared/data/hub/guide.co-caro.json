@@ -1,0 +1,217 @@
+{
+  "title": "Cẩm nang Cờ Caro",
+  "summary": "Hai người thay nhau đặt X và O trên bàn 15 x 15 ô. Ai có năm quân liền nhau trước thì thắng.",
+  "players": "2 người",
+  "minutes": "3 đến 10 phút",
+  "chapters": [
+    {
+      "id": "luat",
+      "title": "Bắt đầu nhanh",
+      "lead": "Đọc hết trang này là chơi được ngay.",
+      "blocks": [
+        {
+          "type": "goal",
+          "items": [
+            {
+              "title": "Mục tiêu",
+              "text": "Nối **năm quân liền nhau** trước đối thủ.",
+              "card": ""
+            },
+            {
+              "title": "Hướng nào cũng được",
+              "text": "**Ngang, dọc hay chéo** đều tính. Sáu quân trở lên cũng thắng.",
+              "card": ""
+            },
+            {
+              "title": "Mỗi lượt",
+              "text": "**X đi trước.** Đặt một quân vào ô trống. Quân đã đặt thì không dời đi.",
+              "card": ""
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "title": "Một ván",
+          "items": [
+            {
+              "title": "Đặt quân",
+              "text": "Điện thoại: **chạm hoặc kéo để ngắm** ô, rồi bấm Đặt quân hoặc chạm lại đúng ô đó. Máy tính: bấm một lần.",
+              "card": "dat_quan"
+            },
+            {
+              "title": "Nối năm quân",
+              "text": "Đủ năm quân liền là thắng, máy tự gạch đường thắng.",
+              "card": "nam_quan"
+            },
+            {
+              "title": "Giữ giờ",
+              "text": "Mỗi nước có thời gian riêng, từ 15 tới 90 giây. **Hết giờ là thua.**",
+              "card": "dong_ho"
+            }
+          ]
+        },
+        {
+          "type": "facts",
+          "title": "Hai cách tính thắng, chủ phòng chọn",
+          "items": [
+            {
+              "title": "Chặn hai đầu",
+              "text": "Đúng năm quân mà bị quân đối thủ **chặn cả hai đầu** thì chưa thắng.",
+              "card": "chan_hai_dau"
+            },
+            {
+              "title": "Tự do",
+              "text": "Cứ **năm quân liền** là thắng, bị chặn cũng được.",
+              "card": "tu_do"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "nham",
+          "items": [
+            {
+              "title": "Mép bàn không tính là chặn.",
+              "text": "Năm quân sát mép mà đối thủ chỉ chặn được đầu kia thì **vẫn thắng**.",
+              "card": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "meo",
+      "title": "Thế cờ cần biết",
+      "lead": "Người thắng thường là người bắt đối thủ **phải chặn liên tục**.",
+      "blocks": [
+        {
+          "type": "facts",
+          "title": "Từ yếu tới mạnh",
+          "items": [
+            {
+              "title": "Ba hở",
+              "text": "Ba quân liền, **trống hai đầu**. Đối thủ phải chặn ngay một ô đỏ, không thì nước sau thành bốn hở.",
+              "card": "ba_ho"
+            },
+            {
+              "title": "Ba cách một ô",
+              "text": "Ba quân chừa một ô ở giữa. Nguy hiểm như ba hở mà **khó thấy hơn**.",
+              "card": "ba_cach"
+            },
+            {
+              "title": "Bốn một đầu",
+              "text": "Bốn quân, còn một đầu trống. Đối thủ **buộc phải chặn** đúng ô đỏ, bạn giữ được quyền ép tiếp.",
+              "card": "bon"
+            },
+            {
+              "title": "Bốn hở",
+              "text": "Bốn quân, trống cả hai đầu. Bị chặn đầu này thì đánh đầu kia, **coi như thắng**.",
+              "card": "bon_ho"
+            }
+          ]
+        },
+        {
+          "type": "facts",
+          "title": "Hai nước nên tập",
+          "items": [
+            {
+              "title": "Nước đôi",
+              "text": "Một quân tạo ra **hai thế ép cùng lúc**. Đối thủ chỉ chặn được một.",
+              "card": "nuoc_doi"
+            },
+            {
+              "title": "Chặn mà vẫn được việc",
+              "text": "Khi chặn, chọn đầu nào **nối được với quân mình**. Ở đây O vừa chặn X, vừa thành hàng chéo ba quân.",
+              "card": "chan_ba"
+            }
+          ]
+        },
+        {
+          "type": "walk",
+          "title": "Đánh thế nào cho đúng thứ tự",
+          "items": [
+            {
+              "title": "Mở ở giữa bàn",
+              "text": "Quân ở giữa nối được mọi hướng. Quân thứ hai nên **đi chéo**, vào một trong các ô xanh.",
+              "card": "mo_dau"
+            },
+            {
+              "title": "Trước mỗi nước, nhìn đối thủ",
+              "text": "Họ có **ba hở hay bốn** chưa? Có thì chặn trước đã.",
+              "card": "ba_ho"
+            },
+            {
+              "title": "Chưa phải chặn thì ép",
+              "text": "Tạo ba hở, rồi tìm **nước đôi**.",
+              "card": "nuoc_doi"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "nho",
+          "items": [
+            {
+              "title": "Có bốn của mình thì đánh năm ngay,",
+              "text": "đừng chặn ba của đối thủ.",
+              "card": ""
+            },
+            {
+              "title": "Đối thủ có bốn thì phải chặn,",
+              "text": "dù bạn đang có ba hở.",
+              "card": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "van",
+      "title": "Trong ván",
+      "lead": "Những việc ngoài đặt quân.",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Nút trong ván",
+          "items": [
+            {
+              "title": "Đi lại",
+              "text": "Đấu với người thì **đối thủ phải đồng ý**. Đấu với máy thì gỡ được ngay. Mỗi ván tối đa ba lần.",
+              "card": ""
+            },
+            {
+              "title": "Xin hòa",
+              "text": "Đối thủ đồng ý thì ván kết thúc hòa.",
+              "card": ""
+            },
+            {
+              "title": "Rời bàn",
+              "text": "Tự rời giữa ván là **thua**.",
+              "card": ""
+            }
+          ]
+        },
+        {
+          "type": "facts",
+          "items": [
+            {
+              "title": "Mất mạng",
+              "text": "Bàn chờ **60 giây**. Quá giờ, người còn lại được chọn thắng luôn hoặc chờ tiếp.",
+              "card": ""
+            },
+            {
+              "title": "Khi nào có điểm hạng",
+              "text": "Hai bên đều **đăng nhập Google** và ván có từ chín nước trở lên. Đấu với máy không tính hạng.",
+              "card": ""
+            },
+            {
+              "title": "Cộng trừ bao nhiêu",
+              "text": "Thắng người mạnh hơn được nhiều điểm, thắng người yếu hơn được ít. Người này được bao nhiêu thì người kia mất bấy nhiêu.",
+              "card": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

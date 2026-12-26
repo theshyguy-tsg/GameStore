@@ -1,6 +1,6 @@
 /**
  * Tụ Bàn — Data-Driven Player Nameplate & Room Interaction Catalog (Single Source of Truth)
- * Adding a new seasonal/VIP nameplate only requires adding an entry here (+ optional shop catalog entry).
+ * Năm mẫu dưới đây có kiểu riêng trong CSS. Mẫu thêm từ Studio (món `nameplate` của cửa hàng sảnh) nạp bằng addNameplates, dùng màu --np và hình --np-img.
  */
 
 export const NAMEPLATE_CATALOG = [
@@ -45,6 +45,15 @@ export const NAMEPLATE_CATALOG = [
     descVi: 'Ánh lân tinh xanh ngọc sâu thẳm vùng biển Kraken.',
   },
 ];
+
+export function addNameplates(items) {
+  for (const x of items) {
+    if (NAMEPLATE_CATALOG.some((n) => n.id === x.id)) continue;
+    NAMEPLATE_CATALOG.push({ id: x.id, nameVi: x.nameVi, rarity: x.rarity, cls: x.cssVars['--np-img'] ? 'np-shop has-art' : 'np-shop', accent: x.cssVars['--np'] || '#8ea8c6', image: x.cssVars['--np-img'] || '', descVi: x.descriptionVi });
+  }
+}
+/** Biến giao diện của một biển tên, dùng trong style="…". */
+export const plateStyle = (np) => `--np:${np.accent}${np.image ? `;--np-img:${np.image}` : ''}`;
 
 export function resolveNameplate(nameplateId, isHost = false) {
   const found = NAMEPLATE_CATALOG.find((x) => x.id === nameplateId);

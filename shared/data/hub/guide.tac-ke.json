@@ -1,0 +1,514 @@
+{
+  "title": "Cẩm nang Tắc Kè",
+  "summary": "Đánh bài theo màu hoặc theo số, ai hết bài trước thì thắng. Còn một lá thì phải hô Tắc Kè!",
+  "players": "2 đến 8 người",
+  "minutes": "3 đến 10 phút",
+  "chapters": [
+    {
+      "id": "bat_dau",
+      "title": "Bắt đầu nhanh",
+      "lead": "Đọc hết trang này là chơi được ngay. Các chương sau để tra khi cần.",
+      "blocks": [
+        {
+          "type": "goal",
+          "items": [
+            {
+              "title": "Mục tiêu",
+              "text": "**Đánh hết bài trên tay** trước mọi người.",
+              "card": ""
+            },
+            {
+              "title": "Mỗi lượt",
+              "text": "Đánh **một lá hợp** với lá trên mẹt. Không có thì rút.",
+              "card": ""
+            },
+            {
+              "title": "Đừng quên",
+              "text": "Còn **một lá** là phải hô **Tắc Kè!**",
+              "card": ""
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "title": "Trước khi chơi, máy làm sẵn",
+          "items": [
+            {
+              "title": "Chia bài",
+              "text": "Mỗi người **7 lá**. Chỉ bạn thấy bài của mình.",
+              "card": "bay_la"
+            },
+            {
+              "title": "Lật lá đầu",
+              "text": "Một lá được lật ra **mẹt tre** ở giữa bàn. Màu của lá đó là màu đang đánh.",
+              "card": "lung_mat"
+            },
+            {
+              "title": "Chọn người đi đầu",
+              "text": "Máy chọn ngẫu nhiên, rồi đánh lần lượt **theo chiều kim đồng hồ**.",
+              "card": "quay"
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "title": "Lá nào thì đánh được?",
+          "items": [
+            {
+              "title": "Cùng màu",
+              "text": "Mẹt đang màu gì thì đánh màu đó, **số nào cũng được**.",
+              "card": "cung_mau"
+            },
+            {
+              "title": "Cùng số, cùng hình",
+              "text": "Khác màu vẫn đánh được nếu **giống số hoặc giống hình**. Màu đang đánh đổi theo lá của bạn.",
+              "card": "cung_so"
+            },
+            {
+              "title": "Lá không màu",
+              "text": "Đánh **lúc nào cũng được**, rồi bạn chọn màu cho cả bàn.",
+              "card": "doi_mau"
+            },
+            {
+              "title": "Không có lá nào",
+              "text": "**Rút một lá.** Lá đó hợp thì đánh luôn hoặc giữ lại, không hợp thì hết lượt.",
+              "card": "rut"
+            }
+          ]
+        },
+        {
+          "type": "walk",
+          "title": "Ví dụ một vòng, bốn người",
+          "items": [
+            {
+              "title": "Mẹt đang là 5 Đỏ Ớt",
+              "text": "Tới lượt bạn. Bạn có 9 Đỏ Ớt, cùng màu, nên đánh ra.",
+              "card": "cung_mau"
+            },
+            {
+              "title": "Người kế đánh Cộng Hai Đỏ Ớt",
+              "text": "Vẫn cùng màu đỏ. Người sau họ phải **rút 2 lá và mất lượt**.",
+              "card": "cong_hai_vd"
+            },
+            {
+              "title": "Người thứ tư đánh Cộng Hai Xanh Lá",
+              "text": "Khác màu nhưng **cùng hình Cộng Hai**, nên hợp lệ. Màu đang đánh thành xanh lá. Người kế tiếp là bạn: rút 2 lá, mất lượt.",
+              "card": "hai_hai"
+            },
+            {
+              "title": "Một người còn đúng một lá",
+              "text": "Họ bấm nút **Tắc Kè!** Nếu quên mà có người bấm **Bắt**, họ phải rút 2 lá.",
+              "card": "con_mot"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Ba điều người mới hay nhầm",
+          "tone": "nham",
+          "items": [
+            {
+              "title": "Có lá hợp vẫn được rút.",
+              "text": "Muốn giữ lá mạnh thì cứ rút, không ai phạt.",
+              "card": ""
+            },
+            {
+              "title": "Rút xong chỉ được đánh lá vừa rút.",
+              "text": "Không được đổi ý đánh lá khác.",
+              "card": ""
+            },
+            {
+              "title": "Nút Tắc Kè! hiện từ lúc bạn còn hai lá.",
+              "text": "Bấm **trước hoặc ngay sau** khi đánh lá áp chót đều được.",
+              "card": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "la_bai",
+      "title": "Các lá bài",
+      "lead": "Bộ thường có **108 lá**: bốn màu, mỗi màu 25 lá, thêm 8 lá không màu. Trong ván, **giữ một lá** là xem được nó làm gì.",
+      "blocks": [
+        {
+          "type": "facts",
+          "title": "Bốn màu, bốn hình",
+          "items": [
+            {
+              "title": "Nhìn hình cũng ra màu",
+              "text": "**Ớt** là đỏ, **xoài** là vàng, **lá** là xanh lá, **giọt nước** là xanh nước. Khó phân biệt màu thì nhìn hình ở góc lá.",
+              "card": "bon_chat"
+            },
+            {
+              "title": "Lá số",
+              "text": "Mỗi màu có một lá số 0 và **hai lá** mỗi số từ 1 tới 9.",
+              "card": "so"
+            }
+          ]
+        },
+        {
+          "type": "facts",
+          "title": "Lá phép có màu, mỗi màu hai lá",
+          "items": [
+            {
+              "title": "Mất Lượt",
+              "text": "Người kế tiếp **mất lượt**.",
+              "card": "mat"
+            },
+            {
+              "title": "Quay Đầu",
+              "text": "**Đổi chiều** đi của cả bàn. Còn hai người thì bạn được đánh tiếp.",
+              "card": "quay"
+            },
+            {
+              "title": "Cộng Hai",
+              "text": "Người kế tiếp **rút 2 lá và mất lượt**.",
+              "card": "hai"
+            }
+          ]
+        },
+        {
+          "type": "facts",
+          "title": "Lá không màu, mỗi loại bốn lá",
+          "items": [
+            {
+              "title": "Đổi Màu",
+              "text": "Đánh lúc nào cũng được, rồi **chọn màu** cho cả bàn.",
+              "card": "doi"
+            },
+            {
+              "title": "Cộng Bốn",
+              "text": "Chọn màu, người kế tiếp **rút 4 lá và mất lượt**. Đúng luật thì chỉ đánh khi bạn **không còn lá nào** cùng màu đang đánh.",
+              "card": "bon"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Bị đánh Cộng Bốn, bạn chọn",
+          "items": [
+            {
+              "title": "Chịu phạt",
+              "text": "Rút 4 lá, mất lượt.",
+              "card": ""
+            },
+            {
+              "title": "Nghi ngờ, đoán đúng",
+              "text": "Người đánh vẫn còn lá cùng màu cũ: **họ rút 4 lá thay bạn**, bạn đánh bình thường.",
+              "card": ""
+            },
+            {
+              "title": "Nghi ngờ, đoán sai",
+              "text": "**Bạn rút 6 lá** và mất lượt.",
+              "card": ""
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Lá đầu tiên lật ra là lá phép",
+          "items": [
+            {
+              "title": "Mất Lượt, Quay Đầu, Cộng Hai",
+              "text": "Có tác dụng ngay với người đi đầu.",
+              "card": ""
+            },
+            {
+              "title": "Đổi Màu",
+              "text": "Người đi đầu đánh màu nào cũng được.",
+              "card": ""
+            },
+            {
+              "title": "Cộng Bốn, lá Bão Nhiệt Đới",
+              "text": "Không tính, máy lật lá khác.",
+              "card": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trong_van",
+      "title": "Cách cầm bài",
+      "lead": "Bạn ngồi dưới cùng, mọi người ngồi vòng quanh mẹt. **Mũi tên giữa hai ghế** chỉ chiều đang đi, mũi sáng lên là hướng lượt sắp tới.",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Trên điện thoại",
+          "items": [
+            {
+              "title": "Giữ một lá",
+              "text": "Hiện bảng cho biết **lá đó làm gì** và có đánh được không.",
+              "card": ""
+            },
+            {
+              "title": "Kéo lên mẹt rồi thả",
+              "text": "**Đánh lá đó.** Mẹt sáng viền vàng là thả được.",
+              "card": ""
+            },
+            {
+              "title": "Kéo nửa chừng rồi thả",
+              "text": "Lá về lại tay, chưa đánh.",
+              "card": ""
+            },
+            {
+              "title": "Vuốt nhanh lên",
+              "text": "Đánh luôn. Chạm hai lần vào lá cũng vậy.",
+              "card": ""
+            },
+            {
+              "title": "Lướt ngang",
+              "text": "Xem lần lượt từng lá.",
+              "card": ""
+            },
+            {
+              "title": "Giữ rồi kéo ngang",
+              "text": "Đổi chỗ lá bài trên tay.",
+              "card": ""
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Trên máy tính",
+          "items": [
+            {
+              "title": "Rê chuột vào lá",
+              "text": "Hiện nghĩa của lá.",
+              "card": ""
+            },
+            {
+              "title": "Bấm một lần",
+              "text": "Đánh lá đó. Kéo lên mẹt cũng được.",
+              "card": ""
+            },
+            {
+              "title": "Phím Tab và Enter",
+              "text": "Chọn lá rồi đánh.",
+              "card": ""
+            }
+          ]
+        },
+        {
+          "type": "facts",
+          "title": "Trong lúc chơi",
+          "items": [
+            {
+              "title": "Xếp bài",
+              "text": "Nút xếp bài đổi giữa **theo màu, theo số và tự xếp**. Ra ngoài rồi vào lại thứ tự vẫn giữ nguyên.",
+              "card": ""
+            },
+            {
+              "title": "Hết giờ",
+              "text": "Máy **rút hộ một lá** rồi qua lượt. Chủ phòng đặt từ 10 tới 45 giây mỗi lượt.",
+              "card": ""
+            },
+            {
+              "title": "Ra ngoài hay mất mạng",
+              "text": "Máy đánh thay để bàn không phải chờ. **Quay lại là chơi tiếp ngay.**",
+              "card": ""
+            },
+            {
+              "title": "Đổi chiều",
+              "text": "Có người đánh Quay Đầu thì cả vòng mũi tên quay ngược lại.",
+              "card": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tinh_diem",
+      "title": "Thắng và tính điểm",
+      "lead": "Chủ phòng chọn chơi **một ván**, tới **200 điểm** hoặc tới **500 điểm**.",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Người thắng được bao nhiêu điểm",
+          "items": [
+            {
+              "title": "Lá số",
+              "text": "Bằng **số trên lá**, từ 0 tới 9.",
+              "card": ""
+            },
+            {
+              "title": "Lá phép có màu",
+              "text": "**20 điểm** mỗi lá.",
+              "card": ""
+            },
+            {
+              "title": "Lá không màu",
+              "text": "**50 điểm** mỗi lá.",
+              "card": ""
+            }
+          ]
+        },
+        {
+          "type": "facts",
+          "items": [
+            {
+              "title": "Cộng từ đâu",
+              "text": "Người hết bài được **tổng điểm các lá còn kẹt** trên tay mọi người khác.",
+              "card": "diem"
+            },
+            {
+              "title": "Lá cuối là lá cộng",
+              "text": "Người kế tiếp **vẫn phải rút** rồi mới tính điểm.",
+              "card": "hai"
+            }
+          ]
+        },
+        {
+          "type": "facts",
+          "title": "Điểm hạng",
+          "items": [
+            {
+              "title": "Khi nào có điểm",
+              "text": "Bàn có từ **hai người đăng nhập Google**. Chơi với máy vẫn có xu và kinh nghiệm nhưng ít hơn, và không tính hạng.",
+              "card": ""
+            },
+            {
+              "title": "Cộng trừ bao nhiêu",
+              "text": "Tính theo **thứ tự về đích**, so với từng người trong bàn. Thắng người mạnh hơn thì được nhiều hơn.",
+              "card": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "meo",
+      "title": "Mẹo thắng",
+      "lead": "Trò này có may rủi, nhưng người đánh khéo thắng nhiều hơn hẳn.",
+      "blocks": [
+        {
+          "type": "facts",
+          "title": "Giữ bài",
+          "items": [
+            {
+              "title": "Dồn về một màu",
+              "text": "Đánh trước những màu bạn có ít, **giữ màu có nhiều** để đi liền mấy lượt.",
+              "card": "giu_mau"
+            },
+            {
+              "title": "Để dành lá không màu",
+              "text": "Đổi Màu đánh lúc nào cũng được, nên **giữ cho lá cuối**. Nhưng kẹt lại thì mất 50 điểm mỗi lá.",
+              "card": "de_danh"
+            }
+          ]
+        },
+        {
+          "type": "facts",
+          "title": "Để ý người khác",
+          "items": [
+            {
+              "title": "Nhớ màu họ phải rút",
+              "text": "Ai vừa rút khi đang đánh màu nào thì nhiều khả năng **không có màu đó**. Đổi về màu ấy khi họ sắp hết bài.",
+              "card": "doi_mau"
+            },
+            {
+              "title": "Chặn đúng lúc",
+              "text": "Mất Lượt và Cộng Hai đáng giá nhất khi người kế tiếp **còn một hai lá**.",
+              "card": "chan"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Khi nào nên nghi ngờ Cộng Bốn",
+          "tone": "meo",
+          "items": [
+            {
+              "title": "Người đó còn nhiều bài:",
+              "text": "hay đánh gian hơn, đáng thử.",
+              "card": ""
+            },
+            {
+              "title": "Còn hai ba lá:",
+              "text": "thường là thật, nên chịu phạt.",
+              "card": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "luat_them",
+      "title": "Luật thêm",
+      "lead": "Chủ phòng bật từng luật ở phòng chờ. **Mới chơi thì để tắt hết.**",
+      "blocks": [
+        {
+          "type": "facts",
+          "items": [
+            {
+              "title": "Cộng dồn",
+              "text": "Bị phạt mà có lá cộng thì **chồng tiếp**, người sau chịu tất cả. Cộng Bốn chồng lên được cả hai loại, Cộng Hai chỉ chồng lên Cộng Hai. Đã chồng thì không nghi ngờ được nữa.",
+              "card": "chong"
+            },
+            {
+              "title": "Đổi tay 7 và 0",
+              "text": "Đánh số **7**: đổi cả tay bài với một người. Đánh số **0**: cả bàn chuyền bài cho người bên cạnh.",
+              "card": "bay_khong"
+            },
+            {
+              "title": "Chen ngang",
+              "text": "Có lá **giống hệt** lá trên mẹt, cả màu lẫn hình, thì đánh luôn dù chưa tới lượt. Lượt đi tiếp từ sau bạn.",
+              "card": "chen"
+            },
+            {
+              "title": "Rút tới khi có",
+              "text": "Không có lá hợp thì **rút mãi** tới khi được một lá đánh được.",
+              "card": "rut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bao_nhiet_doi",
+      "title": "Bão Nhiệt Đới",
+      "lead": "Bản mở rộng thêm **13 lá** vào bộ bài, thành 121 lá. Chủ phòng bật ở phòng chờ.",
+      "blocks": [
+        {
+          "type": "facts",
+          "title": "Bốn loại lá mới",
+          "items": [
+            {
+              "title": "Mưa Màu",
+              "text": "Mỗi màu một lá. Đánh ra thì **trút luôn mọi lá cùng màu** đó trên tay.",
+              "card": "mua"
+            },
+            {
+              "title": "Quà Tặng",
+              "text": "Mỗi màu một lá. **Tặng một lá** trên tay cho người bạn chọn. Kéo thẳng lên ghế người đó cũng được.",
+              "card": "qua"
+            },
+            {
+              "title": "Khiên Lá",
+              "text": "Ba lá. Đang bị phạt thì **hắt cả phần phạt** về người vừa đánh. Lúc thường đánh được trên mọi màu, màu giữ nguyên.",
+              "card": "khien"
+            },
+            {
+              "title": "Bão Lớn",
+              "text": "Hai lá. Chọn màu mới, và **mọi người khác rút 1 lá**.",
+              "card": "bao"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Khác với bản thường",
+          "tone": "nho",
+          "items": [
+            {
+              "title": "Bị Cộng Hai thì chưa rút ngay.",
+              "text": "Bạn có một lượt để đánh Khiên Lá, hoặc bấm rút để chịu phạt.",
+              "card": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

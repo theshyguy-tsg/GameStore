@@ -8,7 +8,9 @@ export const SHEETS = {
   blast: { file: 'fx_blast.webp', cols: 5, count: 20, w: 224, h: 224 },
   smoke: { file: 'fx_smoke.webp', cols: 4, count: 16, w: 176, h: 176 },
   muzzle: { file: 'fx_muzzle.webp', cols: 2, count: 8, w: 288, h: 144 },
-  splash: { file: 'fx_splash.webp', cols: 4, count: 16, w: 208, h: 208 },
+  splash: { file: 'fx_splash.webp', cols: 5, count: 20, w: 240, h: 240 },
+  blood: { file: 'fx_blood.webp', cols: 4, count: 16, w: 240, h: 240 },
+  stain: { file: 'fx_stain.webp', cols: 3, count: 6, w: 200, h: 200 },
   splinter: { file: 'fx_splinter.webp', cols: 4, count: 8, w: 96, h: 96 },
   bullet: { file: 'fx_bullet.webp', cols: 1, count: 1, w: 256, h: 64 },
   ball: { file: 'fx_cannonball.webp', cols: 1, count: 1, w: 128, h: 128 },
@@ -24,6 +26,8 @@ export const SHEETS = {
   mine: { file: 'fx_mine.webp', cols: 1, count: 1, w: 320, h: 320 },
   wreck: { file: 'fx_wreck.webp', cols: 1, count: 1, w: 512, h: 448 },
   helm: { file: 'fx_helm.webp', cols: 1, count: 1, w: 448, h: 448 },
+  axe: { file: 'fx_axe.webp', cols: 1, count: 1, w: 320, h: 320 },
+  crate: { file: 'fx_crate.webp', cols: 1, count: 1, w: 352, h: 320 },
   plank: { file: 'fx_plank.webp', cols: 1, count: 1, w: 96, h: 64 },
 };
 

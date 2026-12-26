@@ -1,0 +1,19 @@
+/* Bàn chơi thu nhỏ trong Cài đặt (games/loan-bien/table-preview.js). Tỉ lệ khung bằng đúng màn hình của máy. */
+.tp { container-type: inline-size; width: min(100%, 560px, calc(46dvh * var(--w) / var(--h))); margin: 0 auto; } .tp.is-phone { width: calc(29dvh * var(--w) / var(--h)); }
+.tp-screen { position: relative; overflow: hidden; aspect-ratio: var(--w) / var(--h); border-radius: 12px; background: #1b110a; box-shadow: 0 0 0 3px #0d0f1c, 0 0 0 4.5px color-mix(in srgb, var(--pg-ink) 34%, transparent), 0 14px 30px rgb(0 0 0 / 0.45); }
+.tp-felt { position: relative; background: radial-gradient(ellipse at 50% 45%, rgb(255 255 255 / 0.10), transparent 62%), #1f4a37; transition: height 240ms ease; }
+.tp-seat { position: absolute; display: grid; gap: 0.35cqw; transform: translate(-50%, -50%); transition: left 240ms ease, top 240ms ease, width 240ms ease; }
+.tp-seat img { display: block; width: 100%; box-sizing: border-box; border: 0.28cqw solid #a47a3a; border-radius: 0.9cqw; object-fit: cover; object-position: 50% 8%; background: #12303f; transition: height 240ms ease; } .tp-seat.is-me img { border-color: #ffd57a; }
+.tp-seat i { border-radius: 0.8cqw; background: rgb(12 8 5 / 0.72); } .tp-seat em { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.3cqw; padding: 0 12%; } .tp-seat em b { aspect-ratio: 1.7; border-radius: 0.3cqw; background: #b98446; }
+.tp-deck { position: absolute; left: 50%; display: grid; grid-auto-flow: column; transform: translate(-50%, -50%); transition: top 240ms ease; } .tp-deck > span { display: block; transition: width 240ms ease, height 240ms ease; } .tp-deck .is-drop { border-radius: 0.8cqw; background: #14232b; box-shadow: inset 0 0 0 0.3cqw #7a5a33; } .tp-deck .lbk { width: 100%; }
+.tp-tray { position: relative; box-sizing: border-box; display: grid; align-items: end; border-top: 0.5cqw solid #b98d49; background: linear-gradient(rgb(20 12 7 / 0.15), rgb(12 7 4 / 0.5)), #5a3a20; transition: height 240ms ease; }
+.tp-hand { display: grid; grid-auto-flow: column; justify-content: center; align-items: end; } .tp-tray.is-left .tp-hand { justify-content: start; } .tp-tray.is-right .tp-hand { justify-content: end; } .tp-hand > span { display: block; transition: width 240ms ease, margin 240ms ease; } .tp-hand .lbk { width: 100%; }
+.tp-say { position: absolute; border-radius: 0.8cqw; background: #131c29; box-shadow: inset 0 0 0 0.3cqw #8a6532; }
+.is-phone :is(.tp-seat img, .tp-deck .is-drop) { border-width: 0.6cqw; border-radius: 2cqw; } .is-phone .tp-seat i { border-radius: 1.6cqw; } .is-phone .tp-say { border-radius: 2cqw; box-shadow: inset 0 0 0 0.6cqw #8a6532; }
+.st-block > .st-preview { padding: 16px 14px 18px; background: color-mix(in srgb, var(--pg-ground) 62%, transparent); }
+/* Màn nhỏ: bàn thu nhỏ dính ở mép trên khi cuộn, để kéo vạch nào cũng vẫn thấy bàn */
+@media (max-width: 760px), (max-height: 560px) { .st-block > .st-preview { position: sticky; z-index: 5; top: -12px; padding: 12px 10px; background: color-mix(in srgb, var(--pg-ground) 88%, var(--pg-panel)); box-shadow: 0 10px 16px -8px rgb(0 0 0 / 0.55); } }
+@media (max-height: 560px) { .tp:not(.is-phone) { width: calc(33dvh * var(--w) / var(--h)); } .st-block > .st-preview { padding: 8px; } }
+@media (prefers-reduced-motion: reduce) { .tp * { transition: none !important; } }
+/* Căn bài trên tay trong trận */
+html[data-hand-align='left'] .hand-scroll:not(.is-stacked) { justify-content: flex-start; } html[data-hand-align='right'] .hand-scroll:not(.is-stacked) { justify-content: flex-end; }

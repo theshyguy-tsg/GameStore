@@ -1,5 +1,5 @@
 /** Kiểm tra nhiệm vụ phía máy chủ: lượt nhận thưởng, sổ xu và số dư có khớp nhau không. Tự chạy lại khi game ghi dữ liệu. */
-import { api, esc } from '../lib/core.js';
+import { BASE, api, esc } from '../lib/core.js';
 
 export const name = 'missions-check';
 const num = (n) => Number(n || 0).toLocaleString('vi-VN');
@@ -31,7 +31,7 @@ export function mount(el) {
         <section><h2>Vừa nhận thưởng</h2>${recent.length ? table(['Người chơi', 'Phần thưởng', 'Xu', 'Lúc'], recent.map((x) => [esc(x.who), esc(x.what), num(x.coins), new Date(x.at).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' })])) : '<p class="empty">Chưa ai nhận thưởng.</p>'}</section>
       </div>`;
   }
-  const source = new EventSource('/api/admin/live');
+  const source = new EventSource(`${BASE}/api/admin/live`);
   source.onmessage = run;
   return { destroy: () => { gone = true; source.close(); } };
 }

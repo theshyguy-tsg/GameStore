@@ -2,6 +2,7 @@
  * Xuất PNG bằng cách chụp chính lá đang xem (SVG foreignObject), không vẽ lại bằng canvas,
  * nên ảnh xuất ra giống hệt lá trong game.
  */
+import { BASE } from './core.js';
 const WIDTH = 540;
 const HEIGHT = 720;
 const SCALE = 2;
@@ -50,7 +51,7 @@ export async function cardToPng(stageWindow, tokensCss) {
   const frame = stageWindow.getComputedStyle(source.querySelector('.lbk-face')).backgroundImage.match(/url\("(.+?)"\)/);
   if (frame) card.style.setProperty('--frame', `url("${await toDataUrl(frame[1])}")`);
 
-  const cardCss = await fetch('/game/themes/games/loan-bien/card.css').then((r) => r.text());
+  const cardCss = await fetch(`${BASE}/game/themes/games/loan-bien/card.css`).then((r) => r.text());
   const style = `${await fontCss(doc)}\n${tokensCss}\n${cardCss}`.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const xhtml = new XMLSerializer().serializeToString(card);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH * SCALE}" height="${HEIGHT * SCALE}" viewBox="0 0 ${WIDTH} ${HEIGHT}">`

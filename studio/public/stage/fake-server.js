@@ -4,6 +4,7 @@
  */
 (() => {
   const realFetch = window.fetch.bind(window);
+  const base = location.pathname.startsWith('/studio/') ? '/studio' : ''; // mở từ xa, xem lib/core.js
   const server = { sample: null, theme: null, socket: null };
   window.fakeServer = server;
 
@@ -29,9 +30,11 @@
   const json = (body) => new Response(JSON.stringify({ ok: true, ...body }), { headers: { 'Content-Type': 'application/json' } });
   const game = async (input, options) => {
     const url = new URL(typeof input === 'string' ? input : input.url, location.href);
+    if (base && url.pathname.startsWith(`${base}/`)) url.pathname = url.pathname.slice(base.length);
     if (url.pathname.startsWith('/api/')) return json(API[url.pathname]?.(server.sample, url.searchParams) || {});
     if (url.pathname.endsWith('/design/theme.json') && server.theme) return json(server.theme);
     if (!url.pathname.startsWith('/game/') && !url.pathname.startsWith('/assets/')) url.pathname = `/game${url.pathname}`;
+    if (url.pathname.startsWith('/game/')) url.pathname = base + url.pathname;
     return realFetch(url, { ...options, method: 'GET', body: undefined });
   };
 

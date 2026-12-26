@@ -2,9 +2,10 @@
  * Loạn Biển — Máy vẽ hiệu ứng: một tấm canvas phủ lên bàn, chỉ chạy khi còn hiệu ứng, vẽ theo độ nét thật của màn hình.
  * Không biết gì về luật chơi. Kịch bản nằm ở combatFx.js, hình và thông số ở fx-config.js.
  */
-import { sure } from '../../../components/image-guard.js?v=20270119m';
-import { isCalm, isEco } from '../../../motion/level.js?v=20270119m';
-import { FREEZE_MS, SHEETS, SLOW, TONES } from './fx-config.js?v=20270119m';
+import { frameGap } from '../../../motion/saver.js?v=20270131w';
+import { sure } from '../../../components/image-guard.js?v=20270131w';
+import { isCalm, isEco } from '../../../motion/level.js?v=20270131w';
+import { FREEZE_MS, SHEETS, SLOW, TONES } from './fx-config.js?v=20270131w';
 
 const images = new Map();
 export const imageOf = (name) => { const i = images.get(name); return i?.complete && i.naturalWidth ? i : null; };
@@ -49,12 +50,32 @@ function fit() {
   }
 }
 
+addEventListener('resize', () => { if (canvas?.isConnected) fit(); }); // xoay máy giữa lúc đang diễn mà không đo lại thì hình bị kéo méo
+
+/**
+ * Nơi chứa mọi thứ đang bay: trong trận là một lớp nằm TRÊN ghế và chồng bài nhưng DƯỚI mọi bảng (thứ tự lớp ở match.css), nên mở hướng dẫn,
+ * chat hay bảng chọn thì đòn đánh không đè lên. Ngoài trận thì phủ cả trang.
+ */
+export function fxHome() {
+  const arena = document.querySelector('.tb-expanded-arena');
+  if (!arena) return document.body;
+  let home = arena.querySelector(':scope > .lb-fx-home');
+  if (!home) {
+    home = document.createElement('div');
+    home.className = 'lb-fx-home';
+    arena.append(home);
+  }
+  return home;
+}
+
 function wake() {
+  const home = fxHome();
+  if (canvas?.isConnected && canvas.parentNode !== home) home.appendChild(canvas);
   if (!canvas?.isConnected) {
     canvas = document.createElement('canvas');
     canvas.className = 'lb-fx-stage';
     canvas.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(canvas);
+    home.appendChild(canvas);
     ctx = canvas.getContext('2d');
   }
   if (ticking) return;
@@ -64,6 +85,7 @@ function wake() {
 }
 
 function tick(real) {
+  if (real - last < frameGap()) { ticking = requestAnimationFrame(tick); return; } // máy 120Hz không cần vẽ gấp đôi
   const step = Math.max(0, real - last);
   last = real;
   const still = real < stopUntil;
@@ -88,9 +110,22 @@ function tick(real) {
   if (!ticking) ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 }
 
+/* ---------- Món "Hiệu ứng khai hỏa" của người bắn ---------- */
+let skin = null;
+const canTint = typeof CanvasRenderingContext2D !== 'undefined' && 'filter' in CanvasRenderingContext2D.prototype; // Safari cũ không nhuộm được, vẫn còn hạt bắn tung
+/** Mọi hiệu ứng tạo ra trong `fn` mang màu của món này. `look`: { tint, art } hoặc null. */
+export function withSkin(look, fn) { const old = skin; skin = look; try { return fn(); } finally { skin = old; } }
+/** Hình riêng của món văng tung từ điểm trúng đích rồi rơi xuống: kẹo gậy, mảnh băng, cánh sen, đầu lâu, đồng vàng. */
+export function scatter(url, { x, y, n = 14, r = 60, delay = 0 }) {
+  extraImage(url); const many = isEco() ? Math.ceil(n / 2) : n;
+  const bits = Array.from({ length: many }, (_, i) => { const a = -Math.PI / 2 + (i / many - 0.5) * 4.6 + (Math.random() - 0.5) * 0.5; const v = 170 + Math.random() * 300; return { vx: Math.cos(a) * v, vy: Math.sin(a) * v - 90, d: r * (0.26 + Math.random() * 0.26), spin: (Math.random() - 0.5) * 11, at: Math.random() * 6 }; });
+  add({ ms: 1150, delay, draw(c, t) { const img = imageOf(url); if (!img) return; c.filter = 'none'; const s = t * 1.5; for (const b of bits) { c.save(); c.globalAlpha = Math.min(1, (1 - t) * 3); c.translate(x + b.vx * s * 0.72, y + b.vy * s * 0.72 + 430 * s * s * 0.5); c.rotate(b.at + b.spin * s); const d = b.d * Math.min(1, 0.3 + t * 7); c.drawImage(img, -d / 2, -d / 2, d, d); c.restore(); } } });
+}
+
 /** Thêm một hiệu ứng. `draw(ctx, t, dt)` với t chạy từ 0 tới 1. `exact`: đúng số mili giây đã cho, không kéo dài theo SLOW. */
 export function add({ ms, delay = 0, draw, end, exact = false }) {
-  items.push({ from: clock() + delay, ms: exact ? ms : ms * SLOW, draw, end, exact });
+  const tint = skin?.tint && canTint ? skin.tint : null; // nhớ màu của người bắn ngay lúc tạo, vì hình còn vẽ tiếp sau khi withSkin đã xong
+  items.push({ from: clock() + delay, ms: exact ? ms : ms * SLOW, draw: tint ? (c, t, dt) => { c.filter = tint; return draw(c, t, dt); } : draw, end, exact });
   wake();
 }
 
@@ -122,7 +157,8 @@ export function frame(c, name, index, w, h) {
   const s = SHEETS[name];
   if (!s) return void c.drawImage(img, -w / 2, -h / 2, w, h);
   const i = Math.max(0, Math.min(s.count - 1, index));
-  c.drawImage(img, (i % s.cols) * s.w, Math.floor(i / s.cols) * s.h, s.w, s.h, -w / 2, -h / 2, w, h);
+  const k = img.naturalWidth / (s.cols * s.w); // bộ ảnh nhẹ cho điện thoại nhỏ bằng nửa bản gốc, lưới khung vẫn như cũ
+  c.drawImage(img, (i % s.cols) * s.w * k, Math.floor(i / s.cols) * s.h * k, s.w * k, s.h * k, -w / 2, -h / 2, w, h);
 }
 
 /** Vẽ khung hình ở vị trí lẻ (3.4 = giữa khung 3 và 4) bằng cách hoà hai khung, nên chuyển động mượt ở 90/120 FPS. */

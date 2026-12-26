@@ -5,6 +5,7 @@
 import assert from 'node:assert/strict';
 import { loadCardContent, loadCatalog } from './dataLoader.js';
 import { GameEngine } from './gameEngine.js';
+import { chooseTarget } from './botAI.js';
 
 const catalog = loadCatalog();
 loadCardContent(catalog);
@@ -39,6 +40,65 @@ const weather = (g, id) => { g.activeEvent = catalog.events.high_noon.find((e) =
 const monster = (g, id) => { g.activeMonster = catalog.events.sea_monsters.find((e) => e.id === id); };
 
 const tests = {
+  'Hết giờ thì đỡ hộ: Kraken bằng Khai Hỏa!, đại bác bằng Bẻ Lái!, không có lá thì mất máu'() {
+    const { g, a, b, c, d } = table();
+    const shot = give(b, card('quickdraw')); give(c, card('dodge'));
+    ok(g.playCard('a', give(a, card('stampede')).uid));
+    ok(g.forceResolvePendingTimeout()); // b có Khai Hỏa!
+    assert.deepEqual([b.hp, b.hand.some((x) => x.uid === shot.uid), g.pending.targetId], [4, false, 'c']);
+    ok(g.forceResolvePendingTimeout()); ok(g.forceResolvePendingTimeout()); // c chỉ có Bẻ Lái!, d tay trắng
+    assert.deepEqual([c.hp, c.hand.length, d.hp], [3, 1, 3]);
+    a.hand = []; ok(g.playCard('a', give(a, card('quickdraw')).uid, 'b')); ok(g.forceResolvePendingTimeout());
+    assert.equal(b.hp, 3);
+    b.hp = 4; give(b, card('dodge')); a.quickdrawUsed = 0; ok(g.playCard('a', give(a, card('quickdraw')).uid, 'b')); ok(g.forceResolvePendingTimeout());
+    assert.deepEqual([b.hp, b.hand.length, g.phase], [4, 0, 'play']);
+  },
+  'Máy không nhìn vai: đổi vai kín của người khác thì vẫn chọn đúng mục tiêu cũ, và không cùng dí một người'() {
+    const first = {};
+    for (let k = 0; k < 400; k += 1) {
+      const { g, b, c, d } = table();
+      const pick = (roles) => { [c.role, d.role] = roles; return chooseTarget(g, b, [c, d]).id; };
+      b.role = 'deputy';
+      const seen = [['bandit', 'drifter'], ['drifter', 'bandit'], ['deputy', 'bandit'], ['bandit', 'deputy']].map(pick);
+      assert.equal(new Set(seen).size, 1, 'vai kín làm máy đổi ý');
+      first[seen[0]] = (first[seen[0]] || 0) + 1;
+    }
+    assert.ok(first.c > 130 && first.d > 130, `chưa biết ai là ai mà cứ nhắm một người: ${JSON.stringify(first)}`);
+  },
+  'Pedro thoát Hầm Giam thì nhặt được lá Hầm Giam, không phải lá kiểm tra'() {
+    for (const fromDiscard of [true, false]) {
+      const heart = card('whiskey', 'hearts', '6');
+      const top = [heart, card('dodge'), card('quickdraw')];
+      const { g, b } = table({ caps: { b: 'base_vulture_pedro' }, top });
+      const jail = put(b, card('stockade'));
+      g.askLuck = true;
+      ok(g.endTurn('a')); ok(g.drawLuck('b'));
+      assert.equal(g.pending.topDiscard.uid, jail.uid);
+      ok(g.resolveDrawChoice('b', { fromDiscard }));
+      assert.deepEqual(b.hand.map((x) => x.uid), (fromDiscard ? [jail, top[1]] : top.slice(1)).map((x) => x.uid));
+      assert.equal(g.discardPile.at(-1).uid, (fromDiscard ? heart : jail).uid);
+    }
+  },
+  'Rút lá cuối thì xáo ngay, Pedro không nhặt được lá đã vào chồng rút'() {
+    const { g, c } = table({ caps: { c: 'base_vulture_pedro' } });
+    g.deck = [card('dodge'), card('quickdraw')];
+    const old = [card('duel'), card('whiskey')];
+    old.forEach((x) => g._recordDiscard(x));
+    ok(g.endTurn('a'));
+    assert.deepEqual([g.deck.length, g.discardPile.length, g.lastDiscard.length], [2, 0, 0]);
+    ok(g.endTurn('b'));
+    assert.equal(g.phase, 'play');
+    assert.deepEqual(new Set(c.hand.map((x) => x.uid)), new Set(old.map((x) => x.uid)));
+  },
+  'Đang tự cứu: chỉ người đó biết mình có Rum hay không'() {
+    const { g, a, b } = table();
+    b.hp = 1; give(b, card('whiskey'));
+    ok(g.playCard('a', give(a, card('quickdraw')).uid, 'b')); ok(g.respondAttack('b', null, true));
+    assert.equal(g.pending.type, 'save_death');
+    assert.equal(g.getPublicState('b').pending.canRum, true);
+    for (const viewer of ['a', 'c', null]) assert.deepEqual(['canRum', 'canSid'].filter((k) => k in g.getPublicState(viewer).pending), []);
+    assert.equal(g.getPublicState('c').pending.targetId, 'b');
+  },
   'Phát Bắn Xuyên Sương: bỏ kèm 1 lá, bắn mọi tầm'() {
     const { g, a, c } = table();
     const x = give(a, card('dc_springfield'), card('dodge'));
@@ -47,6 +107,61 @@ const tests = {
     assert.equal(a.hand.length, 0);
     ok(g.respondAttack('c', null, true));
     assert.equal(c.hp, 3);
+  },
+  'Hạ Hải Tặc: 3 lá thưởng tự vào tay, không phải bấm'() {
+    const t = table(); t.g.askLuck = true; t.b.role = 'bandit'; t.b.hp = 1; t.b.hand = [];
+    const x = give(t.a, card('quickdraw')); const had = t.a.hand.length - 1; const deck = t.g.deck.length + t.g.discardPile.length;
+    ok(t.g.playCard('a', x.uid, 'b')); ok(t.g.respondAttack('b', null, true)); t.g.offerClaims();
+    if (t.g.pending?.type === 'save_death') { ok(t.g.respondAttack('b', null, true)); t.g.offerClaims(); }
+    assert.deepEqual([t.b.alive, t.a.hand.length - had, t.g.pending?.type === 'claim'], [false, 3, false]);
+    assert.equal(t.g.deck.length + t.g.discardPile.length, deck - 3 + 1); // 3 lá rời chồng bài, lá vừa bắn về chồng bỏ
+    assert.equal(t.g.lastSkillTrigger.detailVi, 'Thưởng 3 lá vào tay');
+  },
+  'Bài được hưởng thì tự tay bấm lấy, việc đang chờ chạy tiếp đúng chỗ'() {
+    // Trúng đòn: máu mất ngay, bài chỉ lên tay khi bấm; bấm xong trả lại lượt cho người bắn
+    let t = table({ caps: { b: 'base_iron_bart' } }); t.g.askLuck = true;
+    let x = give(t.a, card('quickdraw'));
+    ok(t.g.playCard('a', x.uid, 'b')); ok(t.g.respondAttack('b', null, true)); t.g.offerClaims();
+    assert.deepEqual([t.b.hp, t.b.hand.length, t.g.pending.type, t.g.pending.targetId], [3, 0, 'claim', 'b']);
+    assert.deepEqual([t.g.getPublicState('b').pending.n, t.g.getPublicState('b').pending.skill, t.g.getPublicState('b').pending.resume], [1, 'base_iron_bart', undefined]);
+    no(t.g.resolveDrawChoice('a')); no(t.g.endTurn('a'));
+    ok(t.g.resolveDrawChoice('b')); t.g.offerClaims();
+    assert.deepEqual([t.b.hand.length, t.g.phase, t.g.pending, t.g.currentPlayer.id], [1, 'play', null, 'a']);
+    // Hết bài: rút xong thì người bị bắn mới phải đỡ
+    t = table({ caps: { a: 'base_empty_suzy' } }); t.g.askLuck = true; x = give(t.a, card('quickdraw'));
+    ok(t.g.playCard('a', x.uid, 'b')); t.g.offerClaims();
+    assert.deepEqual([t.g.pending.type, t.g.pending.targetId], ['claim', 'a']);
+    ok(t.g.resolveDrawChoice('a')); t.g.offerClaims();
+    assert.deepEqual([t.a.hand.length, t.g.pending.type, t.g.pending.targetId], [1, 'attack', 'b']);
+    // Quên bấm thì hết giờ cũng nhận đủ
+    t = table({ caps: { b: 'base_dust_stranger' } }); t.g.askLuck = true; x = give(t.a, card('quickdraw'), card('dodge'), card('whiskey'));
+    ok(t.g.playCard('a', x.uid, 'b')); ok(t.g.respondAttack('b', null, true)); t.g.offerClaims();
+    assert.ok(!JSON.stringify(t.g.getPublicState('b')).includes(t.a.hand[0].uid)); // không lộ bài trên tay người kia
+    t.g.forceResolvePendingTimeout(); assert.deepEqual([t.a.hand.length, t.b.hand.length], [1, 1]);
+    // Chọn đúng lá trước mặt
+    t = table({ caps: { b: 'hc_stella_widow' } }); t.g.askLuck = true; x = give(t.a, card('quickdraw')); put(t.a, card('iron_plate')); const want = put(t.a, card('brass_spyglass'));
+    ok(t.g.playCard('a', x.uid, 'b')); ok(t.g.respondAttack('b', null, true)); t.g.offerClaims();
+    assert.equal(t.g.getPublicState('b').pending.cards.length, 2);
+    ok(t.g.resolveDrawChoice('b', { cardUid: want.uid })); assert.deepEqual([t.b.hand[0].id, t.a.inPlay.length], ['brass_spyglass', 1]);
+  },
+  'Pha rút có kỹ năng: tự bấm rút; lật hai lá thì tự chọn'() {
+    let t = table({ caps: { b: 'dc_nimble_pete' } }); t.g.askLuck = true;
+    ok(t.g.endTurn('a')); t.g.offerClaims(); assert.deepEqual([t.g.pending.type, t.g.pending.n, t.b.hand.length], ['draw_start', 3, 0]);
+    ok(t.g.resolveDrawChoice('b')); assert.deepEqual([t.b.hand.length, t.g.phase], [3, 'play']);
+    // Lá thứ hai đỏ: lộ lá đó cho cả bàn rồi mời rút thêm
+    t = table({ caps: { b: 'base_ace_jack' }, top: [card('dodge'), card('dodge', 'hearts'), card('whiskey')] }); t.g.askLuck = true;
+    ok(t.g.endTurn('a')); ok(t.g.resolveDrawChoice('b')); t.g.offerClaims();
+    assert.deepEqual([t.b.hand.length, t.g.pending.type, t.g.fx.at(-1).k, t.g.fx.at(-1).ok], [2, 'claim', 'show', true]);
+    ok(t.g.resolveDrawChoice('b')); t.g.offerClaims(); assert.deepEqual([t.b.hand.length, t.g.phase], [3, 'play']);
+    // Lật hai lá: cả hai hiện ra, chọn lá xấu thì chịu lá xấu
+    for (const [pick, hp] of [[0, 1], [1, 4], [undefined, 4]]) {
+      t = table({ caps: { b: 'base_lucky_earl' }, top: [card('dodge', 'spades', '5'), card('dodge', 'hearts', '5')] }); t.g.askLuck = true; put(t.b, card('powder_keg'));
+      ok(t.g.endTurn('a')); ok(t.g.drawLuck('b')); assert.equal(t.g.pending.pair.length, 2);
+      t.g = GameEngine.restore(catalog, t.g.snapshot()); ok(t.g.drawLuck('b', { pick })); assert.equal(t.g.players[1].hp, hp);
+    }
+    // Đỡ đòn bằng vỏ thép cũng vậy, chưa chọn xong thì chưa được đánh lá khác
+    t = table({ caps: { b: 'base_lucky_earl' }, top: [card('dodge', 'clubs'), card('dodge', 'hearts')] }); t.g.askLuck = true; put(t.b, card('iron_plate')); const shot = give(t.a, card('quickdraw')); const dodge = give(t.b, card('dodge'));
+    ok(t.g.playCard('a', shot.uid, 'b')); ok(t.g.useBarrelCheck('b')); no(t.g.respondAttack('b', dodge.uid)); ok(t.g.useBarrelCheck('b', { pick: 1 })); assert.deepEqual([t.b.hp, t.g.phase], [4, 'play']);
   },
   'Diễn biến gửi cho người chơi: đánh, trúng, chìm và số liệu tổng kết'() {
     const { g, a, b } = table();
@@ -737,7 +852,9 @@ console.log(`Luật từng lá: ${Object.keys(tests).length - failed}/${Object.k
 
 /* ---------- Phần 2 ---------- */
 const any = (list) => list[Math.floor(Math.random() * list.length)];
-const total = (g) => g.deck.length + g.discardPile.length + (g.pending?.pool?.length || 0) + (g.pending?.cards?.length || 0)
+const held = (p) => (p ? (p.pool?.length || 0) + (p.cards?.length || 0) + held(p.resume?.pending) : 0);
+const total = (g) => g.deck.length + g.discardPile.length + held(g.pending)
+  + (g._pairRaws?.length || 0) + (g.claims || []).reduce((n, c) => n + (c.cards?.length || 0), 0)
   + g.players.reduce((n, p) => n + p.hand.length + p.inPlay.length, 0);
 
 function randomMove(g) {
@@ -745,7 +862,8 @@ function randomMove(g) {
     const p = g.players.find((x) => x.id === g.pending.targetId);
     const { type } = g.pending;
     if (Math.random() < 0.1) { g.forceResolvePendingTimeout(); return { ok: true }; } // hết giờ
-    if (type === 'luck') return g.drawLuck(p.id);
+    if (type === 'luck') return g.drawLuck(p.id, { pick: any([0, 1, undefined]) });
+    if (type === 'claim' || type === 'draw_start') return g.resolveDrawChoice(p.id, g.claims?.[0]?.kind === 'gear' ? { cardUid: any(g.players.find((x) => x.id === g.claims[0].from).inPlay).uid } : {});
     if (type === 'draw_carl') return g.resolveDrawChoice(p.id, { returnUid: any(g.pending.cards).uid });
     if (type === 'draw_pedro') return g.resolveDrawChoice(p.id, { fromDiscard: Math.random() < 0.5 });
     if (type === 'draw_jesse') return g.resolveDrawChoice(p.id, { targetId: any(g.pending.candidates).id });
@@ -753,7 +871,7 @@ function randomMove(g) {
     if (type === 'copy_captain') return g.resolveDrawChoice(p.id, { targetId: any(g.pending.candidates).id });
     if (type === 'trading_post') return g.respondAttack(p.id, any(g.pending.pool).uid);
     if (type === 'save_death') return Math.random() < 0.8 ? g.forceResolvePendingTimeout() : g.respondSaveDeath(p.id, 'accept_death');
-    if (g.pending.barrelsLeft > 0 && Math.random() < 0.7) return g.useBarrelCheck(p.id);
+    if (g.pending.pair || (g.pending.barrelsLeft > 0 && Math.random() < 0.7)) return g.useBarrelCheck(p.id, { pick: any([0, 1]) });
     const opts = g.getOptions(p.id);
     const usable = [...Object.entries(opts.cards), ...Object.entries(opts.inPlay)].filter(([, o]) => o.ok);
     return g.respondAttack(p.id, usable.length && Math.random() < 0.8 ? any(usable)[0] : null, true);
@@ -791,6 +909,7 @@ for (let m = 0; m < rounds && failed < 5; m += 1) {
       if (g.pending) seen.pending.add(g.pending.type);
       g.players.forEach((p) => { p.inPlay.concat(g.lastDiscard).forEach((c) => seen.cards.add(c.id)); seen.captains.add(p.character.id); });
       const res = randomMove(g);
+      g.offerClaims();
       assert.equal(res.ok, true, `Nước đi hợp lệ bị từ chối: ${res.error}`);
       assert.equal(total(g), sum, `Lệch số bài sau: ${g.log.at(-1).text}`);
       for (const p of g.players) assert.ok(!p.alive || p.hp > 0 || g.pending?.type === 'save_death' || g.phase === 'finished', `${p.name} sống với ${p.hp} máu`);

@@ -5,7 +5,7 @@
  * sắp có gì nhưng không bật được (máy chủ cũng từ chối). Đổi một bản sang `ready` là nó tự chuyển lên nhóm chơi được.
  * Lựa chọn nằm ở `state.createCfg` nên đóng bảng rồi mở lại vẫn còn. Kiểu dáng ở themes/new-table.css (.nt-*).
  */
-import { button, delegate, esc, facts, icon, sheet } from './page-kit.js?v=20270119m';
+import { button, delegate, esc, facts, icon, sheet } from './page-kit.js?v=20270131w';
 
 const BASE = 'base';
 const MODES = [
@@ -43,6 +43,7 @@ export function createNewTable({ state, render, games, expansionBox, createRoom 
 
   delegate('nt', {
     close: () => { state.createModalOpen = false; render(); },
+    game: (el) => { cfg().gameId = el.dataset.id; cfg().focusedExpId = null; render(); },
     mode: (el) => { cfg().isPrivate = el.dataset.id === 'private'; render(); },
     exp: (el) => {
       const { id } = el.dataset;
@@ -93,6 +94,7 @@ export function createNewTable({ state, render, games, expansionBox, createRoom 
   function renderSheet() {
     const g = state.createModalOpen && game();
     if (!g) return '';
+    const picks = games.list().filter((x) => x.isPlayable);
     const ids = [BASE, ...chosen().map((x) => x.id)];
     const [cards, captains] = [cardsIn(ids), captainsIn(ids)];
     const mode = cfg().isPrivate ? 'private' : 'public';
@@ -103,6 +105,7 @@ export function createNewTable({ state, render, games, expansionBox, createRoom 
       cls: `nt ${column ? '' : 'is-plain'}`,
       body: `
         <section class="nt-side" style="${games.tint(g)}">
+          ${picks.length > 1 ? `<div class="nt-picks" role="radiogroup" aria-label="Chọn trò">${picks.map((x) => `<button type="button" role="radio" aria-checked="${x.id === g.id}" data-nt="game" data-id="${esc(x.id)}"><img src="${esc(games.flatBox(x.id))}" alt="" /><span>${esc(x.name)}</span></button>`).join('')}</div>` : ''}
           <div class="nt-game">
             <img src="${esc(games.flatBox(g.id))}" alt="" />
             <div><h4 class="pg-carve">${esc(g.name)}</h4>${facts([['people', seats()], ['scroll', cards ? `${cards} lá bài` : ''], ['crown', captains ? `${captains} thuyền trưởng` : '']])}</div>

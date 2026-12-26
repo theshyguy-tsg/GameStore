@@ -2,34 +2,46 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="color-scheme" content="dark only" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark light" />
+  <script>try { if (localStorage.getItem('studio_nen') === 'sang') document.documentElement.dataset.nen = 'sang'; } catch { /* máy chặn lưu */ }</script>
   <title>Tụ Bàn Studio</title>
-  <link rel="icon" type="image/png" href="/assets/platform/brand/platform_mascot_dice.png" />
+  <link rel="icon" type="image/png" href="/assets/platform/brand/icon_tab.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="phone.css" />
 </head>
 <body>
   <aside class="side">
-    <a class="brand" href="#/">
-      <img src="/assets/platform/brand/platform_mascot_dice.png" alt="" width="34" height="34" />
-      <span>Tụ Bàn Studio</span>
-    </a>
+    <div class="side-head">
+      <a class="brand" href="#/quan-tri">
+        <img src="/assets/platform/brand/icon_tab.png" alt="" width="34" height="34" />
+        <span>Tụ Bàn Studio</span>
+      </a>
+      <button type="button" class="btn" id="btn-side-close">Đóng</button>
+    </div>
     <nav id="nav" aria-label="Khu làm việc"></nav>
+    <div class="side-foot">
+      <a class="to-game" id="link-game" href="/" hidden>Về Tụ Bàn</a>
+      <button type="button" class="tone" id="btn-tone"></button>
+    </div>
   </aside>
 
+  <div id="menu-shade"></div>
   <div class="page">
     <header class="top">
       <h1 id="title"></h1>
       <span class="save-state" id="save-state" role="status"></span>
       <div class="view-actions" id="view-actions"></div>
       <span class="game-link" id="game-link" role="status"></span>
-      <button type="button" class="btn primary" id="btn-approve-all"></button>
+      <button type="button" class="btn primary" id="btn-approve-all" hidden></button>
     </header>
     <main id="view" tabindex="-1"></main>
   </div>
+
+  <nav id="tabs" aria-label="Chỗ hay mở"></nav>
 
   <dialog id="approve-dialog" aria-labelledby="approve-title">
     <form method="dialog">
@@ -50,7 +62,9 @@
       <div class="dialog-actions"><button class="btn primary" value="ok">Đóng</button></div>
     </form>
   </dialog>
+  <div id="sheet-shade"></div>
+  <button type="button" class="btn" id="sheet-close">Đóng</button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="/app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>

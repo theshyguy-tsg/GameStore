@@ -1,5 +1,6 @@
 /** Hồ sơ: tên, ảnh đại diện, cài đặt cá nhân và bảng số liệu của mình. */
 import { hubStore } from '../db/hubStore.js';
+import { HALL_SHOP, shopService } from '../shop/shopService.js';
 import { saveAvatar } from '../storage/avatarFiles.js';
 import { isAdminAccount } from '../security/rateLimit.js';
 import { logger } from '../logger.js';
@@ -10,6 +11,17 @@ export default {
   nameVi: 'Hồ sơ và cài đặt',
   routes: {
     'GET /api/profile': { who: 'user', about: 'Hồ sơ của mình', run: ({ account }) => ({ profile: account.profile, user: account.user }) },
+    'GET /api/users/:id/summary': {
+      who: 'all', limit: [90, 60, 'Xem hồ sơ quá nhanh.'], about: 'Thẻ mini-profile theo ngữ cảnh (scope=world|game, game=<slug>)',
+      run({ me, params, query }) {
+        const scope = query.get('scope') === 'game' ? 'game' : 'world';
+        const gameId = query.get('game') || null;
+        const summary = hubStore.getUserContextSummary(params.id, { scope, gameId, viewerId: me });
+        if (!summary) throw fail(404, 'Không tìm thấy người chơi này.');
+        return { summary: { ...summary, skins: shopService.publicLoadout(params.id, HALL_SHOP) } };
+      },
+    },
+    'POST /api/users/like': { who: 'user', limit: [40, 60, 'Bấm thích quá nhanh.'], about: 'Thích hoặc bỏ thích hồ sơ một người (userId, on)', run: ({ me, body }) => hubStore.likeProfile(me, String(body.userId || ''), body.on !== false) },
     'PUT /api/profile': {
       who: 'user', limit: [15, 300, 'Bạn sửa hồ sơ quá nhanh.'], about: 'Đổi tên, tên người dùng, khung, ảnh có sẵn',
       run({ me, body, rooms }) {

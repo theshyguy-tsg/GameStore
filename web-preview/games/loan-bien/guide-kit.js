@@ -1,6 +1,6 @@
 /** Phần riêng của Loạn Biển cho màn Hướng dẫn: lấy lá ở đâu, vẽ thế nào, đọc thông tin gì. Khuôn chung ở features/guide.js. */
-import { captainName, cardName, cardShortName, roleCard, roleCards, roleName } from './card/card-content.js?v=20270119m';
-import { GROUP_LABEL, cardGroup, renderCaptainCard, renderEventCard, renderPlayCard, renderRoleCard } from './card/card-template.js?v=20270120a';
+import { captainName, cardName, cardShortName, roleCard, roleCards, roleName } from './card/card-content.js?v=20270131w';
+import { GROUP_LABEL, cardGroup, renderCaptainCard, renderEventCard, renderPlayCard, renderRoleCard } from './card/card-template.js?v=20270131w';
 
 const NAME = { card: cardName, captain: captainName, role: roleName };
 const RENDER = { card: renderPlayCard, captain: renderCaptainCard, role: renderRoleCard, event: renderEventCard };

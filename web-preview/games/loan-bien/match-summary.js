@@ -6,8 +6,8 @@
  * đồng thời tải trước ảnh & phông chữ trong nền để bảng hiện ra mượt, đủ họa tiết ngay khung hình đầu tiên.
  * Kiểu dáng: themes/games/loan-bien/summary.css
  */
-import { patch } from '../../motion/patch.js?v=20270119m';
-import { roleName } from './card/card-content.js?v=20270119m';
+import { patch } from '../../motion/patch.js?v=20270131w';
+import { roleName } from './card/card-content.js?v=20270131w';
 
 const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const TEAM = { marshal: 'law', deputy: 'law', bandit: 'bandit', drifter: 'drifter' };
@@ -52,31 +52,42 @@ const signed = (n) => (n > 0 ? `+${n}` : String(n));
 const clock = (s) => (s >= 60 ? `${Math.floor(s / 60)} phút${s % 60 ? ` ${s % 60} giây` : ''}` : `${s} giây`);
 const keyOf = (m) => (m ? (m.id || `${m.roundNumber || 0}:${m.players?.length || 0}:${m.winner?.team || ''}:${m.seconds || 0}`) : '');
 
-/** Mỗi danh hiệu cho một người, mỗi người nhiều nhất một danh hiệu. */
-function awardsOf(players) {
+/** Dự phòng hiển thị cho các trận cũ chưa có `awards` từ server/DB. */
+const LEGACY_AWARDS = [['dealt', 'Hỏa lực mạnh nhất', 'fire'], ['dodged', 'Bóng ma né đòn', 'tide'], ['taken', 'Khiên thép biển cả', 'iron'], ['healed', 'Quân y tài ba', 'verdant']];
+function legacyAwardsOf(players) {
   const out = {};
-  for (const [key, label] of AWARDS) {
+  for (const [key, label, tone] of LEGACY_AWARDS) {
     const best = players.filter((p) => !out[p.id] && (p.tally?.[key] || 0) > 1).sort((a, b) => b.tally[key] - a.tally[key])[0];
-    if (best) out[best.id] = label;
+    if (best) out[best.id] = [{ id: key, label, desc: '', tone }];
   }
   return out;
 }
 
-function row(p, idx, { youId, award, portraitOf, avatarOf }) {
+function awardListOf(p, match, fallback) {
+  if (Array.isArray(p.awards)) return p.awards;
+  if (Array.isArray(match.awards?.[p.id])) return match.awards[p.id];
+  return fallback[p.id] || [];
+}
+
+function row(p, idx, { youId, isMvp, awards, score, portraitOf, avatarOf }) {
   const av = avatarOf(p);
   const roleCls = TEAM[p.role] || 'drifter';
   return `
-    <li class="mr-row ${p.id === youId ? 'is-me' : ''} ${p.alive ? '' : 'is-sunk'}" style="--i:${idx}" data-key="mr-${esc(p.id)}">
+    <li class="mr-row ${p.id === youId ? 'is-me' : ''} ${isMvp ? 'is-mvp' : ''} ${p.alive ? '' : 'is-sunk'}" style="--i:${idx}" data-key="mr-${esc(p.id)}">
       <span class="mr-face">
         <span class="mr-portrait">
           <img src="${esc(portraitOf(p))}" alt="" />
         </span>
+        ${isMvp ? '<span class="mr-mvp-crown" title="MVP trận đấu">MVP</span>' : ''}
         ${av ? `<img class="mr-av" src="${esc(av)}" alt="" />` : ''}
       </span>
       <span class="mr-who">
-        <b>${p.id === youId ? 'Bạn' : esc(p.name)}</b>
+        <span class="mr-name-line">
+          <b>${p.id === youId ? 'Bạn' : esc(p.name)}</b>
+          ${isMvp ? `<span class="mr-mvp-badge" title="Người xuất sắc nhất trận">★ MVP${score ? ` · ${score}` : ''}</span>` : ''}
+        </span>
         <small>${esc(p.character?.name || '')} · ${p.alive ? `còn ${p.hp} máu` : 'đã chìm'}</small>
-        ${award ? `<em>${esc(award)}</em>` : ''}
+        ${awards.length ? `<span class="mr-awards">${awards.map((a) => `<em class="is-${esc(a.tone || 'verdant')}" title="${esc(a.desc || a.label)}">${esc(a.label)}</em>`).join('')}</span>` : ''}
       </span>
       <span class="mr-role is-${roleCls}">${esc(roleName(p.role))}</span>
       ${COLS.map(([key, label]) => `<span class="mr-n ${p.tally?.[key] > 0 ? 'is-pos' : ''}" title="${COL_TIP[key]}"><b>${p.tally?.[key] ?? 0}</b><i>${label}</i></span>`).join('')}
@@ -88,13 +99,15 @@ export function renderSummary({ match, youId, canReplay, review, progress, portr
   const me = match.players.find((p) => p.id === youId) || null;
   const won = !me || TEAM[me.role] === team;
   const title = !me ? 'Kết thúc trận' : won ? 'Chiến thắng' : 'Thất bại';
-  const awards = awardsOf(match.players);
-  const order = (list) => list.slice().sort((a, b) => b.alive - a.alive || (b.tally?.dealt || 0) - (a.tally?.dealt || 0));
+  const fallback = legacyAwardsOf(match.players);
+  const mvpId = match.mvp?.id || null;
+  const order = (list) => list.slice().sort((a, b) => ((b.id === mvpId) - (a.id === mvpId)) || b.alive - a.alive || ((b.score || 0) - (a.score || 0)) || (b.tally?.dealt || 0) - (a.tally?.dealt || 0));
   const sides = [
     ['Phe thắng', 'is-side-win', match.players.filter((p) => TEAM[p.role] === team)],
     ['Phe thua', 'is-side-lose', match.players.filter((p) => TEAM[p.role] !== team)],
   ];
-  const lead = me || order(sides[0][2])[0] || match.players[0];
+  const mvpPlayer = mvpId ? match.players.find((p) => p.id === mvpId) : null;
+  const lead = me || mvpPlayer || order(sides[0][2])[0] || match.players[0];
   const reward = me ? match.reward : null;
   const prizes = reward ? [
     [signed(reward.coins), 'Xu Vàng', 'is-coin', icons.coin],
@@ -107,6 +120,7 @@ export function renderSummary({ match, youId, canReplay, review, progress, portr
   return `
     <div class="mr ${won ? 'is-win' : 'is-lose'}" data-key="mr" role="dialog" aria-modal="true" aria-label="Tổng kết trận: ${title}">
       <div class="mr-card">
+        <button type="button" class="pg-x mr-x" data-mr="back" aria-label="${review ? 'Đóng' : 'Về phòng chờ'}">×</button>
         <div class="mr-surface">
           <header class="mr-head">
             <div class="mr-hero-fx" aria-hidden="true"></div>
@@ -122,6 +136,7 @@ export function renderSummary({ match, youId, canReplay, review, progress, portr
               <small class="mr-meta">
                 <span>${match.roundNumber} vòng</span>
                 ${match.seconds ? `<span><img src="${esc(icons.time)}" alt="" />${clock(match.seconds)}</span>` : ''}
+                ${match.mvp?.name ? `<span class="mr-meta-mvp">★ MVP: <b>${esc(match.mvp.id === youId ? 'Bạn' : match.mvp.name)}</b>${match.mvp.score ? ` (${match.mvp.score}đ)` : ''}</span>` : ''}
               </small>
             </div>
             ${prizes.length ? `
@@ -149,7 +164,14 @@ export function renderSummary({ match, youId, canReplay, review, progress, portr
                     ${COLS.map(([k, l, ico]) => `<i title="${COL_TIP[k]}">${icons.cols[ico] ? `<img src="${esc(icons.cols[ico])}" alt="" />` : ''}<span>${l}</span></i>`).join('')}
                   </span>
                 </h3>
-                <ul>${order(list).map((p) => row(p, rowIdx++, { youId, award: awards[p.id], portraitOf, avatarOf })).join('')}</ul>
+                <ul>${order(list).map((p) => row(p, rowIdx++, {
+                  youId,
+                  isMvp: Boolean(mvpId && p.id === mvpId),
+                  awards: awardListOf(p, match, fallback),
+                  score: p.score ?? match.scores?.[p.id] ?? 0,
+                  portraitOf,
+                  avatarOf,
+                })).join('')}</ul>
               </section>`).join('')}
           </div>
           <footer class="mr-foot">

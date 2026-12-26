@@ -1,0 +1,60 @@
+/* ---------- Trang đọc hướng dẫn (features/guide.js) ----------
+   Một nhịp dọc cho mọi trò: chương mở bằng một câu, rồi từng khối cách nhau đều. Trong khối, các ô cùng cỡ và lấp kín hàng: 2, 4 ô thành hai cột, 3, 6 ô thành ba cột, số lẻ thì ô cuối trải hết hàng.
+   Số cột theo bề rộng của trang giấy (container), nên cuốn sách trong phòng chờ và trang ở sảnh dùng chung. Màu lấy từ --pg-*, mỗi trò và mỗi theme tự đổi. */
+.gd-article { container: gd / inline-size; } body:has(.gd-article) #snow-canvas { opacity: 0.28; } /* đang đọc thì cảnh rơi mờ bớt cho dễ nhìn chữ */
+.gd-block { display: grid; gap: 14px; min-width: 0; } .gd-block + .gd-block { margin-top: 14px; } .gd-block > * { min-width: 0; }
+.gd-h { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; margin: 0 !important; } .gd-h::after { content: ''; height: 1px; background: var(--pg-line); }
+.gd-lead { max-width: 72ch; margin: -6px 0 6px !important; font-size: 17px; line-height: 1.6; text-wrap: pretty; }
+/* Điều quan trọng: như nét bút dạ quang, chữ sáng hơn chữ quanh nó */
+.gd-article mark { padding: 0; background: linear-gradient(transparent 58%, color-mix(in srgb, var(--pg-accent) 34%, transparent) 58% 94%, transparent 94%); color: var(--pg-ink); font-weight: 700; -webkit-box-decoration-break: clone; box-decoration-break: clone; } .gd-article mark .gd-ref { font-weight: 700; }
+
+.gd-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.gd-article :is(.gd-goal, .gd-facts, .gd-steps, .gd-walk, .gd-look, .gd-note) p { margin: 0; } .gd-cols p, .gd-walk p, .gd-look dd, .gd-note li { color: var(--pg-muted); font-size: 15.5px; line-height: 1.55; text-wrap: pretty; }
+.gd-cols b, .gd-walk b { display: block; margin-bottom: 3px; color: var(--pg-ink); font-weight: 700; font-size: 16.5px; line-height: 1.35; }
+.gd-cols > li { min-width: 0; box-sizing: border-box; border-radius: 12px; background: color-mix(in srgb, var(--pg-ink) 6%, transparent); box-shadow: inset 0 0 0 1px var(--pg-line); }
+@container gd (min-width: 600px) {
+  .gd-cols:is([data-n='2'], [data-n='4'], [data-n='5'], [data-n='7'], [data-n='8'], [data-n='10'], [data-n='11']) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gd-cols:is([data-n='3'], [data-n='6'], [data-n='9'], [data-n='12']) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gd-cols > li:last-child:nth-child(odd):not(:only-child) { grid-column: 1 / -1; }
+}
+@container gd (min-width: 720px) {
+  .gd-cols:is([data-n='3'], [data-n='6'], [data-n='9'], [data-n='12']):not(.is-slim) { grid-template-columns: repeat(3, minmax(0, 1fr)); } .gd-cols:is([data-n='3'], [data-n='9']):not(.is-slim) > li:last-child { grid-column: auto; }
+}
+
+/* Mục tiêu */
+.gd-goal > li { padding: 16px 18px 18px; border-top: 4px solid var(--pg-accent); background: color-mix(in srgb, var(--pg-accent) 11%, transparent); } .gd-goal b { color: var(--pg-title); font: 700 19px/1.3 var(--font-heading); } .gd-goal p { color: var(--pg-ink); font-size: 16px; }
+
+/* Danh sách ý */
+.gd-facts.is-text:not(.gd-cols) { display: grid; } .gd-facts.is-text:not(.gd-cols) li { padding: 12px 0; } .gd-facts.is-text:not(.gd-cols) li + li { border-top: 1px solid var(--pg-line); } .gd-facts:not(.gd-cols) b { color: var(--pg-ink); font-weight: 700; } .gd-facts:not(.gd-cols) p { color: var(--pg-muted); }
+.gd-facts.gd-cols > li { display: grid; align-content: start; gap: 12px; padding: 14px 16px; }
+.gd-facts.is-slim > li { grid-template-columns: 104px minmax(0, 1fr); align-items: center; align-content: center; } .gd-facts.is-slim > li > div:only-child { grid-column: 1 / -1; }
+.gd-facts.is-wide > li { grid-template-rows: auto 1fr; } .gd-facts.is-wide > li > div:only-child { grid-row: 1 / -1; align-self: center; }
+
+/* Hình: một cỡ khung trong cả khối */
+.gd-article .gd-fig { width: 100%; margin: 0; } .gd-article .is-slim .gd-fig { width: 104px; } .gd-article .is-slim .gd-thumb { width: 88px; justify-self: center; }
+.gd-article .is-slim .gd-fig:has(.tac-fig) { padding: 6px; } .gd-article .is-slim .tac-fig { padding: 4px 0; } .gd-article .is-slim .tac-fig img:not(.is-con) { width: 58px; height: auto; }
+.gd-article :is(.is-wide, .has-art) .gd-fig { display: grid; align-items: center; height: 118px; overflow: hidden; } .gd-article :is(.is-wide, .has-art) .gd-fig:has(.bt-fig) { height: auto; aspect-ratio: 5 / 2; } .gd-article :is(.is-wide, .has-art) .gd-fig .bt-fig { aspect-ratio: auto; height: 100%; } .gd-article :is(.is-wide, .has-art) .gd-fig > svg { height: 104px; } .gd-article .gd-fig .tac-fig { grid-auto-columns: minmax(0, auto); } .gd-article .gd-fig .tac-fig img { min-width: 0; object-fit: contain; }
+
+/* Các bước */
+.gd-steps:not(.is-exp) > li { display: grid; grid-template-rows: auto 1fr; gap: 12px; padding: 14px 16px 16px; } .gd-steps:not(.is-exp) > li > div { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 12px; align-content: start; } .gd-steps:not(.is-exp) > li > div > p { grid-column: 2; }
+.gd-steps:not(.is-exp) > li > div:only-child { grid-row: 1 / -1; } .gd-article .gd-steps .gd-thumb { width: 74px; justify-self: center; }
+.gd-steps > li > div > span, .gd-walk > li > span:first-child { grid-row: 1 / span 2; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--pg-accent); color: var(--pg-accent-ink, #241603); font: 700 18px/1 var(--font-ui, var(--font-body)); }
+
+/* Ví dụ: một đường dọc nối các bước, hình đứng bên phải */
+.gd-walk { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; } .gd-walk > li { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: start; gap: 0 14px; padding: 12px 0; } .gd-walk > li > span:first-child { grid-row: auto; z-index: 1; } .gd-walk > li > div { padding-top: 5px; }
+.gd-walk > li:not(:last-child)::before { content: ''; position: absolute; left: 16px; top: 30px; bottom: -14px; width: 2px; background: color-mix(in srgb, var(--pg-accent) 55%, transparent); }
+.gd-article .gd-walk .gd-fig { width: 190px; } .gd-article .gd-walk .gd-fig:has(.tac-fig) { padding: 6px; } .gd-article .gd-walk .tac-fig { padding: 3px 0; } .gd-article .gd-walk .tac-fig img:not(.is-suit, .is-con) { width: 46px; height: auto; } .gd-article .gd-walk .gd-thumb { width: 74px; }
+@container gd (max-width: 599px) { .gd-walk > li { grid-template-columns: 34px minmax(0, 1fr); } .gd-walk > li > :is(.gd-fig, .gd-thumb) { grid-column: 2; margin-top: 10px; justify-self: start; } .gd-article .gd-walk .gd-fig { width: min(210px, 100%); } }
+
+/* Bảng tra */
+.gd-look { display: grid; margin: 0; border-radius: 12px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--pg-line); } .gd-look > div { display: grid; grid-template-columns: minmax(96px, 30%) minmax(0, 1fr); gap: 4px 18px; align-items: center; padding: 11px 16px; } .gd-look > div:nth-child(odd) { background: color-mix(in srgb, var(--pg-ink) 6%, transparent); } .gd-look dt { color: var(--pg-title); font: 700 16px/1.35 var(--font-body); } .gd-look dd { margin: 0; } .gd-look .gd-ref { text-align: left; font-weight: 700; } .gd-keep { white-space: nowrap; }
+
+/* Ô nhắc */
+.gd-note { --tone: var(--pg-accent); display: grid; gap: 8px; padding: 14px 18px 16px; border-left: 5px solid var(--tone); border-radius: 4px 12px 12px 4px; background: color-mix(in srgb, var(--tone) 13%, transparent); } .gd-note.is-meo { --tone: var(--pg-good, #4fbf7a); } .gd-note.is-nham { --tone: #ee8155; }
+.gd-note h3 { margin: 0; color: color-mix(in srgb, var(--tone) 72%, var(--pg-ink)); font: 700 18px/1.3 var(--font-heading); } .gd-note ul { display: grid; gap: 7px; margin: 0; padding: 0 0 0 18px; } .gd-note li::marker { color: var(--tone); } .gd-note b { color: var(--pg-ink); font-weight: 700; }
+
+/* Đọc tiếp */
+.gd-turn { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--pg-line); } .gd-turn button { display: grid; gap: 1px; min-height: 56px; padding: 9px 16px; border: 0; border-radius: 12px; background: color-mix(in srgb, var(--pg-ink) 8%, transparent); color: var(--pg-ink); font-family: var(--font-body); text-align: left; cursor: pointer; } .gd-turn .is-next { background: color-mix(in srgb, var(--pg-accent) 24%, transparent); box-shadow: inset 0 0 0 1.5px var(--pg-accent); text-align: right; } .gd-turn small { color: var(--pg-muted); font-size: 13px; } .gd-turn b { overflow: hidden; font-size: 16px; line-height: 1.3; text-overflow: ellipsis; } .gd-turn button:focus-visible { outline: 2px solid var(--pg-accent); outline-offset: 2px; } @media (hover: hover) { .gd-turn button:hover { filter: brightness(1.14); } }
+.gd-nav button i { display: inline-block; min-width: 1.5em; font-style: normal; font-weight: 700; opacity: 0.66; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { .gd-book .gd-nav { margin-inline: 0; padding-inline: 0; } .gd-article :is(.is-wide, .has-art) .gd-fig:not(:has(.bt-fig)) { height: 98px; } .gd-article :is(.is-wide, .has-art) .gd-fig > svg { height: 84px; } .gd-nav button i { min-width: 0; margin-right: 6px; } .gd-facts.gd-cols > li, .gd-steps:not(.is-exp) > li { padding: 12px 13px; } .gd-look > div { padding: 10px 12px; gap: 4px 12px; } .gd-lead { font-size: 16px; } }
+/* Giấy vở Cờ Caro: ô chỉ kẻ viền, không đổ nền */
+.is-paper .gd-cols > li, .is-paper .gd-turn button { background: rgb(255 253 246 / 0.72); } .is-paper .gd-look > div:nth-child(odd) { background: rgb(66 116 178 / 0.08); } .is-paper .gd-steps li > div > span { color: #fffdf6; }

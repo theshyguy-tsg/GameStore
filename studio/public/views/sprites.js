@@ -2,9 +2,9 @@
  * Hoạt ảnh Nhân vật (Sprite Sheet & Frame Studio) — lấy cảm hứng tổ chức sheet từ Sprites INC
  * kết hợp trình phát frame trực tiếp trên lá bài Loạn Biển, tách nền chroma-key, onion skin và xuất Master Sheet.
  */
-import { IMAGE_TYPES, api, esc, fold, on, readFile, toast } from '../lib/core.js';
+import { BASE, IMAGE_TYPES, api, esc, fold, on, readFile, toast } from '../lib/core.js';
 import { db, itemName, itemOf, thumb } from '../lib/design.js';
-import { renderCaptainCard } from '/game/games/loan-bien/card/card-template.js';
+import { renderCaptainCard } from '../game/games/loan-bien/card/card-template.js';
 
 export const name = 'sprites';
 
@@ -170,8 +170,8 @@ function pickMultipleFiles(accept) {
 
 function ensureCardStylesLoaded() {
   const urls = [
-    '/game/themes/games/loan-bien/card.tokens.css',
-    '/game/themes/games/loan-bien/card.css',
+    `${BASE}/game/themes/games/loan-bien/card.tokens.css`,
+    `${BASE}/game/themes/games/loan-bien/card.css`,
   ];
   for (const href of urls) {
     if (!document.querySelector(`link[href="${href}"]`)) {

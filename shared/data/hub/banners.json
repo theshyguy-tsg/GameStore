@@ -1,8 +1,8 @@
 {
   "version": 4,
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "autoPlayMs": 10000,
-  "schemaNote": "Slide game_spotlight cho sanh lay tranh nen (bgImage, bgImageDesktop) cua tro co gameId do; priority cao nhat la tro mo san. Slide event co placement 'hero' nam trong bang ron chinh, tu chuyen theo thanh sang: bgImage, focus (cho can giu khi anh bi cat), align left|center|right, tone gold|ivory|silver, accentColor, durationMs. Slide event khong co placement hien thanh mot dong trong khung Hom nay (title, kicker, primaryCta). Them/tat/hen lich chi can sua JSON nay: active, priority, startAt/endAt (ISO-8601). primaryCta.action: create_public, quick_play, new_table:<tro>:<ban mo rong,...>, open_game:<tro>, open_guide:<tro>, open_rank, open_shop, open_url:<https...>.",
+  "schemaNote": "Slide game_spotlight cho sanh lay tranh nen (bgImage cho may tinh, bgImageMobile cho dien thoai) cua tro co gameId do; priority cao nhat la tro mo san. Slide event co placement 'hero' nam trong bang ron chinh, tu chuyen theo thanh sang: bgImage 1600x600, bgImageMobile 1080x720 cho dien thoai (bo trong thi dung bgImage), focus (cho can giu khi anh bi cat), align left|center|right, tone gold|ivory|silver, accentColor, durationMs. Slide event khong co placement hien thanh mot dong trong khung Hom nay (title, kicker, primaryCta). Them/tat/hen lich chi can sua JSON nay: active, priority, startAt/endAt (ISO-8601). primaryCta.action: create_public, quick_play, new_table:<tro>:<ban mo rong,...>, open_game:<tro>, open_guide:<tro>, open_rank, open_shop, open_url:<https...>.",
   "slides": [
     {
       "id": "loan_bien_flagship",
@@ -17,13 +17,13 @@
       "badgeType": "hot",
       "badgeImage": null,
       "useHotSeal": true,
-      "kicker": "HẢI CHIẾN ẨN VAI · 80 LÁ CHUẨN BANG!",
+      "kicker": "HẢI CHIẾN ẨN VAI · 80 LÁ BÀI GỐC",
       "title": "LOẠN BIỂN",
       "wordmarkGame": "loan-bien",
       "wordmarkImage": null,
       "desc": "Đô Đốc · Sĩ Quan · Hải Tặc · Đánh Thuê — 16 thuyền trưởng chuẩn gốc, góc nhìn 6 giờ tuần tự kim đồng hồ & đồng bộ avatar real-time.",
-      "bgImage": "/assets/platform/hub/hero_loan_bien.webp",
-      "bgImageDesktop": "/assets/platform/hub/hero_loan_bien_desktop.webp",
+      "bgImage": "/assets/platform/hub/banners/banner_loan_bien.webp",
+      "bgImageMobile": "/assets/platform/hub/banners/banner_loan_bien_m.webp",
       "videoUrl": null,
       "mascotVariant": "loan-bien",
       "mascotImage": null,
@@ -41,7 +41,7 @@
       "audit": {
         "owner": "tu-ban-studio",
         "createdAt": "2026-12-22",
-        "note": "Flagship game spotlight"
+        "note": "Tranh sơn tay dựng bằng tools/render3d/banners.mjs"
       }
     },
     {
@@ -62,8 +62,8 @@
       "wordmarkGame": "ma-soi",
       "wordmarkImage": null,
       "desc": "Trăng máu lên đỉnh, Sói ẩn mình giữa Dân Làng — Tiên Tri, Phù Thủy, Bảo Vệ & Thợ Săn đấu trí tâm lý từng đêm trăng.",
-      "bgImage": "/assets/platform/hub/hero_ma_soi.webp",
-      "bgImageDesktop": "/assets/platform/hub/hero_ma_soi_desktop.webp",
+      "bgImage": "/assets/platform/hub/banners/banner_ma_soi.webp",
+      "bgImageMobile": "/assets/platform/hub/banners/banner_ma_soi_m.webp",
       "videoUrl": null,
       "mascotVariant": "ma-soi",
       "mascotImage": null,
@@ -81,7 +81,7 @@
       "audit": {
         "owner": "tu-ban-studio",
         "createdAt": "2026-12-22",
-        "note": "Upcoming hidden-role release teaser"
+        "note": "Tranh sơn tay dựng bằng tools/render3d/banners.mjs"
       }
     },
     {
@@ -98,7 +98,8 @@
       "title": "Thủy Quái Trỗi Dậy",
       "desc": "Mỗi vòng một thủy quái mới khuấy đảo cả bàn.",
       "bgImage": "/assets/platform/hub/banners/banner_sea_monsters.webp",
-      "focus": "76% 50%",
+      "bgImageMobile": "/assets/platform/hub/banners/banner_sea_monsters_m.webp",
+      "focus": "72% 50%",
       "align": "left",
       "tone": "silver",
       "accentColor": "#4fc3b5",
@@ -113,7 +114,73 @@
       "audit": {
         "owner": "tu-ban-studio",
         "createdAt": "2026-12-24",
-        "note": "Tranh 3D dựng bằng tools/render3d"
+        "note": "Tranh sơn tay dựng bằng tools/render3d/banners.mjs"
+      }
+    },
+    {
+      "id": "event_upcoming_ma_soi",
+      "type": "event",
+      "placement": "hero",
+      "active": true,
+      "priority": 55,
+      "startAt": null,
+      "endAt": null,
+      "durationMs": 9000,
+      "gameId": "ma_soi",
+      "kicker": "Game sắp ra mắt · Ẩn vai đêm trăng",
+      "title": "Ma Sói",
+      "desc": "Trăng máu lên đỉnh, Sói ẩn mình giữa Dân Làng — hẹn thông báo để chơi ngay khi mở cửa.",
+      "bgImage": "/assets/platform/hub/banners/banner_ma_soi.webp",
+      "bgImageMobile": "/assets/platform/hub/banners/banner_ma_soi_m.webp",
+      "focus": "70% 40%",
+      "align": "left",
+      "tone": "silver",
+      "accentColor": "#9eb4d6",
+      "primaryCta": {
+        "label": "Xem trước Ma Sói",
+        "action": "open_game:ma_soi"
+      },
+      "secondaryCta": {
+        "label": "Xem kho game",
+        "action": "open_guide:loan_bien"
+      },
+      "audit": {
+        "owner": "tu-ban-studio",
+        "createdAt": "2026-12-24",
+        "note": "Tranh sơn tay dựng bằng tools/render3d/banners.mjs"
+      }
+    },
+    {
+      "id": "event_shop_showcase",
+      "type": "event",
+      "placement": "hero",
+      "active": true,
+      "priority": 50,
+      "startAt": null,
+      "endAt": null,
+      "durationMs": 9000,
+      "gameId": "loan_bien",
+      "kicker": "Cửa hàng Tụ Bàn · Trang bị & Skin",
+      "title": "Cửa Hàng Skin",
+      "desc": "Sưu tập mặt bàn, khung thẻ bài, ván máu & nền hồ sơ độc quyền bằng xu vàng và ngọc.",
+      "bgImage": "/assets/platform/hub/banners/banner_shop.webp",
+      "bgImageMobile": "/assets/platform/hub/banners/banner_shop_m.webp",
+      "focus": "20% 60%",
+      "align": "right",
+      "tone": "gold",
+      "accentColor": "#f3c86b",
+      "primaryCta": {
+        "label": "Vào Cửa Hàng",
+        "action": "open_shop"
+      },
+      "secondaryCta": {
+        "label": "Bảng xếp hạng",
+        "action": "open_rank"
+      },
+      "audit": {
+        "owner": "tu-ban-studio",
+        "createdAt": "2026-12-24",
+        "note": "Tranh sơn tay dựng bằng tools/render3d/banners.mjs"
       }
     },
     {
@@ -130,7 +197,8 @@
       "title": "Hải Đồ Bí Ẩn",
       "desc": "Gom Mảnh Hải Đồ để đào kho báu ngay giữa trận.",
       "bgImage": "/assets/platform/hub/banners/banner_hidden_chart.webp",
-      "focus": "26% 50%",
+      "bgImageMobile": "/assets/platform/hub/banners/banner_hidden_chart_m.webp",
+      "focus": "22% 60%",
       "align": "right",
       "tone": "gold",
       "accentColor": "#f3b04f",
@@ -145,7 +213,7 @@
       "audit": {
         "owner": "tu-ban-studio",
         "createdAt": "2026-12-24",
-        "note": "Tranh 3D dựng bằng tools/render3d"
+        "note": "Tranh sơn tay dựng bằng tools/render3d/banners.mjs"
       }
     },
     {
@@ -162,7 +230,8 @@
       "title": "Cảng Bạc",
       "desc": "Bàn rộng tới 8 người, thêm 15 thuyền trưởng và 27 lá bài.",
       "bgImage": "/assets/platform/hub/banners/banner_silver_port.webp",
-      "focus": "16% 50%",
+      "bgImageMobile": "/assets/platform/hub/banners/banner_silver_port_m.webp",
+      "focus": "50% 40%",
       "align": "center",
       "tone": "ivory",
       "accentColor": "#c79be0",
@@ -177,7 +246,7 @@
       "audit": {
         "owner": "tu-ban-studio",
         "createdAt": "2026-12-24",
-        "note": "Tranh 3D dựng bằng tools/render3d"
+        "note": "Tranh sơn tay dựng bằng tools/render3d/banners.mjs"
       }
     },
     {

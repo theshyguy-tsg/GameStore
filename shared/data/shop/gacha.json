@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "machines": [
+    {
+      "id": "kho_bau",
+      "nameVi": "Máy Kéo Kho Báu",
+      "noteVi": "Đồ của Loạn Biển: trang phục thuyền trưởng, mặt bàn, lưng bài, khung lá, khung ghế và hiệu ứng khai hỏa.",
+      "game": "loan-bien",
+      "tone": "sapphire",
+      "cost": 300,
+      "costTen": 2700,
+      "tiers": [
+        {
+          "id": "xu",
+          "weight": 440,
+          "gold": [
+            60,
+            160
+          ]
+        },
+        {
+          "id": "rare",
+          "weight": 390
+        },
+        {
+          "id": "epic",
+          "weight": 140
+        },
+        {
+          "id": "legendary",
+          "weight": 30
+        }
+      ],
+      "pity": {
+        "epic": 10,
+        "legendary": 50
+      }
+    },
+    {
+      "id": "vua_xuc_xac",
+      "nameVi": "Máy Vua Xúc Xắc",
+      "noteVi": "Đồ hồ sơ dùng cho mọi trò: khung ảnh, biển tên, thẻ mini, ảnh bìa, cảnh sảnh và sóng giọng nói.",
+      "game": "tu-ban",
+      "tone": "ruby",
+      "cost": 300,
+      "costTen": 2700,
+      "tiers": [
+        {
+          "id": "xu",
+          "weight": 440,
+          "gold": [
+            60,
+            160
+          ]
+        },
+        {
+          "id": "rare",
+          "weight": 390
+        },
+        {
+          "id": "epic",
+          "weight": 140
+        },
+        {
+          "id": "legendary",
+          "weight": 30
+        }
+      ],
+      "pity": {
+        "epic": 10,
+        "legendary": 50
+      }
+    }
+  ],
+  "refund": 0.3
+}

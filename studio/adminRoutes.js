@@ -2,7 +2,13 @@
 import { getAudience } from './audienceStore.js';
 import { checkMissions, dataVersion, deleteItem, getDoc, getLive, getNews, getShop, saveDoc, saveItem, saveNews, saveSkinImage } from './adminStore.js';
 import { applyModerationAction, getPlayersOverview } from './moderationStore.js';
+import { getVipDesk } from './vipStore.js';
 
+/** Kế hoạch gọi vốn là chuyện nội bộ, không vào git. Máy nào không có thì Studio chạy như thường, chỉ thiếu trang đó. */
+const pitch = await import('./pitchStore.js').catch(() => null);
+
+/** Mở từ xa thì không cho xem hay sửa: số tài khoản nhận tiền, khóa SePay, mã đăng nhập Google. */
+const HOME_ONLY = new Set(['payment', 'login']);
 const watchers = new Set();
 let timer = null;
 let seen = null;
@@ -34,9 +40,12 @@ export async function handleAdmin(req, res, { pathname }, { readBodyJson }) {
   const [, , , area, slug, act] = pathname.split('/');
   try {
     if (area === 'live' && req.method === 'GET') { stream(req, res); return true; }
+    if (area === 'content' && HOME_ONLY.has(slug) && req.headers['x-tuban-xa']) throw new Error('phần này giữ khóa nhận tiền và đăng nhập nên chỉ mở trên máy chủ, tại http://localhost:8081.');
     const body = req.method === 'POST' ? await readBodyJson(req) : null;
     let out;
-    if (area === 'news') out = body ? saveNews(body.items) : getNews();
+    if (area === 'vip' && !body) out = getVipDesk();
+    else if (area === 'pitch' && pitch) out = body ? pitch.savePitch(body) : pitch.getPitch();
+    else if (area === 'news') out = body ? saveNews(body.items) : getNews();
     else if (area === 'content') out = body ? saveDoc(slug, body) : getDoc(slug);
     else if (area === 'missions-check' && !body) out = checkMissions();
     else if (area === 'audience' && !body) out = getAudience({ days: slug });

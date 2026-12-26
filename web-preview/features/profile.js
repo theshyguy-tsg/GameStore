@@ -5,19 +5,19 @@
  * Sửa hồ sơ làm trên bản nháp: chọn tới đâu xem trước tới đó, bấm Lưu mới gửi. Luật tên, mã @, lời giới thiệu, ảnh
  * nằm ở server/src/profile/identity.js; ở đây chỉ chặn sớm độ dài và báo lỗi máy chủ trả về ngay dưới ô sai.
  */
-import { renderSquareAvatar } from '../components/avatar-frame.js?v=20270119m';
-import { NAMEPLATE_CATALOG } from '../components/nameplate-catalog.js?v=20270119m';
-import { playTime, toNext } from './play-level.js?v=20270119m';
-import { avatar, button, cabinet, coins, delegate, empty, esc, facts, icon, num, panel, progress, row, sheet, tabs } from './page-kit.js?v=20270119m';
-import { googleButton } from './sign-in.js?v=20270119m';
+import { vipTag } from './vip-tag.js?v=20270131w';
+import { renderSquareAvatar } from '../components/avatar-frame.js?v=20270131w';
+import { NAMEPLATE_CATALOG, plateStyle } from '../components/nameplate-catalog.js?v=20270131w';
+import { playTime, toNext } from './play-level.js?v=20270131w';
+import { avatar, button, cabinet, coins, delegate, empty, esc, facts, icon, num, panel, progress, row, sheet, tabs } from './page-kit.js?v=20270131w';
+import { googleButton } from './sign-in.js?v=20270131w';
 
 const NAME = { min: 2, max: 20 };
 const HANDLE_MAX = 20;
 const BIO_MAX = 120;
 const SECTIONS = [['info', 'Thông tin'], ['photo', 'Ảnh'], ['frame', 'Khung'], ['plate', 'Biển tên']];
-const FRAMES = [['frame_default', 'Đồng cổ điển'], ['frame_admiral', 'Đô đốc'], ['frame_pirate', 'Hải tặc đỏ'], ['frame_kraken', 'Kraken']];
 const SAME_FRAME = { fr_brass_helm: 'frame_default', fr_teal_wave: 'frame_admiral' }; // khung cũ, cùng một hình
-const PHOTO = { types: /^image\/(png|jpeg|gif|webp)$/, max: 2 * 1024 * 1024, side: 384, target: 120 * 1024 };
+const PHOTO = { gif: 2 * 1024 * 1024, side: 1280 };
 const REASONS = [[/ĐIỂM DANH|điểm danh/i, 'daily'], [/thắng|trận/i, 'swords'], [/mua/i, 'chest']];
 const day = (v) => new Date(v).toLocaleDateString('vi-VN', { day: 'numeric', month: 'numeric', year: 'numeric' });
 const when = (v) => new Date(v).toLocaleString('vi-VN', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -30,26 +30,39 @@ function deviceName(ua = '') {
   return app && os ? `${app} trên ${os}` : app || os || 'Trình duyệt';
 }
 
-/** Cắt vuông giữa ảnh, thu về 384 điểm và nén. Ảnh động giữ nguyên để không mất chuyển động. */
-async function packPhoto(file) {
-  if (file.type === 'image/gif') {
-    return new Promise((done, fail) => { const r = new FileReader(); r.onload = () => done(r.result); r.onerror = fail; r.readAsDataURL(file); });
-  }
-  const img = await createImageBitmap(file);
-  const side = Math.min(img.width, img.height);
-  const c = Object.assign(document.createElement('canvas'), { width: PHOTO.side, height: PHOTO.side });
-  c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, PHOTO.side, PHOTO.side);
-  let out = '';
-  for (let q = 0.88; q > 0.45; q -= 0.1) {
-    out = c.toDataURL('image/webp', q);
-    if (!out.startsWith('data:image/webp')) out = c.toDataURL('image/jpeg', q);
-    if (out.length * 0.75 < PHOTO.target) break;
-  }
-  return out;
+/**
+ * Mở thư viện ảnh hoặc máy ảnh, trả về tệp đã chọn (null nếu thôi).
+ * Ô chọn tệp nằm ngoài khung vẽ của app: trên điện thoại, mở thư viện là trang bị ẩn, lúc quay lại app vẽ lại màn. Ô nằm trong màn đó sẽ bị
+ * thay mất đúng lúc ảnh đang trả về. Nghe `change` vì có trình duyệt điện thoại không phát `input` cho ô tệp.
+ */
+let picker = null;
+function pickPhoto() {
+  picker?.remove();
+  picker = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/*' });
+  picker.style.cssText = 'position:fixed;left:-99px;width:1px;height:1px;opacity:0';
+  document.body.append(picker);
+  const el = picker;
+  return new Promise((done) => {
+    el.addEventListener('change', () => { done(el.files?.[0] || null); el.remove(); });
+    el.addEventListener('cancel', () => { done(null); el.remove(); });
+    el.click();
+  });
+}
+const asDataUrl = (blob) => new Promise((done, fail) => { const r = new FileReader(); r.onload = () => done(r.result); r.onerror = fail; r.readAsDataURL(blob); });
+/** Ảnh chụp từ điện thoại nặng 5 tới 12 MB: thu nhỏ trước rồi mới đưa vào khung căn, máy khỏi đơ. Trình duyệt mở được loại nào thì nhận loại đó, kể cả HEIC. */
+async function shrink(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((done, fail) => { const im = new Image(); im.onload = () => done(im); im.onerror = fail; im.src = url; }); // thẻ ảnh tự xoay theo hướng chụp
+    const k = Math.min(1, PHOTO.side / Math.max(img.naturalWidth, img.naturalHeight));
+    const cv = Object.assign(document.createElement('canvas'), { width: Math.max(1, Math.round(img.naturalWidth * k)), height: Math.max(1, Math.round(img.naturalHeight * k)) });
+    cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+    return cv.toDataURL('image/jpeg', 0.92);
+  } finally { URL.revokeObjectURL(url); }
 }
 
-export function createProfile({ state, api, render, notify, games, friends, signIn, logout, isGuest, avatarSrc, isCustom, roleLabel, captains, walletOf, setCoins }) {
-  const ui = { tab: 'overview', data: null, clans: null, clan: null, admin: false, ops: null, replay: null, edit: null };
+export function createProfile({ cover = () => '', state, api, render, notify, games, friends, signIn, logout, isGuest, avatarSrc, isCustom, roleLabel, captains, walletOf, setCoins, looks }) {
+  const ui = { tab: 'overview', data: null, clans: null, clan: null, admin: false, ops: null, replay: null, edit: null, confirm: null };
   const member = () => signIn.isMember();
   const me = () => state.account;
   const face = (o = {}) => renderSquareAvatar({ src: avatarSrc(o.avatarId ?? me().profile.avatarId), alt: '', frameId: o.frameId ?? me().profile.frameId, isCustom: isCustom(o.avatarId ?? me().profile.avatarId), size: o.size });
@@ -84,9 +97,11 @@ export function createProfile({ state, api, render, notify, games, friends, sign
   const changed = () => { const s = saved(); return Object.fromEntries(Object.entries(ui.edit.draft).filter(([k, v]) => v !== s[k])); };
   const dirtyCount = () => Object.keys(changed()).length + (hasPendingPhoto() ? 1 : 0);
 
-  /* ---------- Lịch sử 2 ảnh gần nhất (lưu cục bộ theo tài khoản) ---------- */
+  /* ---------- Lịch sử 2 ảnh gần nhất (ưu tiên DB từ profile.avatarHistory, fallback localStorage cho Khách) ---------- */
   const histKey = () => `tb_avatar_hist_${me()?.user?.id || 'guest'}`;
   const getAvatarHistory = () => {
+    const dbHist = me()?.profile?.avatarHistory;
+    if (Array.isArray(dbHist) && dbHist.length) return dbHist.filter((u) => typeof u === 'string' && u).slice(0, 2);
     try { return JSON.parse(localStorage.getItem(histKey()) || '[]').filter((u) => typeof u === 'string' && u).slice(0, 2); }
     catch { return []; }
   };
@@ -203,19 +218,21 @@ export function createProfile({ state, api, render, notify, games, friends, sign
     render();
     return reload();
   }
-  async function upload(file) {
-    const bad = (text) => { if (ui.edit) { ui.edit.photo = text; render(); } };
-    if (!PHOTO.types.test(file.type)) return bad('Chỉ nhận ảnh PNG, JPG, GIF hoặc WEBP.');
-    if (file.type === 'image/gif' && file.size > PHOTO.max) return bad('Ảnh động nặng tối đa 2 MB.');
-    const reader = new FileReader();
-    reader.onload = () => {
+  async function choosePhoto() {
+    const file = await pickPhoto();
+    if (!file) return;
+    if (!ui.edit) edit('photo'); // màn chỉnh sửa lỡ đóng trong lúc chọn thì mở lại, không bỏ phí tấm ảnh
+    const say = (text) => { if (ui.edit) { ui.edit.photo = text; render(); } };
+    const isGif = file.type === 'image/gif';
+    if (isGif && file.size > PHOTO.gif) return say('Ảnh động nặng tối đa 2 MB.');
+    say('Đang mở ảnh…');
+    try {
+      const src = isGif ? await asDataUrl(file) : await shrink(file);
       if (!ui.edit) return;
-      ui.edit.crop = { src: reader.result, filename: file.name, isGif: file.type === 'image/gif', zoom: 1, rot: 0, x: 0, y: 0 };
-      ui.edit.photo = file.type === 'image/gif' ? 'Ảnh động GIF đã sẵn sàng — bấm Lưu để xác nhận.' : 'Kéo hoặc dùng thanh trượt để căn góc ảnh, xong bấm Lưu.';
-      render();
-    };
-    reader.onerror = () => bad('Không đọc được ảnh này. Hãy thử ảnh khác.');
-    reader.readAsDataURL(file);
+      Object.assign(ui.edit, { tab: 'photo', crop: { src, filename: file.name || 'avatar.jpg', isGif, zoom: 1, rot: 0, x: 0, y: 0 } });
+      say(isGif ? 'Ảnh động đã sẵn sàng, bấm Lưu để dùng.' : 'Kéo để căn, chụm hai ngón để phóng, xong bấm Lưu.');
+      document.querySelector('.pf-crop-panel')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    } catch { say('Máy không mở được ảnh này. Hãy thử ảnh JPG hoặc PNG.'); }
   }
 
   delegate('pf', {
@@ -223,6 +240,7 @@ export function createProfile({ state, api, render, notify, games, friends, sign
     login: () => signIn.start(),
     logout: () => logout(),
     edit: (el) => edit(el.dataset.id || 'info'),
+    'to-shop': (el) => { if (dirtyCount()) return notify('Lưu hoặc hủy thay đổi trước khi sang cửa hàng nhé.'); ui.edit = null; return looks.open(el.dataset.id); },
     close,
     save: () => save(false),
     'save-confirm': () => save(true),
@@ -280,8 +298,7 @@ export function createProfile({ state, api, render, notify, games, friends, sign
       refresh(field);
     },
     pick: (el) => { ui.edit.draft[el.dataset.field] = el.dataset.id; render(); },
-    photo: () => (member() ? document.getElementById('pf-file')?.click() : signIn.open()),
-    file: (el) => { const file = el.files?.[0]; if (file) upload(file); },
+    photo: () => (member() ? void choosePhoto() : signIn.open()),
     replay: async (el) => {
       const res = await api(`/api/matches/${encodeURIComponent(el.dataset.id)}/replay`).catch(() => ({}));
       if (!res.ok) return notify(res.error || 'Chưa mở được trận này.');
@@ -289,47 +306,86 @@ export function createProfile({ state, api, render, notify, games, friends, sign
       return render();
     },
     'replay-close': () => { ui.replay = null; render(); },
-    revoke: () => act('/api/sessions/revoke-others', null, (r) => `Đã đăng xuất ${r.removed} máy khác.`),
+    'confirm-cancel': () => { ui.confirm = null; render(); },
+    'confirm-ok': () => { const fn = ui.confirm?.run; ui.confirm = null; render(); return fn?.(); },
+    revoke: () => {
+      ui.confirm = {
+        title: 'Đăng xuất máy khác',
+        text: 'Tất cả các thiết bị khác đang đăng nhập tài khoản này sẽ bị đăng xuất ngay.',
+        okLabel: 'Đăng xuất hết',
+        run: () => act('/api/sessions/revoke-others', null, (r) => `Đã đăng xuất ${r.removed} máy khác.`),
+      };
+      render();
+    },
     'clan-new': (el) => act('/api/clans/create', { name: el.elements.name.value, tag: el.elements.tag.value }, (r) => `Đã lập hội [${r.clan.tag}] ${r.clan.name}.`),
     'clan-join': (el) => act('/api/clans/join', { clanId: el.dataset.id }, (r) => `Đã vào hội [${r.clan.tag}].`),
-    'clan-leave': () => act('/api/clans/leave', null, () => 'Đã rời hội.'),
+    'clan-leave': () => {
+      ui.confirm = {
+        title: 'Rời hội chơi',
+        text: 'Bạn có chắc chắn muốn rời hội chơi hiện tại không?',
+        okLabel: 'Rời hội',
+        run: () => act('/api/clans/leave', null, () => 'Đã rời hội.'),
+      };
+      render();
+    },
+    /** Máy chủ xét lại quyền rồi mới mở cửa Studio (server/src/studioGate.js). */
+    studio: async (el) => {
+      el.disabled = true;
+      const res = await api('/studio/vao', { method: 'POST', body: '{}' }).catch(() => ({ error: 'Mất kết nối, thử lại nhé.' }));
+      if (res.ok) { window.location.href = `/studio/${el.dataset.id || ''}`; return; }
+      el.disabled = false;
+      notify(res.error || 'Chưa mở được Studio, thử lại nhé.');
+    },
     backup: () => act('/api/ops/backup', null, (r) => `Đã sao lưu: ${r.backup.filename}`),
     gift: (el) => act('/api/ops/gift/create', { code: el.elements.code.value.trim(), rewardCoins: Number(el.elements.coins.value), maxUses: Number(el.elements.max.value) }, (r) => `Đã tạo mã ${r.giftCode.code}.`),
     report: (el) => act('/api/ops/reports/resolve', { reportId: el.dataset.id, status: el.dataset.status }, () => 'Đã cập nhật báo cáo.'),
   });
-  // Ô chọn tệp phát "change", không phải "input", khi chọn lại đúng tệp cũ
-  document.addEventListener('change', (e) => { if (e.target.id === 'pf-file') e.target.value = ''; });
-
-  // Kéo chuột / vuốt tay trực tiếp trong khung cắt ảnh kiểu Facebook
-  let dragState = null;
+  // Khung căn ảnh: một ngón hoặc chuột thì kéo, hai ngón thì phóng
+  const cropLook = (c) => `translate(${c.x}%, ${c.y}%) rotate(${c.rot}deg) scale(${c.zoom})`;
+  const zoomTo = (z) => {
+    ui.edit.crop.zoom = Math.min(3, Math.max(1, Math.round(z * 100) / 100));
+    const slider = document.querySelector('.pf-crop-zoom input[type="range"]');
+    if (slider) slider.value = String(ui.edit.crop.zoom);
+  };
+  const fingers = new Map(); // mã con trỏ -> { x, y }
+  let grab = null; // { x, y, ox, oy } khi kéo, { gap, zoom } khi chụm
+  const hold = () => {
+    const [a, b] = [...fingers.values()];
+    const c = ui.edit?.crop;
+    grab = !a || !c ? null : b ? { gap: Math.hypot(a.x - b.x, a.y - b.y) || 1, zoom: c.zoom } : { x: a.x, y: a.y, ox: c.x, oy: c.y };
+  };
   document.addEventListener('pointerdown', (e) => {
     const box = e.target.closest?.('.pf-crop-box');
-    if (!box || !ui.edit?.crop || ui.edit.crop.isGif) return;
+    if (!box || !ui.edit?.crop || ui.edit.crop.isGif || fingers.size > 1) return;
     e.preventDefault();
-    box.setPointerCapture?.(e.pointerId);
+    try { box.setPointerCapture(e.pointerId); } catch { /* máy cũ */ }
     box.classList.add('is-dragging');
-    dragState = { box, sx: e.clientX, sy: e.clientY, ox: ui.edit.crop.x, oy: ui.edit.crop.y };
+    fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    hold();
   });
   document.addEventListener('pointermove', (e) => {
-    if (!dragState || !ui.edit?.crop) return;
-    const rect = dragState.box.getBoundingClientRect();
-    const dxPct = ((e.clientX - dragState.sx) / Math.max(1, rect.width)) * 100;
-    const dyPct = ((e.clientY - dragState.sy) / Math.max(1, rect.height)) * 100;
-    ui.edit.crop.x = Math.round(Math.max(-45, Math.min(45, dragState.ox + dxPct)));
-    ui.edit.crop.y = Math.round(Math.max(-45, Math.min(45, dragState.oy + dyPct)));
-    const img = dragState.box.querySelector('img');
-    if (img) {
-      const c = ui.edit.crop;
-      img.style.transform = `translate(${c.x}%, ${c.y}%) rotate(${c.rot}deg) scale(${c.zoom})`;
+    if (!fingers.has(e.pointerId) || !grab || !ui.edit?.crop) return;
+    fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const box = document.querySelector('.pf-crop-box');
+    if (!box) return;
+    const c = ui.edit.crop;
+    if (grab.gap) { const [a, b] = [...fingers.values()]; zoomTo((grab.zoom * Math.hypot(a.x - b.x, a.y - b.y)) / grab.gap); } else {
+      const side = Math.max(1, box.clientWidth);
+      const far = 45 + (c.zoom - 1) * 50; // phóng to thì được kéo xa hơn, để đưa góc ảnh vào giữa
+      c.x = Math.round(Math.max(-far, Math.min(far, grab.ox + ((e.clientX - grab.x) / side) * 100)));
+      c.y = Math.round(Math.max(-far, Math.min(far, grab.oy + ((e.clientY - grab.y) / side) * 100)));
     }
+    box.querySelector('img').style.transform = cropLook(c);
   });
-  const endDrag = () => {
-    if (!dragState) return;
-    dragState.box.classList.remove('is-dragging');
-    dragState = null;
+  const lift = (e) => {
+    if (!fingers.delete(e.pointerId)) return;
+    if (fingers.size) return hold();
+    grab = null;
+    document.querySelector('.pf-crop-box')?.classList.remove('is-dragging');
+    return undefined;
   };
-  document.addEventListener('pointerup', endDrag);
-  document.addEventListener('pointercancel', endDrag);
+  document.addEventListener('pointerup', lift);
+  document.addEventListener('pointercancel', lift);
   document.addEventListener('wheel', (e) => {
     const box = e.target.closest?.('.pf-crop-box');
     if (!box || !ui.edit?.crop || ui.edit.crop.isGif) return;
@@ -360,11 +416,11 @@ export function createProfile({ state, api, render, notify, games, friends, sign
       ['Điểm danh', `${num(s?.streak || 0)} ngày`, 'liên tiếp'],
     ];
     return `
-      <div class="pg-cab pf-head">
+      <div class="pg-cab pf-head ${cover() ? 'has-cover' : ''}" style="${esc(cover())}">
         <div class="pf-id">
           <button type="button" class="pf-face" data-pf="edit" data-id="photo" aria-label="Đổi ảnh đại diện">${face({ size: 'var(--face)' })}</button>
           <div class="pf-who">
-            <h2>${esc(p.displayName || 'Người chơi')}</h2>
+            <h2>${esc(p.displayName || 'Người chơi')}${vipTag(user.id)}</h2>
             <p class="pf-handle">${isGuest() ? 'Bạn đang xem với tư cách khách' : `@${esc(user.username)}`}</p>
             ${p.bio ? `<p class="pf-bio">${esc(p.bio)}</p>` : ''}
             ${isGuest() ? '' : facts([['friends', `${num(friendCount)} bạn bè`], ['anchor', ui.clan ? `Hội ${ui.clan.name}` : ''], ['daily', user.createdAt ? `Vào Tụ Bàn ${day(user.createdAt)}` : '']])}
@@ -372,6 +428,7 @@ export function createProfile({ state, api, render, notify, games, friends, sign
           <div class="pf-acts">
             ${member() ? '' : googleButton('Đăng nhập bằng Google', { 'data-pf': 'login' })}
             ${isGuest() ? '' : button('Sửa hồ sơ', { kind: member() ? 'main' : '', on: { 'data-pf': 'edit' } })}
+            ${ui.admin ? button('Quản trị', { html: `${icon('gear', 20)}Quản trị`, on: { 'data-pf': 'studio' } }) : ''}
           </div>
         </div>
         ${member() ? '' : `<p class="pf-warn">${isGuest() ? 'Đăng nhập để có tên riêng, xu, cấp và hạng.' : 'Tài khoản khách chỉ nằm trên máy này. Đăng nhập Google để không mất xu, cấp và bạn bè.'}</p>`}
@@ -471,6 +528,7 @@ export function createProfile({ state, api, render, notify, games, friends, sign
     </div>`;
   }
 
+  const backupNote = (b) => (b.error ? `Lỗi: ${b.error}` : b.copyError ? 'Chưa chép được ra ngoài' : b.latestAt ? `Gần nhất ${new Date(b.latestAt).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' })}` : 'Chưa có');
   function ops() {
     if (!ui.ops) return '<p class="pg-wait">Đang đọc máy chủ…</p>';
     const { t, reports, gifts } = ui.ops;
@@ -478,7 +536,7 @@ export function createProfile({ state, api, render, notify, games, friends, sign
     return `
       ${cabinet([panel({
         title: 'Máy chủ', aside: button('Sao lưu ngay', { kind: 'chip', on: { 'data-pf': 'backup' } }),
-        body: `<dl class="pf-stats">${cell('Đang nối', num(t.live.onlineConnections), `${num(t.live.onlineUsers)} người`)}${cell('Bộ nhớ', `${num(t.memoryMB.rss)} MB`)}${cell('Ảnh tải lên', `${t.avatarDisk.totalMB} MB`, `${num(t.avatarDisk.fileCount)} ảnh`)}${cell('Bản sao lưu', num(t.backups.count))}${cell('Chạy liên tục', playTime(t.uptimeSec))}</dl>`,
+        body: `<dl class="pf-stats">${cell('Đang nối', num(t.live.onlineConnections), `${num(t.live.onlineUsers)} người`)}${cell('Bộ nhớ', `${num(t.memoryMB.rss)} MB`)}${cell('Ảnh tải lên', `${t.avatarDisk.totalMB} MB`, `${num(t.avatarDisk.fileCount)} ảnh`)}${cell('Bản sao lưu', num(t.backups.count), backupNote(t.backups))}${cell('Chạy liên tục', playTime(t.uptimeSec))}</dl>`,
       })])}
       <div class="pg-cols">
         ${cabinet([panel({
@@ -545,7 +603,7 @@ export function createProfile({ state, api, render, notify, games, friends, sign
               <img src="${esc(crop.src)}" alt="Xem trước cắt ảnh" draggable="false" style="transform:translate(${crop.x}%, ${crop.y}%) rotate(${crop.rot}deg) scale(${crop.zoom})" />
               <div class="pf-crop-grid" aria-hidden="true"></div>
             </div>
-            <small class="pf-crop-tip">Giữ chuột / chạm kéo để di chuyển · Cuộn chuột để phóng to</small>
+            <small class="pf-crop-tip">${matchMedia('(pointer: coarse)').matches ? 'Kéo để di chuyển, chụm hai ngón để phóng' : 'Kéo để di chuyển, cuộn chuột để phóng'}</small>
             ${crop.isGif ? '<p class="pg-hint">Ảnh động GIF giữ nguyên chuyển động — bấm Lưu để xác nhận.</p>' : `
               <div class="pf-crop-zoom">
                 <button type="button" class="pg-btn" data-pf="crop-step-zoom" data-step="-0.15" aria-label="Thu nhỏ">−</button>
@@ -570,19 +628,24 @@ export function createProfile({ state, api, render, notify, games, friends, sign
           ${own ? choice('avatarId', `custom:${own}`, pic(own), 'Ảnh đã tải lên') : ''}
           ${own && member() ? `<button type="button" class="pf-opt is-add" data-pf="crop-open">${icon('gear', 34)}<span>Chỉnh góc ảnh</span></button>` : ''}
           <button type="button" class="pf-opt is-add" data-pf="photo">${icon(member() ? 'people' : 'lock', 40)}<span>${member() ? (own ? 'Tải ảnh khác' : 'Tải ảnh lên') : 'Cần đăng nhập Google'}</span></button>
-          <input type="file" id="pf-file" data-pf="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden />
         </div>
         ${cropperHtml}
         ${histHtml}
-        <p class="pg-hint" role="status">${esc(ui.edit.photo || 'Ảnh vuông đẹp nhất. PNG, JPG, WEBP, hoặc ảnh động GIF tới 2 MB.')}</p>
+        <p class="pg-hint" role="status">${esc(ui.edit.photo || 'Chọn ảnh nào cũng được, kể cả ảnh vừa chụp. Ảnh động GIF tối đa 2 MB.')}</p>
+        <h4>Nhân vật Tụ Bàn</h4>
+        <div class="pf-opts">${(state.avatarItems || []).filter((i) => i.category === 'cast').map((i) => choice('avatarId', i.id, pic(avatarSrc(i.id)), i.name)).join('')}</div>
         <h4>Thuyền trưởng</h4>
         <div class="pf-opts">${captains().map(([id, name]) => choice('avatarId', id, pic(avatarSrc(id), 'is-pixel'), name)).join('')}</div>
         <h4>Phe</h4>
         <div class="pf-opts">${(state.avatarItems || []).filter((i) => i.category === 'base_avatar').map((i) => choice('avatarId', i.id, pic(avatarSrc(i.id), 'is-pixel'), i.name)).join('')}</div>`;
     },
-    frame: () => `<div class="pf-opts is-frames">${FRAMES.map(([id, name]) => choice('frameId', id, face({ avatarId: ui.edit.draft.avatarId, frameId: id, size: 96 }), name)).join('')}</div>`,
-    plate: () => `<p class="pg-hint">Màu của hàng ghế mang tên bạn trong phòng chờ.</p><div class="pf-plates">${NAMEPLATE_CATALOG.map((np) => `<button type="button" class="pf-plate ${np.cls}" style="--np:${np.accent}" data-pf="pick" data-field="nameplateId" data-id="${np.id}" aria-pressed="${ui.edit.draft.nameplateId === np.id}">${face({ avatarId: ui.edit.draft.avatarId, frameId: ui.edit.draft.frameId, size: 46 })}<span><b>${esc(np.nameVi)}</b><small>${esc(np.descVi)}</small></span></button>`).join('')}</div>`,
+    // Cùng danh sách với cửa hàng: có rồi thì chọn được, chưa có thì mở món đó ra để mua
+    frame: () => `<div class="pf-opts is-frames">${looks('avatar_frame').map((x) => { const art = face({ avatarId: ui.edit.draft.avatarId, frameId: x.id, size: 96 }); return x.owned ? choice('frameId', x.id, art, x.nameVi) : `<button type="button" class="pf-opt is-locked" data-pf="to-shop" data-id="${esc(x.id)}">${art}<span>${esc(x.nameVi)}</span>${priceOf(x)}</button>`; }).join('')}</div>${shopLink}`,
+    plate: () => `<p class="pg-hint">Màu của hàng ghế mang tên bạn trong phòng chờ.</p><div class="pf-plates">${looks('nameplate').map((x) => { const np = NAMEPLATE_CATALOG.find((n) => n.id === x.id); return `<button type="button" class="pf-plate ${np.cls} ${x.owned ? '' : 'is-locked'}" style="${esc(plateStyle(np))}" ${x.owned ? `data-pf="pick" data-field="nameplateId" aria-pressed="${ui.edit.draft.nameplateId === np.id}"` : 'data-pf="to-shop"'} data-id="${np.id}">${face({ avatarId: ui.edit.draft.avatarId, frameId: ui.edit.draft.frameId, size: 46 })}<span><b>${esc(x.nameVi)}</b><small>${esc(x.descriptionVi)}</small></span>${x.owned ? '' : priceOf(x)}</button>`; }).join('')}</div>${shopLink}`,
   };
+
+  const priceOf = (x) => `<em class="pf-price">${x.status === 'soon' ? 'Sắp bán' : `${num(x.price.gold || x.price.gem)} ${x.price.gold ? 'xu' : 'kim cương'}`}</em>`;
+  const shopLink = `<p class="pf-more">${button('Xem thêm ở cửa hàng', { kind: 'chip', on: { 'data-pf': 'to-shop' } })}</p>`;
 
   function look() {
     const { draft } = ui.edit;
@@ -591,7 +654,7 @@ export function createProfile({ state, api, render, notify, games, friends, sign
       <aside class="pf-look" aria-label="Xem trước">
         ${face({ avatarId: draft.avatarId, frameId: draft.frameId, size: 'var(--face)' })}
         <div class="pf-look-id"><b data-name>${esc(draft.displayName)}</b><small data-handle>@${esc(draft.username)}</small></div>
-        <div class="pf-look-seat"><small>Ở phòng chờ</small><div class="pf-plate ${np.cls}" style="--np:${np.accent}">${face({ avatarId: draft.avatarId, frameId: draft.frameId, size: 40 })}<span><b data-name>${esc(draft.displayName)}</b><small>Sẵn sàng</small></span></div></div>
+        <div class="pf-look-seat"><small>Ở phòng chờ</small><div class="pf-plate ${np.cls}" style="${esc(plateStyle(np))}">${face({ avatarId: draft.avatarId, frameId: draft.frameId, size: 40 })}<span><b data-name>${esc(draft.displayName)}</b><small>Sẵn sàng</small></span></div></div>
       </aside>`;
   }
   function footer() {
@@ -603,11 +666,30 @@ export function createProfile({ state, api, render, notify, games, friends, sign
   }
 
   function renderSheet() {
+    if (ui.confirm) {
+      const c = ui.confirm;
+      return sheet({
+        title: c.title,
+        close: { 'data-pf': 'confirm-cancel' },
+        cls: 'pf-confirm',
+        body: `<p class="pf-confirm-msg">${esc(c.text)}</p>`,
+        foot: `${button('Hủy', { kind: 'chip', on: { 'data-pf': 'confirm-cancel' } })}${button(c.okLabel || 'Xác nhận', { kind: 'danger', on: { 'data-pf': 'confirm-ok' } })}`,
+      });
+    }
     if (ui.replay) {
       const r = ui.replay;
+      const mvpText = r.mvp ? `★ MVP: ${r.mvp.name}${r.mvp.score ? ` (${r.mvp.score}đ)` : ''}` : '';
+      const board = Array.isArray(r.players) && r.players.length
+        ? `<div class="pf-recap">${r.players.map((p) => `
+            <div class="pf-recap-row ${p.isMvp ? 'is-mvp' : ''}">
+              <span><b>${esc(p.name)}</b>${p.isMvp ? ' <em class="pf-mvp">★ MVP</em>' : ''} <small>${esc(roleLabel(p.role))}${p.characterName ? ` · ${esc(p.characterName)}` : ''}</small></span>
+              ${Array.isArray(p.awards) && p.awards.length ? `<span class="pf-awards">${p.awards.map((a) => `<em title="${esc(a.desc || '')}">${esc(a.label)}</em>`).join('')}</span>` : ''}
+            </div>`).join('')}</div>`
+        : '';
       return sheet({
         title: 'Xem lại trận', close: { 'data-pf': 'replay-close' }, cls: 'pf-replay',
-        body: `<p class="pg-hint">${esc([r.winnerLabel || 'Đã kết thúc', `${num(r.rounds)} vòng`, r.mvp ? `hay nhất: ${r.mvp.name}` : ''].filter(Boolean).join(', '))}</p>
+        body: `<p class="pg-hint">${esc([r.winnerLabel || 'Đã kết thúc', `${num(r.rounds)} vòng`, mvpText].filter(Boolean).join(' · '))}</p>
+          ${board}
           ${r.events?.length ? `<ol class="pf-log">${r.events.map((ev) => `<li>${esc(ev.text || ev.message || '')}</li>`).join('')}</ol>` : empty({ ico: 'scroll', title: 'Trận này không có nhật ký', text: 'Trận diễn ra trước khi có phần xem lại.' })}`,
       });
     }

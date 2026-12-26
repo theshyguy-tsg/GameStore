@@ -15,7 +15,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "24"
 
       - name: Validate modular SQL migrations & game seeds
         run: node database/migrate.js
@@ -23,21 +23,8 @@ jobs:
       - name: Run Loạn Biển Node engine self-test
         run: node server/src/selfTest.js
 
+      - name: Máy chơi của mọi trò
+        run: node server/src/botsTest.js
+
       - name: Verify shared data sync script
         run: node scripts/sync_shared_data.js
-
-  rust-workspace:
-    name: Rust Workspace Check & Tests
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: dtolnay/rust-toolchain@stable
-
-      - uses: Swatinem/rust-cache@v2
-
-      - name: Check Rust workspace
-        run: cargo check --workspace --all-targets
-
-      - name: Run Rust unit & simulation tests
-        run: cargo test --workspace

@@ -1,0 +1,40 @@
+/* Màn mở đầu của theme "Đêm Sao": ba nét sáng vạch chữ K trên trời đêm, bốn cánh vàng mở ra từ ba nét đó rồi cả ngôi sao xoay một vòng.
+ * Lúc vào sảnh: ngôi sao xoay nhanh dần, tách làm bốn mảnh bay qua hai bên, sảnh hiện ra trong lỗ hình sao.
+ * Khung chung và lúc mở cửa: index.html (#boot) và motion/boot.js. File này nạp trước lần vẽ đầu nên phải nhẹ. */
+#boot { --parts: url('/assets/platform/themes/sao/brand/parts.webp?v=20270131w'); --side-img: url('/assets/platform/themes/sao/brand/edge.webp?v=20270131w'); --word: url('/assets/platform/themes/sao/word/tu_ban.webp?v=20270131w'); }
+html[data-hub='sao'], html[data-hub='sao'] body { background: #0d1030; } #boot { color: #dfe3ff; }
+#boot .bt-door { border: 0; background: radial-gradient(2px 2px at 18% 14%, #fff, transparent), radial-gradient(1.5px 1.5px at 62% 9%, #cfd8ff, transparent), radial-gradient(2.5px 2.5px at 38% 27%, #ffe9c2, transparent), radial-gradient(1.5px 1.5px at 82% 24%, #fff, transparent), radial-gradient(1.5px 1.5px at 11% 41%, #cfd8ff, transparent), radial-gradient(2px 2px at 71% 45%, #fff, transparent), radial-gradient(1.5px 1.5px at 47% 58%, #ffd1e4, transparent), radial-gradient(1.5px 1.5px at 27% 70%, #fff, transparent), linear-gradient(#0a0d2b, #1a1f55 45%, #3a3279 74%, #7d5494); }
+#boot .bt-door::before, #boot .bt-pull { display: none; } #boot .bt-glow { background: radial-gradient(90% 50% at var(--side) 46%, rgb(255 211 110 / 0.3), transparent 62%); }
+#boot .bt-seam { background: linear-gradient(90deg, transparent, rgb(255 226 150 / 0.5) 42%, #fffbe8 50%, rgb(255 226 150 / 0.5) 58%, transparent); }
+#boot .bt-dark { background: radial-gradient(circle at 50% 46%, #fff6d4 0 3vmin, rgb(255 211 110 / 0.7) 12vmin, transparent 44vmin), repeating-conic-gradient(from 4deg at 50% 46%, rgb(185 196 255 / 0.17) 0 7deg, transparent 7deg 18deg), radial-gradient(90% 80% at 50% 46%, #5c57b8, #262a6c 58%, #0d1030); }
+#boot .bt-bar { height: 16px; border: 0; border-radius: 9px; background: rgb(9 12 40 / 0.72); box-shadow: 0 0 0 1px rgb(178 188 255 / 0.25); } #boot .bt-bar i { border-radius: 6px; background: linear-gradient(#ffe89c, #ffc04c); } #boot .bt-help button { border: 0; border-radius: 14px; background: #4d55b0; color: #fff; }
+#boot { --ring: linear-gradient(#fffbe8, #ffd36e 55%, #ff9f5a); }
+#boot .bt-pet::before { content: ''; position: absolute; inset: -34%; background: radial-gradient(closest-side, rgb(255 214 120 / 0.42), rgb(255 200 110 / 0.14) 52%, transparent); }
+#boot .bt-k { --line: 1.5%; --ink: #fff1b8; }
+#boot .bt-name { filter: drop-shadow(0 8px 14px rgb(6 7 28 / 0.6)); }
+/* Chờ tải: ngôi sao nghiêng qua nghiêng lại, thấy bề dày và ánh sáng trong khe chữ K */
+#boot .bt-sway { animation: sao-sway 3.6s ease-in-out infinite alternate; } #boot.is-first .bt-sway { animation-delay: 1.9s; animation-fill-mode: none; }
+#boot.is-first .bt-spin { animation: sao-turn 1.15s 0.86s cubic-bezier(0.35, 0, 0.15, 1) both; }
+#boot.is-first .bt-pet::before { animation: sao-light 0.9s 0.8s ease-out both; }
+#boot.is-first .bt-k u { animation: sao-draw 0.3s cubic-bezier(0.6, 0, 0.3, 1) both; } #boot.is-first .bt-k u + u { animation-duration: 0.26s; animation-delay: 0.22s; }
+#boot.is-first .bt-spin > b { animation: sao-thick 0.12s 0.84s both; }
+#boot.is-first .bt-spin > i { animation: sao-open 0.52s cubic-bezier(0.2, 0.75, 0.25, 1.06) both; }
+#boot .p1 { --turn: rotateY(96deg); animation-delay: 0.34s !important; } #boot .p2 { --turn: rotate3d(1.54, -1, 0, 96deg); animation-delay: 0.44s !important; } #boot .p4 { --turn: rotate3d(1.54, 1, 0, -96deg); animation-delay: 0.44s !important; } #boot .p3 { --turn: rotateY(-96deg); animation-delay: 0.54s !important; }
+#boot.is-first .bt-name { animation: sao-rise 0.45s 1.2s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+/* Vào sảnh. --out là lúc cửa bùng ra, do motion/boot.js đặt */
+#boot.is-open .bt-spin { animation: sao-whirl var(--out) cubic-bezier(0.5, 0, 0.8, 0.6) both; }
+#boot.is-open .bt-spin > b { animation: sao-gone 1ms calc(var(--out) - 60ms) both; }
+#boot.is-open .bt-spin > i { animation: sao-fly 0.62s calc(var(--out) - 40ms) cubic-bezier(0.3, 0, 0.7, 0.8) both; animation-delay: calc(var(--out) - 40ms) !important; }
+#boot.is-open .bt-k { animation: sao-white var(--out) both; } #boot.is-open .bt-k u { animation: none; }
+#boot.is-open .bt-pet::before { animation: sao-gone 0.3s both; }
+@keyframes sao-draw { from { transform: rotate(var(--r)) scaleX(0); } }
+@keyframes sao-open { from { opacity: 0; transform: var(--turn); } 12% { opacity: 1; } }
+@keyframes sao-thick { from { opacity: 0; } }
+@keyframes sao-turn { from { transform: rotateY(0deg) scale(1); } 45% { transform: rotateY(200deg) scale(1.1); } to { transform: rotateY(360deg) scale(1); } }
+@keyframes sao-sway { from { transform: rotateY(0deg) rotateX(0deg); } 50% { transform: rotateY(-13deg) rotateX(3deg); } to { transform: rotateY(14deg) rotateX(-4deg); } }
+@keyframes sao-light { from { opacity: 0; transform: scale(0.3); } 45% { opacity: 1; transform: scale(1.35); } }
+@keyframes sao-rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes sao-whirl { from { transform: rotateY(0deg) scale(1); } 30% { transform: rotateY(120deg) scale(0.86); } to { transform: rotateY(720deg) scale(0.62); } }
+@keyframes sao-white { 60%, 94% { opacity: 1; } to { opacity: 0; } }
+@keyframes sao-gone { to { opacity: 0; } }
+@keyframes sao-fly { 70% { opacity: 1; } to { opacity: 0; transform: translate(calc(var(--x) * 92vmax), calc(var(--y) * 92vmax)) rotate(calc((var(--x) + var(--y)) * 60deg)) scale(3); } }

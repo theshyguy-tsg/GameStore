@@ -1,8 +1,8 @@
 {
   "brand": "Tụ Bàn",
-  "generatedAt": "2026-12-24T01:47:32.325Z",
-  "totalFiles": 533,
-  "totalKB": 17618.7,
+  "generatedAt": "2026-12-24T20:18:43.166Z",
+  "totalFiles": 577,
+  "totalKB": 20386.1,
   "groups": {
     "games/bai-thu": [
       {
@@ -348,6 +348,11 @@
         "file": "card_frame_trangbi.webp",
         "url": "/assets/games/loan-bien/cards/frames/card_frame_trangbi.webp",
         "sizeKB": 77.5
+      },
+      {
+        "file": "frame_medieval_captain.webp",
+        "url": "/assets/games/loan-bien/cards/frames/frame_medieval_captain.webp",
+        "sizeKB": 124.8
       },
       {
         "file": "parchment_card_tex.webp",
@@ -797,6 +802,18 @@
         "sizeKB": 24.6
       }
     ],
+    "games/loan-bien/characters/medieval": [
+      {
+        "file": "base_ace_jack.webp",
+        "url": "/assets/games/loan-bien/characters/medieval/base_ace_jack.webp",
+        "sizeKB": 156.8
+      },
+      {
+        "file": "base_dust_stranger.webp",
+        "url": "/assets/games/loan-bien/characters/medieval/base_dust_stranger.webp",
+        "sizeKB": 153.4
+      }
+    ],
     "games/loan-bien/characters/sprites/base_ace_jack": [
       {
         "file": "sheet_idle.webp",
@@ -988,6 +1005,11 @@
         "sizeKB": 221.5
       },
       {
+        "file": "fx_blood.webp",
+        "url": "/assets/games/loan-bien/fx/fx_blood.webp",
+        "sizeKB": 149.4
+      },
+      {
         "file": "fx_bullet.webp",
         "url": "/assets/games/loan-bien/fx/fx_bullet.webp",
         "sizeKB": 5.5
@@ -1060,12 +1082,17 @@
       {
         "file": "fx_splash.webp",
         "url": "/assets/games/loan-bien/fx/fx_splash.webp",
-        "sizeKB": 207.7
+        "sizeKB": 153.5
       },
       {
         "file": "fx_splinter.webp",
         "url": "/assets/games/loan-bien/fx/fx_splinter.webp",
         "sizeKB": 11.8
+      },
+      {
+        "file": "fx_stain.webp",
+        "url": "/assets/games/loan-bien/fx/fx_stain.webp",
+        "sizeKB": 28.9
       },
       {
         "file": "fx_tentacle.webp",
@@ -1078,9 +1105,9 @@
         "sizeKB": 52.8
       },
       {
-        "file": "loan_bien_factions_animated.gif",
-        "url": "/assets/games/loan-bien/fx/loan_bien_factions_animated.gif",
-        "sizeKB": 283.6
+        "file": "loan_bien_factions_animated.webp",
+        "url": "/assets/games/loan-bien/fx/loan_bien_factions_animated.webp",
+        "sizeKB": 92.9
       }
     ],
     "games/loan-bien/hud": [
@@ -1242,6 +1269,53 @@
         "sizeKB": 5.6
       }
     ],
+    "games/loan-bien/ranks": [
+      {
+        "file": "bronze.webp",
+        "url": "/assets/games/loan-bien/ranks/bronze.webp",
+        "sizeKB": 16.3
+      },
+      {
+        "file": "diamond.webp",
+        "url": "/assets/games/loan-bien/ranks/diamond.webp",
+        "sizeKB": 23.5
+      },
+      {
+        "file": "gold.webp",
+        "url": "/assets/games/loan-bien/ranks/gold.webp",
+        "sizeKB": 20.5
+      },
+      {
+        "file": "platinum.webp",
+        "url": "/assets/games/loan-bien/ranks/platinum.webp",
+        "sizeKB": 21.7
+      },
+      {
+        "file": "rookie.webp",
+        "url": "/assets/games/loan-bien/ranks/rookie.webp",
+        "sizeKB": 16.3
+      },
+      {
+        "file": "silver.webp",
+        "url": "/assets/games/loan-bien/ranks/silver.webp",
+        "sizeKB": 15.2
+      },
+      {
+        "file": "top1.webp",
+        "url": "/assets/games/loan-bien/ranks/top1.webp",
+        "sizeKB": 27.3
+      },
+      {
+        "file": "top2.webp",
+        "url": "/assets/games/loan-bien/ranks/top2.webp",
+        "sizeKB": 22.2
+      },
+      {
+        "file": "top3.webp",
+        "url": "/assets/games/loan-bien/ranks/top3.webp",
+        "sizeKB": 21.1
+      }
+    ],
     "games/loan-bien/roles": [
       {
         "file": "role_bandit.webp",
@@ -1262,6 +1336,33 @@
         "file": "role_marshal.webp",
         "url": "/assets/games/loan-bien/roles/role_marshal.webp",
         "sizeKB": 23.5
+      }
+    ],
+    "games/loan-bien/seat": [
+      {
+        "file": "boot.webp",
+        "url": "/assets/games/loan-bien/seat/boot.webp",
+        "sizeKB": 31.9
+      },
+      {
+        "file": "jail_bars.webp",
+        "url": "/assets/games/loan-bien/seat/jail_bars.webp",
+        "sizeKB": 25.9
+      },
+      {
+        "file": "marshal_crest.webp",
+        "url": "/assets/games/loan-bien/seat/marshal_crest.webp",
+        "sizeKB": 22.1
+      },
+      {
+        "file": "marshal_frame.webp",
+        "url": "/assets/games/loan-bien/seat/marshal_frame.webp",
+        "sizeKB": 43.8
+      },
+      {
+        "file": "marshal_plate.webp",
+        "url": "/assets/games/loan-bien/seat/marshal_plate.webp",
+        "sizeKB": 15.9
       }
     ],
     "games/loan-bien/skins": [
@@ -1404,6 +1505,18 @@
         "file": "table_royal.webp",
         "url": "/assets/games/loan-bien/skins/table_royal.webp",
         "sizeKB": 123.9
+      }
+    ],
+    "games/loan-bien/skins/dark_gothic/characters": [
+      {
+        "file": "base_crow_sam.webp",
+        "url": "/assets/games/loan-bien/skins/dark_gothic/characters/base_crow_sam.webp",
+        "sizeKB": 140.6
+      },
+      {
+        "file": "base_pickpocket_jesse.webp",
+        "url": "/assets/games/loan-bien/skins/dark_gothic/characters/base_pickpocket_jesse.webp",
+        "sizeKB": 164.3
       }
     ],
     "games/loan-bien/status": [
@@ -1790,9 +1903,9 @@
         "sizeKB": 18.8
       },
       {
-        "file": "inlaid_mascot_emblem.png",
-        "url": "/assets/games/loan-bien/table/inlaid_mascot_emblem.png",
-        "sizeKB": 147.9
+        "file": "inlaid_mascot_emblem.webp",
+        "url": "/assets/games/loan-bien/table/inlaid_mascot_emblem.webp",
+        "sizeKB": 44.5
       },
       {
         "file": "moss_felt_tile.webp",
@@ -1824,44 +1937,109 @@
     ],
     "platform/brand": [
       {
-        "file": "mascot_loan_bien.gif",
-        "url": "/assets/platform/brand/mascot_loan_bien.gif",
-        "sizeKB": 57.8
+        "file": "icon_octo_home.webp",
+        "url": "/assets/platform/brand/icon_octo_home.webp",
+        "sizeKB": 6.7
       },
       {
-        "file": "mascot_loan_bien.png",
-        "url": "/assets/platform/brand/mascot_loan_bien.png",
-        "sizeKB": 22.3
+        "file": "icon_octo.png",
+        "url": "/assets/platform/brand/icon_octo.png",
+        "sizeKB": 7.4
       },
       {
-        "file": "mascot_ma_soi.gif",
-        "url": "/assets/platform/brand/mascot_ma_soi.gif",
-        "sizeKB": 59.1
+        "file": "mascot_loan_bien_octopus.webp",
+        "url": "/assets/platform/brand/mascot_loan_bien_octopus.webp",
+        "sizeKB": 98.9
       },
       {
-        "file": "mascot_ma_soi.png",
-        "url": "/assets/platform/brand/mascot_ma_soi.png",
-        "sizeKB": 24.1
+        "file": "mascot_octo_base_face.webp",
+        "url": "/assets/platform/brand/mascot_octo_base_face.webp",
+        "sizeKB": 50.5
       },
       {
-        "file": "platform_mascot_dice_xmas.gif",
-        "url": "/assets/platform/brand/platform_mascot_dice_xmas.gif",
-        "sizeKB": 57.3
+        "file": "mascot_octo_base_still.webp",
+        "url": "/assets/platform/brand/mascot_octo_base_still.webp",
+        "sizeKB": 26
       },
       {
-        "file": "platform_mascot_dice_xmas.png",
-        "url": "/assets/platform/brand/platform_mascot_dice_xmas.png",
-        "sizeKB": 21.5
+        "file": "mascot_octo_base.webp",
+        "url": "/assets/platform/brand/mascot_octo_base.webp",
+        "sizeKB": 108.1
       },
       {
-        "file": "platform_mascot_dice.gif",
-        "url": "/assets/platform/brand/platform_mascot_dice.gif",
-        "sizeKB": 53.1
+        "file": "mascot_octo_co_caro_face.webp",
+        "url": "/assets/platform/brand/mascot_octo_co_caro_face.webp",
+        "sizeKB": 46.7
       },
       {
-        "file": "platform_mascot_dice.png",
-        "url": "/assets/platform/brand/platform_mascot_dice.png",
-        "sizeKB": 20.4
+        "file": "mascot_octo_co_caro_still.webp",
+        "url": "/assets/platform/brand/mascot_octo_co_caro_still.webp",
+        "sizeKB": 25.2
+      },
+      {
+        "file": "mascot_octo_co_caro.webp",
+        "url": "/assets/platform/brand/mascot_octo_co_caro.webp",
+        "sizeKB": 104.7
+      },
+      {
+        "file": "mascot_octo_loan_bien_face.webp",
+        "url": "/assets/platform/brand/mascot_octo_loan_bien_face.webp",
+        "sizeKB": 50.5
+      },
+      {
+        "file": "mascot_octo_loan_bien_still.webp",
+        "url": "/assets/platform/brand/mascot_octo_loan_bien_still.webp",
+        "sizeKB": 27.3
+      },
+      {
+        "file": "mascot_octo_loan_bien.webp",
+        "url": "/assets/platform/brand/mascot_octo_loan_bien.webp",
+        "sizeKB": 114.8
+      },
+      {
+        "file": "mascot_octo_ma_soi_face.webp",
+        "url": "/assets/platform/brand/mascot_octo_ma_soi_face.webp",
+        "sizeKB": 44.1
+      },
+      {
+        "file": "mascot_octo_ma_soi_still.webp",
+        "url": "/assets/platform/brand/mascot_octo_ma_soi_still.webp",
+        "sizeKB": 24.7
+      },
+      {
+        "file": "mascot_octo_ma_soi.webp",
+        "url": "/assets/platform/brand/mascot_octo_ma_soi.webp",
+        "sizeKB": 102.4
+      },
+      {
+        "file": "mascot_octo_xmas_face.webp",
+        "url": "/assets/platform/brand/mascot_octo_xmas_face.webp",
+        "sizeKB": 47.5
+      },
+      {
+        "file": "mascot_octo_xmas_still.webp",
+        "url": "/assets/platform/brand/mascot_octo_xmas_still.webp",
+        "sizeKB": 26.9
+      },
+      {
+        "file": "mascot_octo_xmas.webp",
+        "url": "/assets/platform/brand/mascot_octo_xmas.webp",
+        "sizeKB": 108.8
+      },
+      {
+        "file": "mascot_tu_ban_octopus_idle.gif",
+        "url": "/assets/platform/brand/mascot_tu_ban_octopus_idle.gif",
+        "sizeKB": 168.4
+      },
+      {
+        "file": "mascot_tu_ban_octopus_sheet.webp",
+        "url": "/assets/platform/brand/mascot_tu_ban_octopus_sheet.webp",
+        "sizeKB": 128.7
+      },
+      {
+        "file": "mascot_tu_ban_octopus.webp",
+        "url": "/assets/platform/brand/mascot_tu_ban_octopus.webp",
+        "sizeKB": 84
       },
       {
         "file": "wordmark_dang_nhap_vi.webp",
@@ -1943,19 +2121,64 @@
     ],
     "platform/hub/banners": [
       {
+        "file": "banner_hidden_chart_m.webp",
+        "url": "/assets/platform/hub/banners/banner_hidden_chart_m.webp",
+        "sizeKB": 117.3
+      },
+      {
         "file": "banner_hidden_chart.webp",
         "url": "/assets/platform/hub/banners/banner_hidden_chart.webp",
-        "sizeKB": 137.8
+        "sizeKB": 136.6
+      },
+      {
+        "file": "banner_loan_bien_m.webp",
+        "url": "/assets/platform/hub/banners/banner_loan_bien_m.webp",
+        "sizeKB": 97.5
+      },
+      {
+        "file": "banner_loan_bien.webp",
+        "url": "/assets/platform/hub/banners/banner_loan_bien.webp",
+        "sizeKB": 117.4
+      },
+      {
+        "file": "banner_ma_soi_m.webp",
+        "url": "/assets/platform/hub/banners/banner_ma_soi_m.webp",
+        "sizeKB": 78.4
+      },
+      {
+        "file": "banner_ma_soi.webp",
+        "url": "/assets/platform/hub/banners/banner_ma_soi.webp",
+        "sizeKB": 85.4
+      },
+      {
+        "file": "banner_sea_monsters_m.webp",
+        "url": "/assets/platform/hub/banners/banner_sea_monsters_m.webp",
+        "sizeKB": 93.7
       },
       {
         "file": "banner_sea_monsters.webp",
         "url": "/assets/platform/hub/banners/banner_sea_monsters.webp",
-        "sizeKB": 62.8
+        "sizeKB": 106.1
+      },
+      {
+        "file": "banner_shop_m.webp",
+        "url": "/assets/platform/hub/banners/banner_shop_m.webp",
+        "sizeKB": 99
+      },
+      {
+        "file": "banner_shop.webp",
+        "url": "/assets/platform/hub/banners/banner_shop.webp",
+        "sizeKB": 110.1
+      },
+      {
+        "file": "banner_silver_port_m.webp",
+        "url": "/assets/platform/hub/banners/banner_silver_port_m.webp",
+        "sizeKB": 133.2
       },
       {
         "file": "banner_silver_port.webp",
         "url": "/assets/platform/hub/banners/banner_silver_port.webp",
-        "sizeKB": 202.1
+        "sizeKB": 168.6
       }
     ],
     "platform/hub/boxes/bai-thu": [
@@ -2206,6 +2429,18 @@
         "sizeKB": 9.8
       }
     ],
+    "platform/hub/choices": [
+      {
+        "file": "door.webp",
+        "url": "/assets/platform/hub/choices/door.webp",
+        "sizeKB": 10.4
+      },
+      {
+        "file": "seat.webp",
+        "url": "/assets/platform/hub/choices/seat.webp",
+        "sizeKB": 13.6
+      }
+    ],
     "platform/hub/currencies": [
       {
         "file": "currency_gold_coin.webp",
@@ -2292,26 +2527,6 @@
         "file": "header_tu_hop_board_game_vi.webp",
         "url": "/assets/platform/hub/header_tu_hop_board_game_vi.webp",
         "sizeKB": 29.1
-      },
-      {
-        "file": "hero_loan_bien_desktop.webp",
-        "url": "/assets/platform/hub/hero_loan_bien_desktop.webp",
-        "sizeKB": 41.6
-      },
-      {
-        "file": "hero_loan_bien.webp",
-        "url": "/assets/platform/hub/hero_loan_bien.webp",
-        "sizeKB": 66.2
-      },
-      {
-        "file": "hero_ma_soi_desktop.webp",
-        "url": "/assets/platform/hub/hero_ma_soi_desktop.webp",
-        "sizeKB": 42.4
-      },
-      {
-        "file": "hero_ma_soi.webp",
-        "url": "/assets/platform/hub/hero_ma_soi.webp",
-        "sizeKB": 52.2
       },
       {
         "file": "hub_bg_desktop.webp",
@@ -2572,6 +2787,11 @@
         "sizeKB": 4.8
       },
       {
+        "file": "flag.png",
+        "url": "/assets/platform/icons/flag.png",
+        "sizeKB": 6.4
+      },
+      {
         "file": "friends.png",
         "url": "/assets/platform/icons/friends.png",
         "sizeKB": 6.4
@@ -2595,6 +2815,16 @@
         "file": "guide.png",
         "url": "/assets/platform/icons/guide.png",
         "sizeKB": 6.6
+      },
+      {
+        "file": "heart_off.png",
+        "url": "/assets/platform/icons/heart_off.png",
+        "sizeKB": 9
+      },
+      {
+        "file": "heart.png",
+        "url": "/assets/platform/icons/heart.png",
+        "sizeKB": 9.2
       },
       {
         "file": "host_key.png",

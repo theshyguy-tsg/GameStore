@@ -31,18 +31,6 @@
 .role-tag.is-law { background: var(--c-e3ae45, #e3ae45); color: var(--c-22140a, #22140a); }
 .role-tag.is-bandit { background: var(--c-8f2320, #8f2320); }
 
-.cap-bubble {
-  position: absolute;
-  bottom: calc(100% + 4px);
-  width: max-content;
-  max-width: 170px;
-  padding: 6px 10px;
-  border-radius: 10px;
-  background: var(--c-f1e4c3, #f1e4c3);
-  color: var(--c-241409, #241409);
-  font: 600 12px/1.35 'Be Vietnam Pro', sans-serif;
-  z-index: 9;
-}
 /* Kraken đang ở giữa bàn: chồng bài mờ đi cho rõ */
 .is-kraken .table-oval > .piles, .is-kraken .table-oval > .showcase, .is-kraken .table-oval > .dial { opacity: 0.18; transition: opacity 400ms ease; }
 
@@ -442,18 +430,13 @@
 .tp-desc { min-height: 42px; margin: 12px 0 10px; font: 500 14px/1.5 'Be Vietnam Pro', sans-serif; color: var(--c-f6e7c1, #f6e7c1); }
 .tp-choices { display: grid; gap: 10px; max-width: 340px; margin: 0 auto; }
 .is-dying { box-shadow: 0 0 0 3px var(--c-c81e2b, #c81e2b), 0 0 60px rgba(var(--r-c81e2b, 200, 30, 43), 0.55) !important; }
-.inspect-gear { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
-.inspect-gear li { display: flex; gap: 10px; align-items: center; text-align: left; }
-.inspect-gear img { flex: 0 0 40px; width: 40px; height: 40px; object-fit: cover; border-radius: 6px; background: var(--c-f1e4c3, #f1e4c3); }
-.inspect-gear span { font: 500 13px/1.4 'Be Vietnam Pro', sans-serif; color: var(--c-dccaa2, #dccaa2); }
-.inspect-gear b { display: block; color: var(--c-ffe08a, #ffe08a); }
 
 /* ---------- Điện thoại ---------- */
 @media (max-width: 680px) {
   .me-timer { min-width: 46px; height: 40px; }
   .turn-prompt { min-height: 46px; margin-top: 5px !important; padding: 4px 10px 5px; }
   .turn-prompt b { font-size: 14px; }
-  .turn-prompt span { font-size: 12px; -webkit-line-clamp: 1; }
+  .turn-prompt span { font-size: 12px; line-height: 1.3; -webkit-line-clamp: 2; }
   .turn-prompt:is(.is-warn, .is-danger, .is-turn) span { -webkit-line-clamp: 2; }
   .table-oval > .env-chips {
     top: calc(env(safe-area-inset-top, 0px) + 6px);

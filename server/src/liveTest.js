@@ -82,8 +82,35 @@ async function run() {
   await b.until('số người ở bàn của An', (p) => p.last((m) => m.friends?.friends[0]?.presence.playerCount === 2));
   a.send({ type: 'toggle_privacy' });
   await a.until('riêng tư', (p) => p.room.roomSettings.isPrivate);
-  assert.equal((await b.api('/api/rooms')).rooms.length, 0);
+  const stranger = new Player('Người lạ');
+  assert.deepEqual((await stranger.api('/api/rooms')).rooms.map((x) => [x.code, x.viewerSeat]), [['', 'locked']]); // thấy có bàn, không thấy mã
   console.log('✓ Mời, vào phòng, phòng riêng tư không lộ mã');
+
+  // Trò chuyện: ba loại kênh chung một đường lịch sử, mỗi kênh chỉ người trong cuộc đọc được
+  for (let i = 1; i <= 55; i += 1) await a.api('/api/chat/world', { text: `tin ${i}` });
+  const now = (await stranger.api('/api/chat/world')).messages;
+  assert.deepEqual([now.length, now[0].text, now[0].userId], [50, 'tin 6', a.id]);
+  const old = await stranger.api(`/api/chat/history?channel=world&before=${now[0].id}`);
+  assert.deepEqual([old.messages.map((m) => m.text), old.more], [['tin 1', 'tin 2', 'tin 3', 'tin 4', 'tin 5'], false]);
+  assert.ok(old.messages.every((m) => Date.parse(m.createdAt) && m.avatarId)); // đủ ngày giờ và ảnh để vẽ lại
+  a.send({ type: 'chat_message', scope: 'room', text: 'chỉ bàn mình biết' });
+  await b.until('chat bàn', (p) => p.room.chatMessages.some((m) => m.text === 'chỉ bàn mình biết'));
+  const third = new Player('Cúc');
+  await third.login();
+  assert.ok(JSON.stringify(await b.api('/api/chat/history?channel=room')).includes('chỉ bàn mình biết'));
+  for (const p of [third, stranger]) assert.ok((await p.api('/api/chat/history?channel=room')).error);
+  await a.api('/api/dm/send', { toUserId: b.id, text: 'nói riêng' });
+  assert.deepEqual((await b.api(`/api/chat/history?channel=dm:${a.id}`)).messages.map((m) => m.text), ['nói riêng']);
+  assert.deepEqual((await third.api(`/api/chat/history?channel=dm:${a.id}`)).messages, []);
+  assert.ok((await stranger.api(`/api/chat/history?channel=dm:${a.id}`)).error);
+  const { summary: card } = await third.api(`/api/users/${a.id}/summary?scope=world`);
+  assert.deepEqual([card.user.displayName, card.total.gamesPlayed], ['An', 0]);
+  assert.ok(!/email|token|settings|coins/i.test(JSON.stringify(card))); // thẻ công khai không lộ chuyện riêng
+  await a.api('/api/users/block', { targetUserId: third.id });
+  assert.equal((await third.api(`/api/users/${a.id}/summary?scope=world`)).summary.total, null);
+  await a.api('/api/users/unblock', { targetUserId: third.id });
+  third.ws.close();
+  console.log('✓ Lịch sử chat, tin riêng không lộ, thẻ hồ sơ mini');
 
   // Rớt mạng ở phòng chờ: giữ chỗ, vào lại tự về bàn
   b.ws.close();

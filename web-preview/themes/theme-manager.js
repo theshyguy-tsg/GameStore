@@ -4,8 +4,8 @@
  * (loạn biển, ma sói, bài thú...) mà không làm lẫn style giữa các game.
  */
 
-import { ASSET_VERSION } from '../assets-registry.js?v=20270119m';
-import { applyGameSkins, clearActiveSkins } from './skin-engine.js?v=20270119m';
+import { ASSET_VERSION } from '../assets-registry.js?v=20270131w';
+import { applyGameSkins, clearActiveSkins } from './skin-engine.js?v=20270131w';
 
 export const GAME_THEMES = {
   'loan-bien': {
@@ -26,6 +26,30 @@ export const GAME_THEMES = {
       '/themes/games/ma-soi/tabletop.css',
     ],
   },
+  'co-caro': {
+    id: 'co-caro',
+    name: 'Cờ Caro',
+    themeColor: '#1b130b',
+    stylesheets: [
+      '/themes/games/co-caro/theme.css',
+    ],
+  },
+  'ban-tau': {
+    id: 'ban-tau',
+    name: 'Bắn Tàu',
+    themeColor: '#0a1a24',
+    stylesheets: [
+      '/themes/games/ban-tau/theme.css',
+    ],
+  },
+  'tac-ke': {
+    id: 'tac-ke',
+    name: 'Tắc Kè',
+    themeColor: '#0c211d',
+    stylesheets: [
+      '/themes/games/tac-ke/theme.css',
+    ],
+  },
 };
 
 const SLUG_ALIASES = {
@@ -33,6 +57,12 @@ const SLUG_ALIASES = {
   'loan-bien': 'loan-bien',
   ma_soi: 'ma-soi',
   'ma-soi': 'ma-soi',
+  co_caro: 'co-caro',
+  'co-caro': 'co-caro',
+  ban_tau: 'ban-tau',
+  'ban-tau': 'ban-tau',
+  tac_ke: 'tac-ke',
+  'tac-ke': 'tac-ke',
 };
 
 const loadedLinks = new Map();

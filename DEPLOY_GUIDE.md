@@ -2,7 +2,7 @@
 
 ## Kiến trúc tổng thể
 - **Frontend (Web Hub):** **Vercel** serve thư mục `web-preview/` (cấu hình sẵn ở [vercel.json](vercel.json)).
-- **Backend Realtime (HTTP API + WebSocket phòng chơi):** Chạy bằng `Dockerfile` (hỗ trợ cả `rust-runtime` và `node-runtime`) trên Render / Railway / Fly.io / VPS (vì Vercel Serverless không giữ WebSocket dài hạn).
+- **Backend Realtime (HTTP API + WebSocket phòng chơi):** Chạy bằng `Dockerfile` (mặc định là bản Node.js, bản duy nhất có đủ luật và máy chơi) trên Render / Railway / Fly.io / VPS (vì Vercel Serverless không giữ WebSocket dài hạn).
 - **Database:** **Neon PostgreSQL (1 GB Free)** — quản lý bằng migration theo domain tại `database/migrations/` + `database/seeds/` + `games/*/db/seed.sql` (chạy qua `node database/migrate.js --apply --seed`).
 - **Ảnh avatar tải riêng:** **Cloudflare R2 (10 GB Free)** — tự kích hoạt qua [server/src/storage/r2Storage.js](server/src/storage/r2Storage.js).
 - **Auth & Email:** **Google OAuth 2.0 + Resend hoặc Gmail API** — sẵn ở [server/src/mail/gmailService.js](server/src/mail/gmailService.js).

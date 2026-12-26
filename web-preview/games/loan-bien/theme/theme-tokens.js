@@ -32,7 +32,7 @@ export const IMAGE_GROUPS = [
     img('table/table_arena_master.webp', 'Mặt bàn', '--img-lb-table-arena'),
     img('fx/fx_hurt_edge.webp', 'Mép màn khi trúng đòn', '--img-lb-hurt-edge'),
     img('hud/turn_hand.webp', 'Kim chỉ lượt', '--img-lb-turn-hand'),
-    img('table/inlaid_mascot_emblem.png', 'Hình khảm giữa bàn', '--img-lb-mascot'),
+    img('table/inlaid_mascot_emblem.webp', 'Hình khảm giữa bàn', '--img-lb-mascot'),
     img('table/discard_tray_base.webp', 'Khay đặt chồng bài', '--img-lb-discard-tray'),
     img('table/deck_counter_medallion.webp', 'Huy hiệu số lá', '--img-lb-deck-medallion'),
     img('hud/hp_plank_on.png', 'Ván máu còn'),

@@ -1,36 +1,36 @@
-/** Kênh thế giới, một mục của Bảng cá nhân (features/desk.js). Máy chủ đẩy tin vào `state.worldChat`. */
-import { delegate } from './page-kit.js?v=20270119m';
-import { followTalk, renderTalk, toEnd } from './talk.js?v=20270119m';
+/** Kênh thế giới, Tin riêng, Nhóm và hội, nằm trong mục Chat của Bảng cá nhân (features/desk.js). Khung và cách gửi ở talk-hub.js. */
+import { followTalk } from './talk.js?v=20270131w';
 
-export function createWorldChat({ state, api, render, notify, isGuest, openAuth, faceOf, icon }) {
+export function createWorldChat({ state, api, render, notify, isGuest, openAuth, talk, dm, groups }) {
   async function send(text) {
-    if (!text) return false;
     if (isGuest()) { openAuth(); return false; }
     const res = await api('/api/chat/world', { method: 'POST', body: JSON.stringify({ text }) }).catch(() => ({}));
     if (!res.ok) notify(res.error || 'Chưa gửi được, thử lại nhé.');
     return Boolean(res.ok);
   }
-  delegate('ct', {
-    send: async (el) => {
-      const input = el.querySelector('input');
-      const { id, value } = input;
-      if (!value.trim()) return;
-      toEnd('world');
-      if (await send(value.trim())) { const now = document.getElementById(id); if (now) now.value = ''; }
-    },
-    quick: (el) => send(el.dataset.text),
-  });
-
-  const renderBody = () => renderTalk({
-    id: 'world',
+  talk.add('world', () => ({
     messages: state.worldChat || [],
-    meId: state.account?.user?.id,
-    face: faceOf,
-    icon: icon('smile'),
-    form: { 'data-ct': 'send' },
+    send,
+    page: 50,
+    history: 'world',
     placeholder: 'Nhắn cho thế giới',
-    quick: (state.worldChat || []).length ? null : { on: { 'data-ct': 'quick' }, list: ['Chào cả nhà', 'Có ai chơi Loạn Biển không?'] },
+    quick: (state.worldChat || []).length ? null : ['Chào cả nhà', 'Có ai chơi Loạn Biển không?'],
     hello: 'Chưa ai lên tiếng. Bạn mở lời trước nhé.',
-  });
-  return { renderBody, send, refresh: render, open: () => { toEnd('world'); followTalk(); } };
+  }));
+
+  return {
+    renderBody: () => `<div class="ct-wrap">${dm.renderSubTabs([{ id: 'group', icon: 'people', label: 'Nhóm & hội', unread: groups.unread() }])}${{ dm: dm.renderDmBody, group: groups.renderBody }[dm.getTab()]?.() || talk.view('world', 'desk')}</div>`,
+    /** Có tin mới ở kênh thế giới: khung nào đang mở kênh này, ở sảnh, phòng chờ hay trong trận, đều vẽ lại. */
+    refresh: () => {
+      if (!talk.isShown('world')) return false;
+      render();
+      followTalk();
+      return true;
+    },
+    open: () => {
+      if (!isGuest()) { void dm.loadConversations(); void groups.load().then(render); }
+      if (dm.getTab() === 'world') talk.jump('world', 'desk');
+      else followTalk();
+    },
+  };
 }

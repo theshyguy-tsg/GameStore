@@ -69,3 +69,15 @@ export function t(key, fallback = '') {
 }
 
 export default { getLocale, setLocale, t };
+
+/**
+ * Chữ riêng của một trò: mỗi tiếng một file trong games/<slug>/text/. Trong mã chỉ viết khóa: t('acts.draw'), t('say.drew', { name, n }).
+ * Thiếu khóa ở tiếng đang chọn thì lấy tiếng Việt. Khóa có số nhiều thì thêm bản `khóa.one` (tiếng Anh, Pháp, Ý cần; Việt, Nhật, Hàn thì không).
+ * Kiểm tra thiếu khóa, sai chỗ điền và chữ còn viết cứng: node scripts/workflow/text.mjs
+ */
+export const packText = (packs) => (key, vars = null) => {
+  const own = packs[currentLocale] || packs.vi;
+  const one = vars && vars.n === 1 ? own[`${key}.one`] : null;
+  const text = one ?? own[key] ?? packs.vi[key] ?? key;
+  return vars ? text.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? '')) : text;
+};

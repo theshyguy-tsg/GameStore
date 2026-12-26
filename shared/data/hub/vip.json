@@ -1,0 +1,78 @@
+{
+  "levels": [
+    {
+      "need": 20,
+      "daily": 60,
+      "bonus": 5,
+      "perk": "Biển tên Rồng Vàng"
+    },
+    {
+      "need": 100,
+      "daily": 100,
+      "bonus": 8,
+      "perk": "Khung ảnh Long Ấn"
+    },
+    {
+      "need": 300,
+      "daily": 150,
+      "bonus": 12,
+      "perk": "Thẻ hồ sơ Điện Rồng"
+    },
+    {
+      "need": 700,
+      "daily": 220,
+      "bonus": 16,
+      "perk": "Ảnh bìa hồ sơ Điện Rồng Trên Mây"
+    },
+    {
+      "need": 1500,
+      "daily": 320,
+      "bonus": 20,
+      "perk": "Tên màu vàng ở mọi nơi"
+    },
+    {
+      "need": 3000,
+      "daily": 450,
+      "bonus": 25,
+      "perk": "Tên vàng lấp lánh và cảnh sảnh Rồng Bay"
+    }
+  ],
+  "packs": [
+    {
+      "id": "goi_20",
+      "vnd": 20000,
+      "gem": 200,
+      "extra": 0
+    },
+    {
+      "id": "goi_50",
+      "vnd": 50000,
+      "gem": 500,
+      "extra": 20
+    },
+    {
+      "id": "goi_100",
+      "vnd": 100000,
+      "gem": 1000,
+      "extra": 80
+    },
+    {
+      "id": "goi_200",
+      "vnd": 200000,
+      "gem": 2000,
+      "extra": 240
+    },
+    {
+      "id": "goi_500",
+      "vnd": 500000,
+      "gem": 5000,
+      "extra": 800
+    },
+    {
+      "id": "goi_1000",
+      "vnd": 1000000,
+      "gem": 10000,
+      "extra": 2000
+    }
+  ]
+}

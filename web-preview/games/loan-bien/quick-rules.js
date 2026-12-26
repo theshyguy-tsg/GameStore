@@ -2,8 +2,8 @@
  * Loạn Biển — Luật xem nhanh: số vai trong bàn, các bước chính, và phần riêng của từng bản mở rộng đang bật.
  * Dùng chung cho phòng chờ và bảng kéo trong trận. Lời văn nằm ở `howTo` trong shared/data/expansions.json.
  */
-import { esc } from '../../features/page-kit.js?v=20270119m';
-import { roleName } from './card/card-content.js?v=20270119m';
+import { esc } from '../../features/page-kit.js?v=20270131w';
+import { roleName } from './card/card-content.js?v=20270131w';
 
 const ORDER = ['marshal', 'deputy', 'bandit', 'drifter'];
 const GOAL = {
@@ -17,10 +17,16 @@ const GOAL = {
 export function renderRoleCount({ guide, count, sunk = {}, art }) {
   const split = guide.roleSplit()[count];
   if (!split) return '';
-  return `<ul class="qr-roles" aria-label="Số vai khi chơi ${count} người">${ORDER.map((id) => {
+  const drifterCount = split.filter((r) => r === 'drifter').length;
+  const list = `<ul class="qr-roles" aria-label="Số vai khi chơi ${count} người">${ORDER.map((id) => {
     const n = split.filter((r) => r === id).length;
-    return n ? `<li class="is-${id}"><img src="${esc(art(id))}" alt="" /><b>${n}</b><span><strong>${esc(roleName(id))}</strong><small>${esc(sunk[id] ? `đã chìm ${sunk[id]}` : GOAL[id]())}</small></span></li>` : '';
+    const goal = id === 'drifter' && n >= 2 ? 'Sống cuối · Không cùng phe' : GOAL[id]();
+    return n ? `<li class="is-${id}"><img src="${esc(art(id))}" alt="" /><b>${n}</b><span><strong>${esc(roleName(id))}</strong><small>${esc(sunk[id] ? `đã chìm ${sunk[id]}` : goal)}</small></span></li>` : '';
   }).join('')}</ul>`;
+  const note = drifterCount >= 2
+    ? `<p class="qr-note"><b>Lưu ý bàn 2 ${esc(roleName('drifter'))}:</b> hai người KHÔNG cùng phe nhau. Phải hạ cả ${esc(roleName('drifter'))} kia trước khi solo với ${esc(roleName('marshal'))}; nếu ${esc(roleName('marshal'))} chìm khi còn ≥ 2 tàu thì phe ${esc(roleName('bandit'))} thắng.</p>`
+    : '';
+  return `${list}${note}`;
 }
 
 const steps = (exp) => `<ol class="qr-steps">${(exp?.howTo || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ol>`;

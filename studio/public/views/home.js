@@ -28,12 +28,12 @@ export function mount(el, _params, ctx) {
   const audit = document.createElement('button');
   audit.type = 'button';
   audit.className = 'btn quiet';
-  audit.textContent = 'Kiểm tra kho asset';
+  audit.textContent = 'Kiểm tra kho ảnh';
   audit.addEventListener('click', async () => {
     audit.disabled = true;
     try {
       const { output } = await api('/api/studio/audit', {});
-      $('audit-title').textContent = /\[(?:WARN|ERR)\]/.test(output) ? 'Kho asset có chỗ cần sửa' : 'Kho asset không có lỗi';
+      $('audit-title').textContent = /\[(?:WARN|ERR)\]/.test(output) ? 'Kho ảnh có chỗ cần sửa' : 'Kho ảnh không có lỗi';
       $('audit-output').textContent = output;
       $('audit-dialog').showModal();
     } catch (e) {

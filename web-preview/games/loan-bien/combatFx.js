@@ -4,14 +4,16 @@
  * Mỗi việc diễn đúng `e.ms` mili giây (server/src/rules/pace.js) và xếp hàng qua nhiều tin liên tiếp, nên không việc nào bị bỏ qua.
  * Máu, trạng thái chìm trên ghế được giữ như cũ tới lúc đạn chạm tới nơi. Hình vẽ: fx/fx-stage.js · thông số: fx/fx-config.js
  */
-import { renderCardBack, renderPlayCard } from './card/card-template.js?v=20270119m';
-import { liftTop, riffle } from './deck.js?v=20270119m';
-import { FLIGHT_MS, FREEZE_MS, HEAVY_RANGE, SHOTS, WEAPON_SHOTS, WINDUP_MS } from './fx/fx-config.js?v=20270119m';
-import { REVEAL, luckDraw, luckOf } from './luck.js?v=20270120c';
-import { captainCall, mend, mineDrift, mineFuse, seaBurst, shipSink, stake } from './fx/fx-sea.js?v=20270120c';
-import { cage, hookPull, krakenAt, krakenClear, krakenHurt, krakenLeave, krakenRise, krakenUp, slashCut, slashWave, textDrops, whip } from './fx/fx-props.js?v=20270120c';
-import { activeFxRemainingMs, burst, clearFx, embers, extraImage, flash, freeze, gather, isCalm, isEco, motes, play, preloadFx, ring, shoot, sparks, splinters, stamp, streaks } from './fx/fx-stage.js?v=20270120c';
-import { statusIcon } from './status-icons.js?v=20270119m';
+import { renderCardBack, renderPlayCard } from './card/card-template.js?v=20270131w';
+import { drawToSeat } from './draw-fx.js?v=20270131w';
+import { liftTop, riffle } from './deck.js?v=20270131w';
+import { FLIGHT_MS, FREEZE_MS, HEAVY_RANGE, SHOTS, WEAPON_SHOTS, WINDUP_MS } from './fx/fx-config.js?v=20270131w';
+import { REVEAL, luckDraw, luckOf } from './luck.js?v=20270131w';
+import { captainCall, mend, mineDrift, mineFuse, seaBurst, shipSink, stake } from './fx/fx-sea.js?v=20270131w';
+import { quip } from './quips.js?v=20270131w';
+import { axeChop, bleed, cage, hookPull, krakenAt, krakenClear, krakenHurt, krakenLeave, krakenRise, krakenUp, slashCut, slashWave, textDrops, whip } from './fx/fx-props.js?v=20270131w';
+import { activeFxRemainingMs, burst, clearFx, embers, extraImage, flash, freeze, fxHome, gather, isCalm, isEco, motes, play, preloadFx, ring, scatter, shoot, withSkin, sparks, splinters, stamp, streaks } from './fx/fx-stage.js?v=20270131w';
+import { statusIcon } from './status-icons.js?v=20270131w';
 
 const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const seatOf = (id) => (id ? document.querySelector(`.cap-seat[data-seat="${CSS.escape(id)}"]`) : null);
@@ -78,7 +80,7 @@ export function flyCard({ from, to, card = null, delay = 0, ms = 920, flip = fal
     el.className = 'lb-fly-card';
     el.style.cssText = `left:${a.x - w / 2}px;top:${a.y - h / 2}px;width:${w}px;height:${h}px`;
     el.innerHTML = `<div class="fly-body">${card ? `<div class="fly-face">${renderPlayCard(card)}</div>` : ''}${!card || flip ? `<div class="fly-back">${renderCardBack()}</div>` : ''}</div>`;
-    document.body.appendChild(el);
+    fxHome().appendChild(el);
     onLaunch?.();
     const start = Math.min(1, from.width / w) * 0.86;
     const finishScale = endScale ?? (card ? 1 : 0.7);
@@ -99,9 +101,12 @@ const letters = (text) => [...String(text).normalize('NFC')].map((ch, i) => (ch 
 /** Loại chữ nào văng giọt và giọt màu gì. Các loại khác là chữ kim loại, không có giọt. */
 const LIQUID = { taunt: 'tide', dmg: 'blood', heal: 'verdant' };
 
+/** Chữ nổi ở một điểm bất kỳ, dùng ngoài trận (đá khỏi phòng). */
+export const sayAt = ({ x, y, text, kind = 'dmg' }) => floatText({ left: x - 1, top: y, width: 2, height: 2 }, text, kind);
+
 function floatText(id, text, kind, delay = 0) {
   after(delay, () => {
-    const r = boxOf(id);
+    const r = typeof id === 'object' ? id : boxOf(id);
     if (!r) return;
     const el = document.createElement('div');
     const wet = LIQUID[kind];
@@ -109,7 +114,7 @@ function floatText(id, text, kind, delay = 0) {
     el.innerHTML = letters(text);
     el.style.left = `${r.left + r.width / 2}px`;
     el.style.top = `${r.top + r.height * 0.3}px`;
-    document.body.appendChild(el);
+    fxHome().appendChild(el);
     const half = el.offsetWidth / 2 + 8;
     el.style.left = `${Math.max(half, Math.min(window.innerWidth - half, r.left + r.width / 2))}px`; // ghế sát mép thì chữ không tràn ra ngoài
     if (wet && !isCalm()) {
@@ -234,7 +239,7 @@ let drewMyself = 0;
 export const drawNow = () => { drewMyself = Date.now(); };
 function queueLeft(next, prev) {
   const first = (next.fx || []).find((e) => e.n > prev.fxSeq);
-  if (first?.k === 'check' && Date.now() - drewMyself < 3000) return 0;
+  if (['check', 'show'].includes(first?.k) && Date.now() - drewMyself < 3000) return 0;
   const waiting = busyUntil - Date.now();
   return waiting > 0 && waiting < 15000 ? waiting : 0;
 }
@@ -245,14 +250,14 @@ export function secretMs(prev, next) {
   let at = queueLeft(next, prev);
   for (const e of next.fx) {
     if (e.n <= prev.fxSeq) continue;
-    if (e.k === 'check') return Math.min(MAX_SECRET, at + e.ms * REVEAL + 140); // hàng đợi quá dài thì thà lộ sớm còn hơn để bàn đứng hình
+    if (e.k === 'check' || e.k === 'show') return Math.min(MAX_SECRET, at + e.ms * REVEAL + 140); // hàng đợi quá dài thì thà lộ sớm còn hơn để bàn đứng hình
     at += e.ms || 0;
   }
   return 0;
 }
 
 /** Diễn những việc mới kể từ lần vẽ trước. `ownCards`: số lá của mình đã tự bay khỏi tay (hand-play.js). */
-export function runLoanBienCombatFx({ prev, next, youId, roomCode, Assets, playFoley, cardOf, hpNow, ownCards }) {
+export function runLoanBienCombatFx({ prev, next, youId, roomCode, Assets, playFoley, cardOf, hpNow, ownCards, skinOf = () => null }) {
   preloadFx((file) => Assets.lb.fx(file));
   if (document.hidden || !next) { busyUntil = 0; tailUntil = 0; return; }
   const deckEl = document.getElementById('lb-draw-deck');
@@ -305,7 +310,11 @@ export function runLoanBienCombatFx({ prev, next, youId, roomCode, Assets, playF
     after(delay, () => {
       sfx('play:stampede', 'hit');
       const size = Math.min(arena.width * 0.5, arena.height * 0.44, 320);
-      krakenRise({ x: heart.x, y: heart.y - size * 0.12, size });
+      // Khoảng trống giữa bàn: từ tâm tới mép ghế (kể cả cột trang bị) gần nhất ở ngang chỗ con quái
+      const free = [...oval.querySelectorAll('.cap-seat')].flatMap((el) => [el, ...el.querySelectorAll('.gear-badge')]).map((el) => el.getBoundingClientRect())
+        .filter((b) => b.width && b.bottom > heart.y - size * 0.25 && b.top < heart.y + size * 0.2)
+        .reduce((d, b) => Math.min(d, b.right < heart.x ? heart.x - b.right : b.left > heart.x ? b.left - heart.x : d), arena.width / 2);
+      krakenRise({ x: heart.x, y: heart.y - size * 0.12, size, rest: Math.max(0.36, Math.min(1, (free - 4) / (size * 1.12))) });
       jolt(oval, 0, 1, 7);
     });
   };
@@ -317,6 +326,13 @@ export function runLoanBienCombatFx({ prev, next, youId, roomCode, Assets, playF
     if (calm < 0) calm = at;
     if (e.card === 'stampede') calm = -1;
     const span = e.ms || 600;
+    if (e.k === 'toss' && e.by && e.by !== e.from) { // bị người khác phá mất một lá
+      const from = boxOf(e.by); const to = boxOf(e.from);
+      if (isCalm() || !from || !to) flyCard({ from: to, to: discard, card: cardOf?.(e.card), delay: at, ms: 800, onLaunch: () => sfx('card_play') });
+      else after(at, () => chopCard(e, { from, to, discard, card: cardOf?.(e.card), ms: span, sfx }));
+      at += span;
+      continue;
+    }
     if (e.k === 'play' || e.k === 'toss') {
       const mine = e.from === youId;
       const already = mine && ownCards?.take(e.card);
@@ -351,9 +367,20 @@ export function runLoanBienCombatFx({ prev, next, youId, roomCode, Assets, playF
       if (caged) {
         const lag = already ? 0 : 620;
         after(at + lag, () => { const r = boxOf(e.to); if (r && !isCalm()) cage(r, { mode: 'drop', ms: 1900 }); });
-        after(at + lag + 440, () => { sfx('equip'); jolt(plateOf(e.to), 0, 1, 12); floatText(e.to, 'Bị nhốt!', 'jail'); });
+        after(at + lag + 440, () => { sfx('equip'); jolt(plateOf(e.to), 0, 1, 12); floatText(e.to, quip('jail', e.n), 'jail'); });
+        mark(e.to, 'is-jailing', at + lag + 430); // song sắt quanh ghế chỉ đóng lại khi lồng đã sập xuống
       }
       at += already && !kraken && !caged ? 160 : span;
+      continue;
+    }
+    if (e.k === 'show') { // lá vừa rút phải lật cho cả bàn xem
+      after(at, () => {
+        const plate = boxOf(e.to);
+        const deckNow = document.getElementById('lb-draw-deck')?.getBoundingClientRect();
+        if (plate && deckNow) luckDraw({ e: { ...e, card: 'base_ace_jack' }, cards: [{ card: cardOf?.(e.card), rank: e.rank, suit: e.suit, chosen: true }], deck: deckNow, discard: plate, plate, calm: isCalm(), sfx, onLift: () => liftTop(deckEl) });
+      });
+      floatText(e.to, luckOf('base_ace_jack').say[e.ok ? 0 : 1], e.ok ? 'dodge' : 'jail', at + span * REVEAL + 120);
+      at += span;
       continue;
     }
     if (e.k === 'check') {
@@ -377,11 +404,12 @@ export function runLoanBienCombatFx({ prev, next, youId, roomCode, Assets, playF
     if (e.k === 'jail') {
       after(at, () => {
         const r = boxOf(e.to);
-        const landed = dropStake(e.to);
+        dropStake(e.to);
+        const landed = true; // song sắt đã đóng quanh ghế từ lúc bị nhốt
         if (r && !isCalm()) cage(r, { mode: e.ok ? 'free' : 'stay', ms: span + 200, landed });
         sfx(e.ok ? 'heal' : 'equip');
       });
-      floatText(e.to, e.ok ? 'Thoát ngục!' : 'Mất lượt!', e.ok ? 'dodge' : 'jail', at + 220);
+      floatText(e.to, quip(e.ok ? 'free' : 'stay', e.n), e.ok ? 'dodge' : 'jail', at + 220);
       at += span;
       continue;
     }
@@ -444,7 +472,7 @@ export function runLoanBienCombatFx({ prev, next, youId, roomCode, Assets, playF
           const spots = (fixed.length ? fixed : [{ left: c.x - 14, top: r.bottom - 14, width: 28, height: 20 }]).map((q) => ({ x: q.left + q.width / 2, y: q.top + q.height / 2, w: q.width }));
           mend({ x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height, slots: spots });
         }
-        floatText(e.to, `+${e.amount}`, 'heal');
+        floatText(e.to, quip('heal', e.n, e.amount), 'heal');
       });
       mark(e.to, 'is-healed', 1600, at);
       at += span;
@@ -497,6 +525,8 @@ export function runLoanBienCombatFx({ prev, next, youId, roomCode, Assets, playF
     const goal = mid(target);
     const angle = source ? Math.atan2(goal.y - mid(source, 0.5, 0.5).y, goal.x - mid(source, 0.5, 0.5).x) : -Math.PI / 2;
     let fly = 0;
+    const look = source ? skinOf(e.from) : null; // món khai hỏa của người bắn
+    if (look) extraImage(look.art);
     if (e.k === 'hit') hold(e.to, e.amount, hpNow, Assets);
 
     // Né: đạn sượt qua mép tàu rồi rơi xuống nước. Trúng hoặc khiên đỡ: đạn tới đúng mặt tàu.
@@ -523,9 +553,11 @@ export function runLoanBienCombatFx({ prev, next, youId, roomCode, Assets, playF
         after(t0 + WINDUP_MS, () => { sfx('slash', 'card_play'); jolt(plateOf(e.from), Math.cos(a2), Math.sin(a2), 9); });
         fly += 60 + WINDUP_MS;
       } else {
-        gather({ ...from, r: target.width * 0.6, ms: WINDUP_MS, delay: t0 });
-        muzzleAt(kind, from, a2, t0 + WINDUP_MS);
-        shoot(kind, from, end, { ms: fly, delay: t0 + WINDUP_MS + 30, size: kind === 'ball' ? 40 : kind === 'heavy' ? 30 : 23 });
+        withSkin(look, () => {
+          gather({ ...from, r: target.width * 0.6, ms: WINDUP_MS, delay: t0 });
+          muzzleAt(kind, from, a2, t0 + WINDUP_MS);
+          shoot(kind, from, end, { ms: fly, delay: t0 + WINDUP_MS + 30, size: kind === 'ball' ? 40 : kind === 'heavy' ? 30 : 23 });
+        });
         after(t0 + WINDUP_MS, () => { sfx('shot', 'card_play'); jolt(plateOf(e.from), -Math.cos(a2), -Math.sin(a2), kind === 'bullet' ? 7 : 12); });
         fly += WINDUP_MS;
       }
@@ -541,10 +573,12 @@ export function runLoanBienCombatFx({ prev, next, youId, roomCode, Assets, playF
           burst({ x: goal.x, y: goal.y, k: 0.82, tone: 'tide' });
           splinters({ x: goal.x, y: goal.y, n: 13, speed: 420, dir: -Math.PI / 2 });
           play('splash', { x: goal.x, y: goal.y - 24, size: target.width * 2.1, ms: 820 });
-        } else if (source || !blown) impact(kind, goal, angle);
+        } else if (source || !blown) withSkin(look, () => impact(kind, goal, angle));
         jolt(plateOf(e.to), Math.cos(angle), Math.sin(angle), kind === 'bullet' ? 10 : 15);
         if (kind !== 'bullet') jolt(oval, Math.cos(angle), Math.sin(angle), 5);
-        floatText(e.to, `−${e.amount}`, 'dmg');
+        if (!isCalm()) bleed({ x: goal.x, y: goal.y, size: target.width, at: () => boxOf(e.to), dir: angle, amount: look ? 0.35 : e.amount, seed: e.n });
+        if (look && !isCalm()) scatter(look.art, { x: goal.x, y: goal.y, r: target.width * 0.9, n: kind === 'bullet' ? 14 : 20 });
+        floatText(e.to, quip('hit', e.n, e.amount), 'dmg');
         if (e.to === youId) hurtEdge();
       } else if (e.k === 'dodge' && miss) {
         sfx('dodge');
@@ -552,7 +586,7 @@ export function runLoanBienCombatFx({ prev, next, youId, roomCode, Assets, playF
           play('splash', { x: end.x, y: end.y - 40, size: 150, ms: 820 });
           ring({ x: end.x, y: end.y, r: 62, color: '150,225,245', squash: 0.34, ms: 620 });
         }
-        floatText(e.to, 'Lêu lêu!', 'taunt');
+        floatText(e.to, quip('dodge', e.n), 'taunt');
       } else if (e.k === 'dodge') {
         sfx('dodge');
         if (e.by === 'plate') stamp(extraImage(statusIcon('iron_plate')), { x: goal.x, y: goal.y, size: target.width * 0.86 });
@@ -563,7 +597,7 @@ export function runLoanBienCombatFx({ prev, next, youId, roomCode, Assets, playF
         freeze(FREEZE_MS);
         sparks({ x: goal.x, y: goal.y, n: 28, speed: 520, dir: angle + Math.PI, spread: 1.9 });
         if (kind === 'whip') krakenHurt();
-        floatText(e.to, e.by === 'plate' ? 'Đỡ được!' : 'Đẩy lùi!', 'dodge');
+        floatText(e.to, quip(e.by === 'plate' ? 'plate' : 'push', e.n), 'dodge');
       } else {
         burst({ x: goal.x, y: goal.y, k: 0.42 });
       }
@@ -598,7 +632,7 @@ export function runLoanBienCombatFx({ prev, next, youId, roomCode, Assets, playF
     if (gain <= 0 || next.deckCount >= prev.deckCount) continue;
     drew = true;
     if (p.id === youId) continue;
-    for (let i = 0; i < gain; i += 1) flyCard({ from: deck, to: boxOf(p.id), delay: at + i * 260, ms: 900, onLaunch: () => { liftTop(deckEl); sfx('card_draw'); } });
+    for (let i = 0; i < gain && !isCalm(); i += 1) drawToSeat({ from: deck, to: boxOf(p.id), chip: seatOf(p.id)?.querySelector('.cap-chip.is-hand'), delay: at + i * 200, onStart: () => { liftTop(deckEl); sfx('card_draw'); } });
   }
   const badge = document.getElementById('lb-deck-count-badge');
   const pop = (delay) => after(delay, () => {
@@ -629,7 +663,7 @@ export function runLoanBienCombatFx({ prev, next, youId, roomCode, Assets, playF
       const below = c.y - clear < 92;
       if (below) el.classList.add('is-below');
       el.style.top = `${below ? c.y + clear : c.y - clear}px`;
-      document.body.appendChild(el);
+      fxHome().appendChild(el);
       requestAnimationFrame(() => el.classList.add('is-shown'));
       setTimeout(() => el.classList.remove('is-shown'), 2100);
       setTimeout(() => el.remove(), 2500);
@@ -649,14 +683,14 @@ function hookCard(e, { from, to, card, ms, sfx }) {
     onCatch() {
       sfx('hit');
       jolt(plateOf(e.from), a.x - b.x, a.y - b.y, 12);
-      floatText(e.from, 'Bị móc mất 1 lá', 'jail');
+      floatText(e.from, quip('steal', e.n), 'jail');
       sparks({ x: b.x, y: b.y, n: 12, speed: 320 });
       el = document.createElement('div');
       el.className = 'lb-fly-card';
       el.style.cssText = `left:${-w / 2}px;top:${-w * 0.2}px;width:${w}px;height:${w * 4 / 3}px`;
       el.innerHTML = `<div class="fly-body"><div class="fly-face">${card ? renderPlayCard(card) : renderCardBack()}</div></div>`;
       el.style.transform = `translate3d(${b.x}px,${b.y}px,0)`;
-      document.body.appendChild(el);
+      fxHome().appendChild(el);
       setTimeout(() => el?.remove(), ms + 400);
     },
     onMove(x, y, k) { if (el) el.style.transform = `translate3d(${x}px,${y}px,0) rotate(${Math.sin(k * 16) * 9 * k}deg)`; },
@@ -664,11 +698,31 @@ function hookCard(e, { from, to, card, ms, sfx }) {
   });
 }
 
+/** Lá Phá Hoại: rìu bổ vỡ thùng, lá bị phá bay lên, chẻ làm đôi rồi hai nửa rơi về chồng bỏ. */
+function chopCard(e, { from, to, discard, card, ms, sfx }) {
+  const a = mid(from, 0.5, 0.45); const b = mid(to, 0.5, 0.52); const w = Math.max(56, Math.min(96, to.width * 0.68)); const h = (w * 4) / 3;
+  axeChop(a, b, {
+    ms, size: Math.max(70, Math.min(124, to.width * 0.86)),
+    onLand: () => { sfx('equip'); jolt(plateOf(e.from), 0, 1, 4); },
+    onHit() {
+      sfx('play:rustle', 'hit'); jolt(plateOf(e.from), b.x - a.x, 60, 13); floatText(e.from, quip('chop', e.n), 'jail', 420);
+      const goal = { x: discard.left + discard.width / 2 - b.x, y: discard.top + discard.height / 2 - b.y }; const face = card ? renderPlayCard(card) : renderCardBack(); const rest = ms * 0.5 + 260;
+      for (const s of [-1, 1]) {
+        const el = document.createElement('div'); el.className = 'lb-fly-card';
+        el.style.cssText = `left:${b.x - w / 2}px;top:${b.y - h / 2}px;width:${w}px;height:${h}px;clip-path:${s < 0 ? 'polygon(0 0,58% 0,46% 26%,56% 50%,43% 76%,50% 100%,0 100%)' : 'polygon(58% 0,100% 0,100% 100%,50% 100%,43% 76%,56% 50%,46% 26%)'}`;
+        el.innerHTML = `<div class="fly-body"><div class="fly-face">${face}</div></div>`; fxHome().appendChild(el);
+        const at = (x, y, r, k = 1) => `translate3d(${x}px,${y}px,0) rotate(${r}deg) scale(${k})`;
+        el.animate([{ transform: at(0, 0, 0, 0.5), opacity: 0 }, { transform: at(0, -h * 0.62, 0, 1.12), opacity: 1, offset: 0.22, easing: 'cubic-bezier(0.3,0,0.6,1)' }, { transform: at(s * w * 0.09, -h * 0.66, s * 5, 1.12), opacity: 1, offset: 0.46 }, { transform: at(goal.x * 0.45 + s * w * 0.5, goal.y * 0.45 - h * 0.2, s * 38, 0.95), opacity: 1, offset: 0.74 }, { transform: at(goal.x + s * w * 0.12, goal.y, s * 12, 0.8), opacity: 0 }], { duration: rest, fill: 'both' }).onfinish = () => el.remove();
+      }
+    },
+  });
+}
+
 /** Mép màn hình lóe đỏ khi chính mình trúng đòn. */
 function hurtEdge() {
   const el = document.createElement('div');
   el.className = 'lb-hurt-edge';
-  document.body.appendChild(el);
+  fxHome().appendChild(el);
   el.animate([{ opacity: 0 }, { opacity: 1, offset: 0.16 }, { opacity: 0 }], { duration: 1100, easing: 'ease-out' }).onfinish = () => el.remove();
   navigator.vibrate?.(60);
 }

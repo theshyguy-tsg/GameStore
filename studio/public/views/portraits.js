@@ -1,7 +1,7 @@
 /** Chân dung: kho hình của mọi thuyền trưởng và vai, tách khỏi phần chỉnh lá. */
 import { IMAGE_TYPES, esc, fold, on, pickFile, readFile, toast } from '../lib/core.js';
 import { approve, db, discard, draftOf, isBorrowed, itemName, itemOf, replaceArt, soundState, soundSummary, subscribe, thumb } from '../lib/design.js';
-import { playSound } from '/game/games/loan-bien/audio/sounds.js';
+import { playSound } from '../game/games/loan-bien/audio/sounds.js';
 
 export const name = 'portraits';
 const ui = { set: 'base', state: '', search: '', picked: 'captain:base_iron_bart' };

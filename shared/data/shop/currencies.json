@@ -60,20 +60,44 @@
       "descriptionVi": "Viền thẻ nhân vật & hiệu ứng đến lượt."
     },
     "avatar_frame": {
-      "labelVi": "Khung Avatar 2D",
-      "descriptionVi": "Khung vuông 2D bao quanh ảnh đại diện ở Sảnh, Phòng chờ và Bàn đấu."
+      "labelVi": "Khung ảnh đại diện",
+      "descriptionVi": "Khung quanh ảnh của bạn ở sảnh, phòng chờ, chat và trong trận.",
+      "whoVi": "Mọi người đều thấy quanh ảnh của bạn."
     },
     "nameplate": {
-      "labelVi": "Khung Biển Tên",
-      "descriptionVi": "Viền & nền hàng ghế riêng trong Phòng chờ và Thẻ hồ sơ."
+      "labelVi": "Biển tên",
+      "descriptionVi": "Nền hàng ghế mang tên bạn trong phòng chờ và trên thẻ hồ sơ.",
+      "whoVi": "Cả phòng chờ đều thấy ở hàng ghế của bạn."
     },
     "fx": {
-      "labelVi": "Hiệu Ứng Đòn Đánh",
-      "descriptionVi": "Hiệu ứng bắn pháo, né đạn và kết liễu."
+      "labelVi": "Hiệu ứng khai hỏa",
+      "descriptionVi": "Đổi màu lửa đạn và thứ bắn tung khi phát đạn của bạn trúng đích.",
+      "whoVi": "Cả bàn đều thấy mỗi khi bạn bắn."
     },
     "mini_profile": {
-      "labelVi": "Nền thẻ hồ sơ",
-      "descriptionVi": "Tranh nền của thẻ hiện khi rê chuột vào ảnh đại diện."
+      "labelVi": "Thẻ hồ sơ mini",
+      "descriptionVi": "Nền và khung của tấm thẻ hiện khi rê chuột vào ảnh của bạn.",
+      "whoVi": "Hiện ở thẻ hồ sơ của bạn. Người khác thấy khi mở thẻ của bạn."
+    },
+    "hall_scene": {
+      "labelVi": "Hiệu ứng sảnh chính",
+      "descriptionVi": "Cảnh chuyển động phủ lên sảnh. Tự nghỉ khi vào trận.",
+      "whoVi": "Chỉ hiện trên máy của bạn."
+    },
+    "voice_wave": {
+      "labelVi": "Sóng giọng nói",
+      "descriptionVi": "Sóng dâng theo tiếng khi bạn mở mic, ở phòng chờ của mọi trò và trong trận.",
+      "whoVi": "Cả bàn đều thấy khi bạn nói."
+    },
+    "profile_effect": {
+      "labelVi": "Hiệu ứng thẻ hồ sơ",
+      "descriptionVi": "Nhân vật nhảy ra trên thẻ hồ sơ mỗi khi có người mở thẻ của bạn.",
+      "whoVi": "Ai mở thẻ của bạn cũng thấy."
+    },
+    "profile_cover": {
+      "labelVi": "Ảnh bìa hồ sơ",
+      "descriptionVi": "Bức tranh lớn ở đầu trang hồ sơ và trên thẻ người chơi.",
+      "whoVi": "Mọi người thấy khi mở hồ sơ của bạn."
     }
   },
   "categories": [
@@ -108,12 +132,45 @@
       ]
     },
     {
-      "id": "mini",
-      "labelVi": "Thẻ hồ sơ",
+      "id": "fx",
+      "labelVi": "Hiệu ứng",
       "slots": [
-        "mini_profile"
+        "fx"
+      ]
+    },
+    {
+      "id": "profile",
+      "labelVi": "Hồ sơ",
+      "descriptionVi": "Khung ảnh, biển tên, thẻ mini, hiệu ứng, ảnh bìa",
+      "slots": [
+        "avatar_frame",
+        "nameplate",
+        "mini_profile",
+        "profile_effect",
+        "profile_cover"
       ],
-      "only": "tu-ban"
+      "only": "tu-ban",
+      "image": "/assets/platform/hub/shelf/profile.webp"
+    },
+    {
+      "id": "hall",
+      "labelVi": "Sảnh chính",
+      "descriptionVi": "Tuyết, bong bóng, đom đóm",
+      "slots": [
+        "hall_scene"
+      ],
+      "only": "tu-ban",
+      "image": "/assets/platform/hub/shelf/hall.webp"
+    },
+    {
+      "id": "voice",
+      "labelVi": "Giọng nói",
+      "descriptionVi": "Sóng dâng khi bạn mở mic",
+      "slots": [
+        "voice_wave"
+      ],
+      "only": "tu-ban",
+      "image": "/assets/platform/hub/shelf/voice.webp"
     }
   ]
 }

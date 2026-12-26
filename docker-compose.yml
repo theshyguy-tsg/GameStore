@@ -19,7 +19,7 @@ services:
   hub:
     build:
       context: .
-      target: ${HUB_RUNTIME:-rust-runtime}
+      target: node-runtime # luật và máy chơi chỉ có ở bản Node, xem docs/MAY_CHOI.md
     restart: unless-stopped
     depends_on:
       postgres:

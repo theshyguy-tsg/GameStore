@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <title>Xem trước bộ khung</title>
   <link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Philosopher:wght@700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/game/themes/platform.tokens.css" />
-  <link rel="stylesheet" href="/game/themes/typography.tokens.css" />
-  <link rel="stylesheet" href="/game/themes/pages.css" />
+  <link rel="stylesheet" href="../game/themes/platform.tokens.css" /><link rel="stylesheet" href="../game/themes/hub/go/tokens.css" />
+  <link rel="stylesheet" href="../game/themes/typography.tokens.css" />
+  <link rel="stylesheet" href="../game/themes/pages.css" />
   <style>body { margin: 0; padding: 12px; background: var(--pg-ground); } .pg-name { display: block !important; }</style>
 </head>
 <body>
   <script type="module">
     // Dùng đúng các mảnh giao diện của game, nên thứ thấy ở đây là thứ người chơi sẽ thấy
-    import { avatar, button, cabinet, coins, icon, page, panel, progress, row, tabs } from '/game/features/page-kit.js';
+    import { avatar, button, cabinet, coins, icon, page, panel, progress, row, tabs } from '../game/features/page-kit.js';
     const face = '/assets/games/loan-bien/characters/base_wild_willy.webp';
     document.body.innerHTML = page({
       name: 'Tên màn', art: 'missions', lead: 'Một dòng giới thiệu ngắn.',

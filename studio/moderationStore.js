@@ -1,7 +1,8 @@
 /**
- * Tụ Bàn Studio — Quản lý Người chơi, Kiểm duyệt & Lưu lượng 3 tiền tệ (Pha 1)
- * Lưu trạng thái kiểm duyệt cục bộ tại server/data/moderation_db.json (append-only auditLog).
- * Đọc danh sách người chơi, ví, trận đấu và giao dịch trực tiếp từ SQLite ở chế độ chỉ đọc.
+ * Tụ Bàn Studio — Quản lý Người chơi, Kiểm duyệt & Lưu lượng 3 tiền tệ.
+ * Lệnh ghi vào server/data/moderation_db.json (append-only auditLog); game theo dõi file này và làm theo ngay,
+ * xem server/src/moderation.js. Tài khoản, ví, phiên đăng nhập đọc thẳng từ SQLite của game, chỉ đọc.
+ * Việc game đã làm xong nằm ở bảng meta (mod_applied), nên trang này nói được lệnh nào đã vào game.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,10 +10,10 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { withDb } from './adminStore.js';
 import { writeAtomic } from './designStore.js';
+import { isAdminUser } from '../server/src/profile/identity.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const MOD_FILE = path.join(ROOT, 'server/data/moderation_db.json');
-const PROTECTED_USERNAMES = new Set(['congkhiem3009']);
+const MOD_FILE = path.join(process.env.TUBAN_DB ? path.dirname(path.resolve(process.env.TUBAN_DB)) : path.join(ROOT, 'server/data'), 'moderation_db.json');
 const PROTECTED_IPS = new Set(['127.0.0.1', '::1', 'localhost']);
 
 const DURATIONS_MS = {
@@ -34,6 +35,7 @@ function emptyModDb() {
     updatedAt: new Date().toISOString(),
     accountActions: {}, // userId -> { ban, mute, warnings: [], note: '' }
     ipBans: [],         // [{ id, ip, reason, duration, createdAt, expiresAt, active, by }]
+    vipOrders: [],      // [{ id, act: approve|reject|grant, orderId, userId, level, reason, createdAt, by }]
     currencyAdjusts: [],// [{ id, userId, username, currency, delta, reason, createdAt, by }]
     auditLogs: [],      // append-only [{ id, action, target, targetType, reason, detail, createdAt, by }]
   };
@@ -102,9 +104,14 @@ export function getPlayersOverview() {
       shopLedger: safeRows('shop_ledger'),
       walletLedger: safeRows('wallet_ledger'),
       rooms: safeRows('rooms'),
-      matches: safeRows('matches'),
+      logins: safeRows('login_audit_logs'),
+      handles: safeRows('username_history'),
+      applied: JSON.parse(db.prepare("SELECT value FROM meta WHERE key = 'mod_applied'").get()?.value || '{}'),
     };
-  }) || { users: [], profiles: [], shopUsers: [], shopLedger: [], walletLedger: [], rooms: [], matches: [] };
+  }) || { users: [], profiles: [], shopUsers: [], shopLedger: [], walletLedger: [], rooms: [], logins: [], handles: [], applied: {} };
+  const lastLogin = new Map(snapshot.logins.map((l) => [l.userId, l])); // dòng sau ghi đè dòng trước nên còn lại lần gần nhất
+  /** 'wait' game chưa nhận, 'ok' đã làm, còn lại là lý do không làm được. */
+  const stateOf = (id) => (Object.hasOwn(snapshot.applied, id) ? snapshot.applied[id] : 'wait');
 
   const profileMap = new Map(snapshot.profiles.map((p) => [p.userId, p]));
   const shopUserMap = new Map(snapshot.shopUsers.map((s) => [s.userId, s]));
@@ -127,17 +134,18 @@ export function getPlayersOverview() {
 
   for (const u of snapshot.users) {
     econ.gold.circulating += Number(u.coins || 0);
+    econ.sapphire.circulating += Number(u.sapphire || 0);
   }
   for (const su of snapshot.shopUsers) {
     const w = su.wallet || {};
     econ.gem.circulating += Number(w.gem || w.diamonds || 0);
-    econ.sapphire.circulating += Number(w.sapphire || 0);
   }
   for (const l of snapshot.walletLedger) {
     if (vnDay(l.createdAt || l.at) !== today) continue;
     const d = Number(l.delta || 0);
-    if (d > 0) econ.gold.issuedToday += d;
-    else if (d < 0) econ.gold.spentToday += -d;
+    const purse = l.currency === 'sapphire' ? econ.sapphire : econ.gold;
+    if (d > 0) purse.issuedToday += d;
+    else if (d < 0) purse.spentToday += -d;
   }
   for (const sl of snapshot.shopLedger) {
     if (vnDay(sl.createdAt) !== today) continue;
@@ -154,7 +162,8 @@ export function getPlayersOverview() {
     const su = shopUserMap.get(u.id) || {};
     const w = su.wallet || {};
     const acc = mod.accountActions[u.id] || {};
-    const lastIp = u.lastIp || prof.lastIp || '';
+    const login = lastLogin.get(u.id);
+    const lastIp = login?.ip && login.ip !== 'local' ? login.ip : '';
     if (lastIp) ipCounts.set(lastIp, (ipCounts.get(lastIp) || 0) + 1);
 
     const activeBan = isActivePenalty(acc.ban) ? acc.ban : null;
@@ -168,13 +177,18 @@ export function getPlayersOverview() {
       name: prof.displayName || u.name || u.username || 'Người chơi',
       email: u.email || '',
       guest: u.authProvider === 'guest',
-      isOwner: PROTECTED_USERNAMES.has(String(u.username || '').toLowerCase()),
+      isOwner: isAdminUser(u),
+      setup: u.setup ? (u.setup.nameOnly ? 'rename' : 'new') : '',
+      verified: Boolean(u.verifiedAt),
+      avatarId: prof.avatarId || '',
+      agent: login?.userAgent || '',
+      oldHandles: snapshot.handles.filter((h) => h.userId === u.id).slice(-3).map((h) => h.oldUsername),
       level: u.level || 1,
       wins: u.wins || 0,
       games: u.gamesPlayed || 0,
       coins: Number(u.coins || 0),
       gem: Number(w.gem || w.diamonds || 0),
-      sapphire: Number(w.sapphire || 0),
+      sapphire: Number(u.sapphire || 0),
       skinCount: Array.isArray(su.inventory) ? su.inventory.length : 0,
       lastIp,
       lastLoginAt: u.lastLoginAt || u.createdAt || null,
@@ -186,7 +200,9 @@ export function getPlayersOverview() {
       activeBan,
       activeMute,
       warningCount: warnings.length,
-      warnings: warnings.slice(0, 10),
+      warnings: warnings.slice(0, 10).map((x) => ({ ...x, state: stateOf(x.id) })),
+      adjusts: mod.currencyAdjusts.filter((x) => x.userId === u.id).slice(0, 6).map((x) => ({ ...x, state: stateOf(x.id) })),
+      rename: acc.rename ? { ...acc.rename, state: stateOf(acc.rename.id) } : null,
       note: acc.note || '',
     };
   }).sort((a, b) => Number(b.online) - Number(a.online) || String(b.lastLoginAt || '').localeCompare(String(a.lastLoginAt || '')));
@@ -201,6 +217,8 @@ export function getPlayersOverview() {
     online: players.filter((p) => p.online).length,
     google: players.filter((p) => !p.guest).length,
     guests: players.filter((p) => p.guest).length,
+    newToday: players.filter((p) => vnDay(p.createdAt) === today).length,
+    unfinished: players.filter((p) => p.setup).length,
     banned: players.filter((p) => p.activeBan).length,
     muted: players.filter((p) => p.activeMute).length,
     ipBans: activeIpBans.length,
@@ -217,15 +235,21 @@ export function getPlayersOverview() {
   };
 }
 
+/** Các lệnh VIP đã ghi, mới nhất trước. */
+export const readVipOrders = () => readModDb().vipOrders;
+
 export function applyModerationAction(body) {
   const mod = readModDb();
   const action = String(body?.action || '').trim();
   const userId = String(body?.userId || '').trim();
-  const username = cleanText(body?.username || userId, 64);
+  // Tên lấy từ kho dữ liệu, không tin tên trình duyệt gửi lên
+  const user = userId ? withDb((db) => JSON.parse(db.prepare('SELECT data FROM users WHERE key = ?').get(userId)?.data || 'null')) : null;
+  if (userId && !user) throw new Error('Không tìm thấy tài khoản này. Có thể khách đã gộp vào tài khoản Google.');
+  const username = cleanText(user?.username || '', 64);
   const reason = cleanText(body?.reason || '', 240);
   const duration = String(body?.duration || '24h');
 
-  if (['ban', 'mute', 'warn'].includes(action) && PROTECTED_USERNAMES.has(username.toLowerCase())) {
+  if (['ban', 'mute', 'warn', 'rename'].includes(action) && isAdminUser(user)) {
     throw new Error('Không thể xử phạt tài khoản chủ sở hữu (Owner).');
   }
 
@@ -240,6 +264,11 @@ export function applyModerationAction(body) {
       createdAt: new Date().toISOString(),
     });
     pushAudit(mod, { action: 'Nhắc nhở', target: `@${username}`, reason, detail: `Tổng cảnh báo: ${mod.accountActions[userId].warnings.length}` });
+  } else if (action === 'rename') {
+    if (!userId) throw new Error('Thiếu mã người chơi.');
+    mod.accountActions[userId] ??= { warnings: [], note: '' };
+    mod.accountActions[userId].rename = { id: crypto.randomUUID().slice(0, 10), reason: reason || 'Tên hiển thị không phù hợp.', createdAt: new Date().toISOString() };
+    pushAudit(mod, { action: 'Yêu cầu đặt lại tên', target: `@${username}`, reason: reason || 'Tên hiển thị không phù hợp.' });
   } else if (action === 'mute') {
     if (!userId) throw new Error('Thiếu mã người chơi.');
     mod.accountActions[userId] ??= { warnings: [], note: '' };
@@ -315,6 +344,18 @@ export function applyModerationAction(body) {
     });
     const label = currency === 'gold' ? 'Xu Vàng' : (currency === 'gem' ? 'Kim Cương' : 'Sapphire');
     pushAudit(mod, { action: 'Điều chỉnh ví (Ghi sổ)', target: `@${username}`, reason, detail: `${delta > 0 ? '+' : ''}${delta.toLocaleString('vi-VN')} ${label}` });
+  } else if (action === 'vip_approve' || action === 'vip_reject') {
+    const order = withDb((db) => JSON.parse(db.prepare('SELECT data FROM pay_orders WHERE key = ?').get(String(body?.orderId || ''))?.data || 'null'));
+    if (!order) throw new Error('Không tìm thấy đơn này.');
+    if (order.status === 'paid') throw new Error('Đơn này đã cộng rồi.');
+    const act = action === 'vip_approve' ? 'approve' : 'reject';
+    mod.vipOrders.unshift({ id: crypto.randomUUID().slice(0, 10), act, orderId: order.id, userId: order.userId, reason, createdAt: new Date().toISOString(), by: 'Owner (Studio)' });
+    pushAudit(mod, { action: act === 'approve' ? 'Duyệt đơn nạp' : 'Từ chối đơn nạp', target: order.code, targetType: 'order', reason, detail: `${order.vnd.toLocaleString('vi-VN')}đ, ${order.gem.toLocaleString('vi-VN')} kim cương` });
+  } else if (action === 'vip_grant') {
+    const level = Number(body?.level);
+    if (!userId || !Number.isInteger(level) || level < 0 || level > 6) throw new Error('Bậc VIP không hợp lệ.');
+    mod.vipOrders.unshift({ id: crypto.randomUUID().slice(0, 10), act: 'grant', userId, level, createdAt: new Date().toISOString(), by: 'Owner (Studio)' });
+    pushAudit(mod, { action: level ? 'Cấp VIP' : 'Thu lại VIP', target: `@${username}`, reason, detail: level ? `VIP ${level}` : '' });
   } else {
     throw new Error(`Hành động không hợp lệ: ${action}`);
   }

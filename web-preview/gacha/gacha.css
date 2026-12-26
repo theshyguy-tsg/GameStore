@@ -1,0 +1,65 @@
+/* Màn mở Hộp Bí Ẩn (gacha/stage.js). Hộp gỗ, đồng và lá bài dùng lại chất liệu của sảnh. */
+.gx { --glow: #4aa9cc; --lit: 0.15; --w: clamp(190px, 46vmin, 330px); --h: calc(var(--w) * 0.5); --d: calc(var(--w) * 0.72); --lh: calc(var(--w) * 0.17); position: fixed; inset: 0; z-index: 4200; overflow: hidden; background: #0b0d13; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.gx > * { position: absolute; }
+.gx-room { inset: 0; background: radial-gradient(60% 46% at 50% 60%, color-mix(in srgb, var(--glow) calc(var(--lit) * 46%), #5a3517), transparent 74%), linear-gradient(rgb(11 13 19 / 0.35), rgb(11 13 19 / 0.86)), var(--img-hub-walnut-grain) center / cover #20130b; transition: background 260ms; }
+.gx-rays { left: 50%; top: 44%; width: 190vmax; height: 190vmax; translate: -50% -50%; opacity: 0; transition: opacity 400ms; background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--glow) 60%, transparent) 0deg 5deg, transparent 9deg 17deg, color-mix(in srgb, var(--glow) 34%, transparent) 20deg 22deg, transparent 26deg 30deg); -webkit-mask: radial-gradient(circle, #000 4%, transparent 46%); mask: radial-gradient(circle, #000 4%, transparent 46%); animation: gx-turn 26s linear infinite; }
+.gx.is-star .gx-rays { opacity: 0.95; }
+.gx-dim { inset: 0; background: rgb(5 4 8 / 0.78); opacity: 0; transition: opacity 320ms; pointer-events: none; } .gx.is-star .gx-dim { opacity: 1; } .gx.is-star .gx-rays { z-index: 2; } .gx.is-star .gx-dim { z-index: 1; } .gx.is-star .gx-cards { z-index: 3; }
+@keyframes gx-turn { to { rotate: 1turn; } }
+
+/* ---------- Hộp ---------- */
+.gx-stand { left: 50%; top: 58%; width: var(--w); height: var(--h); margin: calc(var(--h) * -0.5) 0 0 calc(var(--w) * -0.5); perspective: 1300px; perspective-origin: 50% -60%; cursor: pointer; }
+.gx-shadow { position: absolute; left: -22%; right: -22%; bottom: -34%; height: 70%; border-radius: 50%; background: radial-gradient(closest-side, rgb(0 0 0 / 0.8), transparent); }
+.gx-box, .gx-body, .gx-lid { position: absolute; inset: 0; transform-style: preserve-3d; }
+.gx-tilt { position: absolute; inset: 0; transform: rotateX(-22deg) rotateY(-26deg); transform-style: preserve-3d; }
+.gx-body i, .gx-lid i { position: absolute; left: 50%; top: 50%; box-sizing: border-box; backface-visibility: visible; background: linear-gradient(rgb(0 0 0 / var(--sh, 0.1)), rgb(0 0 0 / calc(var(--sh, 0.1) + 0.24))), var(--img-hub-walnut-grain) center / 130% #4a2a16; border: calc(var(--w) * 0.05) solid transparent; border-image: var(--img-ui-cabinet-frame) 96 stretch; background-clip: border-box; }
+.gx-body i { width: var(--w); height: var(--h); margin: calc(var(--h) * -0.5) 0 0 calc(var(--w) * -0.5); }
+.gx-body .f { transform: translateZ(calc(var(--d) * 0.5)); } .gx-body .b { --sh: 0.5; transform: rotateY(180deg) translateZ(calc(var(--d) * 0.5)); }
+.gx-body .l, .gx-body .r { --sh: 0.32; width: var(--d); margin-left: calc(var(--d) * -0.5); } .gx-body .l { transform: rotateY(-90deg) translateZ(calc(var(--w) * 0.5)); } .gx-body .r { transform: rotateY(90deg) translateZ(calc(var(--w) * 0.5)); }
+.gx-body .in { width: calc(var(--w) * 0.94); height: calc(var(--d) * 0.94); margin: calc(var(--d) * -0.47) 0 0 calc(var(--w) * -0.47); border: 0; background: radial-gradient(#fff8e0, var(--glow) 55%, #20110a); opacity: 0; transform: translateY(calc(var(--h) * -0.44)) rotateX(90deg); } .is-open .gx-body .in { opacity: 1; }
+/* Ánh sáng lọt qua khe nắp, sáng và đổi màu theo bậc */
+/* Đừng đặt filter hay mix-blend-mode ở phần tử nào nằm trong .gx-tilt: trình duyệt sẽ ép dẹt cả hộp */
+.gx-glow { position: absolute; left: -14%; right: -14%; top: calc(var(--h) * -0.32); height: calc(var(--h) * 0.5); border-radius: 50%; background: radial-gradient(closest-side, #fffbe9, var(--glow) 34%, transparent); opacity: calc(var(--lit) * 0.95 - 0.12); transition: opacity 200ms; pointer-events: none; }
+/* Nắp: tâm xoay nằm ở mép trên, phía sau của hộp */
+.gx-lid { transform-origin: 50% 0 calc(var(--d) * -0.5); }
+.gx-lid i { --wide: calc(var(--w) * 1.05); --deep: calc(var(--d) * 1.06); }
+.gx-lid .t { --sh: 0; width: var(--wide); height: var(--deep); margin: calc(var(--deep) * -0.5) 0 0 calc(var(--wide) * -0.5); display: grid; place-items: center; transform-style: preserve-3d; }
+.gx-lid .t img { transform: translateZ(1px); width: 46%; image-rendering: pixelated; backface-visibility: hidden; }
+.gx-lid .f, .gx-lid .b, .gx-lid .l, .gx-lid .r { width: var(--wide); height: var(--lh); margin: calc(var(--lh) * -0.5) 0 0 calc(var(--wide) * -0.5); border-width: calc(var(--w) * 0.03); }
+.gx-lid .l, .gx-lid .r { --sh: 0.3; width: var(--deep); margin-left: calc(var(--deep) * -0.5); }
+/* Đặt từng mặt nắp ngay trên miệng hộp */
+.gx-lid .t { transform: translateY(calc(var(--h) * -0.5 - var(--lh) * 0.72)) rotateX(90deg); }
+.gx-lid .f { transform: translateY(calc(var(--h) * -0.5 - var(--lh) * 0.22)) translateZ(calc(var(--deep) * 0.5)); } .gx-lid .b { transform: translateY(calc(var(--h) * -0.5 - var(--lh) * 0.22)) rotateY(180deg) translateZ(calc(var(--deep) * 0.5)); }
+.gx-lid .l { transform: translateY(calc(var(--h) * -0.5 - var(--lh) * 0.22)) rotateY(-90deg) translateZ(calc(var(--wide) * 0.5)); } .gx-lid .r { transform: translateY(calc(var(--h) * -0.5 - var(--lh) * 0.22)) rotateY(90deg) translateZ(calc(var(--wide) * 0.5)); }
+.gx-lid u { position: absolute; left: 50%; top: 40%; width: calc(var(--w) * 0.15); height: calc(var(--w) * 0.17); translate: -50% 0; border-radius: 5px 5px 50% 50%; background: radial-gradient(circle at 50% 42%, #1a0f07 0 13%, transparent 15%), linear-gradient(150deg, #ffe9ae, #c2892f 48%, #6d4413); box-shadow: 0 3px 5px rgb(0 0 0 / 0.7), inset 0 0 0 2px rgb(255 240 190 / 0.45); }
+.gx.is-idle:not(.is-open) .gx-stand { animation: gx-breathe 2.2s ease-in-out infinite; } @keyframes gx-breathe { 50% { translate: 0 -7px; } }
+.gx-beam { position: absolute; left: 50%; bottom: 74%; width: calc(var(--w) * 1.9); height: 90vh; translate: -50% 0; opacity: 0; background: linear-gradient(0deg, color-mix(in srgb, var(--glow) 85%, #fff), color-mix(in srgb, var(--glow) 45%, transparent) 34%, transparent 86%); clip-path: polygon(33% 100%, 67% 100%, 100% 0, 0 0); filter: blur(9px); mix-blend-mode: screen; pointer-events: none; }
+.gx.is-open .gx-beam { animation: gx-beam 1.5s ease-out both; } @keyframes gx-beam { 0% { opacity: 0; transform: scaleX(0.2); } 22% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.gx-die { left: 0; top: 0; opacity: 0; image-rendering: pixelated; filter: drop-shadow(0 12px 10px rgb(0 0 0 / 0.6)); pointer-events: none; }
+
+/* ---------- Lá ---------- */
+.gx-cards { inset: 0; display: grid; place-content: center; padding: 20px 16px 110px; visibility: hidden; pointer-events: none; } .gx.has-cards .gx-cards { visibility: visible; pointer-events: auto; }
+.gx-card { --cw: clamp(190px, 50vmin, 300px); width: var(--cw); aspect-ratio: 3 / 4.15; padding: 0; border: 0; background: none; perspective: 900px; cursor: pointer; }
+.gx.is-many .gx-cards { grid-template-columns: repeat(5, auto); gap: clamp(8px, 1.6vmin, 18px); } .gx.is-many .gx-card { --cw: min(15.5vw, 24vh, 172px); }
+.gx-in { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; }
+.gx-back, .gx-face { position: absolute; inset: 0; box-sizing: border-box; border: calc(var(--cw) * 0.085) solid transparent; border-image: var(--img-ui-cabinet-frame) 96 stretch; backface-visibility: hidden; border-radius: 6px; }
+.gx-back { display: grid; place-items: center; background: radial-gradient(circle, #1d5a4d, #0b2c28 78%) padding-box; box-shadow: 0 10px 18px rgb(0 0 0 / 0.6); } .gx-back img { width: 62%; image-rendering: pixelated; }
+.gx-card:not([data-open]):hover .gx-in { transform: translateY(-6px); } .gx-card:focus-visible { outline: 3px solid var(--pg-accent, #f3c86b); outline-offset: 5px; }
+.gx-face { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; justify-items: center; gap: calc(var(--cw) * 0.018); padding: calc(var(--cw) * 0.03); transform: rotateY(180deg); background: linear-gradient(color-mix(in srgb, var(--c) 34%, #141c28), #0f141d 70%) padding-box; box-shadow: 0 0 calc(var(--cw) * 0.13) var(--c), 0 10px 18px rgb(0 0 0 / 0.6); text-align: center; }
+.gx-face em { font: 800 max(11px, calc(var(--cw) * 0.062))/1.3 var(--font-body); font-style: normal; color: color-mix(in srgb, var(--c) 62%, #fff); }
+.gx-pic { display: block; width: 100%; min-height: 0; overflow: hidden; border-radius: 3px; background: radial-gradient(circle at 50% 36%, color-mix(in srgb, var(--c) 42%, #26303d), #0c1119); } .gx-pic img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.gx-face b { font: 700 max(12px, calc(var(--cw) * 0.078))/1.2 var(--font-heading); color: #ffeec4; text-wrap: balance; } .gx-face small { font: 600 max(11px, calc(var(--cw) * 0.056))/1.3 var(--font-body); color: #dccba4; }
+.gx-card.is-star { z-index: 5; }
+.gx-card[data-open][data-tier='legendary'] .gx-face::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 38%, rgb(255 246 210 / 0.6) 50%, transparent 62%) 220% 0 / 260% 100%; animation: gx-shine 3.2s 0.6s ease-in-out infinite; } @keyframes gx-shine { 0%, 40% { background-position: 220% 0; } 100% { background-position: -80% 0; } }
+
+.gx-fx { inset: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; } .gx-flash { inset: 0; z-index: 7; background: radial-gradient(circle at 50% 50%, #fff, color-mix(in srgb, var(--glow) 70%, #fff) 45%, transparent 80%); opacity: 0; pointer-events: none; }
+.gx-say { left: 16px; right: 16px; top: calc(5vh + env(safe-area-inset-top, 0px)); z-index: 8; margin: 0; text-align: center; font: 700 clamp(19px, 3.4vmin, 27px)/1.35 var(--font-heading); color: #ffe6ac; text-shadow: 0 2px 6px #000; pointer-events: none; }
+.gx-foot { left: 0; right: 0; bottom: calc(26px + env(safe-area-inset-bottom, 0px)); z-index: 8; display: grid; grid-auto-flow: column; justify-content: center; gap: 12px; } .gx-foot .pg-btn { min-width: 170px; min-height: 52px; font-size: 17px; } .gx-foot [hidden] { display: none; }
+
+@media (orientation: portrait) { .gx.is-many .gx-cards { grid-template-columns: repeat(3, auto); padding-top: 84px; } .gx.is-many .gx-card { --cw: min(28vw, 15.6vh); } .gx.is-many .gx-card:last-child:nth-child(3n + 1) { grid-column: 2; } }
+@media (max-height: 520px) and (orientation: landscape) { .gx-cards { padding: 40px 16px 66px; } .gx-card { --cw: 27vh; } .gx.is-many .gx-card { --cw: min(13vw, 25vh); } .gx.is-many .gx-face small { display: none; } .gx-say { top: 6px; font-size: 17px; } .gx-foot { bottom: 9px; } .gx-foot .pg-btn { min-height: 44px; } }
+
+/* ---------- Viên nang từ máy quay ---------- */
+.gx-stand.is-cap { --w: clamp(170px, 42vmin, 290px); --h: var(--w); top: 50%; } .gx-stand.is-cap .gx-shadow { bottom: -14%; height: 24%; left: 4%; right: 4%; }
+.gx-half { position: absolute; inset: 0; width: 100%; height: 100%; } .gx-burst { position: absolute; inset: -40%; border-radius: 50%; background: radial-gradient(closest-side, #fffbe9, var(--glow) 34%, transparent); opacity: calc(var(--lit) * 0.9 - 0.10); }
+.gx-die { image-rendering: auto; } .gx-back img, .gx-lid .t img { image-rendering: auto; }

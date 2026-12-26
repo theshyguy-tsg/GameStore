@@ -4,6 +4,7 @@
  * Mỗi `kind` có hai phần: điều kiện dùng (check*) và việc nó làm (KINDS).
  * Client không tự đoán luật: nó đọc kết quả của `optionsFor` qua getPublicState().options.
  */
+import { addClaim } from './claims.js';
 const BASE_EFFECTS = {
   quickdraw: { kind: 'shot' },
   dc_quickdraw: { kind: 'shot' },
@@ -121,8 +122,7 @@ export function takeCard(e, from, { zone = 'both', choice = null } = {}) {
   const [card] = list.splice(idx, 1);
   if (list === from.hand) e._checkSuzyEmpty(from);
   if (e._is(from, 'hc_finn_hands') && from.alive) {
-    e._give(from, 1);
-    e._emitSkillTrigger(from, 'Mất 1 rút 1', 'Rút bù 1 lá', 'draw');
+    addClaim(e, from, { kind: 'draw', skill: 'hc_finn_hands', label: 'Bạn vừa mất 1 lá bài.', trigger: ['Mất 1 rút 1', 'Rút bù 1 lá', 'draw'] });
   }
   return card;
 }

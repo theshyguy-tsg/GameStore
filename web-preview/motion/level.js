@@ -8,7 +8,7 @@ export const systemCalm = () => Boolean(window.matchMedia?.('(prefers-reduced-mo
 /** Bỏ hẳn các màn diễn, chỉ còn chữ và màu. */
 export const isCalm = () => chosen() !== 'full' && systemCalm();
 /** Vẫn diễn nhưng ít hạt hơn: máy yếu, màn điện thoại. */
-export const isEco = () => (chosen() === 'lite' ? true : chosen() === 'full' ? false : document.documentElement.dataset.perf === 'eco' || window.innerWidth <= 760);
+export const isEco = () => (chosen() === 'lite' || document.documentElement.dataset.saver === 'on' ? true : chosen() === 'full' ? false : document.documentElement.dataset.perf === 'eco' || window.innerWidth <= 760);
 
 const kept = new Map(); // luật @media -> điều kiện gốc
 function applyCss() {

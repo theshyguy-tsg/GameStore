@@ -49,6 +49,26 @@ uniform vec2 R; out vec4 O;
 #define WHITE 42.
 #define TOMA 43.
 #define BOMB 44.
+// Kim loại và men của bộ hạng (ranks.mjs)
+#define COPPER 45.
+#define PLAT 46.
+#define DIAM 47.
+#define TEAL 48.
+#define RGOLD 49.
+#define GLINT 60.
+// Gỗ sơn tay của quân cờ thuyền trưởng (captains.mjs)
+#define P_SKIN 50.
+#define P_NAVY 51.
+#define P_BLACK 52.
+#define P_CREAM 53.
+#define P_RED 54.
+#define P_LEATHER 55.
+#define P_OAK 56.
+// Chất liệu làng chài (bantau.mjs): buồm nhuộm củ nâu, tre, sành, đá ong
+#define BUOM 69.
+#define TRE 70.
+#define SANH 71.
+#define DAO 72.
 struct H { float d; float m; vec3 q; };
 void U(inout H h, float d, float m, vec3 q) { if (d < h.d) h = H(d, m, q); }
 mat2 rot(float a) { a = radians(a); float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }

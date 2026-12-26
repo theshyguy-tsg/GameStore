@@ -18,6 +18,8 @@ function blank(f) {
   if (f.type === 'color') return '#888888';
   return '';
 }
+/** Nhãn dạng "Gói {n}" thì bỏ chỗ điền số khi đứng một mình. */
+const bare = (label) => (label.includes('{n}') ? label.replace(/\s*\{n\}/, '').toLowerCase() : label);
 /** Mục mới có mã riêng; mã không đổi về sau vì tiến độ của người chơi gắn với nó. */
 const newId = (label) => `${fold(label).replace(/[^a-z0-9]+/g, '_').slice(0, 16)}_${Date.now().toString(36)}`;
 
@@ -35,6 +37,7 @@ export function mount(el, params) {
     const id = `f-${p}`;
     const wrap = (inner, cls = '') => `<div class="text-field is-${f.type} ${cls}"><label for="${id}">${esc(f.label)}</label>${inner}</div>`;
     if (f.type === 'id') return '';
+    if (f.secret) return wrap(`<span class="cf-secret"><input type="password" autocomplete="off" spellcheck="false" id="${id}" data-path="${p}" maxlength="${f.max}" value="${esc(value)}" />${f.secret === 'make' ? `<button type="button" class="btn" data-secret="make" data-for="${id}">Tạo mã</button><button type="button" class="btn" data-secret="copy" data-for="${id}">Chép</button>` : ''}</span>`);
     if (f.type === 'text') return wrap(`<input type="text" id="${id}" data-path="${p}" maxlength="${f.max}" value="${esc(value)}" />`);
     if (f.type === 'area') return wrap(`<textarea id="${id}" data-path="${p}" maxlength="${f.max}" rows="2">${esc(value)}</textarea>`);
     if (f.type === 'int') return wrap(`<input type="number" id="${id}" data-path="${p}" min="${f.min}" max="${f.max}" value="${esc(value)}" />`);
@@ -44,7 +47,7 @@ export function mount(el, params) {
     if (f.type === 'list') return `<div class="is-list"><div class="cf-sub"><span>${esc(f.label)}</span>${addButton(f, value, path)}</div>${items(f, value || [], path)}</div>`;
     return '';
   }
-  const addButton = (f, value, path) => ((value?.length || 0) < f.max ? `<button type="button" class="btn" data-add="${path.join('.')}">Thêm ${esc(f.itemLabel)}</button>` : '');
+  const addButton = (f, value, path) => ((value?.length || 0) < f.max ? `<button type="button" class="btn" data-add="${path.join('.')}">Thêm ${esc(bare(f.itemLabel))}</button>` : '');
 
   function items(f, list, path) {
     if (f.compact) return `<div class="cf-compact">${list.map((v, i) => control({ ...f.item, label: f.itemLabel.replace('{n}', i + 1) }, v, [...path, i])).join('')}</div>`;
@@ -53,7 +56,7 @@ export function mount(el, params) {
       const p = [...path, i].join('.');
       const body = control(f.item, v, [...path, i]);
       const tool = (act, sign, label, off) => `<button type="button" class="btn quiet" data-${act}="${p}" aria-label="${label}" title="${label}" ${off ? 'disabled' : ''}>${sign}</button>`;
-      return `<div class="cf-item">${nested ? `<details data-fold="${p}" ${closed.has(p) ? '' : 'open'}><summary>${esc(v.title || `${f.itemLabel} ${i + 1}`)}</summary>${body}</details>` : body}
+      return `<div class="cf-item">${nested ? `<details data-fold="${p}" ${closed.has(p) ? '' : 'open'}><summary>${esc(v.title || `${bare(f.itemLabel)} ${i + 1}`)}</summary>${body}</details>` : body}
         <div class="cf-tools">${tool('up', '↑', 'Đưa lên', i === 0)}${tool('down', '↓', 'Đưa xuống', i === list.length - 1)}${tool('remove', '×', 'Xóa', list.length <= f.min)}</div></div>`;
     }).join('')}</div>`;
   }
@@ -69,7 +72,8 @@ export function mount(el, params) {
   function render() {
     el.innerHTML = `
       <div class="bar save-bar"><p>${esc(doc.noteVi)}</p><button type="button" class="btn" data-act="undo">Bỏ thay đổi</button><button type="button" class="btn primary" data-act="save">Lưu và cập nhật game</button></div>
-      <div class="cf-body ${hasPreview() ? 'has-preview' : ''}"><div class="cf-form">${sections()}</div>${hasPreview() ? '<div class="cf-preview"><iframe src="/stage/ui.html" title="Xem trước bộ khung"></iframe></div>' : ''}</div>`;
+      <p class="cf-note">${esc(doc.noteVi)}</p>
+      <div class="cf-body ${hasPreview() ? 'has-preview' : ''}"><div class="cf-form">${sections()}</div>${hasPreview() ? '<div class="cf-preview"><iframe src="stage/ui.html" title="Xem trước bộ khung"></iframe></div>' : ''}</div>`;
     marks();
     el.querySelector('iframe')?.addEventListener('load', preview);
   }
@@ -81,6 +85,12 @@ export function mount(el, params) {
     if (frame) frame.contentWindow.setVars?.(Object.fromEntries(doc.fields.filter((f) => f.css).map((f) => [f.css, f.tpl ? f.tpl.replace('{v}', data[f.key]) : `${data[f.key]}${f.unit || ''}`])));
   }
 
+  on(el, 'click', '[data-secret]', async (b) => {
+    const box = document.getElementById(b.dataset.for);
+    if (b.dataset.secret === 'make') { box.value = [...crypto.getRandomValues(new Uint8Array(24))].map((n) => n.toString(16).padStart(2, '0')).join(''); box.dispatchEvent(new Event('input', { bubbles: true })); toast('Đã tạo mã. Bấm Lưu, rồi Chép để dán sang SePay'); return; }
+    if (!box.value) return void toast('Chưa có mã để chép', true);
+    try { await navigator.clipboard.writeText(box.value); toast('Đã chép mã'); } catch { toast('Trình duyệt không cho chép', true); }
+  });
   on(el, 'input', '[data-path]', (x) => {
     const path = pathOf(x);
     const key = path.pop();

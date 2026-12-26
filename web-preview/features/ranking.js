@@ -1,14 +1,16 @@
 /**
  * Màn Xếp hạng: mỗi trò một bảng, chọn trò bằng kệ hộp chung với sảnh (features/games.js).
- * Bậc hạng dùng chung cho mọi trò; tên, mốc điểm, màu và biểu tượng lấy từ máy chủ (shared/data/hub/ranks.json).
+ * Tên bậc, mốc điểm, màu lấy từ máy chủ (shared/data/hub/ranks.json). Hình huy hiệu và khung hạng 1, 2, 3 riêng từng trò: Assets.rank().
  */
-import { levelIn, playTime, toNext } from './play-level.js?v=20270119m';
-import { avatar, button, cabinet, delegate, empty, esc, icon, num, panel, progress, row, tabs } from './page-kit.js?v=20270119m';
+import { vipTag } from './vip-tag.js?v=20270131w';
+import { levelIn, playTime, toNext } from './play-level.js?v=20270131w';
+import { Assets } from '../assets-registry.js?v=20270131w';
+import { avatar, button, cabinet, delegate, attrs, empty, esc, icon, num, panel, progress, row, sheet, tabs } from './page-kit.js?v=20270131w';
 
 const SCOPES = [['all', 'Tất cả'], ['friends', 'Bạn bè']];
 
 export function createRanking({ state, api, render, games, avatarSrc, isGuest, openAuth }) {
-  const ui = { scope: 'all', data: {}, last: null };
+  const ui = { scope: 'all', data: {}, last: null, tier: null }; // tier: bậc đang mở bảng giải thích
   const key = () => `${games.current()?.id}:${ui.scope}`;
 
   async function load() {
@@ -21,6 +23,8 @@ export function createRanking({ state, api, render, games, avatarSrc, isGuest, o
   const reload = async () => { await load(); render(); };
   games.onPick(() => { if (state.nav === 'rank') reload(); });
   delegate('rk', {
+    tier: (el) => { ui.tier = el.dataset.id; render(); },
+    shut: () => { ui.tier = null; render(); },
     login: () => openAuth(),
     scope: (el) => {
       if (el.dataset.id === 'friends' && isGuest()) return openAuth();
@@ -32,23 +36,29 @@ export function createRanking({ state, api, render, games, avatarSrc, isGuest, o
 
   // Bậc hạng giống nhau ở mọi trò, nên trong lúc chờ bảng mới vẫn dùng được bản vừa tải.
   const tierOf = (id) => ui.last.tiers.find((t) => t.id === id);
-  const emblem = (tier, size = 40) => `<span class="rk-emblem" style="--tier:${esc(tier.color)};--em:${size}px">${icon(tier.icon, Math.round(size * 0.56))}</span>`;
+  /** Huy hiệu bậc: trò có bộ riêng (Assets.rank) thì dùng ảnh, chưa có thì dùng biểu tượng chung. */
+  const emblem = (tier, size = 40, gameId = games.current()?.id) => {
+    const art = Assets.rank(gameId, tier.id);
+    return art ? `<img class="rk-badge" style="--em:${size}px" src="${esc(art)}" alt="" />` : `<span class="rk-emblem" style="--tier:${esc(tier.color)};--em:${size}px">${icon(tier.icon, Math.round(size * 0.56))}</span>`;
+  };
   const record = (e) => `${num(e.wins)} thắng / ${num(e.gamesPlayed)} trận`;
 
   function podiumStep(e, place) {
-    if (!e) return `<li class="is-${place} is-empty"><span class="rk-who"><small>Còn trống</small></span><span class="rk-block"><b>${place}</b></span></li>`;
+    const frame = Assets.rank(games.current()?.id, `top${place}`);
+    const face = (inner) => `<span class="rk-top">${inner}${frame ? `<img src="${esc(frame)}" alt="" />` : ''}</span>`;
+    if (!e) return `<li class="is-${place} is-empty"><span class="rk-who">${face('<i class="rk-none"></i>')}<small>Còn trống</small></span><span class="rk-block"><b>${place}</b></span></li>`;
     const tier = tierOf(e.tier);
     return `
       <li class="is-${place}" style="--tier:${esc(tier.color)}">
-        <span class="rk-who">${place === 1 ? icon('crown', 30) : ''}${avatar(avatarSrc(e.avatarId), { size: place === 1 ? 82 : 62 })}<b>${esc(e.displayName)}</b><small>${esc(tier.nameVi)}</small><i class="rk-lv">Cấp ${e.level}</i></span>
-        <span class="rk-block"><b>${place}</b><em>${num(e.elo)}</em></span>
+        <span class="rk-who">${face(avatar(avatarSrc(e.avatarId), { size: 104 }))}<b>${esc(e.displayName)}${vipTag(e.userId)}</b><span class="rk-tier">${esc(tier.nameVi)}, cấp ${e.level}</span></span>
+        <span class="rk-block"><b>${place}</b><em>${num(e.elo)} điểm</em></span>
       </li>`;
   }
 
   const line = (e, meId) => `
     <li class="${e.userId === meId ? 'is-me' : ''}">
-      <b class="rk-no">${e.rank}</b>${avatar(avatarSrc(e.avatarId), { size: 40 })}
-      <span class="pg-row-text"><b>${esc(e.displayName)}</b><small style="--tier:${esc(tierOf(e.tier).color)}"><i class="rk-dot"></i>${esc(tierOf(e.tier).nameVi)}, cấp ${e.level}</small></span>
+      <b class="rk-no">${e.rank}</b>${avatar(avatarSrc(e.avatarId), { size: 44, id: e.userId })}${emblem(tierOf(e.tier), 40)}
+      <span class="pg-row-text"><b>${esc(e.displayName)}${vipTag(e.userId)}</b><small>${esc(tierOf(e.tier).nameVi)}, cấp ${e.level}</small></span>
       <span class="rk-record">${record(e)}<small>${playTime(e.seconds)}</small></span><b class="rk-elo">${num(e.elo)}</b>
     </li>`;
 
@@ -68,15 +78,41 @@ export function createRanking({ state, api, render, games, avatarSrc, isGuest, o
     }
     const [first, second, third, ...rest] = d.entries;
     return [
-      panel({ ...head, body: `<ol class="rk-podium">${podiumStep(second, 2)}${podiumStep(first, 1)}${podiumStep(third, 3)}</ol>` }),
+      panel({ ...head, body: `<div class="rk-podium"><ol class="rk-steps">${podiumStep(second, 2)}${podiumStep(first, 1)}${podiumStep(third, 3)}</ol></div>` }),
       rest.length ? panel({ body: `<ol class="rk-list">${rest.map((e) => line(e, d.me?.userId)).join('')}</ol>` }) : '',
     ];
   }
 
   const tiersPanel = (mine) => panel({
-    title: 'Bậc hạng dùng chung',
-    body: `<ol class="rk-tiers">${ui.last.tiers.map((t) => `<li class="${mine === t.id ? 'is-mine' : ''}">${emblem(t, 34)}<span><b>${esc(t.nameVi)}</b><small>từ ${num(t.minElo)}</small></span></li>`).join('')}</ol>`,
+    title: Assets.rank(games.current()?.id, 'gold') ? `Bậc hạng ${games.current().name}` : 'Bậc hạng dùng chung',
+    body: `<ol class="rk-tiers">${ui.last.tiers.map((t) => `<li class="${mine === t.id ? 'is-mine' : ''}"><button type="button" data-rk="tier" data-id="${esc(t.id)}" aria-label="Xem bậc ${esc(t.nameVi)}">${emblem(t, 76)}<span><b>${esc(t.nameVi)}</b><small>từ ${num(t.minElo)}</small></span></button></li>`).join('')}</ol><p class="pg-hint rk-tip">Chạm vào một bậc để xem cần bao nhiêu điểm và ai đang ở đó.</p>`,
   });
+
+  /** Bảng nói rõ một bậc: khoảng điểm, bạn đang cách bao xa, ai đang ở đó, điểm được cộng trừ thế nào. Hàng huy hiệu trên cùng để chuyển bậc. */
+  function renderSheet() {
+    if (state.nav !== 'rank') ui.tier = null;
+    if (!ui.tier || !ui.last) return '';
+    const g = games.current(); const d = ui.data[key()] || ui.last; const { tiers } = d; const at = tiers.findIndex((t) => t.id === ui.tier); const t = tiers[at]; const next = tiers[at + 1];
+    const me = d.me?.gamesPlayed ? d.me : null; const mineAt = me ? tiers.findIndex((x) => x.id === me.tier) : -1; const p = d.points || {};
+    const far = me ? t.minElo - me.elo : 0; const wins = p.win ? Math.ceil(far / p.win) : 0;
+    const you = isGuest() ? 'Đăng nhập Google để có điểm hạng.'
+      : !me ? `Bạn chưa có trận tính hạng nào ở ${g.name}. Ai cũng bắt đầu từ 1.000 điểm.`
+        : mineAt === at ? (next ? `Bạn đang ở bậc này với ${num(me.elo)} điểm. Thêm ${num(next.minElo - me.elo)} điểm nữa là lên ${next.nameVi}.` : `Bạn đang ở bậc cao nhất với ${num(me.elo)} điểm.`)
+          : far > 0 ? `Bạn có ${num(me.elo)} điểm, còn ${num(far)} điểm nữa${wins && !p.duel ? `, khoảng ${num(wins)} trận thắng` : ''}.` : `Bạn đã qua bậc này, hiện có ${num(me.elo)} điểm.`;
+    const bar = me && (mineAt === at ? next : far > 0) ? progress(Math.round(100 * Math.max(0, Math.min(1, mineAt === at ? (me.elo - t.minElo) / (next.minElo - t.minElo) : me.elo / t.minElo))), 100, { label: 'Điểm của bạn' }) : '';
+    const here = ui.scope === 'all' ? d.entries.filter((e) => e.tier === t.id).slice(0, 6) : [];
+    const rules = p.duel ? [`Thắng người mạnh hơn được nhiều điểm, thắng người yếu hơn được ít, mỗi trận nhiều nhất ${p.duel} điểm.`, 'Người thắng được bao nhiêu thì người thua mất bấy nhiêu.'] : [`Thắng một trận được cộng ${p.win} điểm, thua bị trừ ${p.loss} điểm.`];
+    rules.push(`Chỉ tính trận có từ ${d.minRanked} người đăng nhập Google trở lên, chơi một mình với máy thì không đổi điểm.`, `Điểm không bao giờ xuống dưới ${num(p.floor)}.`);
+    return sheet({
+      title: `Bậc hạng ${g.name}`, close: { 'data-rk': 'shut' }, cls: 'rk-sheet',
+      body: `
+        <div class="rk-pick" role="group" aria-label="Chọn bậc">${tiers.map((x) => `<button type="button" ${attrs({ 'data-rk': 'tier', 'data-id': x.id, 'aria-pressed': String(x === t), 'aria-label': x.nameVi })}>${emblem(x, 44)}${x.id === me?.tier ? '<i>Bạn</i>' : ''}</button>`).join('')}</div>
+        <div class="rk-big" style="--tier:${esc(t.color)}" data-key="big-${esc(t.id)}">${emblem(t, 148)}<h4>${esc(t.nameVi)}</h4><p>${next ? `Từ ${num(t.minElo)} đến ${num(next.minElo - 1)} điểm` : `Từ ${num(t.minElo)} điểm trở lên`}</p></div>
+        <div class="rk-you"><p>${esc(you)}</p>${bar}</div>
+        <div class="rk-here"><b>${t.people ? `${num(t.people)} người đang ở bậc này` : 'Chưa có ai ở bậc này'}</b>${here.length ? `<div>${here.map((e) => `<button type="button" ${attrs({ 'data-peek': e.userId, 'data-name': e.displayName, 'data-avatar': e.avatarId })}>${avatar(avatarSrc(e.avatarId), { size: 48, id: e.userId })}<span>${esc(e.displayName)}</span></button>`).join('')}</div>` : ''}</div>
+        <div class="rk-rules"><b>Điểm tính thế nào</b><ul>${rules.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`,
+    });
+  }
 
   /** Cấp theo giờ chơi ở trò đang xem. Khách cũng có. */
   function levelRow(g) {
@@ -91,18 +127,20 @@ export function createRanking({ state, api, render, games, avatarSrc, isGuest, o
     const me = d?.me;
     const others = (ui.last?.mine || []).filter((r) => r.gameId !== g.id);
     const played = me?.gamesPlayed > 0;
-    const thumb = (id) => `<img class="hb-thumb" src="${esc(games.flatBox(id))}" alt="" />`;
+    const thumb = (id) => `<img class="hb-thumb" src="${esc(games.flatBox(id))}" alt="" loading="lazy" decoding="async" />`;
     const now = row({
       lead: thumb(g.id),
       title: g.name,
       sub: played ? `Hạng ${me.rank} trong ${num(d.ranked)}, ${num(me.elo)} điểm` : `Chưa có trận tính hạng${d ? `, cần ${d.minRanked} người đăng nhập Google` : ''}`,
-      actions: played ? `<b class="rk-tier" style="--tier:${esc(tierOf(me.tier).color)}">${esc(tierOf(me.tier).nameVi)}</b>` : '',
+      actions: played ? `<button type="button" class="rk-tier" data-rk="tier" data-id="${esc(me.tier)}" style="--tier:${esc(tierOf(me.tier).color)}">${esc(tierOf(me.tier).nameVi)}</button>` : '',
     });
-    const next = played && me.next ? `${progress(Math.round(me.next.progress * 100), 100, { label: 'Tới bậc kế tiếp' })}<p class="pg-hint">Còn ${num(me.next.need)} điểm nữa lên ${esc(tierOf(me.next.id).nameVi)}</p>` : '';
+    const next = played && me.next
+      ? `<div class="rk-climb">${emblem(tierOf(me.tier), 84)}<div>${progress(Math.round(me.next.progress * 100), 100, { label: 'Tới bậc kế tiếp' })}<p class="pg-hint">Còn ${num(me.next.need)} điểm nữa lên ${esc(tierOf(me.next.id).nameVi)}</p></div>${emblem(tierOf(me.next.id), 60)}</div>`
+      : played ? `<div class="rk-climb">${emblem(tierOf(me.tier), 84)}<p class="pg-hint">Bạn đang ở bậc cao nhất.</p></div>` : '';
     return panel({
       title: 'Hạng của bạn',
       cls: 'rk-mine',
-      body: `${levelRow(g)}<div class="pg-list">${now}${next}${others.map((r) => row({ lead: thumb(r.gameId), title: games.nameOf(r.gameId), sub: `${num(r.elo)} điểm, ${record(r)}`, actions: `<b class="rk-tier" style="--tier:${esc(tierOf(r.tier).color)}">${esc(tierOf(r.tier).nameVi)}</b>` })).join('')}</div>`,
+      body: `${levelRow(g)}<div class="pg-list">${now}${next}${others.map((r) => row({ lead: thumb(r.gameId), title: games.nameOf(r.gameId), sub: `${num(r.elo)} điểm, ${record(r)}`, actions: `<button type="button" class="rk-tier" data-rk="tier" data-id="${esc(r.tier)}" style="--tier:${esc(tierOf(r.tier).color)}">${esc(tierOf(r.tier).nameVi)}</button>` })).join('')}</div>`,
     });
   }
 
@@ -121,5 +159,5 @@ export function createRanking({ state, api, render, games, avatarSrc, isGuest, o
       </div>`;
   }
 
-  return { load, renderPage };
+  return { load, renderPage, renderSheet };
 }

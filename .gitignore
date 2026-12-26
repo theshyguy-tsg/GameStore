@@ -6,6 +6,7 @@ server/data/*.tmp
 server/data/*.sqlite
 server/data/*.sqlite-*
 server/data/backups/
+server/data/voice_notes/
 web-preview/assets/uploads/
 *.log
 
@@ -38,3 +39,26 @@ Thumbs.db
 
 # Studio: bản nháp thiết kế lá, chưa duyệt
 studio/drafts/
+
+# Bản nhạc nháp: dựng lại bằng tools/music/
+docs/mockups/**/*.mp3
+
+# Python
+__pycache__/
+
+# Tài khoản nhận tiền và mã đăng nhập: mỗi máy chủ một bản
+shared/data/hub/payment.json
+shared/data/hub/login.json
+
+# Chỗ làm riêng do scripts/workflow.mjs tạo
+.work/
+.work-ship.lock
+
+# Kế hoạch gọi vốn: chuyện nội bộ của chủ game
+studio/pitch/
+studio/pitchStore.js
+studio/public/lib/pitch-model.js
+studio/public/views/pitch.js
+
+# Tên con.* Windows không cho git mở. Bản dùng là con_la.webp, file này chỉ còn cho trang đang mở từ trước
+web-preview/assets/games/tac-ke/con.webp

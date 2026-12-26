@@ -1,5 +1,5 @@
 /** Âm thanh: chọn, tải lên, cắt và nghe thử tiếng cho từng tình huống, từng lá, từng thuyền trưởng. */
-import { SOUND_GROUPS, defaultSound, isSoundKey, loadSoundFile, normalizeSound, playEntry } from '/game/games/loan-bien/audio/sounds.js';
+import { SOUND_GROUPS, defaultSound, isSoundKey, loadSoundFile, normalizeSound, playEntry } from '../game/games/loan-bien/audio/sounds.js';
 import { esc, fold, on, pickFile, readFile, same, toast } from '../lib/core.js';
 import {
   SOUND_EVENTS, SOUND_PRESETS, approve, db, deleteSound, discard, itemName, itemOf, setSoundDraft, soundLabel, soundState, soundSummary, subscribe, thumb, uploadSound,
@@ -141,10 +141,11 @@ export function mount(el, params, ctx) {
     });
     const top = Math.max(...peaks, 0.01);
     g.clearRect(0, 0, w, h);
+    const tone = getComputedStyle(document.documentElement);
     peaks.forEach((p, i) => {
       const t = (i / bars) * buffer.duration;
       const used = t >= latest.start && t <= (latest.end || buffer.duration);
-      g.fillStyle = used ? '#f3c86b' : '#3a4457';
+      g.fillStyle = used ? tone.getPropertyValue('--gold') : tone.getPropertyValue('--dash');
       const height = Math.max(2, (p / top) * (h - 8));
       g.fillRect((i * w) / bars, (h - height) / 2, w / bars - 1.5, height);
     });

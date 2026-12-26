@@ -4,13 +4,39 @@
   "name": "Bắn Tàu",
   "category": "classic",
   "categoryVi": "Cổ điển",
-  "tagline": "Đặt hạm đội, đoán tọa độ một đấu một.",
+  "tagline": "Giấu năm con tàu trong sương, rồi bắn tìm hạm đội đối thủ.",
   "branch": "game/ban-tau",
   "minPlayers": 2,
   "maxPlayers": 2,
   "accentColor": "#4ea8de",
-  "isPlayable": false,
-  "version": "0.1.0",
+  "isPlayable": true,
+  "version": "1.0.0",
   "expansionsCount": 0,
-  "features": ["strategy", "1v1"]
+  "features": [
+    "duel",
+    "solo",
+    "spectators",
+    "voice_chat",
+    "ranked"
+  ],
+  "solo": [
+    {
+      "id": "de",
+      "ico": "smile",
+      "title": "Dễ",
+      "text": "Bắn thoáng tay, không dùng tuyệt kỹ."
+    },
+    {
+      "id": "vua",
+      "ico": "swords",
+      "title": "Vừa",
+      "text": "Bắn trúng là lần theo, thỉnh thoảng dùng tuyệt kỹ."
+    },
+    {
+      "id": "kho",
+      "ico": "crown",
+      "title": "Khó",
+      "text": "Tính chỗ nào dễ có tàu nhất rồi mới bắn."
+    }
+  ]
 }

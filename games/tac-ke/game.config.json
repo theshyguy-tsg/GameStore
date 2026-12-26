@@ -1,0 +1,14 @@
+{
+  "id": "tac_ke",
+  "slug": "tac-ke",
+  "name": "Tắc Kè",
+  "category": "card",
+  "categoryVi": "Bài nhanh",
+  "tagline": "Đổi màu liên tục, đánh cho hết bài. Còn một lá thì nhớ hô Tắc Kè!",
+  "minPlayers": 2,
+  "maxPlayers": 8,
+  "accentColor": "#4fbf5b",
+  "isPlayable": true,
+  "version": "1.0.0",
+  "features": ["party", "bots", "spectators", "voice_chat", "ranked"]
+}
