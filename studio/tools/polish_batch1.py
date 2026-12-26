@@ -3,7 +3,7 @@ Phiên 1/4 — Flagship hand-crafted 48x48 animated pixel-art GIFs for Loạn Bi
   1. base_iron_bart     — Bart Vỏ Sắt
   2. base_ace_jack      — Jack Bài Át
   3. base_twin_janet    — Janet Hai Nòng
-  4. base_dust_stranger — Kẻ Sương Mù
+  4. base_dust_stranger — Gringa Đạo Chích
 Matches approved faction sprites (48x48, transparent bg, thick #0c101a outline, 12f @ 120ms).
 """
 import sys
@@ -394,7 +394,7 @@ def build_janet():
     return frames
 
 
-# 4) Kẻ Sương Mù — mysterious hooded phantom corsair radiating billowing layered sea-mist
+# 4) Gringa Đạo Chích — mysterious hooded phantom corsair radiating billowing layered sea-mist
 def build_stranger():
     CLOAK_0 = (12, 18, 28, 255)
     CLOAK_1 = (22, 34, 50, 255)
@@ -497,7 +497,7 @@ def main():
         ("base_iron_bart", "Bart Vỏ Sắt", build_bart()),
         ("base_ace_jack", "Jack Bài Át", build_jack()),
         ("base_twin_janet", "Janet Hai Nòng", build_janet()),
-        ("base_dust_stranger", "Kẻ Sương Mù", build_stranger()),
+        ("base_dust_stranger", "Gringa Đạo Chích", build_stranger()),
     ]
 
     # 4 columns (captains) x 4 rows (keyframes f=0, 3, 6, 9) so user can inspect both silhouette AND animation motion!

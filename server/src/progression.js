@@ -1,7 +1,7 @@
 /**
  * Tiến trình của người chơi: điểm danh, nhiệm vụ ngày, thành tựu, thưởng sau trận và bảng xếp hạng.
  *
- * Ba thước đo, mỗi thứ một việc (chi tiết ở docs/PROGRESSION.md):
+ * Ba thước đo, mỗi thứ một việc (chi tiết ở docs/code/PROGRESSION.md):
  *   - Cấp của từng trò: `user.play[gameId]` là số giây đã chơi, playLevel() đổi ra cấp. Chỉ tăng, khách cũng có.
  *   - Điểm hạng của từng trò: `user.ranks[gameId] = { elo, wins, gamesPlayed }`, đọc bằng rankOf(). Chỉ tài khoản
  *     Google, và chỉ trận có đủ người thật (ranks.json, minRanked).

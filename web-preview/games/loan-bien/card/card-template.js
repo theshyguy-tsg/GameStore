@@ -126,7 +126,7 @@ export function renderEventCard(ev) {
   const isChaos = deck === 'wild_west_show';
   const isFog = deck === 'a_fistful_of_cards';
   const frame = isMonster ? 'phao' : isChaos ? 'trangbi' : 'muu';
-  const badge = ev.final ? 'LÁ CUỐI' : isMonster ? 'THỦY QUÁI' : isChaos ? 'BIẾN CỐ' : isFog ? 'SƯƠNG MÙ' : 'THỜI TIẾT';
+  const badge = ev.final ? 'LÁ CUỐI' : isMonster ? 'THỦY QUÁI' : isChaos ? 'BIẾN CỐ' : isFog ? 'BIỂN ĐỘNG' : 'BIỂN TRƯA';
   const emblem = isMonster ? 'kraken' : isChaos ? 'horn' : 'storm';
   const name = ev.nameVi || ev.name || ev.id;
   const desc = ev.descriptionVi || ev.description || '';

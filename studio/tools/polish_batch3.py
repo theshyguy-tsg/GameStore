@@ -1,7 +1,7 @@
 """
 Phiên 3/4 (v2 — major creative upgrade):
   1. base_ghost_paul    — Paul Tàu Ma (violet+cyan spectral captain w/ floating mini-ghosts!)
-  2. base_vulture_pedro — Pedro Nhặt Xác (weathered scavenger w/ flapping shoulder vulture & hook)
+  2. base_vulture_pedro — Pedro Bốc Mộ (weathered scavenger w/ flapping shoulder vulture & hook)
   3. base_hawk_rose     — Rose Mắt Ưng (alluring kimono-corsair swordswoman w/ SAKURA slash & petals!)
   4. base_doc_sid       — Bác Sĩ Sid (complete redesign: charismatic dark-crimson surgeon w/ stethoscope & glowing elixir!)
 """
@@ -136,7 +136,7 @@ def build_paul():
     return frames
 
 
-# 2) Pedro Nhặt Xác — unchanged bold scavenger w/ flapping shoulder vulture
+# 2) Pedro Bốc Mộ — unchanged bold scavenger w/ flapping shoulder vulture
 def build_pedro():
     s_hi, s_mid, s_sh = SKIN_TAN
     frames = []
@@ -360,7 +360,7 @@ def main():
 
     jobs = [
         ("base_ghost_paul", "Paul Tàu Ma", build_paul()),
-        ("base_vulture_pedro", "Pedro Nhặt Xác", build_pedro()),
+        ("base_vulture_pedro", "Pedro Bốc Mộ", build_pedro()),
         ("base_hawk_rose", "Rose Mắt Ưng", build_rose()),
         ("base_doc_sid", "Bác Sĩ Sid", build_sid()),
     ]

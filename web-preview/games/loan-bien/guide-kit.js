@@ -30,7 +30,7 @@ export function createLoanBienGuide({ catalog, portrait }) {
     describe(kind, item) {
       if (kind === 'role') return { text: item.full, facts: [] };
       if (kind === 'captain') return { text: item.abilityVi, facts: [`${item.maxHp} máu`, expName(item.expansion)] };
-      if (kind === 'event') return { text: item.descriptionVi || '', facts: [item.deck === 'sea_monsters' ? 'Thủy quái' : 'Sự kiện thời tiết', item.final ? 'Lá cuối cùng · ở lại hết trận' : 'Lật từ vòng 2', expName(item.deck)].filter(Boolean) };
+      if (kind === 'event') return { text: item.descriptionVi || '', facts: [item.deck === 'sea_monsters' ? 'Thủy quái' : 'Sự kiện', item.final ? 'Lá cuối cùng · ở lại hết trận' : 'Lật từ vòng 2', expName(item.deck)].filter(Boolean) };
       return { text: item.descriptionVi, facts: [`${item.count || 1} lá trong bộ`, item.range ? `Tầm bắn ${item.range}` : '', expName(item.expansion)].filter(Boolean) };
     },
     /** Mọi thứ trong một bản mở rộng, theo nhóm. Nhóm có `kind` thì vẽ bằng lá đồng bộ bộ gốc. */
@@ -38,7 +38,7 @@ export function createLoanBienGuide({ catalog, portrait }) {
       const c = catalog() || {};
       const extra = { legends: [['Thuyền trưởng huyền thoại', 'huyền thoại', c.legends?.legendaryCharacters], ['Chiến công', 'chiến công', c.legends?.feats]], great_train_robbery: [['Toa hàng', 'toa hàng', c.train?.railcars], ['Cảng dừng', 'cảng', c.train?.stations]] };
       const evItems = (Array.isArray(c.events?.[id]) ? c.events[id] : []).map((x) => ({ ...x, deck: id, expansion: id }));
-      const evTitle = id === 'sea_monsters' ? 'Thủy quái' : id === 'high_noon' ? 'Lá Thời Tiết' : 'Lá Sự Kiện';
+      const evTitle = id === 'sea_monsters' ? 'Thủy quái' : 'Lá sự kiện';
       const evUnit = id === 'sea_monsters' ? 'thủy quái' : 'lá sự kiện';
       return [
         { title: 'Thuyền trưởng mới', unit: 'thuyền trưởng', kind: 'captain', items: all('captain').filter((x) => x.expansion === id) },

@@ -45,7 +45,7 @@ function targetBlock(e, player, card, eff, t) {
   const range = rangeOf(e, player, eff);
   const dist = e.getDistance(player.id, t.id);
   if (dist > range) return `Cách ${dist}, tầm ${range}`;
-  if (card?.suit === 'diamonds' && e._is(t, 'dc_canyon_kid')) return 'Miễn nhiễm lá Rô';
+  if (e._suited(card)?.suit === 'diamonds' && e._is(t, 'dc_canyon_kid')) return 'Miễn nhiễm lá Rô';
   if (eff.kind === 'steal' || eff.kind === 'discard') {
     const n = eff.zone === 'hand' ? t.hand.length : eff.zone === 'inPlay' ? t.inPlay.length : t.hand.length + t.inPlay.length;
     if (!n) return eff.zone === 'inPlay' ? 'Không có lá trước mặt' : 'Không có lá nào';
@@ -60,9 +60,9 @@ function targetBlock(e, player, card, eff, t) {
 }
 
 export function shotBlock(e, player) {
-  if (e._weather('hn_sermon')) return `${e.activeEvent.nameVi}: vòng này không ai được bắn.`;
+  if (e._eventRules.noQuickdraw) return `${e.activeEvent.nameVi}: vòng này không ai được bắn.`;
   if (player.noShot) return 'Lượt này bạn không được bắn nữa.';
-  const limit = e._weather('hn_shootout') ? 2 : 1;
+  const limit = e._eventRules.shotLimit ?? 1;
   if (!e.canPlayUnlimitedQuickdraw(player) && player.quickdrawUsed >= limit) return `Mỗi lượt chỉ được bắn ${limit} lần.`;
   return '';
 }
@@ -70,6 +70,15 @@ export function shotBlock(e, player) {
 /** Vì sao chưa dùng được lá này (chưa xét mục tiêu). */
 function cardBlock(e, player, card, eff, fromPlay) {
   if (!eff) return card.category === 'treasure' ? 'Gom đủ mảnh, đầu lượt sau sẽ tự đào kho báu.' : 'Lá này chưa dùng được.';
+  // Không dùng phát bắn duy nhất vào một lá khác khi lá công khai cần chính phát đó.
+  if (e.lawUid && card.uid !== e.lawUid && eff.kind === 'shot' && !e.canPlayUnlimitedQuickdraw(player)) {
+    const required = e.requiredCard(player);
+    if (required && effectOf(e, player, required)?.kind === 'shot') return 'Hãy đánh lá Khai Hỏa! đã công khai.';
+  }
+  if (fromPlay && !e._gearWorks(player)) return 'Trang bị đang bị vô hiệu hóa.';
+  if (!fromPlay && e._eventRules.noPlacement && ['equip', 'jail', 'trap'].includes(eff.kind)) {
+    return 'Phong Tỏa Hải Phận cấm đặt thêm bài trước mặt.';
+  }
   if (fromPlay && card.placedTurn === e.turnSeq) return 'Lá vừa đặt, từ lượt sau mới dùng được.';
   if (!fromPlay && eff.kind === 'equip') {
     if (card.category !== 'weapon' && card.category !== 'treasure' && player.inPlay.some((c) => c.id === card.id)) return 'Trước mặt bạn đã có lá này.';
@@ -81,7 +90,7 @@ function cardBlock(e, player, card, eff, fromPlay) {
     case 'dodge': return 'Lá này chỉ dùng khi bạn bị tấn công.';
     case 'shot': return shotBlock(e, player);
     case 'rum':
-      if (!e._rumAllowed()) return e._weather('hn_reverend') ? `${e.activeEvent.nameVi}: vòng này không dùng được.` : `Chỉ còn 2 tàu nên ${e._cn('whiskey')} không hồi máu nữa.`;
+      if (!e._rumAllowed()) return e._eventRules.noRum ? `${e.activeEvent.nameVi}: vòng này không dùng được.` : `Chỉ còn 2 tàu nên ${e._cn('whiskey')} không hồi máu nữa.`;
       return player.hp >= player.maxHp ? 'Máu của bạn đang đầy.' : '';
     case 'heal': return eff.target !== 'any' && player.hp >= player.maxHp ? 'Máu của bạn đang đầy.' : '';
     case 'salvage': return e.discardPile.length ? '' : 'Chồng bỏ đang trống.';
@@ -152,7 +161,7 @@ const KINDS = {
     e._startAttack(p, t, {
       card,
       dodges: e._is(p, 'base_heavy_slab') || (e._is(p, 'sm_ahab') && t.hp > p.hp) ? 2 : 1,
-      onHit: p.inPlay.find((c) => c.category === 'weapon')?.onHit || null,
+      onHit: e._gearWorks(p) ? p.inPlay.find((c) => c.category === 'weapon')?.onHit : null,
     });
     e._log(`${p.name} đánh ${e._cn('quickdraw')} vào ${t.name}.`);
   },
@@ -266,9 +275,11 @@ export function useCard(e, player, cardUid, targetId, choice, fromPlay = false) 
   if (opt.cost) {
     const extra = [...new Set(choice?.costUids || [])].filter((uid) => uid !== cardUid && player.hand.some((c) => c.uid === uid));
     if (extra.length !== opt.cost) return { ok: false, error: `Chọn thêm ${opt.cost} lá trên tay để bỏ kèm.` };
+    if (extra.includes(e.requiredCard(player)?.uid)) return { ok: false, error: 'Phải chơi lá Luật Hải Tặc, không thể bỏ kèm.' };
     for (const uid of extra) e._discardFromHand(player, player.hand.findIndex((c) => c.uid === uid));
   }
   pile.splice(pile.indexOf(card), 1);
+  if (!fromPlay && e.lawUid === card.uid) e.lawUid = null;
   e._fx('play', { from: player.id, to: target?.id || null, card: card.id, kind: eff.kind, inPlay: fromPlay });
   if (['equip', 'jail', 'trap'].includes(eff.kind)) {
     KINDS[eff.kind](e, player, card, eff, target, choice);

@@ -18,7 +18,7 @@ const ACTIVE = {
   dc_doc_holiday: {
     labelVi: 'Bỏ 2 lá để bắn', cards: 2, perTurn: 1, target: true,
     // Không tính vào giới hạn bắn, nhưng đang bị cấm bắn thì cũng không dùng được
-    block: (e, p) => (e._weather('hn_sermon') ? 'Vòng này không ai được bắn.' : p.noShot ? 'Lượt này bạn không được bắn nữa.' : ''),
+    block: (e, p) => (e._eventRules.noQuickdraw ? 'Vòng này không ai được bắn.' : p.noShot ? 'Lượt này bạn không được bắn nữa.' : ''),
     run(e, p, t) {
       e._startAttack(p, t, { card: { id: 'quickdraw' } });
       e._log(`${p.name} bỏ 2 lá để bắn ${t.name}.`);
@@ -72,6 +72,7 @@ export function useAbility(e, player, { uids = [], targetId = null } = {}) {
   const def = ACTIVE[opt.id];
   const picked = [...new Set(uids)].filter((uid) => usable(player, def).some((c) => c.uid === uid));
   if (picked.length !== opt.cards) return { ok: false, error: `Cần chọn đúng ${opt.cards} lá.` };
+  if (picked.includes(e.requiredCard(player)?.uid)) return { ok: false, error: 'Phải chơi lá Luật Hải Tặc, không thể bỏ làm phí.' };
   if (opt.id === 'base_doc_sid') return e.useSidHeal(player.id, picked[0], picked[1]);
   if (opt.targets && opt.targets[targetId] !== '') return { ok: false, error: 'Cần chọn mục tiêu hợp lệ.' };
   for (const uid of picked) e._discardFromHand(player, player.hand.findIndex((c) => c.uid === uid));

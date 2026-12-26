@@ -59,7 +59,7 @@ def save_gif(frames, path):
     frames[0].save(path, save_all=True, append_images=frames[1:], duration=FRAME_MS, loop=0, disposal=2)
 
 
-# 1) Jesse Móc Túi — dynamic rogue thief w/ wind-whipped crimson scarf, hooked dagger & gold coin arc
+# 1) Jesse Hai Ngón — dynamic rogue thief w/ wind-whipped crimson scarf, hooked dagger & gold coin arc
 def build_jesse():
     s_hi, s_mid, s_sh = SKIN_TAN
     frames = []
@@ -401,7 +401,7 @@ def main():
     QA_PATH.parent.mkdir(parents=True, exist_ok=True)
 
     jobs = [
-        ("base_pickpocket_jesse", "Jesse Móc Túi", build_jesse()),
+        ("base_pickpocket_jesse", "Jesse Hai Ngón", build_jesse()),
         ("base_ironclad_jules", "Jules Giáp Thép", build_jules()),
         ("base_sharp_carl", "Carl Hoa Tiêu", build_carl()),
         ("base_lucky_earl", "Earl May Mắn", build_earl()),

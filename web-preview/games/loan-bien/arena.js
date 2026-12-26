@@ -47,7 +47,7 @@ export function linkLabel({ link = 'here', auto = false } = {}) {
 
 export function renderSeat(p, { x, y, artSrc, avatar = null, status = null, presence = null, idle = false, bubble = '', seatStyle = '', hpOn = null, self = null, statusIcon, byWeight, Assets }) {
   const isMarshal = p.role === 'marshal';
-  const showRole = Boolean(self) || isMarshal || (!p.alive && p.role !== 'hidden');
+  const showRole = Boolean(self) || isMarshal || p.role !== 'hidden';
   const aiming = status?.kind === 'target' || status?.kind === 'blocked';
   const over = self && p.hand.length > self.handLimit;
   const cls = ['cap-seat', isMarshal && 'is-marshal', x > 50.5 && 'is-right', self && 'is-me', status && `is-${status.kind}`, status?.kind === 'target' && 'targetable', !p.alive && 'is-dead', idle && 'is-idle'].filter(Boolean).join(' ');
@@ -62,7 +62,7 @@ export function renderSeat(p, { x, y, artSrc, avatar = null, status = null, pres
       <div class="cap-plate portrait ${seatStyle ? 'has-skin' : ''}" style="${esc(seatStyle)}">
         <div class="cap-art">
           <img src="${esc(artSrc)}" alt="" />
-          ${p.alive ? '' : '<span class="cap-sunk">ĐÃ CHÌM</span>'}
+          ${p.ghost ? '<span class="cap-sunk">TÀU MA</span>' : p.alive ? '' : '<span class="cap-sunk">ĐÃ CHÌM</span>'}
           ${gone ? `<span class="cap-gone is-${presence.link}">${presence.link === 'lost' ? NO_SIGNAL : `<img src="${Assets.icon('moon')}" alt="" />`}<b>${gone}</b></span>` : ''}
         </div>
         ${showRole ? `<span class="cap-role is-${ROLE_TEAM[p.role]}${isMarshal ? ' is-marshal' : ''}">${isMarshal ? `<img class="cap-role-ico" src="${esc(Assets.icon('crown'))}" alt="" />` : ''}${esc(roleName(p.role))}</span>` : ''}
@@ -101,7 +101,12 @@ export function describeTurn({ g, me, isSpectator, isMyTurn, isMyResponse, it, c
     const answer = (card, verb) => (canRespond
       ? `Đánh ${card} để ${verb}, hoặc chịu mất 1 máu.`
       : `Bạn không có ${card} trên tay.${pend.barrelsLeft > 0 ? ' Thử lật vỏ thép trước.' : ''}`);
+    if (pend.eventId === 'afoc_ricochet') return { tone: 'danger', title: 'Đạn Lạc nhắm ' + pend.gearName, sub: 'Chỉ Bẻ Lái! giữ được lá này. Bỏ lá không mất máu.' };
+    if (pend.eventId === 'afoc_russian_roulette') return { tone: 'danger', title: 'Vượt Đá Ngầm', sub: 'Né để chuyển sang người kế tiếp. Nếu không, mất 2 máu.' };
+    if (pend.eventId === 'afoc_final') return { tone: 'danger', title: 'Biển Động Thành Bão · Còn ' + pend.remaining + ' phát', sub: 'Né riêng từng phát hoặc mất 1 máu.' };
+    if (pend.eventId === 'afoc_sniper') return { tone: 'danger', title: attacker + ' dùng Pháo Kép', sub: 'Cần né thêm ' + pend.dodgesNeeded + ' lần. Thiếu thì mất 1 máu.' };
     switch (pend.type) {
+      case 'event_choice': return { tone: 'turn', title: g.activeEvent.nameVi, sub: 'Chọn cách xử lý sự kiện.' };
       case 'luck': return { tone: 'warn', title: `${pend.source}: ${luckOf(pend.luckCard).ask}`, sub: luckOf(pend.luckCard).why };
       case 'attack': return { tone: 'danger', title: `${attacker} bắn bạn!`, sub: pend.dodgesNeeded > 1 ? `Cần ${pend.dodgesNeeded} lá ${dodge} để né hết, hoặc chịu mất 1 máu.` : answer(dodge, 'né') };
       case 'aoe_dodge': return { tone: 'danger', title: `${attacker} nã pháo cả bàn!`, sub: answer(dodge, 'né') };
@@ -110,7 +115,7 @@ export function describeTurn({ g, me, isSpectator, isMyTurn, isMyResponse, it, c
       case 'save_death': return { tone: 'danger', title: 'Tàu của bạn sắp chìm!', sub: `Cần hồi ${pend.needed || 1} máu ngay để sống sót.` };
       case 'trading_post': return { tone: 'turn', title: `${cardName('trading_post')}: chọn 1 lá`, sub: 'Chạm một lá để xem, rồi bấm Lấy lá này.' };
       case 'draw_earl': return { tone: 'turn', title: 'Chọn một lá xin quẻ', sub: luckOf(pend.luckCard).why };
-      case 'draw_carl': return { tone: 'turn', title: captainName('base_sharp_carl'), sub: 'Chọn 1 lá trả lên đỉnh chồng bài.' };
+      case 'draw_carl': return { tone: 'turn', title: captainName('base_sharp_carl'), sub: pend.keepOne ? 'Chọn 1 lá giữ lại.' : 'Chọn 1 lá trả lên đỉnh chồng bài.' };
       case 'draw_pedro': return { tone: 'turn', title: captainName('base_vulture_pedro'), sub: 'Chọn rút từ chồng bỏ hay chồng bài.' };
       case 'draw_jesse': return { tone: 'turn', title: captainName('base_pickpocket_jesse'), sub: 'Chọn nơi rút lá đầu tiên.' };
       case 'draw_pat': return { tone: 'turn', title: captainName('dc_scout_pat'), sub: 'Chọn lấy một lá trước mặt tàu khác hoặc rút 2 lá.' };
@@ -120,6 +125,7 @@ export function describeTurn({ g, me, isSpectator, isMyTurn, isMyResponse, it, c
   }
   if (isMyTurn) {
     const c = it.card;
+    if (!c && g.options?.requiredUid) return { tone: 'warn', title: 'Luật Hải Tặc · ' + g.lawReveal.nameVi, sub: 'Phải đánh lá đã công khai nếu còn chơi được trước khi hết lượt.' };
     if (!c) return { tone: 'turn', title: 'Lượt của bạn', sub: 'Kéo lá viền vàng lên bàn, hoặc chạm để xem rồi đánh.' };
     if (it.reason) return { tone: 'warn', title: tidy(`${c.nameVi}: chưa dùng được`), sub: it.reason };
     if (left > 0) return { tone: 'turn', title: tidy(`${c.nameVi}: chọn ${left} lá bỏ kèm`), sub: tidy(c.descriptionVi) };
@@ -127,6 +133,7 @@ export function describeTurn({ g, me, isSpectator, isMyTurn, isMyResponse, it, c
   }
   if (g.phase === 'awaiting_response' && pend) {
     const target = nameOf(pend.targetId);
+    if (pend.eventId) return { tone: 'wait', title: g.activeEvent.nameVi, sub: target + ' đang xử lý sự kiện.' };
     if (pend.type === 'draw_earl') {
       return { tone: 'wait', title: `${target} đang chọn lá xin quẻ`, sub: pend.cards.map((c) => c.nameVi + ' ' + checkLabel(c)).join(' · ') };
     }
@@ -153,96 +160,57 @@ export const renderPrompt = ({ tone, title, sub }) => `
     ${sub ? `<span>${esc(sub)}</span>` : ''}
   </div>`;
 
-/** Thời tiết và thủy quái (neo góc trên trái bàn, không che ghế người chơi). Chạm để mở bảng giải thích giữa bàn. */
-export function renderEnvChips(g) {
-  const groups = [];
-  if (g.activeEvent || g.nextEvent) {
-    const cur = g.activeEvent;
-    const nxt = g.nextEvent;
-    groups.push(`
-      <div class="env-group is-weather">
-        <button type="button" class="env-chip is-weather${cur ? '' : ' is-idle'}" data-env="weather" title="${esc(cur ? `${cur.nameVi}: ${cur.descriptionVi}` : 'Chưa lật thời tiết — bắt đầu từ vòng 2')}">
-          <img class="env-ico" src="/assets/games/loan-bien/log/storm.webp" alt="" aria-hidden="true" />
-          <span class="env-copy">
-            <small>Thời tiết</small>
-            <b>${esc(cur ? cur.nameVi : 'Chưa lật (vòng 2)')}</b>
-          </span>
-        </button>
-        ${nxt ? `<button type="button" class="env-chip is-next is-weather" data-env="next-weather" title="Kế tiếp: ${esc(nxt.nameVi)} — ${esc(nxt.descriptionVi || '')}"><small>Tiếp:</small><b>${esc(nxt.nameVi)}</b></button>` : ''}
-      </div>`);
-  }
-  if (g.activeMonster || g.nextMonster) {
-    const cur = g.activeMonster;
-    const nxt = g.nextMonster;
-    groups.push(`
-      <div class="env-group is-monster">
-        <button type="button" class="env-chip is-monster${cur ? '' : ' is-idle'}" data-env="monster" title="${esc(cur ? `${cur.nameVi}: ${cur.descriptionVi}` : 'Chưa xuất hiện thủy quái — bắt đầu từ vòng 2')}">
-          <img class="env-ico" src="/assets/games/loan-bien/log/kraken.webp" alt="" aria-hidden="true" />
-          <span class="env-copy">
-            <small>Thủy quái</small>
-            <b>${esc(cur ? cur.nameVi : 'Chưa lật (vòng 2)')}</b>
-          </span>
-        </button>
-        ${nxt ? `<button type="button" class="env-chip is-next is-monster" data-env="next-monster" title="Kế tiếp: ${esc(nxt.nameVi)} — ${esc(nxt.descriptionVi || '')}"><small>Tiếp:</small><b>${esc(nxt.nameVi)}</b></button>` : ''}
-      </div>`);
-  }
-  return groups.join('');
+/** Mỗi chồng có một nút hai dòng. Chỉ hiển thị luật khi người chơi mở chi tiết. */
+function environment(g, kind) {
+  return kind === 'monster'
+    ? { label: 'Thủy quái', icon: 'kraken', cur: g.activeMonster, next: g.nextMonster }
+    : { label: 'Sự kiện', icon: 'storm', cur: g.activeEvent, next: g.nextEvent };
 }
 
-/** Bảng giải thích Thời tiết / Thủy quái nổi rõ giữa bàn cho mọi người cùng biết (hiện tại + lá tiếp theo). */
-export function renderWeatherBanner(g, banner) {
-  if (!banner) return '';
-  const hasWeather = Boolean(g.activeEvent || g.nextEvent);
-  const hasMonster = Boolean(g.activeMonster || g.nextMonster);
-  if (!hasWeather && !hasMonster) return '';
-  const sections = [];
-  const buildSection = ({ kind, label, cur, nxt, remaining, isFocused }) => {
-    const badge = cur?.final ? 'Lá cuối · Ở lại hết trận' : `Vòng ${g.roundNumber || 1}`;
-    const nxtMeta = nxt?.final ? 'Lá cuối cùng trong chồng' : remaining > 0 ? `Còn ${remaining} lá trong chồng` : '';
+export function renderEnvChips(g) {
+  return ['weather', 'monster'].map((kind) => {
+    const { label, icon, cur, next } = environment(g, kind);
+    if (!cur && !next) return '';
+    const now = cur?.nameVi || 'Chưa lật';
+    const later = next?.nameVi || 'Lá cuối';
     return `
-      <div class="wb-section is-${kind}${isFocused ? ' is-focused' : ''}">
-        <div class="wb-current">
-          <span class="wb-tag">${esc(label)} · ${esc(badge)}</span>
-          <b class="wb-title">${esc(cur ? cur.nameVi : 'Chưa lật lá đầu tiên')}</b>
-          <p class="wb-desc">${esc(cur ? cur.descriptionVi : 'Lá đầu tiên sẽ tự lật vào đầu lượt Đô Đốc ở vòng 2. Mọi người đều biết trước lá tiếp theo ở bên dưới.')}</p>
-        </div>
-        <div class="wb-next">
-          <span class="wb-next-tag">TIẾP THEO${nxtMeta ? ` · ${esc(nxtMeta)}` : ''}</span>
-          ${nxt ? `<b>${esc(nxt.nameVi)}</b><p>${esc(nxt.descriptionVi || '')}</p>` : '<p class="wb-none">Không còn lá tiếp theo — lá hiện tại giữ hiệu lực tới hết trận.</p>'}
-        </div>
-      </div>`;
-  };
-  if (hasWeather) {
-    sections.push(buildSection({
-      kind: 'weather',
-      label: 'THỜI TIẾT HIỆN TẠI',
-      cur: g.activeEvent,
-      nxt: g.nextEvent,
-      remaining: Number(g.eventRemaining ?? 0),
-      isFocused: banner.focus === 'weather' || banner.focus === 'next-weather',
-    }));
-  }
-  if (hasMonster) {
-    sections.push(buildSection({
-      kind: 'monster',
-      label: 'THỦY QUÁI HIỆN TẠI',
-      cur: g.activeMonster,
-      nxt: g.nextMonster,
-      remaining: Number(g.monsterRemaining ?? 0),
-      isFocused: banner.focus === 'monster' || banner.focus === 'next-monster',
-    }));
-  }
-  const pinned = Boolean(banner.pinned);
-  const remainMs = Math.max(0, (banner.ms || 7500) - (Date.now() - (banner.at || Date.now())));
+      <button type="button" class="env-chip is-${kind}" data-env="${kind}"
+        aria-haspopup="dialog" aria-label="${esc(label + ' hiện tại, ' + now + (next ? '. Kế tiếp, ' + later : '. Lá cuối') + '. Xem chi tiết')}">
+        <img class="env-ico" src="/assets/games/loan-bien/log/${icon}.webp" alt="" />
+        <span class="env-copy" data-key="${kind}-${esc(cur?.id || 'start')}">
+          <b>${esc(now)}</b>
+          <small>${next ? 'Tiếp · ' : ''}${esc(later)}</small>
+        </span>
+      </button>`;
+  }).join('');
+}
+
+export function renderWeatherBanner(g, kind) {
+  if (!kind) return '';
+  const { label, cur, next } = environment(g, kind);
+  if (!cur && !next) return '';
   return `
-    <div class="weather-banner-wrap${pinned ? ' is-pinned' : ''}" id="lb-weather-banner-wrap" data-key="weather-banner-${esc(banner.id)}">
-      <div class="weather-banner" role="dialog" aria-modal="${pinned ? 'true' : 'false'}" aria-label="Thông báo thời tiết giữa bàn">
+    <div class="weather-banner-wrap" id="lb-weather-banner-wrap">
+      <div class="weather-banner" role="dialog" aria-modal="true" aria-labelledby="wb-label">
         <div class="wb-head">
-          <span>${esc(banner.heading || 'Thông báo hải trình')}</span>
-          <button type="button" class="wb-close" id="btn-weather-banner-close" aria-label="Đóng thông báo">×</button>
+          <span id="wb-label">${label} · Vòng ${Number(g.roundNumber || 1)}</span>
+          <button type="button" class="wb-close" id="btn-weather-banner-close" aria-label="Đóng">×</button>
         </div>
-        <div class="wb-body">${sections.join('')}</div>
-        ${pinned ? '<div class="wb-foot"><button type="button" class="dt-btn ghost" id="btn-weather-banner-ok">Đã rõ</button></div>' : `<div class="wb-progress"><i style="animation-duration:${Math.max(1200, remainMs)}ms"></i></div>`}
+        <div class="wb-body">
+          <div class="wb-section is-${kind}">
+            <div class="wb-current">
+              <span class="wb-tag">${cur?.final ? 'Lá cuối · Đến hết ván' : 'Hiện tại'}</span>
+              <b class="wb-title">${esc(cur?.nameVi || 'Chưa lật lá đầu tiên')}</b>
+              <p class="wb-desc">${esc(cur?.descriptionVi || 'Lá đầu tiên có hiệu lực từ đầu lượt Đô Đốc ở vòng 2.')}</p>
+            </div>
+            ${next ? `<div class="wb-next">
+              <span class="wb-next-tag">Tiếp theo${next.final ? ' · Lá cuối' : ''}</span>
+              <b>${esc(next.nameVi)}</b>
+              <p>${esc(next.descriptionVi)}</p>
+            </div>` : ''}
+          </div>
+        </div>
+        <div class="wb-foot"><button type="button" class="dt-btn ghost" id="btn-weather-banner-ok">Đã rõ</button></div>
       </div>
     </div>`;
 }
@@ -257,6 +225,8 @@ export const renderShowcase = ({ faceHtml, caption, tone }) => `
 /** Khay khi tàu của mình đã chìm mà trận chưa xong: bảng tưởng niệm ô cửa tàu đồng thau cổ điển. */
 export function renderSunk(me, g, portrait) {
   const canStillWin = ROLE_TEAM[me.role] !== 'drifter';
+  const canReturn = ['hn_ghost_town', 'afoc_dead_man'].includes(g.activeEvent?.id) ||
+    (g.eventRemaining > 1 && g.enabledExpansions?.some((id) => ['high_noon', 'a_fistful_of_cards'].includes(id)));
   const humansLeft = g.players.some((p) => p.alive && !p.isBot);
   return `
     <div class="sunk">
@@ -266,9 +236,82 @@ export function renderSunk(me, g, portrait) {
       </div>
       <div class="sunk-text">
         <h3 class="sunk-title">Tàu của bạn đã chìm</h3>
-        <p class="sunk-sub"><b class="sunk-role is-${ROLE_TEAM[me.role]}">${esc(roleName(me.role))}</b><span>${canStillWin ? 'Phe bạn vẫn còn cơ hội chiến thắng.' : 'Trận này bạn không thể thắng nữa.'}</span></p>
+        <p class="sunk-sub"><b class="sunk-role is-${ROLE_TEAM[me.role]}">${esc(roleName(me.role))}</b><span>${canReturn ? 'Sự kiện có thể đưa tàu đã chìm trở lại bàn.' : canStillWin ? 'Phe bạn vẫn còn cơ hội chiến thắng.' : 'Trận này bạn không thể thắng nữa.'}</span></p>
         <small class="sunk-hint">${humansLeft ? 'Ở lại theo dõi tới hết trận để nhận thưởng.' : 'Chỉ còn máy đánh với nhau (nhanh gấp đôi). Ở lại tới hết trận để nhận thưởng.'}</small>
       </div>
       <button type="button" class="pg-btn is-danger sunk-leave-btn" id="btn-leave-room">Rời trận, bỏ thưởng</button>
     </div>`;
+}
+
+// Lựa chọn sự kiện đầu lượt, đổi bài và hai hành động trả phí trong lượt.
+export function renderEventChoice(g, me, menu, picked, renderCard) {
+  const pending = g.pending?.type === 'event_choice' && g.pending.targetId === me.id ? g.pending : null;
+  const opt = g.options?.event;
+  const id = pending?.eventId || menu;
+  if (!id || id !== g.activeEvent?.id || (!pending && g.options?.mode !== 'turn')) return '';
+  const send = (label, payload, disabled = false) =>
+    `<button type="button" class="dt-btn" data-event-send="${esc(JSON.stringify(payload))}" ${disabled ? 'disabled' : ''}>${esc(label)}</button>`;
+  const choice = (label, args) => send(label, { type: 'choose_draw', choice: { eventId: id, ...args } });
+  const piece = (c, label, attr) =>
+    `<button type="button" class="tp-card-btn is-card${picked.includes(c.uid) ? ' is-picked' : ''}" ${attr}>${renderCard(c)}<b>${esc(label)}</b></button>`;
+  const targets = (ids) => g.players.filter((p) => ids.includes(p.id));
+  let hint = g.activeEvent.descriptionVi;
+  let cards = [];
+  let buttons = [];
+  switch (id) {
+    case 'hn_daltons':
+      cards = me.inPlay.filter((c) => c.border === 'blue').map((c) =>
+        piece(c, 'Bỏ ' + c.nameVi, `data-draw-choice="${esc(JSON.stringify({ eventId: id, cardUid: c.uid }))}"`));
+      break;
+    case 'afoc_blood_brothers':
+      buttons = targets(pending.targets).map((t) => choice(t.name + ' · ' + t.hp + '/' + t.maxHp, { targetId: t.id }));
+      buttons.push(choice('Không tặng', {}));
+      break;
+    case 'afoc_hard_liquor':
+      buttons = [choice(me.hp < me.maxHp ? 'Hồi 1 máu' : 'Bỏ pha rút (đầy máu)', { heal: true }), choice('Rút bài', { heal: false })];
+      break;
+    case 'afoc_peote':
+      if (pending.last) hint = 'Đã nhận ' + pending.last.nameVi + ' ' + checkLabel(pending.last) + '. Đoán tiếp màu lá kế.';
+      buttons = [choice('Đỏ ♥ ♦', { color: 'red' }), choice('Đen ♠ ♣', { color: 'black' })];
+      break;
+    case 'afoc_ranch':
+    case 'afoc_abandoned_mine':
+    case 'afoc_sniper':
+    case 'afoc_ricochet': {
+      const mine = id === 'afoc_abandoned_mine';
+      const ranch = id === 'afoc_ranch';
+      if (!mine && !ranch && !opt) return '';
+      const pool = me.hand.filter((c) => mine || ranch || opt.uids.includes(c.uid));
+      const uids = picked.filter((uid) => pool.some((c) => c.uid === uid));
+      const limit = mine ? me.hand.length - me.handLimit : ranch ? pool.length : opt.cost;
+      if (mine) hint = 'Chọn ' + limit + ' lá dư theo thứ tự. Lá số 1 sẽ được rút trước.';
+      if (ranch) hint = 'Chọn các lá muốn đổi rồi xác nhận một lần.';
+      cards = pool.map((c) => {
+        const pos = uids.indexOf(c.uid);
+        const label = pos >= 0 ? (mine ? 'Thứ ' + (pos + 1) : 'Đã chọn') : c.nameVi;
+        return piece(c, label, `data-event-pick="${esc(c.uid)}" aria-pressed="${pos >= 0}" ${pos < 0 && uids.length >= limit ? 'disabled' : ''}`);
+      });
+      if (mine) buttons.push(send('Đặt úp ' + uids.length + '/' + limit, { type: 'end_turn', discardUids: uids }, uids.length !== limit));
+      else if (ranch) buttons.push(choice(uids.length ? 'Đổi ' + uids.length + ' lá' : 'Giữ nguyên', { uids }));
+      else if (uids.length === limit) {
+        for (const t of targets(opt.targets)) {
+          const action = { type: 'event_action', eventId: id, uids, targetId: t.id };
+          if (id === 'afoc_sniper') buttons.push(send('Bắn ' + t.name, action));
+          else for (const c of t.inPlay) buttons.push(send(t.name + ' · ' + c.nameVi, { ...action, cardUid: c.uid }));
+        }
+      } else hint += ' Chọn ' + limit + ' lá để hiện mục tiêu.';
+      break;
+    }
+    default: return '';
+  }
+  return `<div class="modal-bg" id="lb-event-choice">
+    <div class="sim-modal-card tp-modal" role="dialog" aria-modal="true" aria-labelledby="lb-event-name" style="max-height:85dvh;overflow-y:auto">
+      <h3 class="tp-title" id="lb-event-name">${esc(g.activeEvent.nameVi)}</h3>
+      <p class="tp-desc">${esc(hint)}</p>
+      <div class="tp-pool-grid">${cards.join('')}</div>
+      <div class="tp-pool-grid" style="margin-top:14px">${buttons.join('')}
+        ${pending ? '' : '<button type="button" class="dt-btn ghost" id="btn-event-back">Quay lại</button>'}
+      </div>
+    </div>
+  </div>`;
 }

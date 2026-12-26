@@ -75,7 +75,7 @@ const engine = ['./roomManager.js', './voice.js'].map((f) => readFileSync(new UR
 for (const t of Object.keys(IN_ROOM)) assert.ok(engine.includes(`'${t}'`), `Bảng tin ghi "${t}" nhưng máy chủ không xử lý`);
 assert.deepEqual(Object.keys(LOBBY).filter((t) => IN_ROOM[t]), [], 'một loại tin nằm ở hai bảng');
 
-assert.equal(readFileSync(FILE, 'utf8').replaceAll('\r\n', '\n'), await apiDocs(), 'docs/API.md đã cũ, chạy: node scripts/api-docs.mjs');
+assert.equal(readFileSync(FILE, 'utf8').replaceAll('\r\n', '\n'), await apiDocs(), 'docs/code/API.md đã cũ, chạy: node scripts/api-docs.mjs');
 
 console.log(`API: ${PARTS.length} phần, ${routes.length} đường, máy khách dùng ${paths.size} đường và ${types.size} loại tin. Đạt.`);
 server.close();

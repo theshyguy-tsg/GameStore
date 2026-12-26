@@ -5,7 +5,7 @@
 ## 0. Bản đang chạy (Node + SQLite)
 
 - **8080 là client, 8081 là quản trị.** Người chơi chỉ nói chuyện với 8080. Studio 8081 chỉ mở trên máy chủ, ghi nội dung vào file và đọc cơ sở dữ liệu ở chế độ chỉ đọc.
-- **API chia theo phần:** mỗi phần là một file trong `server/src/api/` (tài khoản, hồ sơ, bạn bè, chat, phòng, trận, nhiệm vụ, cửa hàng, bang hội, nội dung, vận hành); `router.js` lo đăng nhập, quyền và giới hạn chung, `socket.js` là phần trực tiếp trong bàn. Danh sách đủ ở `docs/API.md`, sinh bằng `node scripts/api-docs.mjs`.
+- **API chia theo phần:** mỗi phần là một file trong `server/src/api/` (tài khoản, hồ sơ, bạn bè, chat, phòng, trận, nhiệm vụ, cửa hàng, bang hội, nội dung, vận hành); `router.js` lo đăng nhập, quyền và giới hạn chung, `socket.js` là phần trực tiếp trong bàn. Danh sách đủ ở `docs/code/API.md`, sinh bằng `node scripts/api-docs.mjs`.
 - **Một file dữ liệu:** `server/data/tuban.sqlite`. Danh sách bảng nằm ở `TABLES` trong `server/src/db/store.js` (tài khoản, bạn bè, phòng, trận, sổ xu, cửa hàng, thông báo). Lần chạy đầu tự chuyển `hub_db.json` và `shop_db.json` sang, file cũ giữ nguyên.
 - **Thời gian thực:** mọi lần `store.save()` phát sự kiện `changes`; `server/src/realtime.js` gửi tin `sync` cho đúng người bị ảnh hưởng.
 - **Nội dung:** Studio ghi `shared/data/shop`, `shared/data/hub`, `web-preview/games/loan-bien/design`; game thấy file đổi thì đẩy `shop_updated`, `hub_updated`, `design_updated`.

@@ -1,9 +1,9 @@
-/** Sinh docs/API.md từ chính bảng đường API của máy chủ, nên tài liệu không bao giờ lệch với code. Chạy: node scripts/api-docs.mjs */
+/** Sinh docs/code/API.md từ chính bảng đường API của máy chủ, nên tài liệu không bao giờ lệch với code. Chạy: node scripts/api-docs.mjs */
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 process.env.TUBAN_DB ||= ':memory:';
-export const FILE = new URL('../docs/API.md', import.meta.url);
+export const FILE = new URL('../docs/code/API.md', import.meta.url);
 
 export async function apiDocs() {
   const { PARTS } = await import('../server/src/api/router.js');
@@ -40,6 +40,6 @@ ${types(IN_ROOM)}
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   writeFileSync(FILE, await apiDocs());
-  console.log('Đã ghi docs/API.md');
+  console.log('Đã ghi docs/code/API.md');
   process.exit(0);
 }

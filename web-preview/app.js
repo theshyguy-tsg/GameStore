@@ -13,7 +13,7 @@ import {
   seatPath,
   midVars,
 } from './games/loan-bien/table-engine.js?v=20270119m';
-import { describeTurn, linkLabel, renderEnvChips, renderPrompt, renderSeat, renderShowcase, renderSunk, renderWeatherBanner, tidy } from './games/loan-bien/arena.js?v=20270120c';
+import { describeTurn, linkLabel, renderEventChoice, renderEnvChips, renderPrompt, renderSeat, renderShowcase, renderSunk, renderWeatherBanner, tidy } from './games/loan-bien/arena.js?v=20270120c';
 import { canTap, intentMessage, isPicking, isReady, readIntent, suggestedAnswer } from './games/loan-bien/play-intent.js?v=20270119m';
 import { createFriends } from './features/friends.js?v=20270119m';
 import { createMissions } from './features/missions.js?v=20270119m';
@@ -606,8 +606,6 @@ function receive(msg) {
       state.inspectedPlayerId = null;
       state.weatherBanner = null;
       state.voiceSheet = false;
-      clearTimeout(weatherBannerTimer);
-      weatherBannerTimer = null;
       state.roomMinimized = false;
       disconnectTableStage();
       reloadForBuild();
@@ -625,6 +623,16 @@ function receive(msg) {
       if (msg.type === 'game_state' && msg.game) setTimeout(() => playMatchMoments(prevGameSnap, msg), secret);
       keepSecret(secret, state.room?.game);
       syncClock(msg);
+      if (prevRoomCode !== msg.roomCode || state.room?.game?.turnSeq !== msg.game?.turnSeq) clearIntent();
+      // Không để bảng giải thích cũ che lựa chọn mới, kể cả khi đến lượt bỏ bài ngoài lượt.
+      const prevPending = state.room?.game?.pending;
+      const nextPending = msg.game?.pending;
+      const newResponse = nextPending && nextPending.targetId === msg.youId &&
+        (prevPending?.targetId !== msg.youId || prevPending?.type !== nextPending.type);
+      if (!msg.game || prevRoomCode !== msg.roomCode || state.room?.game?.roundNumber !== msg.game.roundNumber ||
+          newResponse) {
+        state.weatherBanner = null;
+      }
       state.room = msg;
       voice.enter(msg.roomCode, msg.youId);
       callToTable(msg);
@@ -654,22 +662,7 @@ function receive(msg) {
         state.discardPick = false;
         state.abilityPick = false;
         state.weatherBanner = null;
-        clearTimeout(weatherBannerTimer);
-        weatherBannerTimer = null;
         refreshAccountAndStats();
-      }
-      const evChanged = Boolean(msg.game?.activeEvent?.id && msg.game.activeEvent.id !== prevGameSnap?.activeEventId);
-      const moChanged = Boolean(msg.game?.activeMonster?.id && msg.game.activeMonster.id !== prevGameSnap?.activeMonsterId);
-      if (msg.type === 'game_state' && msg.game && !msg.opening && msg.game.phase !== 'finished' && (evChanged || moChanged)) {
-        if (!state.weatherBanner?.pinned) {
-          const focus = evChanged ? 'weather' : 'monster';
-          const heading = evChanged && moChanged
-            ? `Thời tiết & Thủy quái · Vòng ${msg.game.roundNumber || 1}`
-            : evChanged
-              ? `Thời tiết mới · Vòng ${msg.game.roundNumber || 1}`
-              : `Thủy quái mới · Vòng ${msg.game.roundNumber || 1}`;
-          showWeatherBanner(msg.game, { pinned: false, focus, heading });
-        }
       }
       if (document.hidden) {
         if (endedJustNow) summary.scheduleReveal(msg.lastMatch, 0);
@@ -1040,7 +1033,7 @@ function expansionFacts(ex) {
   const of = (list) => (list || []).filter((x) => x.expansion === ex.id);
   const cards = of(state.catalog?.cards).reduce((n, x) => n + (x.count || 1), 0);
   const captains = of(state.catalog?.characters).length;
-  return [cards && `${cards} lá`, captains && `${captains} thuyền trưởng`, ex.features?.includes('event_deck') && 'Thời tiết mỗi vòng', ex.features?.includes('monster_deck') && 'Thủy quái mỗi vòng']
+  return [cards && `${cards} lá`, captains && `${captains} thuyền trưởng`, ex.features?.includes('event_deck') && `${state.catalog?.events?.[ex.id]?.length || ''} lá sự kiện`, ex.features?.includes('monster_deck') && 'Thủy quái mỗi vòng']
     .filter(Boolean).slice(0, 2).join(', ');
 }
 
@@ -1052,6 +1045,13 @@ const renderExpansionPicker = (r, isHost) => `
       return `<button type="button" class="exp-pick-row ${on ? 'is-on' : ''}" role="switch" aria-checked="${on}" ${isHost ? '' : 'disabled'} data-toggle-exp="${ex.id}">
         <img src="${Assets.lb.expansionBox(ex.id)}" alt="" /><span><b>${esc(ex.nameVi)}</b><small>${esc(expansionFacts(ex))}</small></span><i aria-hidden="true"></i></button>`;
     }).join('')}
+    ${r.enabledExpansions.includes('high_noon') && r.enabledExpansions.includes('a_fistful_of_cards') ? `
+      <label class="lb-turn"><b>Trộn hai bộ · 1 lá kết ngẫu nhiên</b>
+        <select data-event-count aria-label="Số lá sự kiện thường" ${isHost ? '' : 'disabled'}>
+          ${Array.from({ length: 15 }, (_, i) => i + 12).map((n) =>
+            `<option value="${n}" ${n === (r.roomSettings?.mixedEventCount ?? 12) ? 'selected' : ''}>${n} lá thường</option>`).join('')}
+        </select>
+      </label>` : ''}
   </div>`;
 
 /** Mở một bàn mới. Khách chưa có tài khoản thì chọn cách vào trước. */
@@ -1401,6 +1401,8 @@ function clearIntent() {
   state.discardPick = false;
   state.pickedUids = [];
   state.pickTarget = null;
+  state.eventMenu = null;
+  state.eventPicks = [];
 }
 
 /** Gửi nước đang chọn. Lá rời tay ngay lúc bấm; máy chủ từ chối thì lá trở về. */
@@ -1537,30 +1539,12 @@ function confirmAnswer() {
 }
 
 let dealHand = false; // vừa xem bài xong: chia cả tay bài
-let weatherBannerTimer = null;
 function closeWeatherBanner() {
-  clearTimeout(weatherBannerTimer);
-  weatherBannerTimer = null;
-  if (!state.weatherBanner) return;
+  const kind = state.weatherBanner;
+  if (!kind) return;
   state.weatherBanner = null;
   render();
-}
-function showWeatherBanner(g, { pinned = false, focus = 'weather', heading = '' } = {}) {
-  if (!g || (!g.activeEvent && !g.nextEvent && !g.activeMonster && !g.nextMonster)) return;
-  clearTimeout(weatherBannerTimer);
-  weatherBannerTimer = null;
-  const ms = 7500;
-  const autoHeading = heading || (focus.includes('monster') ? `Thủy quái · Vòng ${g.roundNumber || 1}` : `Thời tiết · Vòng ${g.roundNumber || 1}`);
-  state.weatherBanner = { id: `${Date.now()}`, pinned, focus, heading: autoHeading, at: Date.now(), ms };
-  if (!pinned) {
-    weatherBannerTimer = setTimeout(() => {
-      if (state.weatherBanner && !state.weatherBanner.pinned) {
-        state.weatherBanner = null;
-        weatherBannerTimer = null;
-        if (state.room?.game) render();
-      }
-    }, ms);
-  }
+  document.querySelector(`[data-env="${kind}"]`)?.focus({ preventScroll: true });
 }
 
 const handPlay = createHandPlay({
@@ -1654,7 +1638,7 @@ const summary = createMatchSummary({
   },
 });
 
-const PENDING_DIALOGS = ['trading_post', 'draw_earl', 'draw_carl', 'draw_pedro', 'draw_jesse', 'draw_pat', 'copy_captain', 'save_death'];
+const PENDING_DIALOGS = ['event_choice', 'trading_post', 'draw_earl', 'draw_carl', 'draw_pedro', 'draw_jesse', 'draw_pat', 'copy_captain', 'save_death'];
 const PENDING_ATTACKS = ['attack', 'aoe_dodge', 'aoe_quickdraw', 'duel'];
 
 /** Tự tay rút lá xin quẻ: nút dưới tay bài, chồng rút và hình lá trước tàu đều gọi vào đây. Trả về false nếu không phải lúc rút. */
@@ -1699,7 +1683,7 @@ function renderTabletop() {
   const handLay = handLayout(me.hand.length, window.innerWidth, window.innerHeight);
 
   // Bị tấn công thì chọn sẵn lá đỡ, người chơi chỉ còn một chạm
-  const pendKey = awaitingDef ? `${g.turnPlayerId}:${pendingType}:${g.pending.attackerId}:${g.pending.dodgesNeeded}:${me.hand.length}` : '';
+  const pendKey = awaitingDef ? `${g.turnPlayerId}:${pendingType}:${g.pending.attackerId}:${g.pending.dodgesNeeded}:${g.pending.remaining}:${g.pending.gearUid}:${me.hand.length}` : '';
   if (pendKey !== state._pendKey) {
     state._pendKey = pendKey;
     clearIntent();
@@ -1757,11 +1741,12 @@ function renderTabletop() {
   const attackCard = isHostile && !g.winner && state.catalog?.cards?.find((x) => x.id === g.pending.cardId);
   const myPick = isMyTurn && (it.kind === 'card' || it.kind === 'inPlay') ? it.card : null;
   const revealed = (face) => ({ ...state.catalog?.cards?.find((c) => c.id === face.id), ...face });
-  const jack = g.phase === 'play' && g.jackReveal;
+  const jack = g.phase === 'play' && (g.lawReveal || g.jackReveal);
+  const thirsty = g.activeEvent?.id === 'hn_thirst';
   const showcaseHtml = myPick
     ? renderShowcase({ faceHtml: renderPlayCard(faceFor(myPick, me)), caption: '', tone: it.reason ? 'warn' : 'mine' })
     : attackCard ? renderShowcase({ faceHtml: renderPlayCard({ ...faceFor(attackCard, g.players.find((p) => p.id === g.pending.attackerId)), suit: null, rank: '' }), caption: '', tone: awaitingDef ? 'danger' : 'wait' })
-      : jack ? renderShowcase({ faceHtml: renderPlayCard(revealed(jack)), caption: captainName('base_ace_jack') + ' · Lá thứ hai', tone: 'wait' }) : '';
+      : jack ? renderShowcase({ faceHtml: renderPlayCard(revealed(jack)), caption: (g.lawReveal ? 'Luật Hải Tặc' : captainName('base_ace_jack')) + ' · Lá thứ hai', tone: 'wait' }) : '';
 
   // Chợ Nổi: ai cũng thấy các lá còn lại, người đang chọn chạm một lá để xem to rồi mới lấy
   const pool = pendingType === 'trading_post' && !g.winner ? g.pending.pool || [] : [];
@@ -1793,7 +1778,7 @@ function renderTabletop() {
           ${g.winner ? '' : '<i class="dial-hand"></i>'}
         </div>
         ${rangeLinesHtml}
-        <div class="env-chips">${renderEnvChips(g)}</div>
+        <div class="env-chips" aria-live="polite" aria-atomic="true">${renderEnvChips(g)}</div>
         ${renderWait(r)}
         ${showcaseHtml}
         ${renderPiles({ deckCount: g.deckCount, discardCount: g.discardCount || 0, last: g.lastDiscard || [], myTurn: isMyTurn, call: Boolean(call) })}
@@ -1848,6 +1833,7 @@ function renderTabletop() {
           </div>
         </div>
       ` : ''}
+      ${!secret && (awaitingDef || isMyTurn) ? renderEventChoice(g, me, state.eventMenu, state.eventPicks || [], renderPlayCard) : ''}
       ${awaitingDef && pendingType === 'draw_earl' ? `
         <div class="modal-bg" id="draw-earl-bg">
           <div class="sim-modal-card tp-modal">
@@ -1864,8 +1850,8 @@ function renderTabletop() {
       ${awaitingDef && pendingType === 'draw_carl' ? `
         <div class="modal-bg" id="draw-carl-bg">
           <div class="sim-modal-card tp-modal">
-            <h3 class="tp-title">${captainName('base_sharp_carl')}: chọn 1 lá trả lên đỉnh chồng bài</h3>
-            <p class="tp-desc">Hai lá còn lại về tay bạn.</p>
+            <h3 class="tp-title">${captainName('base_sharp_carl')} · ${g.pending.keepOne ? 'Chọn 1 lá giữ lại' : 'Chọn 1 lá trả lại'}</h3>
+            <p class="tp-desc">${g.pending.keepOne ? 'Các lá còn lại trở về đỉnh theo thứ tự cũ.' : 'Hai lá còn lại về tay bạn.'}</p>
             <div class="tp-pool-grid">
               ${(g.pending?.cards || []).map((pc) => `
                 <button type="button" class="tp-card-btn is-card" data-carl-return-uid="${pc.uid}" aria-label="${esc(pc.nameVi)}">${renderPlayCard(pc)}</button>
@@ -1880,7 +1866,7 @@ function renderTabletop() {
         <div class="modal-bg" id="draw-pedro-bg">
           <div class="sim-modal-card tp-modal">
             <h3 class="tp-title">${captainName('base_vulture_pedro')}: lấy lá đầu tiên ở đâu?</h3>
-            <p class="tp-desc">Lá thứ hai luôn rút từ chồng bài úp.</p>
+            <p class="tp-desc">${thirsty ? 'Cạn Nước Ngọt chỉ cho rút 1 lá.' : 'Lá thứ hai luôn rút từ chồng bài úp.'}</p>
             <div class="tp-pool-grid">
               ${td ? `
                 <button type="button" class="tp-card-btn is-card" data-pedro-choice="discard">${renderPlayCard(td)}<b>Nhặt từ chồng bỏ</b></button>
@@ -1894,14 +1880,14 @@ function renderTabletop() {
         <div class="modal-bg" id="draw-jesse-bg">
           <div class="sim-modal-card tp-modal">
             <h3 class="tp-title">${captainName('base_pickpocket_jesse')}: lấy lá đầu tiên ở đâu?</h3>
-            <p class="tp-desc">Móc 1 lá bất kỳ trên tay một tàu, lá thứ hai rút từ chồng bài. Hoặc rút cả 2 lá từ chồng bài.</p>
+            <p class="tp-desc">${thirsty ? 'Móc 1 lá hoặc rút 1 lá từ chồng bài.' : 'Móc 1 lá bất kỳ trên tay một tàu, lá thứ hai rút từ chồng bài. Hoặc rút cả 2 lá từ chồng bài.'}</p>
             <div class="copy-list">
               ${(g.pending?.candidates || []).map((cand) => {
                 const cp = g.players.find((x) => x.id === cand.id);
                 return `<button type="button" class="copy-row" data-jesse-target="${esc(cand.id)}"><img src="${cp ? portraitOf(cp) : Assets.lb.cardArt('deck_back')}" alt="" /><span><b>${esc(cand.name)}</b><small>${cand.handCount} lá trên tay</small></span></button>`;
               }).join('')}
             </div>
-            <button type="button" class="dt-btn ghost" id="btn-jesse-from-deck">Rút 2 lá từ chồng bài</button>
+            <button type="button" class="dt-btn ghost" id="btn-jesse-from-deck">Rút ${thirsty ? 1 : 2} lá từ chồng bài</button>
           </div>
         </div>
       ` : ''}
@@ -1909,12 +1895,12 @@ function renderTabletop() {
         <div class="modal-bg" id="draw-pat-bg">
           <div class="sim-modal-card tp-modal">
             <h3 class="tp-title">${captainName('dc_scout_pat')}: lấy 1 lá trước mặt tàu khác</h3>
-            <p class="tp-desc">Lấy một lá dưới đây thay cho việc rút bài, hoặc rút 2 lá như thường.</p>
+            <p class="tp-desc">Lấy một lá dưới đây thay cho việc rút bài, hoặc rút ${thirsty ? 1 : 2} lá.</p>
             <div class="tp-pool-grid">
               ${(g.pending?.candidates || []).map((cand) => `
                 <button type="button" class="tp-card-btn is-card" data-draw-choice="${esc(JSON.stringify({ cardUid: cand.cardUid }))}">${renderPlayCard(cand.card)}<b>${esc(cand.name)}</b></button>`).join('')}
             </div>
-            <button type="button" class="dt-btn ghost" data-draw-choice="{}">Rút 2 lá</button>
+            <button type="button" class="dt-btn ghost" data-draw-choice="{}">Rút ${thirsty ? 1 : 2} lá</button>
           </div>
         </div>` : ''}
       ${awaitingDef && pendingType === 'copy_captain' ? `
@@ -2001,17 +1987,18 @@ function renderTabletop() {
         } else if (call?.forced) {
           slots = ['', btn('btn-luck', 'Rút bài', 'is-call'), ''];
         } else if (awaitingDef && !isModalPending) {
+          const loss = g.pending.eventId === 'afoc_ricochet' ? 'Bỏ lá bị nhắm' : g.pending.eventId === 'afoc_russian_roulette' ? 'Chịu mất 2 máu' : 'Chịu mất 1 máu';
           const answer = { duel: 'Đáp trả', aoe_quickdraw: 'Đẩy lùi' }[pendingType] || 'Né đòn';
           slots = [
             call ? btn('btn-luck', g.pending.barrelsLeft > 1 ? `Lật vỏ thép (${g.pending.barrelsLeft})` : 'Lật vỏ thép', 'is-call') : '',
             btn('btn-confirm-def', answer, '', !(it.card && it.opt?.ok)),
-            btn('btn-take-hit', 'Chịu mất 1 máu', 'danger'),
+            btn('btn-take-hit', loss, 'danger'),
           ];
         } else if (awaitingDef && pendingType === 'trading_post') {
           slots = ['', btn('btn-tp-take', 'Lấy lá này', '', !poolPick), ''];
         } else if (isMyTurn) {
           slots = [
-            it.card ? btn('btn-cancel-sel', 'Bỏ chọn', 'ghost') : '',
+            it.card ? btn('btn-cancel-sel', 'Bỏ chọn', 'ghost') : g.options?.event ? btn('btn-event-play', esc(g.activeEvent.nameVi)) : '',
             it.card && !it.targets && !it.reason ? btn('btn-confirm-play', it.need ? `Đánh ${it.picked.length}/${it.need}` : 'Đánh lá này', '', !isReady(it)) : '',
             btn('btn-end-turn', 'Hết lượt', it.card ? 'ghost' : ''),
           ];
@@ -2568,9 +2555,35 @@ function paint() {
       send(state.pickTarget.targetId, b.dataset.pickZone === 'inPlay' ? { zone: 'inPlay', cardUid: b.dataset.pickUid } : { zone: 'hand' });
     }));
     on(document.getElementById('btn-my-role'), 'click', () => { state.showReveal = true; render(); });
+    const openEvent = () => {
+      clearIntent();
+      state.eventMenu = state.room.game.activeEvent.id;
+      render();
+    };
+    on(document.getElementById('btn-event-play'), 'click', openEvent);
+    on(document.getElementById('btn-event-back'), 'click', () => { clearIntent(); render(); });
+    document.querySelectorAll('[data-event-pick]').forEach((b) => on(b, 'click', () => {
+      const uid = b.dataset.eventPick;
+      const picked = state.eventPicks || [];
+      state.eventPicks = picked.includes(uid) ? picked.filter((id) => id !== uid) : [...picked, uid];
+      sfx('card_select');
+      render();
+    }));
+    document.querySelectorAll('[data-event-send]').forEach((b) => on(b, 'click', () => {
+      const msg = JSON.parse(b.dataset.eventSend);
+      clearIntent();
+      safeSend(msg);
+    }));
     on(document.getElementById('btn-end-turn'), 'click', () => {
       const me = state.room.game.players.find((p) => p.id === state.room.youId);
       clearIntent();
+      const game = state.room.game;
+      if (game.options?.requiredUid) {
+        state.selectedCardUid = game.options.requiredUid;
+        render();
+        return notify('Luật Hải Tặc yêu cầu chơi lá đã công khai.');
+      }
+      if (me && game.activeEvent?.id === 'afoc_abandoned_mine' && me.hand.length > me.handLimit) return openEvent();
       if (me && me.handLimit > 0 && me.hand.length > me.handLimit) { // giữ 0 lá thì không có gì để chọn
         state.discardPick = true;
         link.send({ type: 'keep_cards', uids: [] }); // chọn lại từ đầu
@@ -2584,20 +2597,24 @@ function paint() {
     on(document.getElementById('btn-confirm-def'), 'click', confirmAnswer);
     document.querySelectorAll('[data-card]').forEach((el) => on(el, 'click', () => tapCard(el.dataset.card)));
     document.querySelectorAll('[data-env]').forEach((el) => on(el, 'click', () => {
-      const gNow = state.room?.game;
-      if (!gNow) return;
-      const focus = el.dataset.env;
-      showWeatherBanner(gNow, {
-        pinned: true,
-        focus,
-        heading: focus.includes('monster') ? 'Thông tin Thủy quái' : 'Thông tin Thời tiết',
-      });
+      state.weatherBanner = el.dataset.env;
       render();
+      document.getElementById('btn-weather-banner-close')?.focus({ preventScroll: true });
     }));
     on(document.getElementById('btn-weather-banner-close'), 'click', closeWeatherBanner);
     on(document.getElementById('btn-weather-banner-ok'), 'click', closeWeatherBanner);
     on(document.getElementById('lb-weather-banner-wrap'), 'click', (e) => {
-      if (e.target.id === 'lb-weather-banner-wrap' && state.weatherBanner?.pinned) closeWeatherBanner();
+      if (e.target.id === 'lb-weather-banner-wrap') closeWeatherBanner();
+    });
+    on(document.getElementById('lb-weather-banner-wrap'), 'keydown', (e) => {
+      if (e.key === 'Escape') return closeWeatherBanner();
+      if (e.key !== 'Tab') return;
+      const close = document.getElementById('btn-weather-banner-close');
+      const ok = document.getElementById('btn-weather-banner-ok');
+      if (e.shiftKey ? e.target === close : e.target === ok) {
+        e.preventDefault();
+        (e.shiftKey ? ok : close).focus();
+      }
     });
     document.querySelectorAll('[data-seat]').forEach((el) => on(el, 'click', () => {
       const seatId = el.dataset.seat;
@@ -2800,6 +2817,7 @@ function paint() {
     render();
   }));
   document.querySelectorAll('[data-room-set]').forEach((el) => el.addEventListener('change', () => wsSend({ type: 'update_room_settings', settings: { [el.dataset.roomSet]: el.checked } })));
+  document.querySelectorAll('[data-event-count]').forEach((el) => el.addEventListener('change', () => wsSend({ type: 'update_room_settings', settings: { mixedEventCount: Number(el.value) } })));
   document.querySelectorAll('[data-turn-sec]').forEach((el) => el.addEventListener('click', () => wsSend({ type: 'update_room_settings', settings: { turnTimeoutSec: Number(el.dataset.turnSec) } })));
   document.querySelectorAll('[data-key-ask]').forEach((el) => el.addEventListener('click', () => { state.keyAsk = el.dataset.keyAsk || null; render(); }));
   document.querySelectorAll('[data-key-give]').forEach((el) => el.addEventListener('click', () => { state.keyAsk = null; wsSend({ type: 'transfer_host', targetId: el.dataset.keyGive }); render(); }));

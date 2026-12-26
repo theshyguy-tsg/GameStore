@@ -1,11 +1,11 @@
 # Hướng dẫn triển khai Loạn Biển Hub (Neon + Cloudflare R2 + Vercel + Gmail)
 
 ## Kiến trúc tổng thể
-- **Frontend (Web Hub):** **Vercel** serve thư mục `web-preview/` (cấu hình sẵn ở [vercel.json](vercel.json)).
+- **Frontend (Web Hub):** **Vercel** serve thư mục `web-preview/` (cấu hình sẵn ở [vercel.json](../../vercel.json)).
 - **Backend Realtime (HTTP API + WebSocket phòng chơi):** Chạy bằng `Dockerfile` (hỗ trợ cả `rust-runtime` và `node-runtime`) trên Render / Railway / Fly.io / VPS (vì Vercel Serverless không giữ WebSocket dài hạn).
 - **Database:** **Neon PostgreSQL (1 GB Free)** — quản lý bằng migration theo domain tại `database/migrations/` + `database/seeds/` + `games/*/db/seed.sql` (chạy qua `node database/migrate.js --apply --seed`).
-- **Ảnh avatar tải riêng:** **Cloudflare R2 (10 GB Free)** — tự kích hoạt qua [server/src/storage/r2Storage.js](server/src/storage/r2Storage.js).
-- **Auth & Email:** **Google OAuth 2.0 + Resend hoặc Gmail API** — sẵn ở [server/src/mail/gmailService.js](server/src/mail/gmailService.js).
+- **Ảnh avatar tải riêng:** **Cloudflare R2 (10 GB Free)** — tự kích hoạt qua [server/src/storage/r2Storage.js](../../server/src/storage/r2Storage.js).
+- **Auth & Email:** **Google OAuth 2.0 + Resend hoặc Gmail API** — sẵn ở [server/src/mail/gmailService.js](../../server/src/mail/gmailService.js).
 
 ---
 
@@ -40,6 +40,6 @@
    - **Cách dùng Gmail trực tiếp:** Bật Gmail API trong Google Cloud, tạo `GMAIL_REFRESH_TOKEN` scope `gmail.send` và điền `GMAIL_SENDER`.
 
 ## Bước 4 — Deploy lên Vercel
-1. Đổi `https://YOUR_BACKEND_DOMAIN/api/$1` trong [vercel.json](vercel.json) thành URL backend thật (VD: `https://api.loanbien.vn/api/$1`).
+1. Đổi `https://YOUR_BACKEND_DOMAIN/api/$1` trong [vercel.json](../../vercel.json) thành URL backend thật (VD: `https://api.loanbien.vn/api/$1`).
 2. Import repo vào **Vercel** (Vercel tự nhận `outputDirectory: "web-preview"`).
-3. Khai báo env vars theo mẫu [.env.example](.env.example).
+3. Khai báo env vars theo mẫu [.env.example](../../.env.example).

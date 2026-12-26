@@ -13,6 +13,7 @@ export const LOAN_BIEN_ACTION_TYPES = new Set([
   'draw_luck',
   'use_sid_heal',
   'choose_draw',
+  'event_action',
   'save_death',
   'end_turn',
 ]);

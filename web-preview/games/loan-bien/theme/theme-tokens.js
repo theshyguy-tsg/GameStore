@@ -65,7 +65,7 @@ export const IMAGE_GROUPS = [
     img('cards/frames/card_frame_role.webp', 'Khung vai trò', '--img-lb-card-role'),
   ] },
   { id: 'boxes', labelVi: 'Hộp mở rộng', images: [
-    ['dodge_city', 'Cảng Bạc'], ['high_noon', 'Thời Tiết Biển'], ['a_fistful_of_cards', 'Sương Mù Định Mệnh'], ['wild_west_show', 'Hội Chợ Cảng Đen'],
+    ['dodge_city', 'Cảng Bạc'], ['high_noon', 'Biển Trưa'], ['a_fistful_of_cards', 'Biển Động'], ['wild_west_show', 'Hội Chợ Cảng Đen'],
     ['gold_rush', 'Đảo Kho Báu'], ['valley_of_shadows', 'Vực Sâu Đen'], ['armed_and_dangerous', 'Nạp Pháo Sẵn Sàng'],
     ['great_train_robbery', 'Cướp Đoàn Thuyền Bạc'], ['legends', 'Huyền Thoại Đại Dương'], ['promo', 'Thuyền Trưởng Đặc Biệt'],
   ].map(([id, label]) => img(`expansions/box_${id}.webp`, label)) },

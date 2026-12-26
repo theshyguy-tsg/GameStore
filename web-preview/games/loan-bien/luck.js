@@ -19,6 +19,7 @@ const RED = ['hearts', 'diamonds'];
  * prop: hình diễn quanh tàu trong lúc chờ (fx-sea.js `stake`).
  */
 const LUCK = {
+  afoc_vendetta: { ask: 'lật kiểm tra', why: 'Ra Cơ ♥ thì chơi thêm một lượt.', need: 'Cần ♥', say: ['Thêm một lượt!', 'Hết lượt'] },
   stockade: { ask: 'rút 1 lá để thoát', why: 'Ra ♥ thì thoát và chơi tiếp, không thì mất lượt.', need: 'Cần ♥', say: [null, null], prop: 'cage' },
   powder_keg: { ask: 'rút 1 lá', why: 'Ra ♠ từ 2 tới 9 thì nổ, mất 3 máu. Lá khác thì mìn trôi sang tàu kế.', need: 'Tránh ♠ 2 tới 9', say: [null, null], prop: 'mine' },
   sm_bait: { ask: 'rút 1 lá để gỡ', why: 'Ra ♥ thì thoát, không thì mất 1 máu.', need: 'Cần ♥', say: ['Gỡ được rồi!', 'Cắn câu!'], prop: 'hook' },
